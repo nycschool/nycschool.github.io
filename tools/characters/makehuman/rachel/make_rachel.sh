@@ -13,6 +13,7 @@ python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.arg
 python3 -I build.py $M $R/sys $O $O/cfg.json | tail -1
 LID=${LID:-0.3} python3 -I makeup.py $M $O $O/model.json skin_mk.jpg ${MK:-0.9} | tail -1
 python3 rachel/suitfix.py $O
+[ -z "$NARROW" ] && NARROW=$(python3 -c "import json,sys;n=json.load(open(sys.argv[1])).get('narrow');print(','.join(map(str,n)) if n else '')" $J)   # 몸값 json의 narrow 값(눈높이, 턱)
 [ -n "$NARROW" ] && python3 rachel/narrow.py $O/model.json ${NARROW/,/ }
 [ "${WAVE:-0.12}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.12} ${WAVEL:-2.0}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
