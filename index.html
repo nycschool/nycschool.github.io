@@ -127,7 +127,7 @@ kbd{font:700 10px var(--f-num);letter-spacing:.04em;padding:1px 5px;border:1px s
 #b-ab b{position:absolute;bottom:-17px;left:0;right:0;font:700 11px sans-serif;color:#fff;text-shadow:0 1px 2px #000}#b-ab.crow b::after{content:'CURSE'}#b-ab.fire b::after{content:'FIRE'}#b-ab.fog b::after{content:'FOG'}#b-ab.eye b::after{content:'EYE'}#b-ab.meteor b::after{content:'METEOR'}#b-ab.ring b::after{content:'RING'}#b-ab.punch b::after{content:'PUNCH'}#b-ab.wand b::after{content:'WAND'}#b-ab.laser b::after{content:'LASER'}#b-ab.shake b::after{content:'SHAKE'}#b-ab.oak b::after{content:'NATURE'}#b-ab.bolt b::after{content:'BOLT'}
 #ab-fog{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at 50% 62%,rgba(26,15,56,0) 0,rgba(26,15,56,.5) 42%,rgba(5,3,12,.93) 100%)}
 #b-ab kbd{position:absolute;top:-6px;right:-6px;font-size:10px}
-body.birdOn #b-ab{display:none!important}#b-ab[hidden]{display:none}
+body.birdOn #b-ab{display:none!important}#b-ab.punch{display:none!important}/* 펀치 버튼 삭제(2026-12-15 사용자 요청) */#b-ab[hidden]{display:none}
 /* 터치 조작 */
 #touch{position:fixed;left:0;right:0;bottom:0;padding:0 calc(var(--sr) + 14px) calc(var(--sb) + 14px) calc(var(--sl) + 14px);
   display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
@@ -4715,8 +4715,8 @@ let kayMP=null;
 // 케이 낮 밝기(2026-12-07 사용자 선택 3번, 햇빛 75%): 낮 햇빛에 흰 옷·피부가 하얗게 날아가서, 낮일수록 바탕색을 75%까지 낮추고 스스로 빛나는 값도 줄인다. 밤은 예전 그대로(바탕 100%, 발광 .204)
 /* LITIN(0~1): 불 켜진 실내(학교 등) 안에 있을 때 도시 코드가 X.litIn으로 올린다. 밤에는 해가 없어 실내 사람이 꺼멓게 보여서(2026-12-15 미고5, 사용자 "복도가 왜 이리 어둡나요") 밤일수록 사람 스스로 밝히기를 더 준다 */
 var LITIN=0;   // var: kayLit이 이 줄보다 먼저 불려도 되게
-function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0,n=1-k,b=(LITIN||0)*n;PED_GLOW.value=.5*n+.5*b;for(const m of HERO_MATS)m.emissiveIntensity=.12+.45*n+.3*b;
-  for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k+.32*b)}}
+function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0,n=1-k,b=(LITIN||0)*n;PED_GLOW.value=.5*n+1.1*b;for(const m of HERO_MATS)m.emissiveIntensity=.12+.45*n+.7*b;
+  for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k+.7*b)}}
 function kayFit(dir){
   let want=QS.get('fit');if(!want)try{const f=JSON.parse(localStorage.getItem('ca-fit')||'null');if(f&&f.c===kayModel.ch)want=f.id}catch(e){}   /* 관리자가 고른 옷(ca-fit {c:캐릭터,id}, 2026-12-10) */
   return fetch(dir+'outfits/list.json').then(r=>r.json()).then(Ls=>{let it=want&&Ls.find(o=>o.id===want);Ls=Ls.filter(o=>!o.casinoOnly);/* casinoOnly: 카지노에서만 입는 옷(바니걸, 2026-12-07). 무작위로는 안 나오고 시험 주소 ?fit=<id>로만 입는다 */
