@@ -1,0 +1,30 @@
+# 학생 조연 얼굴 후보 만들기(2026-12-15): python3 students/gen_faces.py <재료> <출력> <학생글자 A|B|C|D ...>
+# 여학생(A,C)은 rachel/make_rachel.sh, 남학생(B,D)은 theo/make_face.sh 방식. 후보 A~D는 얼굴 조절값만 다르다.
+import json,os,subprocess,sys
+R,O=sys.argv[1],sys.argv[2]; D=os.path.dirname(os.path.abspath(__file__)); MH=os.path.dirname(D)
+FACE={ # 후보: 설명, 조절값(기본 몸 값에 더함)
+ 'A':('갸름·또렷한 코',{'head/head-oval':.6,'chin/chin-width-decr':.5,'nose/nose-point-up':.3,'mouth/mouth-scale-horiz-decr':.3}),
+ 'B':('둥근·부드러운',{'head/head-round':.6,'chin/chin-height-decr':.3,'nose/nose-scale-horiz-decr':.3,'mouth/mouth-lowerlip-volume-incr':.4}),
+ 'C':('각진·강한 턱',{'head/head-square':.5,'chin/chin-prominent-incr':.5,'nose/nose-scale-vert-incr':.3,'forehead/forehead-scale-vert-decr':.3}),
+ 'D':('하트형·도톰한 입',{'head/head-invertedtriangular':.6,'mouth/mouth-cupidsbow-incr':.4,'nose/nose-width1-decr':.5,'chin/chin-triangle':.4})}
+ST={ # 학생: 몸 기준, 머리, 머리색, 피부색
+ 'A':dict(g='f',hair='long01',hc='0.97,0.9,0.76',sk='1.03,0.97,0.9'),
+ 'C':dict(g='f',hair='ponytail01',hc='0.17,0.15,0.14',sk='0.95,0.88,0.8'),
+ 'B':dict(g='m',hc='110,76,48'),
+ 'D':dict(g='m',hc='178,86,48')}
+for s in sys.argv[3:]:
+    for f,(desc,tg) in FACE.items():
+        out=f'{O}/{s}{f}'; os.makedirs(out,exist_ok=True)
+        base=json.load(open(f'{MH}/rachel/rachel.json' if ST[s]['g']=='f' else f'{MH}/theo/theo.json'))
+        for k,v in tg.items(): base['targets'][k]=base['targets'].get(k,0)+v
+        jp=f'{out}.json'; json.dump(base,open(jp,'w'))
+        e=dict(os.environ)
+        if ST[s]['g']=='f':
+            e.update(HAIR=ST[s]['hair'],HAIRTINT=ST[s]['hc'],SKINTINT=ST[s]['sk'])
+            subprocess.run(['bash',f'{MH}/rachel/make_rachel.sh',R,out,jp],env=e,check=True,stdout=subprocess.DEVNULL); model='rachel.json'
+        else:
+            e.update(HAIRRGB=ST[s]['hc'])
+            subprocess.run(['bash',f'{MH}/theo/make_face.sh',R,jp,out],env=e,check=True,stdout=subprocess.DEVNULL); model='theo_p.json'
+        e.update(VW='540',VH='675',MHDIR=out,MODEL=model)
+        subprocess.run(['python3',f'{MH}/gallery/run.py',f'{MH}/theo/face_shots.json',f'{out}/f'],env=e,check=True,stdout=subprocess.DEVNULL)
+        print(s,f,desc,flush=True)
