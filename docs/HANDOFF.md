@@ -46,7 +46,8 @@
 
 ## 학교 작업 (미고5, 2026-12-15)
 - 미고5 끝냄(작업 브랜치 claude/gifted-tesla-pgvdp5): ① 학생 말풍선 대사 다듬음(extras.js SC_LINES, 6~7줄씩) ② 말풍선 뜰 때 목소리(sfx/jamie·chris·rachel·kate/hi_n.mp3, 만들기 tools/voice/school_hi.py. 목소리는 임시: 제이미 am_liam·크리스 am_puck·레이첼 af_heart·케이트 af_bella) ③ 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)이 45~110초마다 반반 확률로 층을 바꿈(SC_ALT·SC_PAIR, 시험 훅 __school.stuMove(짝,층)) ④ 학교 안(카메라 기준)이면 사람도 밝게: 엔진 X.litIn(0~1)·LITIN(index.html kayLit)
-- 남은 것: 학생 목소리 확정, 말할 때 입 움직임(모델 학생), 케이트 모델
+- 미고5 추가: 펀치 버튼 숨김(#b-ab.punch), 악셀 버튼 → 둥근 뛰는 사람 버튼(#t-gas), 행인 몸 밤 밝히기(uGlow)가 주석에 묻혀 안 되던 것 고침(길 .25·학교 안 .6, kayLit), 학교 조명 배율 WIN.schMul(지금 1, 시험 훅 __school.mul), 모델 학생 말할 때 입(X.npcSay)
+- 남은 것: 학생 목소리 확정, 케이트 모델
 
 ## 학교 작업 (미고4 → 미고5, 2026-12-15)
 - 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담)
