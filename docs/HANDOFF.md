@@ -80,4 +80,5 @@
 - 지금 구조(index.html): `kayModel()`이 주인공 하나만 Promise로 한 번 받아 둠(heroChar()로 인물 결정, kayModel.ch) → `kayInst(M[,seat])`가 {root,K} → `loadKay()`가 walker.P로 씀, 걷기는 `kayWalk(K,dt,speed)`
 - 할 일: kayModel을 인물 id를 받는 캐시(Map)로 바꾸고 kayInst 안의 인물별 분기(kayModel.ch·heroChar() 참조)를 인자로 넘기기 → `npcModel(id)`로 미션 학생(missNpc, TOON.chris·rachel·kate)에 붙이기. 모델 없는 인물은 지금 단순 모형 그대로
 - 대화 미션 엔진·LOCKDOWN 내용은 위 '학교 대화 미션' 항목. 시험: 서버 8765, ca-player {char:'jamie',name:'ClaudeTest'}, `window.__miss.start('lockdown')`, `TALK.say('문장')`
+- **먼저 할 일(사용자 새 요청, 2026-12-15 16시 50분경): "교실로 들어갈 수 있게, 기존 카지노의 VIP룸 참조"**. 카지노 코드는 이 저장소에 없음. VIP룸 방식은 `docs/casino.md` 32·42줄(벽의 문 → 문 버튼으로 들어가는 따로 된 방, 나가기 버튼). 학교 교실 문 자리: `cities/manhattan/extras.js` 학교 블록 rooms(교실 101 u 12 s 10~22, 2층 school2 교실들). 어떤 교실 문이 지금 안 열리는지 먼저 확인하고, 디자인이 바뀌면 시안부터(CLAUDE.md). 미고4 세션(학교 건물 담당)과 겹치지 않게 HANDOFF '학교 작업' 확인
 - 사용자에게 아직 답을 받지 않은 것: 다음 미션 A(Missing Exam)·B(Blackout Night)·C(Election Scandal)·D(Met Gala) 중 고르기, 통계 Apps Script 연결(새 시트는 만들어 둠, docs/STATS.md)
