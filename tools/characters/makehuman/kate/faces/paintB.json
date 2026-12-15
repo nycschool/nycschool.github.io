@@ -115,7 +115,7 @@
 "order": 0
 }
 ],
-"cap": "B 이마 세로 낮게",
+"cap": "B 광대 -0.07",
 "warp": {
 "eye": 0.754,
 "lid": 0.04,
@@ -131,9 +131,9 @@
 "chin_h": 0.05,
 "lowlip": 0.02,
 "head_w": 0.91,
-"cheek": -0.18,
-"temple": 0.0,
-"fore": 0.08
+"cheek": -0.07,
+"temple": 0.04,
+"fore": 0.05
 },
 "paint": {
 "brow": {
