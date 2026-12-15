@@ -111,21 +111,22 @@
 "order": 0
 }
 ],
-"cap": "D 더 갸름·진한 눈화장",
+"cap": "D 눈 크기 85% + 얼굴 가로 폭 줄임",
 "warp": {
-"eye": 1.16,
-"lid": 0.1,
-"eye_dx": 0.01,
+"eye": 0.986,
+"lid": 0.04,
+"eye_dx": 0.0,
 "brow_dy": 0.05,
 "mid": 0.05,
 "nose_w": 0.2,
 "nose_z": 0.05,
 "nose_up": 0.02,
-"jaw": 0.09,
-"chin_w": 0.09,
+"jaw": 0.05,
+"chin_w": 0.05,
 "mouth_w": 0.1,
 "chin_h": 0.05,
-"lowlip": 0.02
+"lowlip": 0.02,
+"head_w": 0.92
 },
 "paint": {
 "brow": {
@@ -148,17 +149,16 @@
 "cheek": 0.0
 },
 "eye": {
-"liner": 0.95,
-"lw": 0.026,
-"shadow": 0.42,
+"liner": 0.75,
+"lw": 0.02,
+"shadow": 0.3,
 "sh_h": 0.12,
 "sh_col": [
 150,
 140,
 150
 ],
-"under": 0.0,
-"wing": 0.04
+"under": 0.0
 },
 "blush": {
 "a": 0.14

@@ -4,7 +4,7 @@
 # 기준점(눈·입·턱)은 모델에서 재므로 다른 인물에도 쓸 수 있다. 값 0은 '안 함'.
 import sys,json,numpy as np
 p=sys.argv[1]; W=dict(eye=1.0,eye_dx=0.0,eye_dy=0.0,tilt=0.0,eye_w=1.0,mid=0.0,chin_h=0.0,chin_w=0.0,jaw=0.0,cheek=0.0,nose_w=0.0,nose_z=0.0,nose_up=0.0,
-       mouth_w=0.0,mouth_up=0.0,lip=0.0,brow_dy=0.0,fore=0.0,temple=0.0,gonial=0.0,lid=0.0,bake={},lowlip=0.0,sil=None,chin_z=0.0,under=0.0)
+       mouth_w=0.0,mouth_up=0.0,lip=0.0,brow_dy=0.0,fore=0.0,temple=0.0,gonial=0.0,lid=0.0,bake={},lowlip=0.0,sil=None,chin_z=0.0,under=0.0,head_w=1.0)
 if len(sys.argv)>2: W.update(json.load(open(sys.argv[2])).get('warp',{}))
 M=json.load(open(p)); d={m['name']:m for m in M['meshes']}
 ss=lambda t:(lambda u:u*u*(3-2*u))(np.clip(t,0,1)); g=lambda r2:np.exp(-r2)
@@ -20,6 +20,7 @@ def field(P):
     P=P.copy(); x,y,z=P[:,0].copy(),P[:,1].copy(),P[:,2].copy(); ax=np.abs(x); sx=np.where(x>=0,1.0,-1.0); D=np.zeros_like(P)
     front=ss((z-(ez-1.0))/0.6)                               # 얼굴 앞쪽만(뒤통수는 그대로)
     neck=ss((y-(chin-0.75))/0.6)                             # 목 아래로 갈수록 0
+    if W['head_w']!=1: D[:,0]-=x*(1-W['head_w'])*ss((y-(chin-0.5))/0.5)      # 머리 전체 가로 폭(귀·머리카락까지 같이, 목 아래는 그대로)
     # 1) 가운데 얼굴 줄이기: 눈 아래~코 사이를 접어 코·입·턱을 위로
     if W['mid']: D[:,1]+=W['mid']*ss((ey-0.20-y)/0.40)*neck
     # 2) 턱: 높이 줄이고(입 아래를 위로) 폭 좁히기
