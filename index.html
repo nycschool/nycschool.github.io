@@ -288,8 +288,8 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 /* 캐릭터 바꾸기: 오른쪽 위 사람 아이콘 동그라미(2026-12-08 사용자 선택 시안 1, docs/mockups/city_player_button.html). 예전 '캐릭터 · 닉네임 Change' 줄은 지움 */
 #cpChar{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);background:rgba(63,240,255,.1);color:var(--cyan)}#cpChar svg{width:21px;height:21px}
 @media (orientation:landscape) and (max-height:500px){#chPanel .cpIn{max-width:600px}#chPanel h2{font-size:20px;margin:0}#chPanel .idSub{margin:0 0 8px}.idStep{margin-top:0}#chList svg{max-width:84px}#chList .chF{height:130px}#chPanel #chList .chF{height:96px!important}#chSoon{display:none}#chGo{padding:9px;font-size:17px;margin-top:10px}#idMe{grid-area:pm;padding:4px 8px}#idMe svg{width:30px;height:42px}#idPanel .idStep{grid-area:st;text-align:left}}
-/* 캐릭터 고르기 새 디자인 B 학생증(2026-12-15 사용자 선택, 시안 B): 남색 띠 + 흰 학생증 카드, 크림 바탕, 버건디 버튼 */
-#chPanel{background:linear-gradient(180deg,#1C2A5E 0,#1C2A5E 150px,#f1ece0 150px)}
+/* 캐릭터 고르기 새 디자인 B 학생증 + 색 맞춤 시안 A(2026-12-15 사용자 선택): 남색 전체 바탕 + 흰 학생증 카드 + 금색 테두리·버튼 */
+#chPanel{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
 #chPanel .idHd{margin-top:0}#chPanel .idStep,#chPanel .cpBack{color:#fff;opacity:.8}
 #chPanel h2{font:800 15px Georgia,serif;letter-spacing:.25em;color:#fff;text-shadow:none;margin:2px 0 0}
 #chPanel .idSub{font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;margin:0 0 30px;text-transform:uppercase}
@@ -298,13 +298,13 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 #chPanel #chList .chMore{display:none}
 #chPanel.one .chArw,#chPanel.one #chPg{display:none}
 #chPanel #chList button{background:#fff;border:0;border-radius:16px;padding:0 0 14px;box-shadow:0 14px 30px rgba(0,0,0,.28);color:#1a2547;overflow:hidden}
-#chPanel #chList button[aria-checked="true"]{background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 0 3px #6a1b2e}
-#chPanel #chList button[aria-checked="true"]::after{background:#6a1b2e}
+#chPanel #chList button[aria-checked="true"]{background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 0 3px #c9a64a}
+#chPanel #chList button[aria-checked="true"]::after{background:#c9a64a;color:#0d1533}
 #chPanel #chList .chF{margin:0 0 6px;background:linear-gradient(180deg,#dfe4f2,#fff);padding-top:10px;-webkit-mask:none;mask:none;max-height:44vh}
 #chPanel #chList b{font:900 28px Georgia,serif;letter-spacing:.04em;text-align:left;padding:0 18px;margin-top:6px;color:#1a2547}#chPanel #chList b.long{font-size:20px}
-#chPanel #chList i{font:italic 15px Georgia,serif;color:#6a1b2e;text-align:left;padding:0 18px}
-#chPanel #chList button::before{content:'GRADE 11 · NEW STUDENT · NYC';order:9;margin:10px 18px 0;padding-top:8px;border-top:2px solid #6a1b2e;font-size:10px;letter-spacing:.15em;color:#667;text-align:left}
-#chPanel .go{background:#6a1b2e;color:#fff;border-radius:14px;box-shadow:none;letter-spacing:.08em}
+#chPanel #chList i{font:italic 15px Georgia,serif;color:#1C2A5E;text-align:left;padding:0 18px}
+#chPanel #chList button::before{content:'GRADE 11 · NEW STUDENT · NYC';order:9;margin:10px 18px 0;padding-top:8px;border-top:2px solid #c9a64a;font-size:10px;letter-spacing:.15em;color:#667;text-align:left}
+#chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
 @media (orientation:landscape) and (max-height:500px){
   #idForm{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;max-width:720px;align-content:start;min-height:0;
