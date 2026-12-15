@@ -247,6 +247,19 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 #idGo{margin-top:auto;padding:16px;width:100%;font:24px 'Bungee',var(--f-display);text-transform:uppercase;position:sticky;bottom:0}
 #idGo:disabled{opacity:.45;box-shadow:none}
 #idPanel .idPriv{font-size:11px;color:#8a7fa6;text-align:center;margin:12px 0 0;line-height:1.5}
+/* 플레이어 정보 화면 새 디자인 D 남색+금색(2026-12-15 사용자 선택, 시안 D) */
+#idPanel{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
+#idPanel .idStep,#idPanel .cpBack{color:#fff;opacity:.8}
+#idPanel h2{font:900 28px var(--f-body);text-shadow:none;text-transform:none;margin:34px 0 6px}
+#idPanel .idSub{font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;text-transform:uppercase;margin:0 0 24px}
+#idPanel label,#idPanel .idL{font:700 11px Georgia,serif;color:#c9a64a}
+#idName,#idCountry{background-color:rgba(255,255,255,.08);border:1px solid rgba(201,166,74,.55);border-radius:10px;height:50px}
+#idName:focus,#idCountry:focus{border-color:#c9a64a;box-shadow:0 0 0 2px rgba(201,166,74,.25)}
+#idAge button{border:1px solid rgba(255,255,255,.27);border-radius:8px;color:#ccd}
+#idAge button[aria-checked="true"]{border-color:#c9a64a;color:#c9a64a;background:rgba(201,166,74,.14)}
+#idGo{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;font:800 18px var(--f-body);letter-spacing:.1em;text-transform:none}
+#idGo::after{content:' ▶'}
+
 /* 캐릭터 고르기(2026-12-07 사용자 선택: 시안 char_select2 1안). 처음 한 번만 캐릭터 → 플레이어 정보 순서, 지도 고르기 창의 Change로 다시 */
 #chPanel{position:fixed;inset:0;display:flex;overflow-y:auto;padding:calc(var(--st) + 12px) max(16px,var(--sr)) calc(var(--sb) + 16px) max(16px,var(--sl));background:linear-gradient(180deg,#1c1036,#0c0618);z-index:2}
 #chPanel[hidden]{display:none}
@@ -694,7 +707,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     <label for="idCountry">COUNTRY <small>Optional</small></label><select id="idCountry"></select>
     <span class="idL" id="idAgeL">AGE <small>Optional</small></span><div id="idAge" role="radiogroup" aria-labelledby="idAgeL"></div>
     <p id="idErr" role="alert"></p>
-    <button class="go" id="idGo" type="submit">Let's drive</button>
+    <button class="go" id="idGo" type="submit">Let's go</button>
     <p class="idPriv">Used only for play statistics. Not shared.</p>
   </form></div>
   <div id="howPanel" hidden><div class="howCard hp">
