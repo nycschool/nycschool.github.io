@@ -1361,3 +1361,4 @@
 - 2026-12-15 인물 세리나(ember) 표시 이름·자막을 엠버(EMBER)로 바꿈(가십걸 분위기 방향, 사용자 선택). 목소리 파일 2줄은 예전 이름 발음 그대로
 - 2026-12-15 학생 테오 3D 첫 모델(지금 방식 A·MPFB 방식 B 비교용, tools/characters/makehuman/theo/)
 - 2026-12-15 테오 목도리(theo/scarf.py), 인수인계를 캐릭터2 세션으로
+- 2026-12-15 캐릭터11: 레이첼(세리나 닮게) 메이크휴먼 도구와 얼굴 후보 A~D 값(tools/characters/makehuman/rachel)

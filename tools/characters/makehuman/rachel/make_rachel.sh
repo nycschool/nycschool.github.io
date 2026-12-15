@@ -1,0 +1,20 @@
+#!/bin/bash
+# 레이첼(학생, 2026-12-15) 만들기. 테오와 같은 스크립트 방식.
+# bash make_rachel.sh <재료폴더> <출력폴더> [몸값 json, 기본 rachel.json]   재료폴더: mpfb/mpfb/data, sys/(+ sys/comm/h2893 fhair01 CC0)
+set -e; R=${1:?재료폴더}; O=${2:?출력폴더}; J=$(realpath ${3:-$(dirname "$0")/rachel.json}); mkdir -p "$O"; cd "$(dirname "$0")/.."
+M=$R/mpfb/mpfb/data
+python3 rachel/tex_rachel.py $R/sys $O >/dev/null
+HAIR=${HAIR:-2893}   # 머리 자료 번호(comm/h<번호>), long01 이면 기본 재료 hair/long01
+if [ "$HAIR" = long01 ]; then HD=hair/long01; else HD=comm/h$HAIR; fi
+HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|normal|thumb|render|demo| " | head -1)
+python3 hairtex_any.py "$HT" $O h$HAIR
+python3 rachel/hairgold.py $O/hn_h$HAIR.png
+python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.argv[2],tex='hn_h'+sys.argv[3]+'.png') for p in d['parts'] if p['name']=='hair'];json.dump(d,open(sys.argv[4],'w'))" $J $HD $HAIR $O/cfg.json
+python3 -I build.py $M $R/sys $O $O/cfg.json | tail -1
+LID=${LID:-0.3} python3 -I makeup.py $M $O $O/model.json skin_mk.jpg ${MK:-0.9} | tail -1
+[ "${WAVE:-0.18}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.18} ${WAVEL:-1.1}
+python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
+python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
+SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(17.6/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
+python3 scale.py $O/rachel.json $O/rachel.json $SC   # 맨발 키 176cm
+rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=rachel.json"
