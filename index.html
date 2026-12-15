@@ -500,7 +500,8 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #splash:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
 #splash.out{animation:spOut .45s steps(5) forwards}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
-html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
+html.go1 #loading{display:flex!important}html.nocar #speedo,html.nocar #b-foot,html.nocar #fuelRing,html.nocar #fuelCard{display:none!important}   /* 차 없음: 속도계·내리기 버튼 숨김 */
+html.go1 #title{display:none!important}
 .spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(255,255,255,.6));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
 .spW{gap:var(--g)}.spP{gap:var(--g)}
 .spC{display:grid;grid-template-columns:repeat(5,var(--c));grid-auto-rows:var(--c);gap:var(--gp);transform:scale(0)}
@@ -5236,8 +5237,12 @@ function switchCar(c,list){
   if(list===traffic){spawnTraffic();stars=Math.min(5,stars+1);escapeT=0;toast('You took another driver\'s car','The car was reported stolen');sfx('down')}
   else toast(player.parts===myParts?'Back in your own car':'Back in your parked car');
 }
+/* 차 없이 걷기만(2026-12-15 사용자 결정: 자동차 게임이 아님). 시작하면 바로 걷고, 다시 타지 않으며, 내 차는 숨긴다 */
+const NOCAR=true;if(NOCAR)document.documentElement.classList.add('nocar');
+function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false}
 function toggleFoot(){
   if(!running||paused||bustedT>0)return;
+  if(NOCAR&&onFoot)return;
   if(!onFoot){
     if(!walker.P){toast('Try again in a moment','The character models are still loading');return}
     if(player.speed>10){toast('Slow down before getting out');return}
@@ -6196,8 +6201,8 @@ function startGame(){
   if(running)return;running=true;try{localStorage.setItem('ca-last-city',CITY.id)}catch(e){}heroLines();heroSwap();$('#title').hidden=true;$('#hud').hidden=false;$('#touch').hidden=!isTouch;
   if(!AC)initAudio();else AC.resume();
   camPos.set(player.x,6,player.z+10);
-  STATS.start();
-  toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
+  STATS.start();footStart();
+  toast('Welcome to '+CITY.name,(NOCAR?'Walk':'Drive')+' to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
 }
 // 시작 버튼: 전체화면으로 바꾸고, 잠깐 로딩 화면을 보여 준 뒤 시작한다
 const TIPS=['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
