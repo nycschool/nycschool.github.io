@@ -99,6 +99,10 @@
 - 코드 위치: `docs/CODEMAP.md` / 결정 기록: `docs/decisions.md` / 게임: `docs/game.md` / 도시: `docs/cities/<도시>.md`
 - 작은 조정은 `docs/CHANGELOG.md` 맨 아래에 한 줄
 
+## 영어 학습 게임 (english teacher 세션, 2026-12-15)
+- 방향(사용자): 별도 영어선생님 없음. 미국 학교라 모든 대사가 영어이고 고교 필수어휘 약 1000개를 학습. 단어장은 학종파이터 영어퀴즈 것을 그대로 씀: `vocab/words.js`(1097개, [단어,뜻,난이도1·2·3] = 441·361·295)
+- 세기 도구: `node tools/vocab/count.js docs/*_LINES.md` (MISS=1이면 안 나온 단어 목록). 지금 옛 대사에는 난이도1 185개, 2 58개, 3 12개만 나옴
+- 레벨 1~10(2026-12-15): `vocab/level.js`(window.LEVEL). 난이도1=레벨1~4, 2=5~7, 3=8~10, 같은 난이도는 짧은 단어가 쉬움. 플레이어 정보 뒤 15문제 미니테스트(index.html `open`의 LEVEL.ensure) → localStorage ns-level. 레벨 상승 방식은 추후 논의(미션 영어 진행을 보고 판단). 대사 난이도는 같은 대사에서 단어만 레벨별로 바꾸는 방식(사용자 선택). 단어 누르기·단어장 저장은 아직 안 만듦
 ## 학교 대화 미션 (학교PO3, 2026-12-15, 브랜치 claude/school-po3)
 - 게임 주목적은 비영어권 학생의 영어 학습. 학생이 다가와 말을 걸고 마이크로 영어 대답(docs/decisions.md '게임 컨셉·제목')
 - 대화 창 `school/talk.js`(시안 C 메신저형, TALK.open·TALK.goal·TALK.say 시험용). 미션 내용 `school/missions.js`(window.SCHOOL_MISSIONS, 학교 좌표 u·s)
@@ -120,3 +124,13 @@
 - 대화 번역보기(사용자 요청): `school/talk.js` 대사·미션 목표 알림은 영어만, 기기 언어가 영어가 아니면 오른쪽 아래 '번역보기'(한국어=대사의 ko, 다른 언어=브라우저 Translator → 구글 번역)
 - 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 크리스·케이트·후드티는 모델이 없어 단순 모형 그대로
 - 배포 요청은 아직 안 보냄(사용자가 고르지 않음)
+## ET1 → ET2 인수인계 (영어 학습 게임, 2026-12-15)
+- 사용자 원칙: 영어공부 느낌 없이 최대한 게임스럽게. 시험지·점수 숫자 노출 금지, 영어를 알아들어야 상황이 풀리는 식
+- 결정: 처음 레벨은 등교 첫날 교무실 장면(직원이 말을 걸고 영어 대답 고르기)으로 정함 / 영어 풀이는 대화 선택지(이해해야 맞는 답, 틀리면 인물 반응이 달라지고 재시도). 단어 뜻 도움(Q3)은 고르지 않음 → 하지 않음
+- 지금 있는 15문제 시험(`vocab/level.js` makeTest·run, index.html `open`의 LEVEL.ensure)은 시험지 모양이라 교무실 장면으로 대체할 예정. 레벨 1~10 배치·LEVEL.get()/answer()는 그대로 씀. 레벨 상승 방식은 추후 논의
+- 학교PO 브랜치(`claude/school-po3`)를 이 브랜치에 합침(6089fea). 대화 창(메신저형)·미션 엔진·LOCKDOWN·교실 들어가기가 이미 있음 → 영어 대사 선택지는 그 엔진 위에 만든다(index.html에서 grep: 대화 창·미션)
+- 첫 할 일: 기존 대화 창·미션 엔진 구조 읽기 → 교무실 장면 시안 A~D(HTML 목업, 휴대폰 세로 390×844) → 사용자가 고르면 적용(디자인은 시안 먼저)
+- 이 브랜치: `claude/zealous-einstein-pv388v` (main 배포는 배포 세션)
+- ET2 한 일(2026-12-15): 시안 A(메신저형)·직원 K(사용자 선택)로 교무실 장면 적용. school/missions.js 맨 앞 'office' 미션(복도 시작 자리에서 K가 다가옴, 레고 모양 TOON.kstaff), talk.js 대답 고르기 {pick:{lv,opts}}, vocab/level.js LEVEL.place(교무실 결과→레벨, 예전 시험은 LEVEL.test). 교무실 끝나면 바로 LOCKDOWN 시작. 3D 교무실 방은 아직 없음(복도에서 대화)
+- ET2 추가: K 실제 모델(chars/idle.js CharNpc, 미션 인물 d.mh), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
+- 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard). 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
