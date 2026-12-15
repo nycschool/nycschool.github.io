@@ -13,6 +13,8 @@
 
 - 2026-12-15 학교PO2: 제목 '갑자기 미국고등학생이 되었다', 회사 로고 hakjongfighter.com(Montserrat 흰 글씨, 로딩바 남색 #1C2A5E, 최소 1초), 차 없이 걷기(NOCAR), 시작은 학교 복도(HALL, 지도와 분리) → EXIT로 W 46th St, 첫 화면 배경도 복도. 모두 main 배포·실제 주소 확인(dfea25e). 컨셉은 docs/decisions.md '게임 컨셉·제목'
 
+- 2026-12-15 배포는 '배포' 세션 전담(사용자 요청): 다른 세션은 작업 브랜치에만 푸시하고 main에는 배포 세션만 올린다(CLAUDE.md)
+
 ## 학교PO2 → 학교PO3 인수인계 (2026-12-15)
 - 복도 코드: index.html `HALL`·`hallBuild`·`hallEnter`·`hallLeave`·`hallStep`·`hallCam`(grep). 차 없음은 `NOCAR`·`footStart`. 복도 안에서는 render가 HALL.scene을 그림(첫 화면도)
 - 복도 시안 A·B·C·D는 스크래치에만 있었음(A 적용). 실제 학교 복도 사진은 못 찾음
