@@ -16,3 +16,13 @@ for lo in np.arange(Y0,P[sk,1].max()+.1,.1):                   # 높이 0.1 마�
 for i in idx: s['pos'][i]=[round(float(v),6) for v in P[i]]
 json.dump(d,open(f,'w'),separators=(',',':'))
 print('gamefix 치마 윗단',len(idx),'점 당김')
+# 게임에서 머리가 밝게 뜸(2026-12-15 레이첼2 사용자 선택 B): 게임용 머리 그림만 12% 어둡게(게임 재질의 emissive가 그림을 더 밝힘)
+import os
+from PIL import Image
+hp=os.path.join(os.path.dirname(os.path.abspath(f)),'hair.png');HK=float(os.environ.get('HAIRK','0.88'))
+im=Image.open(hp)
+if im.mode=='P':   # 팔레트 그림(textures_game.py가 만듦)은 팔레트 색만 어둡게 → 크기 그대로
+  pl=im.getpalette();im.putpalette([min(255,round(v*HK)) for v in pl]);im.save(hp,optimize=True,transparency=im.info.get('transparency'))
+else:
+  a=np.array(im.convert('RGBA')).astype(float);a[...,:3]*=HK;Image.fromarray(a.clip(0,255).round().astype('uint8')).save(hp,optimize=True)
+print('gamefix 머리 밝기',HK)

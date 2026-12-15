@@ -1,10 +1,10 @@
-# RACHEL 대사 목소리 만들기 (Kokoro-82M, 목소리는 VOICE 값, 2026-12-15 후보 A af_heart · B af_aoede · C af_sky · D af_river)
+# RACHEL 대사 목소리 만들기 (Kokoro-82M, 목소리 af_aoede, 속도 1.0, 효과 없음. 2026-12-15 사용자 선택 B)
 # 대사 원본은 docs/RACHEL_LINES.md 이다(게임에 연결되기 전). 이 스크립트가 거기서 읽어 상황_번호.wav 를 만든다(번호는 0부터, 잭과 같음)
 # 준비·모델은 jack_lines.py 와 같다
 # 실행: ./venv/bin/python rachel_lines.py docs/RACHEL_LINES.md 모델폴더 출력폴더 [late_2 ...]
 # 변환: for f in 출력폴더/*.wav; do ffmpeg -i $f -ac 1 -ar 24000 -b:a 40k sfx/rachel/$(basename ${f%.wav}).mp3; done
 import sys,re,os,json,numpy as np,soundfile as sf
-VOICE=os.environ.get('VOICE','af_heart');SPEED=float(os.environ.get('SPEED','1.0'))
+VOICE=os.environ.get('VOICE','af_aoede');SPEED=float(os.environ.get('SPEED','1.0'))
 from kokoro_onnx import Kokoro
 md,M,O=sys.argv[1:4];ONLY=set(sys.argv[4:]);L={};key=None
 for ln in open(md,encoding='utf-8'):
