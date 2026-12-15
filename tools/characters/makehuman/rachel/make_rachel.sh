@@ -5,7 +5,7 @@ set -e; R=${1:?재료폴더}; O=${2:?출력폴더}; J=$(realpath ${3:-$(dirname 
 M=$R/mpfb/mpfb/data
 python3 rachel/tex_rachel.py $R/sys $O >/dev/null
 HAIR=${HAIR:-2893}   # 머리 자료 번호(comm/h<번호>), long01 이면 기본 재료 hair/long01
-if [ "$HAIR" = long01 ]; then HD=hair/long01; else HD=comm/h$HAIR; fi
+if [ -d "$R/sys/hair/$HAIR" ]; then HD=hair/$HAIR; else HD=comm/h$HAIR; fi
 HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|normal|thumb|render|demo| " | head -1)
 python3 hairtex_any.py "$HT" $O h$HAIR
 python3 rachel/hairgold.py $O/hn_h$HAIR.png

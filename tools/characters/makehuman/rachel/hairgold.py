@@ -2,5 +2,7 @@
 import sys,numpy as np
 from PIL import Image
 p=sys.argv[1]; a=np.asarray(Image.open(p).convert("RGBA")).astype(float)
-a[...,:3]=a[...,:3]*np.array([0.97,0.9,0.76])
+import os
+t=[float(x) for x in os.environ.get('HAIRTINT','0.97,0.9,0.76').split(',')]   # 학생 조연: 머리색 바꾸기(예: 검정 0.17,0.15,0.14)
+a[...,:3]=a[...,:3]*np.array(t)
 Image.fromarray(a.clip(0,255).astype(np.uint8),"RGBA").save(p)
