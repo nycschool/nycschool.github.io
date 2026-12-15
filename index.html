@@ -514,9 +514,9 @@ html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
 
 .spCur{width:calc(var(--c)*3);height:calc(var(--c)*5 + var(--gp)*4);background:#fff;margin-left:var(--g);animation:spBl .5s steps(1) infinite;opacity:0}
 @keyframes spBl{50%{opacity:0}0%{opacity:1}}
-.spL{display:flex;align-items:center;gap:10px;margin-top:60px;font:700 12px/1 monospace;color:#5d8f75;letter-spacing:.15em}
-#spBar{position:relative;width:117px;height:9px;background:repeating-linear-gradient(90deg,#1b3a2b 0 9px,transparent 9px 12px)}
-#spBar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9dffc8 0 9px,transparent 9px 12px);filter:drop-shadow(0 0 4px #9dffc8);transform-origin:left;transform:scaleX(0);animation:spFill 8s steps(7) forwards}
+.spL{display:flex;align-items:center;gap:10px;margin-top:60px;font:700 12px/1 monospace;color:#fff;letter-spacing:.15em}
+#spBar{position:relative;width:117px;height:9px;background:repeating-linear-gradient(90deg,#3a3a3a 0 9px,transparent 9px 12px)}
+#spBar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff 0 9px,transparent 9px 12px);filter:drop-shadow(0 0 4px rgba(255,255,255,.7));transform-origin:left;transform:scaleX(0);animation:spFill 8s steps(7) forwards}
 #splash.full #spBar:after{animation:none;transform:scaleX(1)}
 @keyframes spFill{to{transform:scaleX(.72)}}   /* 메인 작업이 바빠도 돌도록 CSS로(장면이 준비되면 .full로 다 채움) */
 #spPct{animation:spBl 1s steps(1) infinite}
