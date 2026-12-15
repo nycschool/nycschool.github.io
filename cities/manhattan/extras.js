@@ -1252,7 +1252,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
   if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||1)*(2.1-.6*d)}   // 밤일수록 형광등을 세게. WIN.schMul 배율(미고5: 3배로 올렸다가, 어두운 건 복도가 아니라 학생이었어서 1로 되돌림)
   if(WIN.scP){const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
-{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
+{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
   {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(.8-u)/7.3));return SCH.fl===2?4.6:g}}
   /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
   CX.footStart=w=>{if(!WIN.sc1)return false;w.x=21.25+10;w.z=372.03+8;w.y=0;w.h=w.camYaw=-Math.PI/2;SCH.fl=1;return true};
@@ -1324,13 +1324,16 @@ const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 �
 /* 2층으로 옮겨 가기(2026-12-15 미고5): 친구끼리 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)으로 45~110초마다 반반 확률로 층을 바꾼다.
    플레이어가 두 자리 어느 쪽에서든 12m 안이면 옮기지 않는다(눈앞에서 사라지지 않게). 자리: u·s·보는 쪽 */
 const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.9,[.7,-.8]],kate:[3.9,4.3,[-1,.5]]},SC_PAIR=[['jamie','chris'],['rachel','kate']];
+/* 미고6: 셋째 자리(fl 2) — 제이미·크리스 → 과학실 앞쪽, 레이첼·케이트 → 미술실 이젤 앞. 층을 바꿀 때 지금 자리 말고 남은 두 곳 중 하나로 */
+const SC_ALT2={jamie:[11.1,11.3,[1,.25]],chris:[12.15,11.15,[-1,.3]],rachel:[-13.0,17.75,[0,1]],kate:[-11.9,17.35,[-1,.45]]};
+const scSpot=(q,fl)=>fl===2?SC_ALT2[q.id]:fl?SC_ALT[q.id]:[q.u,q.s,q.f];
 {let box=null,boxT=0,tt=0,vSrc=null,vN=0;
   const voice=(id,n)=>{const A=WIN.T&&WIN.T.audio;if(!A)return;const {AC,master}=A;if(AC.state==='suspended')AC.resume();try{vSrc&&vSrc.stop()}catch(err){}vSrc=null;const k=++vN;
     fetch('sfx/'+id+'/hi_'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==vN)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.95;s.connect(g);g.connect(master);s.start();vSrc=s;WIN.X&&WIN.X.npcSay&&WIN.X.npcSay(id,b)}).catch(()=>{})};
   const say=(q,me)=>{const all=SC_LINES[q.id],L=all.map((l,n)=>[l,n]).filter(([l])=>l[2]!==me);q.k=((q.k??Math.floor(Math.random()*L.length))+1)%L.length;const [l,n]=L[q.k];
     if(!box){box=document.createElement('div');box.id='scSay';box.style.cssText='position:fixed;left:50%;top:242px;transform:translateX(-50%);width:min(330px,calc(100vw - 32px));background:rgba(19,48,107,.93);border:2px solid #c9a646;border-radius:14px;padding:9px 13px;color:#fff;font:15px/1.35 sans-serif;z-index:30;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35)';document.body.appendChild(box)}
     box.innerHTML='<b style="color:#e8c96a">'+q.n+'</b><br>'+l[0]+'<br><span style="opacity:.8;font-size:13px">'+l[1]+'</span>';box.style.display='block';boxT=3.8;voice(q.id,n)};
-  const spot=q=>q.fl?SC_ALT[q.id]:[q.u,q.s,q.f];
+  const spot=q=>scSpot(q,q.fl);
   const place=q=>{const e=WIN.sc,X=WIN.X,[u,s0,f]=spot(q),[x,z]=wiLW(e,u,s0),y=q.fl?4.6:0;q.x=x;q.z=z;q.y=y;q.h0=q.hh=wiLH(e,f[0],f[1]);
     if(q.root){q.root.position.set(x,y,z);q.root.rotation.y=q.h0;WIN.scSP.put(q.i,x,z,0,0,0,-60)}else WIN.scSP.put(q.i,x,z,q.h0,0,0,y);WIN.scSP.flush();if(q.tag)q.tag.position.set(x,y+2.05+(q.i%2)*.27,z)};
   const move=(pr,fl)=>{for(const id of pr){const q=WIN.scStu.find(o=>o.id===id);if(q&&!q.me){q.fl=fl;place(q)}}};
@@ -1342,7 +1345,7 @@ const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.
     const w=window.__walker,me=X.hero&&X.hero();let near=null,nd=2.6;
     if(!WIN.scStu[0].tag){WIN.scStu.forEach((q,i)=>{q.i=i;q.fl=0});let k=0;WIN.scStu.forEach(q=>{if(!q.me)q.tag=WIN.scTag[k++]})}
     SC_PAIR.forEach((pr,a)=>{if((pt[a]-=dt)>0)return;pt[a]=45+Math.random()*65;if(Math.random()<.5)return;const Q=pr.map(id=>WIN.scStu.find(o=>o.id===id));
-      const far=Q.every(q=>{const [x0,z0]=wiLW(e,q.u,q.s),[x1,z1]=wiLW(e,SC_ALT[q.id][0],SC_ALT[q.id][1]);return Math.hypot(w.x-x0,w.z-z0)>12&&Math.hypot(w.x-x1,w.z-z1)>12});if(far)move(pr,Q[0].fl?0:1)});
+      const far=Q.every(q=>[0,1,2].every(f=>{const p=scSpot(q,f),[x0,z0]=wiLW(e,p[0],p[1]);return Math.hypot(w.x-x0,w.z-z0)>12}));if(far)move(pr,((Q.find(q=>!q.me)||Q[0]).fl+1+(Math.random()<.5?1:0))%3)});
     WIN.scStu.forEach((q,i)=>{if(q.me)return;if(q.x===undefined||(q.root&&!q.rp&&(q.rp=1)))place(q);   // 모델이 늦게 도착하면 지금 층 자리로 다시
       const x=q.x,z=q.z;q.cd=Math.max(0,(q.cd||0)-dt);const d=w&&Math.abs((w.y||0)-q.y)<.5?Math.hypot(w.x-x,w.z-z):99;if(d<nd){nd=d;near=q}
       const look=d<3.5?Math.atan2(w.x-x,w.z-z):q.h0;   // 가까이 오면 몸을 플레이어 쪽으로
