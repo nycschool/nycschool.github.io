@@ -153,5 +153,5 @@ function close(fin){if(!cur)return;stopRec();try{window.speechSynthesis&&speechS
 let gEl=null;function goal(tag,t,ko){build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
   if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tag)}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
   const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl)}}
-const TALK=window.TALK={on:false,picks:[],open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
+const TALK=window.TALK={on:false,picks:[],trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
 })();
