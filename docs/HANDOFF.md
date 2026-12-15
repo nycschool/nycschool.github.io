@@ -86,3 +86,11 @@
 - 대화 미션 엔진·LOCKDOWN 내용은 위 '학교 대화 미션' 항목. 시험: 서버 8765, ca-player {char:'jamie',name:'ClaudeTest'}, `window.__miss.start('lockdown')`, `TALK.say('문장')`
 - **먼저 할 일(사용자 새 요청, 2026-12-15 16시 50분경): "교실로 들어갈 수 있게, 기존 카지노의 VIP룸 참조"**. 카지노 코드는 이 저장소에 없음. VIP룸 방식은 `docs/casino.md` 32·42줄(벽의 문 → 문 버튼으로 들어가는 따로 된 방, 나가기 버튼). 학교 교실 문 자리: `cities/manhattan/extras.js` 학교 블록 rooms(교실 101 u 12 s 10~22, 2층 school2 교실들). 어떤 교실 문이 지금 안 열리는지 먼저 확인하고, 디자인이 바뀌면 시안부터(CLAUDE.md). 미고4 세션(학교 건물 담당)과 겹치지 않게 HANDOFF '학교 작업' 확인
 - 사용자에게 아직 답을 받지 않은 것: 다음 미션 A(Missing Exam)·B(Blackout Night)·C(Election Scandal)·D(Met Gala) 중 고르기, 통계 Apps Script 연결(새 시트는 만들어 둠, docs/STATS.md)
+
+## ET1 → ET2 인수인계 (영어 학습 게임, 2026-12-15)
+- 사용자 원칙: 영어공부 느낌 없이 최대한 게임스럽게. 시험지·점수 숫자 노출 금지, 영어를 알아들어야 상황이 풀리는 식
+- 결정: 처음 레벨은 등교 첫날 교무실 장면(직원이 말을 걸고 영어 대답 고르기)으로 정함 / 영어 풀이는 대화 선택지(이해해야 맞는 답, 틀리면 인물 반응이 달라지고 재시도). 단어 뜻 도움(Q3)은 고르지 않음 → 하지 않음
+- 지금 있는 15문제 시험(`vocab/level.js` makeTest·run, index.html `open`의 LEVEL.ensure)은 시험지 모양이라 교무실 장면으로 대체할 예정. 레벨 1~10 배치·LEVEL.get()/answer()는 그대로 씀. 레벨 상승 방식은 추후 논의
+- 학교PO 브랜치(`claude/school-po3`)를 이 브랜치에 합침(6089fea). 대화 창(메신저형)·미션 엔진·LOCKDOWN·교실 들어가기가 이미 있음 → 영어 대사 선택지는 그 엔진 위에 만든다(index.html에서 grep: 대화 창·미션)
+- 첫 할 일: 기존 대화 창·미션 엔진 구조 읽기 → 교무실 장면 시안 A~D(HTML 목업, 휴대폰 세로 390×844) → 사용자가 고르면 적용(디자인은 시안 먼저)
+- 이 브랜치: `claude/zealous-einstein-pv388v` (main 배포는 배포 세션)
