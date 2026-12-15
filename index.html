@@ -501,18 +501,18 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #splash.out{animation:spOut .45s steps(5) forwards}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
-.spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(157,255,200,.75));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
+.spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(255,255,255,.6));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
 .spW{gap:var(--g)}.spP{gap:var(--g)}
 .spC{display:grid;grid-template-columns:repeat(5,var(--c));grid-auto-rows:var(--c);gap:var(--gp);transform:scale(0)}
-.spC i{background:#9dffc8}.spC u{background:transparent}
+.spC i{background:#fff}.spC u{background:transparent}
 .spW .spC{animation:spPop .34s steps(4) forwards}
 .spP .spC{animation:spPop .16s steps(2) forwards}
-#spP{zoom:1;align-items:center;font:400 11px/1 'Silkscreen',monospace;letter-spacing:.32em;color:#9dffc8;filter:drop-shadow(0 0 4px rgba(157,255,200,.7))}   /* PRESENTS: Silkscreen 글꼴, 지금의 약 65% 크기(2026-12-08 사용자 선택 1번, 시안 docs/mockups/splash_presents_font.html) */
+#spP{zoom:1;align-items:center;font:400 11px/1 'Silkscreen',monospace;letter-spacing:.32em;color:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}   /* PRESENTS: Silkscreen 글꼴, 지금의 약 65% 크기(2026-12-08 사용자 선택 1번, 시안 docs/mockups/splash_presents_font.html) */
 #spP b{font-weight:400;opacity:0;animation:spTy .01s forwards}@keyframes spTy{to{opacity:1}}
 #spP .spCur{width:.6em;height:.9em;margin-left:.2em}
 @keyframes spPop{0%{transform:scale(0) translateY(40%)}50%{transform:scale(1.55) translateY(-25%)}75%{transform:scale(.85)}100%{transform:scale(1)}}
 
-.spCur{width:calc(var(--c)*3);height:calc(var(--c)*5 + var(--gp)*4);background:#9dffc8;margin-left:var(--g);animation:spBl .5s steps(1) infinite;opacity:0}
+.spCur{width:calc(var(--c)*3);height:calc(var(--c)*5 + var(--gp)*4);background:#fff;margin-left:var(--g);animation:spBl .5s steps(1) infinite;opacity:0}
 @keyframes spBl{50%{opacity:0}0%{opacity:1}}
 .spL{display:flex;align-items:center;gap:10px;margin-top:60px;font:700 12px/1 monospace;color:#5d8f75;letter-spacing:.15em}
 #spBar{position:relative;width:117px;height:9px;background:repeating-linear-gradient(90deg,#1b3a2b 0 9px,transparent 9px 12px)}
@@ -541,13 +541,13 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 <script>
 (function(){var S=document.getElementById('splash');
  if(/[?&]go=1/.test(location.search)){document.documentElement.classList.add('go1');S.remove();return}   // 도시 바꾸기로 넘어온 경우: 로고 대신 처음부터 출발 로딩 화면을 보인다(첫 화면이 잠깐 비치지 않게)
- var F={E:'1111110000111101000011111',C:'0111110000100001000001111',O:'0111010001100011000101110',N:'1000111001101011001110001',P:'1111010001111101000010000',L:'1000010000100001000011111',R:'1111010001111101010010010',S:'0111110000011100000111110',T:'1111100100001000010000100'};   // 5×5 정사각형 도트 글자(2026-12-04 사용자 승인 시안 A)
+ var F={E:'1111110000111101000011111',C:'0111110000100001000001111',O:'0111010001100011000101110',N:'1000111001101011001110001',P:'1111010001111101000010000',L:'1000010000100001000011111',R:'1111010001111101010010010',S:'0111110000011100000111110',T:'1111100100001000010000100',H:'1000110001111111000110001',A:'0111010001111111000110001',K:'1000110010111001001010001',J:'0001100001000011000101110',G:'0111110000101111000101111',F:'1111110000111101000010000',I:'1111100100001000010011111',M:'1000111011101011000110001','.':'0000000000000000000000100'};   // 5×5 정사각형 도트 글자(2026-12-04 사용자 승인 시안 A)
  function word(el,txt,c,gp,g,d0,dt){el.style.setProperty('--c',c+'px');el.style.setProperty('--gp',gp+'px');el.style.setProperty('--g',g+'px');
   txt.split('').forEach(function(ch,k){var b=document.createElement('div');b.className='spC';b.style.animationDelay=(d0+k*dt)+'s';
    b.innerHTML=F[ch].split('').map(function(v){return v==='1'?'<i></i>':'<u></u>'}).join('');el.appendChild(b)});return d0+txt.length*dt}
  var w=Math.min(innerWidth,520),c=Math.max(4,Math.floor((w-48)/53)-1);
- word(document.getElementById('spW'),'ECONOPOLE',c,1,c+1,.25,.16);
- var pP=document.getElementById('spP'),t1=1.85+8*.09;pP.innerHTML='PRESENTS'.split('').map(function(ch,k){return '<b style="animation-delay:'+(1.85+k*.09).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 글자가 한 자씩 찍힌다
+ word(document.getElementById('spW'),'HAKJONGFIGHTER.COM',c,1,c+1,.25,.08);   // 회사 이름 hakjongfighter.com(2026-12-15 사용자 요청)
+ var pP=document.getElementById('spP'),t1=1.85+7*.09;pP.innerHTML='PRESENT'.split('').map(function(ch,k){return '<b style="animation-delay:'+(1.85+k*.09).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 글자가 한 자씩 찍힌다
  var cur=document.createElement('div');cur.className='spCur';cur.style.animationDelay=t1+'s';pP.appendChild(cur);
  // 효과음: 낮은 쿵 + 글자마다 반짝 + 끝에 차임(2026-12-08 사용자 선택 3번). 로고 화면에선 브라우저가 허용할 때만 나고,
  // 막혔으면 처음 TAP TO START를 누를 때 짧게 줄여 한 번 낸다(2026-12-08 사용자 요청). 로고에서 이미 났으면 다시 안 낸다
