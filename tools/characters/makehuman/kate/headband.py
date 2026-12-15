@@ -10,7 +10,7 @@ M = json.load(open(SRC)); B = Body(M); bi = {b['name']: i for i, b in enumerate(
 HP = np.array(next(m for m in M['meshes'] if m['name'] == 'hair')['pos'], float).reshape(-1, 3)
 top = B.P[:, 1].max(); hd = B.P[B.P[:, 1] > top - 2.2]
 c = np.array([0, top - 1.0, (hd[:, 2].max() + hd[:, 2].min()) / 2 + E('HBZ', 0.1)])
-W, T, TILT, A = E('HBW', 0.27), E('HBT', 0.045), np.radians(E('HBTILT', 30)), E('HBA', 95)
+W, T, TILT, A = E('HBW', 0.27), E('HBT', 0.035), np.radians(E('HBTILT', 30)), E('HBA', 88)
 Rx = np.array([[1, 0, 0], [0, np.cos(TILT), -np.sin(TILT)], [0, np.sin(TILT), np.cos(TILT)]])
 nrm = Rx @ np.array([0, 0, 1.0])   # 띠 면의 법선(앞뒤 방향)
 phis = np.radians(np.linspace(-A, A, 61))
@@ -21,7 +21,8 @@ for ph in phis:
     cosang = ru @ d; sel = (cosang > np.cos(np.radians(5))) & (np.abs(rel @ nrm) < W * 0.6)
     R.append((rn[sel] * cosang[sel]).max() if sel.any() else np.nan)
 R = np.array(R); ok = ~np.isnan(R); R = np.interp(np.arange(len(R)), np.nonzero(ok)[0], R[ok])
-R = np.convolve(np.pad(R, 5, mode='edge'), np.ones(11) / 11, 'valid') + E('HBOFF', 0.015)
+from scipy.ndimage import median_filter
+R = median_filter(R, 9, mode='nearest'); R = np.convolve(np.pad(R, 7, mode='edge'), np.ones(15) / 15, 'valid')   # 곱슬 끝이 튀어나온 곳에 들뜨지 않게 + E('HBOFF', 0.015)
 P, UV, F = [], [], []
 n = len(phis)
 for k, (ph, r) in enumerate(zip(phis, R)):

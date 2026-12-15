@@ -2,5 +2,5 @@
 import sys,numpy as np
 from PIL import Image
 p=sys.argv[1]; a=np.asarray(Image.open(p).convert("RGBA")).astype(float)
-a[...,:3]=a[...,:3]*np.array([float(x) for x in (sys.argv[2] if len(sys.argv)>2 else "0.4,0.27,0.2").split(",")])
+a[...,:3]=a[...,:3]*np.array([float(x) for x in (sys.argv[2] if len(sys.argv)>2 else "0.34,0.23,0.17").split(",")])
 Image.fromarray(a.clip(0,255).astype(np.uint8),"RGBA").save(p)

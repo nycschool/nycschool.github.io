@@ -9,8 +9,8 @@ Image.open(S+"/eyes/materials/brown_eye.png").save(OUT+"/eye.png")
 e=np.asarray(Image.open(OUT+"/eye.png").convert("RGBA")).astype(float); es=e[...,:3].max(2)-e[...,:3].min(2)
 k=np.clip((es-20)/40,0,1)[...,None]; e[...,:3]=e[...,:3]*(1-k)+e[...,:3]*np.array([0.62,0.5,0.42])*k   # 눈동자 더 짙은 갈색
 Image.fromarray(e.clip(0,255).astype(np.uint8),"RGBA").save(OUT+"/eye.png")
-Image.open(S+"/eyebrows/eyebrow002/eyebrow002.png").save(OUT+"/brow.png")   # 블레어처럼 또렷한 아치 눈썹
-bb=np.asarray(Image.open(OUT+"/brow.png").convert("RGBA")).astype(float); bb[...,:3]=np.array([66,44,32]); bb[...,3]=np.clip(bb[...,3]*1.15,0,255)
+Image.open(S+"/eyebrows/eyebrow001/eyebrow001.png").save(OUT+"/brow.png")   # 블레어처럼 또렷한 아치 눈썹
+bb=np.asarray(Image.open(OUT+"/brow.png").convert("RGBA")).astype(float); bb[...,:3]=np.array([60,40,29]); bb[...,3]=np.clip(bb[...,3]*1.3,0,255)
 Image.fromarray(bb.astype(np.uint8),"RGBA").save(OUT+"/brow.png")
 H=W=128; yy,xx=np.mgrid[0:H,0:W]/H; c=np.array([112,22,40])*(0.8+0.35*np.sin(np.pi*yy))[...,None]   # 가운데가 밝은 벨벳 결
 Image.fromarray(np.clip(c,0,255).astype(np.uint8)).save(OUT+"/headband.jpg",quality=92)

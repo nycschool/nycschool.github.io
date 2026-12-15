@@ -44,8 +44,8 @@
   "nose/nose-hump-decr": 0.4,
   "nose/nose-volume-decr": 0.15,
   "nose/nose-trans-up": 0.2,
-  "eyes/l-eye-scale-incr": 0.12,
-  "eyes/r-eye-scale-incr": 0.12,
+  "eyes/l-eye-scale-incr": 0.06,
+  "eyes/r-eye-scale-incr": 0.06,
   "eyes/l-eye-corner2-down": 0.15,
   "eyes/r-eye-corner2-down": 0.15,
   "forehead/forehead-scale-vert-decr": 0.4,
@@ -53,7 +53,9 @@
   "eyebrows/eyebrows-trans-up": 0.3,
   "cheek/l-cheek-trans-up": 0.2,
   "cheek/r-cheek-trans-up": 0.2,
-  "eyebrows/eyebrows-angle-up": 0.5
+  "eyebrows/eyebrows-angle-up": 0.5,
+  "eyes/l-eye-eyefold-down": 0.45,
+  "eyes/r-eye-eyefold-down": 0.45
  },
  "parts": [
   {
@@ -65,7 +67,7 @@
   },
   {
    "name": "brows",
-   "dir": "eyebrows/eyebrow002",
+   "dir": "eyebrows/eyebrow001",
    "tex": "brow.png",
    "alpha": true,
    "order": 2
