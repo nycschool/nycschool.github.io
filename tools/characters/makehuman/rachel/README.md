@@ -18,4 +18,4 @@
 - 소개 문구 'Sunshine with a secret' 사용자 확정(2026-12-15 레이첼2). 카드 동작은 아직 잭 것
 - 2026-12-15 레이첼2: 허리 뒤 빨간 점은 그림 번짐이 아니라 줄인 모델에서 치마 윗단이 블레이저 밖으로 삐져나온 것(체크 칸을 초록으로 칠해 확인) → `gamefix.py`가 블레이저 밑단 위 치마 점을 6% 안쪽으로. 같은 스크립트가 게임용 머리 그림을 12% 어둡게(사용자 선택 B, HAIRK). make_rachel.sh 끝에서 돈다
 - 대사 `docs/RACHEL_LINES.md` 187줄(사용자 승인), 목소리 Kokoro af_aoede(사용자 선택 B) `sfx/rachel/` 187개, `tools/voice/rachel_lines.py`. index.html `RLINES`, 목소리 크기 0.74(케이보다 3.5dB 커서)
-- 남은 것: 카드 동작(지금 잭 것), 배포는 '배포' 세션에 요청
+- 카드 고유 동작: 머리 넘기기(rflip)·손가락 인사(rflut)·허리에 손(rhip), chars/idle.js (2026-12-15 레이첼2 사용자 선택 A·C·D). 서 있기 값은 잭 것
