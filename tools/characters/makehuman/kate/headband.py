@@ -23,6 +23,12 @@ for ph in phis:
 R = np.array(R); ok = ~np.isnan(R); R = np.interp(np.arange(len(R)), np.nonzero(ok)[0], R[ok])
 from scipy.ndimage import median_filter
 R = median_filter(R, 9, mode='nearest'); R = np.convolve(np.pad(R, 7, mode='edge'), np.ones(15) / 15, 'valid')   # 곱슬 끝이 튀어나온 곳에 들뜨지 않게 + E('HBOFF', 0.015)
+# 띠 밑으로 삐져나온 머리카락(곱슬 끝)은 띠 안쪽으로 눌러 넣는다(옆에서 띠를 뚫고 나오지 않게, 2026-12-15)
+hm = next(m for m in M['meshes'] if m['name'] == 'hair'); hr = HP - c; hn_ = hr @ nrm; inpl = hr - np.outer(hn_, nrm)
+ex_ = Rx @ np.array([1.0, 0, 0]); ey_ = Rx @ np.array([0, 1.0, 0]); hph = np.arctan2(inpl @ ex_, inpl @ ey_); hrad = np.linalg.norm(inpl, axis=1)
+lim = np.interp(hph, phis, R) - 0.008; slab = np.clip(1.6 - np.abs(hn_) / (W * 0.5), 0, 1)     # 띠 폭 안은 전부, 가장자리는 서서히
+over = np.clip(hrad - lim, 0, None) * slab * (np.abs(hph) < np.radians(A + 4))
+HP2 = HP - inpl / np.maximum(hrad, 1e-6)[:, None] * over[:, None]; hm['pos'] = HP2.round(5).reshape(np.array(hm['pos']).shape).tolist()
 P, UV, F = [], [], []
 n = len(phis)
 for k, (ph, r) in enumerate(zip(phis, R)):

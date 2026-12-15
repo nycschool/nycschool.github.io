@@ -20,6 +20,12 @@ python3 rachel/suitfix.py $O
 [ "${WAVE:-0.2}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.18} ${WAVEL:-1.15} ${WAVEY:-9.5}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/kate.json >/dev/null
+# 얼굴 모양·그림 직접 다듬기(몸값 json에 "warp"/"paint"가 있을 때만. 2026-12-15 어려운일2)
+if python3 -c "import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if ('warp' in d or 'paint' in d) else 1)" $J; then
+  [ -n "$KEEP" ] && cp $O/kate.json $O/kate_pre.json   # 얼굴만 다시 해 볼 때 쓰는 사본
+  python3 kate/face_warp.py $O/kate.json $J | tail -1
+  python3 kate/face_paint.py $O/kate.json $O/kate.json $J | tail -1
+fi
 [ "${HB:-1}" = 1 ] && python3 kate/headband.py $O/kate.json
 python3 -c "import json,sys;M=json.load(open(sys.argv[1]));[m.update(mat={'roughness':float(sys.argv[2])}) for m in M['meshes'] if m['name']=='hair'];json.dump(M,open(sys.argv[1],'w'),separators=(',',':'))" $O/kate.json ${HAIRR:-0.62}   # 머리 광택 줄 줄이기
 SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(16.3/(b[:,1].max()-b[:,1].min()))" $O/base.npy)

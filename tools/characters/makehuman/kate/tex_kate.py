@@ -7,7 +7,7 @@ sk=Image.open(S+"/skins/young_caucasian_female/young_lightskinned_female_diffuse
 Image.fromarray(np.clip(np.asarray(sk).astype(float)*np.array([1.05,0.98,0.93]),0,255).astype(np.uint8)).save(OUT+"/skin.jpg",quality=92)
 Image.open(S+"/eyes/materials/brown_eye.png").save(OUT+"/eye.png")
 e=np.asarray(Image.open(OUT+"/eye.png").convert("RGBA")).astype(float); es=e[...,:3].max(2)-e[...,:3].min(2)
-k=np.clip((es-20)/40,0,1)[...,None]; e[...,:3]=e[...,:3]*(1-k)+e[...,:3]*np.array([0.62,0.5,0.42])*k   # 눈동자 더 짙은 갈색
+k=np.clip((es-20)/40,0,1)[...,None]; e[...,:3]=e[...,:3]*(1-k)+e[...,:3]*np.array([0.5,0.38,0.3])*k   # 눈동자 더 짙은 갈색
 Image.fromarray(e.clip(0,255).astype(np.uint8),"RGBA").save(OUT+"/eye.png")
 Image.open(S+"/eyebrows/eyebrow001/eyebrow001.png").save(OUT+"/brow.png")   # 블레어처럼 또렷한 아치 눈썹
 bb=np.asarray(Image.open(OUT+"/brow.png").convert("RGBA")).astype(float); bb[...,:3]=np.array([60,40,29]); bb[...,3]=np.clip(bb[...,3]*1.3,0,255)
