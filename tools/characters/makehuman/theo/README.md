@@ -34,3 +34,15 @@
 - 다음: 사용자가 고르면 미세 조정 1번 → theo.json에 반영(paint 포함) → README 위쪽 '다음 할 일' ③④
 - 2026-12-15 사용자: "A·B 사이" → 두 값을 섞은 `theo_faceAB{25,50,75}.json`(숫자 = B 쪽 비율)을 A·B·C로 보여 줌(고르기 기다림). face_sheet.py는 후보 폴더에 cap.json이 있으면 그 이름표·설명을 씀
 - 2026-12-15 사용자 선택: 가운데(AB50) + "인중 살짝 더 짧게" → `mouth/mouth-trans-up` 0.45(입을 약 3mm 위로)를 더해 **`theo.json`에 반영함**(targets + paint). 이제 테오는 `bash make_face.sh <재료> theo.json <출력>`으로 만든다(make_theo.sh는 앞머리 정리·얼굴 그림이 빠진 옛 방식). 사용자 확인 기다림
+- 2026-12-15 사용자: "턱도 살짝 짧게, 얼굴은 좀 더 갸름하게" → theo.json에 값을 더한 후보 A·B·C·D를 보여 줌(고르기 기다림, theo.json은 아직 그대로)
+  - 턱: `chin/chin-height-decr` 살짝 0.35 / 더 0.7
+  - 갸름: 살짝 = head-fat-decr 0.6, cheek-volume-decr 0.425, chin-width-decr 0.6, head-scale-horiz-decr 0.25 / 더 = 0.8, 0.625, 0.8, 0.35 + head-invertedtriangular 0.3
+  - A 턱 살짝·갸름 살짝, B 턱 살짝·갸름 더, C 턱 더·갸름 살짝, D 턱 더·갸름 더
+- 2026-12-15 사용자 선택: A(턱 살짝 짧게 0.35 + 살짝 갸름) → **`theo.json`에 반영, 얼굴 확정**. 빌드는 `bash make_face.sh <재료> theo.json <출력>` → `theo_p.json`(+ skin_f.jpg, lash_f.png). 남은 일은 위 '다음 할 일' ③ 게임용 가벼운 모델 ④ 게임 연결, 그리고 목도리를 새 몸에 맞추기
+
+## 이름은 제이미 (2026-12-15 사용자: "테오 아니고 제이미입니다")
+- 이 인물의 이름은 **제이미(JAMIE)**다(docs/WORLD.md 학생 1). 사용자에게 말하거나 새로 쓰는 글·게임 파일에는 제이미(jamie)라고 쓴다. 이 도구 폴더와 파일 이름(theo, theo.json 등)은 그대로 둔다
+- 게임용 가벼운 모델: `bash make_game.sh <출력>` → `chars/jamie/jamie_game.json` + 그림 6장(삼각형 11,845개, 약 1.4MB). 눈썹은 피부 그림에 그려져 있어 brows 조각이 없다
+- 게임 연결(2026-12-15 어려운일1, 사용자 선택): index.html `heroChar`·`kayModel`의 BR 목록·`KA.jamie`(잭 팔 값)·`CHARS` 맨 앞(기본 선택 jamie)·`heroLines`와 카드 인사(대사·목소리가 없어 잭 것을 임시로 씀), `chars/idle.js` `WHO.jamie`(잭 값 복사), 카드 사진 `img/chars/jamie.webp`(`node tools/characters/card_photo.js jamie`)
+- 임시인 것: 소개 문구 'Old money, new start', 대사·목소리(잭 것), 카드 동작(잭 것). 목도리는 아직 안 붙임
+- 로컬 시험: localStorage `ca-player` = {pid, char:'jamie', name:'ClaudeTest'} 넣고 `#tapStart` 클릭(pid가 없으면 정보 창이 다시 뜸). 복도에서 걷는 것까지 확인함. 실제 주소 확인은 배포 세션이 main에 올린 뒤
