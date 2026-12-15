@@ -29,7 +29,7 @@ description: 가슴 모양 만들기(작은 가슴 모양 정의 포함). MakeHu
 
 ## 만드는 법 (도구는 `tools/characters/makehuman/outfits/`)
 
-입력은 몸이 든 모델 json(K는 `room1009/outfits/base.json`).
+입력은 몸이 든 모델 json(K는 시티 아케이드 때 `room1009/outfits/base.json`. 이 저장소에는 그 폴더가 없어 본게임 모델 `chars/kay/`를 쓴다).
 
 1. 가슴 둘레 삼각형을 잘게 나누기: `python3 bust_subdiv.py base.json base_sub.json sub_extra.json`
    - 점 번호는 그대로, 새 점은 뒤에 붙는다. `sub_extra.json`은 옷의 hide에 덧붙여야 한다.
