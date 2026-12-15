@@ -1,0 +1,25 @@
+#!/bin/bash
+# 케이트(학생, 바탕: 블레어, 2026-12-15) 만들기. 레이첼(rachel/make_rachel.sh)과 같은 방식에 머리색·곱슬·머리띠·눈만 다름.
+# bash make_kate.sh <재료폴더> <출력폴더> [몸값 json, 기본 kate.json]   재료폴더: mpfb/mpfb/data, sys/(+ sys/comm/h2893 fhair01 CC0)
+set -e; R=${1:?재료폴더}; O=${2:?출력폴더}; J=$(realpath ${3:-$(dirname "$0")/kate.json}); mkdir -p "$O"; cd "$(dirname "$0")/.."
+M=$R/mpfb/mpfb/data
+python3 rachel/tex_rachel.py $R/sys $O >/dev/null
+python3 kate/tex_kate.py $R/sys $O >/dev/null
+HAIR=2893; HD=comm/h$HAIR
+HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|normal|thumb|render|demo| " | head -1)
+python3 hairtex_any.py "$HT" $O h$HAIR
+python3 kate/hairbrown.py $O/hn_h$HAIR.png ${HAIRCOL:-0.4,0.27,0.2}
+python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.argv[2],tex='hn_h'+sys.argv[3]+'.png') for p in d['parts'] if p['name']=='hair'];json.dump(d,open(sys.argv[4],'w'))" $J $HD $HAIR $O/cfg.json
+python3 -I build.py $M $R/sys $O $O/cfg.json | tail -1
+LID=${LID:-0.35} python3 -I makeup.py $M $O $O/model.json skin_mk.jpg ${MK:-1.0} | tail -1
+python3 rachel/suitfix.py $O
+[ -z "$NARROW" ] && NARROW=$(python3 -c "import json,sys;n=json.load(open(sys.argv[1])).get('narrow');print(','.join(map(str,n)) if n else '')" $J)
+[ -n "$NARROW" ] && python3 rachel/narrow.py $O/model.json ${NARROW/,/ }
+# 곱슬: 귀 아래부터 굵고 촘촘한 물결(블레어 사진의 굵은 컬)
+[ "${WAVE:-0.2}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.2} ${WAVEL:-1.0} ${WAVEY:-9.5}
+python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
+python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/kate.json >/dev/null
+[ "${HB:-1}" = 1 ] && python3 kate/headband.py $O/kate.json
+SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(16.3/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
+python3 scale.py $O/kate.json $O/kate.json $SC   # 맨발 키 163cm
+rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=kate.json"
