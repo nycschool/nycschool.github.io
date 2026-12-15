@@ -82,3 +82,9 @@
 - 대화 미션 엔진·LOCKDOWN 내용은 위 '학교 대화 미션' 항목. 시험: 서버 8765, ca-player {char:'jamie',name:'ClaudeTest'}, `window.__miss.start('lockdown')`, `TALK.say('문장')`
 - **먼저 할 일(사용자 새 요청, 2026-12-15 16시 50분경): "교실로 들어갈 수 있게, 기존 카지노의 VIP룸 참조"**. 카지노 코드는 이 저장소에 없음. VIP룸 방식은 `docs/casino.md` 32·42줄(벽의 문 → 문 버튼으로 들어가는 따로 된 방, 나가기 버튼). 학교 교실 문 자리: `cities/manhattan/extras.js` 학교 블록 rooms(교실 101 u 12 s 10~22, 2층 school2 교실들). 어떤 교실 문이 지금 안 열리는지 먼저 확인하고, 디자인이 바뀌면 시안부터(CLAUDE.md). 미고4 세션(학교 건물 담당)과 겹치지 않게 HANDOFF '학교 작업' 확인
 - 사용자에게 아직 답을 받지 않은 것: 다음 미션 A(Missing Exam)·B(Blackout Night)·C(Election Scandal)·D(Met Gala) 중 고르기, 통계 Apps Script 연결(새 시트는 만들어 둠, docs/STATS.md)
+
+## 학교PO4 (2026-12-15, 브랜치 claude/school-po3)
+- 교실 들어가기(사용자 선택 1: 카지노 VIP룸 방식, 버튼 없음): `cities/manhattan/extras.js` 맨 아래 '교실 들어가기' 블록(CL 교실 5곳, 시험 훅 window.__cls). 파란 두짝 문(2.4m 안이면 열림), 문 앞 1.6m 끌어 주기, 카메라 방향은 엔진 훅 `CX.camYaw`(index.html 카메라). 101 책상 줄을 문에서 비킴
+- 대화 번역보기(사용자 요청): `school/talk.js` 대사는 영어만, 기기 언어가 영어가 아니면 말풍선·대답 힌트 오른쪽 아래 '번역보기'(한국어=대사의 ko, 다른 언어=브라우저 Translator → 구글 번역). 화면 위 미션 목표 알림은 아직 한국어 줄이 함께 나옴
+- 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 크리스·케이트·후드티는 모델이 없어 단순 모형 그대로
+- 배포 요청은 아직 안 보냄(사용자가 고르지 않음)
