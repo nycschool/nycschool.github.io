@@ -86,6 +86,12 @@ function trLink(box,t,ko,onCls){if(!NEED_TR)return null;const a=document.createE
     shown=true;box.classList.add(onCls);a.textContent=TRL[1];log&&box.closest('.log')&&(log.scrollTop=log.scrollHeight)});
   return a}
 const gain=k=>{try{window.LEVEL&&LEVEL.gain&&LEVEL.gain(k)}catch(e){}};
+/* 레벨대(2026-12-15 ET2): 0 쉬움(레벨 1~3) 1 보통(4~7, 레벨 없음 포함) 2 어려움(8~10). 쉬움: 쉬운 문장(단계의 easy)·느린 말 / 어려움: 어려운 문장(hard)·빠른 말·마이크 힌트는 한 번 틀린 뒤에 보임 */
+const band=()=>{const l=window.LEVEL&&LEVEL.get?LEVEL.get():0;return !l?1:l<=3?0:l<=7?1:2};
+function lvStep(s){if(!s)return s;const v=s[['easy',null,'hard'][band()]];if(!v)return s;const r=Object.assign({},s,v);
+  if(v.me&&s.me)r.me=Object.assign({},s.me,v.me,{ok:(v.me.ok||[v.me.hint]).concat(s.me.ok||[s.me.hint])});return r}
+function showHint(s){hintEl.textContent='Try: “'+s.me.hint+'”';const hk=el.querySelector('.hko');hk.textContent='';const box=hk.parentNode;box.classList.remove('hon');box.querySelectorAll('.ft .tr').forEach(q=>q.remove());
+  const tl=trLink(box,s.me.hint,s.me.ko,'hon');if(tl)hintEl.after(tl)}
 let el,log,mic,hintEl,stEl,wave,cur=null,rec=null,listening=false,tries=0;
 function build(){if(el)return;const st=document.createElement('style');st.textContent=css;document.head.append(st);
   el=document.createElement('div');el.id='talk';el.innerHTML=`<div class="hd"><div class="av"></div><div><b></b><small></small></div><span class="tag" hidden></span><button class="x" type="button" aria-label="Close">×</button></div><div class="log"></div>
@@ -95,17 +101,17 @@ function build(){if(el)return;const st=document.createElement('style');st.textCo
   mic.addEventListener('click',()=>listening?stopRec():startRec());
   hintEl.addEventListener('click',()=>{if(hintEl.classList.contains('tap'))answer(cur.step.me.hint,true)});
   el.querySelector('.x').addEventListener('click',()=>close(false))}
-function speak(t){try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.95;
+function speak(t){try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=[.8,.95,1.05][band()];
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d}
 function status(t){stEl.textContent=t}
-function next(){const c=cur;if(!c)return;const s=c.D.steps[c.i++];c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
+function next(){const c=cur;if(!c)return;const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
   if(s&&s.pick){pick(s.pick);return}
   if(!s){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');hintEl.classList.remove('tap');status('');setTimeout(()=>close(true),1400);return}
   if(s.npc){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
     d.querySelector('.sp').addEventListener('click',()=>speak(s.npc));speak(s.npc);setTimeout(next,Math.min(4200,900+s.npc.length*38));return}
-  tries=0;mic.disabled=false;hintEl.textContent='Try: “'+s.me.hint+'”';{const hk=el.querySelector('.hko');hk.textContent='';const box=hk.parentNode;box.classList.remove('hon');box.querySelectorAll('.ft .tr').forEach(q=>q.remove());
-    const tl=trLink(box,s.me.hint,s.me.ko,'hon');if(tl){hintEl.after(tl)}}
+  tries=0;mic.disabled=false;
+  if(band()===2&&SR){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
   if(!SR){hintEl.classList.add('tap');status('이 브라우저는 영어 듣기가 안 돼요. 문장을 소리 내 읽고 눌러 주세요')}
   else{hintEl.classList.remove('tap');status('마이크를 누르고 영어로 대답하세요')}}
 /* 대답 고르기(2026-12-15 ET2, 시안 A): {pick:{lv:레벨, opts:[{t:'맞는 대답',ok:true},{t:'틀린 대답',re:'인물 반응',ko:'반응 번역'}]}}
@@ -133,7 +139,7 @@ function answer(said,tapped,alts){const s=cur&&cur.step;if(!s||!s.me)return;
   const ok=tapped||match(said,s.me.ok||[s.me.hint])||(alts||[]).some(a=>match(a,s.me.ok||[s.me.hint]));
   add('m r'+(ok?'':' bad'),esc(said));
   if(ok){gain(tapped?'tap':tries?'say2':'say1');add('ok',tapped?'✓ 다음으로':'✓ 잘 들렸어요');mic.disabled=true;setTimeout(next,700)}
-  else{tries++;add('ok no','다시 말해 볼까요? 노란 문장처럼 말해 보세요');if(tries>=2){hintEl.classList.add('tap');status('어려우면 노란 문장을 소리 내 읽고 눌러도 돼요')}}}
+  else{tries++;if(tries===1&&band()===2)showHint(s);add('ok no','다시 말해 볼까요? 노란 문장처럼 말해 보세요');if(tries>=2){hintEl.classList.add('tap');status('어려우면 노란 문장을 소리 내 읽고 눌러도 돼요')}}}
 function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
   el.querySelector('.av').style.background=D.face||'#e9b994';el.querySelector('.av').style.borderColor=D.hair||'#3a2516';
   el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=D.sub||'';
