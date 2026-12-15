@@ -4,7 +4,7 @@ import json,sys,os,numpy as np
 from PIL import Image,ImageFilter
 src,dst,od=sys.argv[1:4]; E=lambda k,v:float(os.environ.get(k,v))
 CY,CZ,HW,HH=E('BT_Y','7.13'),E('BT_Z','1.25'),E('BT_W','0.34'),E('BT_H','0.16')
-COL=[float(c) for c in os.environ.get('BT_COL','64,112,196').split(',')]
+COL=[float(c) for c in os.environ.get('BT_COL','140,184,230').split(',')]
 m=json.load(open(src)); g=lambda n:[p for p in m['meshes'] if p['name']==n][0]
 pos=[];uv=[];idx=[]
 NA,NB=10,8

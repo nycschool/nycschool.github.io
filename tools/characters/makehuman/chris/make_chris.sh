@@ -12,3 +12,7 @@ if [ -n "$QUIFF" ]; then python3 chris/quiff.py $O/chris.json $O/chris_h.json; e
 python3 chris/face_paint_c.py $O/chris_h.json $O/chris_p.json $C
 if [ "${OUTFIT:-A}" = A ]; then python3 chris/bowtie.py $O/chris_p.json $O/chris_p.json $O; fi
 rm -f $O/t.r.json $O/model.json; echo "완료: MHDIR=$O MODEL=chris_p.json"
+# 게임용 가벼운 모델(블랙레드·세리나 방식, CH_GAME=0이면 건너뜀) → <출력>/game/chris_game.json + 그림 → 저장소 chars/chris/에 복사
+if [ "${CH_GAME:-1}" = 1 ]; then
+mkdir -p $O/game && HEADY=${CH_HEADY:-7.5} COVERS=suit,shoes NORMAL_MESHES=body,suit LIPS=0 SHARP=0 TARGET='{"body":5600,"eyes":200,"lashes":200,"hair":1400,"suit":2600,"shoes":600,"bowtie":330}' python3 decimate.py $O/chris_p.json $O/tmp_game.json | tail -1 && LIPS=0 SHARP=0 python3 textures_game.py $O/tmp_game.json $O/game/ | tail -1 && rm -f $O/tmp_game.json && mv $O/game/hero_game.json $O/game/chris_game.json
+fi

@@ -8,4 +8,7 @@
   - 장면: jack/stand_shots.json 0·1번(전신) + theo/face_shots.json(얼굴 정면·비스듬히)
   - `tex_chris.py`: 옷 그림(나비넥타이는 넥타이 자리를 셔츠로 칠하고 매듭 자리에 나비 모양을 그림). `face_paint_c.py`: 테오 것 + `paint.scalp`(머리카락 밑 이마 위 흰 띠를 머리색으로). `quiff.py`: short02 머리를 올려 보던 것(지금은 안 씀, QUIFF=1일 때만)
 - 나비넥타이(A): 옷 그림으로는 넥타이 모양이 돼서 `bowtie.py`로 따로 만든 입체 나비넥타이를 깃 아래 붙임(OUTFIT=A면 make_chris.sh가 자동으로 붙임). 위치·크기·색은 환경값 BT_Y·BT_Z·BT_W·BT_H·BT_COL
-- 남은 것: 게임용 가벼운 모델(`../decimate.py`, `../textures_game.py`), 게임 연결
+- 나비넥타이 색: 참고 사진처럼 연한 하늘색(BT_COL 140,184,230, 2026-12-15 사용자 선택)
+- 게임용 모델: make_chris.sh 마지막에 decimate.py(COVERS=suit,shoes) + textures_game.py → `chars/chris/chris_game.json` + 그림(삼각형 11,834, 합계 약 1.4MB). 카드 사진 `img/chars/chris.webp`(tools/characters/card_photo.js)
+- 게임 연결(2026-12-15): index.html heroChar·kayModel(BR 묶음)·KA.chris=잭 값·CHARS 맨 앞(소개 문구 'Ellis Hartman High' 임시), chars/idle.js WHO.chris(잭 값). 대사·목소리는 아직 없어 잭 대사에 이름만 Chris로 바꾸고 목소리는 sfx/jack(CLINES). 시험: 고르기 화면·복도 걷기 오류 없음
+- 남은 것: 크리스 대사·목소리·소개 문구, 배포(배포 세션)
