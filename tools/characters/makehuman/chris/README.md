@@ -10,5 +10,5 @@
 - 나비넥타이(A): 옷 그림으로는 넥타이 모양이 돼서 `bowtie.py`로 따로 만든 입체 나비넥타이를 깃 아래 붙임(OUTFIT=A면 make_chris.sh가 자동으로 붙임). 위치·크기·색은 환경값 BT_Y·BT_Z·BT_W·BT_H·BT_COL
 - 나비넥타이 색: 참고 사진처럼 연한 하늘색(BT_COL 140,184,230, 2026-12-15 사용자 선택)
 - 게임용 모델: make_chris.sh 마지막에 decimate.py(COVERS=suit,shoes) + textures_game.py → `chars/chris/chris_game.json` + 그림(삼각형 11,834, 합계 약 1.4MB). 카드 사진 `img/chars/chris.webp`(tools/characters/card_photo.js)
-- 게임 연결(2026-12-15): index.html heroChar·kayModel(BR 묶음)·KA.chris=잭 값·CHARS 맨 앞(소개 문구 'Ellis Hartman High' 임시), chars/idle.js WHO.chris(잭 값). 대사·목소리는 아직 없어 잭 대사에 이름만 Chris로 바꾸고 목소리는 sfx/jack(CLINES). 시험: 고르기 화면·복도 걷기 오류 없음
-- 남은 것: 크리스 대사·목소리·소개 문구, 배포(배포 세션)
+- 게임 연결(2026-12-15): index.html heroChar·kayModel(BR 묶음)·KA.chris=잭 값·CHARS 맨 앞(소개 문구 "I'm Chris Hartman.", 2026-12-15 사용자 선택 A. 성 Hartman = 학교 이름 집안), chars/idle.js WHO.chris(잭 값). 대사·목소리는 아직 없어 잭 대사에 이름만 Chris로 바꾸고 목소리는 sfx/jack(CLINES). 시험: 고르기 화면·복도 걷기 오류 없음
+- 남은 것: 크리스 대사·목소리, 배포(배포 세션)
