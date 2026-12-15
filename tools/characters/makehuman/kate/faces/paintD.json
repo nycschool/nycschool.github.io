@@ -33,10 +33,10 @@
 "chin/chin-prominent-incr": 0.2,
 "chin/chin-height-decr": 0.15,
 "chin/chin-triangle": 0.5,
-"cheek/l-cheek-bones-incr": 0.6,
-"cheek/r-cheek-bones-incr": 0.6,
-"cheek/l-cheek-volume-incr": 0.15,
-"cheek/r-cheek-volume-incr": 0.15,
+"cheek/l-cheek-bones-incr": 0.0,
+"cheek/r-cheek-bones-incr": 0.0,
+"cheek/l-cheek-volume-incr": 0.0,
+"cheek/r-cheek-volume-incr": 0.0,
 "nose/nose-scale-vert-decr": 0.4,
 "nose/nose-point-up": 0.35,
 "nose/nose-point-width-decr": 0.1,
@@ -51,8 +51,8 @@
 "forehead/forehead-scale-vert-decr": 0.6,
 "legs/lowerlegs-height-incr": 0.2,
 "eyebrows/eyebrows-trans-up": 0.3,
-"cheek/l-cheek-trans-up": 0.2,
-"cheek/r-cheek-trans-up": 0.2,
+"cheek/l-cheek-trans-up": 0.0,
+"cheek/r-cheek-trans-up": 0.0,
 "eyebrows/eyebrows-angle-up": 0.5,
 "eyes/l-eye-eyefold-down": 0.15,
 "eyes/r-eye-eyefold-down": 0.15,
@@ -111,11 +111,11 @@
 "order": 0
 }
 ],
-"cap": "D 눈 크기 85% + 얼굴 가로 폭 줄임",
+"cap": "D 눈 65% + 광대 들어감 강",
 "warp": {
-"eye": 0.986,
+"eye": 0.754,
 "lid": 0.04,
-"eye_dx": 0.0,
+"eye_dx": -0.013,
 "brow_dy": 0.05,
 "mid": 0.05,
 "nose_w": 0.2,
@@ -126,7 +126,8 @@
 "mouth_w": 0.1,
 "chin_h": 0.05,
 "lowlip": 0.02,
-"head_w": 0.92
+"head_w": 0.92,
+"cheek": -0.1
 },
 "paint": {
 "brow": {
