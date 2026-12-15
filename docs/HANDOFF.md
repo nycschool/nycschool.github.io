@@ -3,7 +3,7 @@
 새 대화에서 먼저 읽는 문서입니다. 작업 규칙은 `CLAUDE.md`에 있습니다.
 
 ## 지금 상태 (2026-12-15)
-- 조직 `nycschool`, 저장소 `nycschool/nycschool.github.io`(비공개), 브랜치 main
+- 조직 `nycschool`, 저장소 `nycschool/nycschool.github.io`(공개), 브랜치 main. 실제 주소 https://nycschool.github.io/ (GitHub Pages, main에 올리면 자동 배포, 2026-12-15 첫 화면 확인함)
 - 시티 아케이드 0.460 본게임만 복제해 시작함. 시티 아케이드와 완전히 분리(사용자 요청)
 - 들어 있는 것: 본게임 `index.html`, 도시 12곳(`cities/`), 인물(`chars/`), 소리(`sfx/`), 그림(`img/`), 엔진(`lib/`), 도구(`tools/`), 글 문서(`docs/`)
 - 뺀 것: 카지노, 댄스게임, Room1009, 예전 파리 넘김 페이지, 시안·영상·릴스 자료(docs/mockups·videos·reels)
@@ -12,7 +12,6 @@
 
 ## 남은 할 일 (사용자가 고르기 전엔 하지 않음)
 - 첫 화면 큰 로고는 시안 A(세 줄 같은 크기)로 적용함(2026-12-15 사용자 선택)
-- 배포: 아직 안 함. 무료 GitHub Pages는 공개 저장소여야 함(또는 Cloudflare Pages)
 - 통계를 새 구글 시트로 다시 연결할지
 - 게임 내용(도시·인물·대사·이야기)을 새 제목에 맞게 바꾸기
 - 문서·도구 안에 남은 시티 아케이드 이름과 없는 폴더(room1009 등) 언급 정리
