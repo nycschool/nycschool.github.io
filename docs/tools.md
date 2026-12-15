@@ -13,7 +13,7 @@
 - `tools/mockups/`: 시안 그림 도구. 결과를 두던 `docs/mockups/`가 없으니 저장 자리를 스크래치로 바꿔 쓴다
 - `tools/characters/makehuman/outfits/`의 일부(`pants_slim.py`, `game_outfit.py` 등): `room1009/outfits/base.json`을 읽는다. 본게임의 케이 옷은 `chars/kay/outfits/`에 있다
 - 실제 주소를 여는 시험 도구(`tools/tests/live4.js`, `insta_shot.js`, `paris_live_shots.js`, `cities_smoke.js`)의 기본 주소는 https://nycschool.github.io/ 로 바꿨다
-- 단체사진·릴스 도구(`tools/characters/group_*.js`, `group_photo.html`)의 기본 제목은 '갑자기 미국고등학교로 전학가기'로 바꿨다
+- 단체사진·릴스 도구(`tools/characters/group_*.js`, `group_photo.html`)의 기본 제목은 '갑자기 미국고등학생이 되었다'로 바꿨다
 
 ## tools 폴더 주의 사항
 
