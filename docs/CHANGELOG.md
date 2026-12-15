@@ -1440,3 +1440,5 @@
 - 2026-12-15 미니맵(지도·방위 동그라미·300m/1km/ALL 버튼)을 화면에서 뺌(CSS #miniwrap display:none, 사용자 요청)
 - 2026-12-15 레이첼2: 레이첼 얼굴 다듬기(입 작게, 눈 양옆·광대 넣기, 볼살 채우기), 게임 모델·카드 사진 다시 만듦
 - 2026-12-15 복도 학생 말풍선(scSay): 영어만 보이고 기기 언어가 영어가 아니면 '번역보기'를 눌러야 번역(talk.js v6에서 trLink 공개, extras.js v102)
+- 2026-12-15 학생들1: 학생 조연 12명 중 1묶음(A~D) 얼굴 확정(A=B후보,B=B,C=D,D=D), 게임용 모델 chars/student_a~d(게임에는 아직 연결 안 함). 만드는 법 tools/characters/makehuman/students/gen_faces.py
+- 2026-12-15 학생들2: 학교 안 학생 21명을 학생 조연 모델 변형(chars/students.json)으로 바꿈(index.html stuCrowd, extras.js wiStu). 브랜치 claude/epic-keller-ybchx8

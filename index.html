@@ -4789,10 +4789,12 @@ let kayMP=null;
 /* 케이 옷 랜덤(2026-12-06 사용자 결정, K 의상 9 → 어려운 일 7): 접속할 때마다 chars/kay/outfits/list.json에서 한 벌을 골라 걷는 케이·운전석 케이가 같은 옷을 입는다.
    모양(티+반바지·오프숄더 니트·후드 원피스·칵테일·니트+와이드)을 먼저 고르고 그 안에서 색을 고른다. 옷 파일은 고른 한 벌만 받고, 못 받으면 티+반바지 그대로. 시험: ?fit=<list.json의 id> */
 // 케이 낮 밝기(2026-12-07 사용자 선택 3번, 햇빛 75%): 낮 햇빛에 흰 옷·피부가 하얗게 날아가서, 낮일수록 바탕색을 75%까지 낮추고 스스로 빛나는 값도 줄인다. 밤은 예전 그대로(바탕 100%, 발광 .204)
+const STU={mats:[]};   // 학생 조연(아래 stuCrowd)
 /* LITIN(0~1): 불 켜진 실내(학교 등) 안에 있을 때 도시 코드가 X.litIn으로 올린다. 밤에는 해가 없어 실내 사람이 꺼멓게 보여서(2026-12-15 미고5, 사용자 "복도가 왜 이리 어둡나요") 밤일수록 사람 스스로 밝히기를 더 준다 */
 var LITIN=0;   // var: kayLit이 이 줄보다 먼저 불려도 되게
 function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0,n=1-k,b=(LITIN||0)*n;PED_GLOW.value=Math.max(.25*n,.6*b);   /* 길 행인은 밤에 조금(.25, 미고5 사용자 선택), 학교 안은 .6 */for(const m of HERO_MATS)m.emissiveIntensity=.12+.45*n+.7*b;
-  for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k+.7*b)}}
+  for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k+.7*b)}
+  for(const m of STU.mats){const u=m.userData.mul;m.color.setRGB(u[0],u[1],u[2]).multiplyScalar(1-.25*k);m.emissive.setRGB(u[0],u[1],u[2]).multiplyScalar(.204-.154*k+.7*b)}}   // 학생 조연 재질: 변형 색(mul)을 곱한 채 같은 밝기
 function kayFit(dir){
   let want=QS.get('fit');if(!want)try{const f=JSON.parse(localStorage.getItem('ca-fit')||'null');if(f&&f.c===kayModel.ch)want=f.id}catch(e){}   /* 관리자가 고른 옷(ca-fit {c:캐릭터,id}, 2026-12-10) */
   return fetch(dir+'outfits/list.json').then(r=>r.json()).then(Ls=>{let it=want&&Ls.find(o=>o.id===want);Ls=Ls.filter(o=>!o.casinoOnly);/* casinoOnly: 카지노에서만 입는 옷(바니걸, 2026-12-07). 무작위로는 안 나오고 시험 주소 ?fit=<id>로만 입는다 */
@@ -4852,26 +4854,26 @@ const KSC_CH={pixie:.10};   // 인물별 크기: 요정은 1.1배를 빼고 원�
 /* 다른 인물을 서 있는 사람(NPC)으로(2026-12-15 미고4: 학교 복도 학생). npcChar(id) → Promise {root,K}. 주인공 모델 캐시(kayMP·kayModel.ch)는 건드리지 않게 잠깐 바꿨다 되돌린다 */
 const NPCM={};function npcSwap(c,f){const s=[kayMP,kayModel.ch,kayModel.fk,kayModel.force,window.__kayFit];NPC_CH=c;kayModel.ch=c;try{return f()}finally{NPC_CH=null;[kayMP,kayModel.ch,kayModel.fk,kayModel.force,window.__kayFit]=s}}
 function npcChar(c){const P=NPCM[c]||(NPCM[c]=npcSwap(c,()=>{kayMP=null;return kayModel()}));return P.then(M=>npcSwap(c,()=>{const I=kayInst(M);kayWalk(I.K,0,0);return I}))}
-function kayInst(M,seat){   // seat: 운전석이면 '<이름>_seat' 조각(베스 앉은 치마)을 원래 조각 대신 그린다
-    const T=THREE,root=new T.Group(),g2=new T.Group(),ksc=KSC_CH[kayModel.ch]||KSC;g2.scale.setScalar(ksc);
+function kayInst(M,seat,ch){   // seat: 운전석이면 '<이름>_seat' 조각(베스 앉은 치마)을 원래 조각 대신 그린다. ch: 주인공이 아닌 인물(학생 조연 등, 2026-12-15 학생들2). 없으면 주인공(kayModel.ch)
+    const CH=ch||kayModel.ch,T=THREE,root=new T.Group(),g2=new T.Group(),ksc=KSC_CH[CH]||KSC;g2.scale.setScalar(ksc);
     let mn=1e9;for(const m of M.meshes)for(const q of m.pos)if(q[1]<mn)mn=q[1];g2.position.y=-mn*ksc+.01+(M.heel?M.heel.lift*10*ksc:0);root.add(g2);   /* heel.lift: Room1009 단위(몸 0.1배) → 몸 단위 ×10. 굽 높이만큼 몸을 올린다 */
     const bones=[],B={},BD={};
     for(const bd of M.bones){const bn=new T.Bone();bn.name=bd.name;BD[bd.name]=bd;const ph=bd.parent?BD[bd.parent].head:[0,0,0];bn.position.set(bd.head[0]-ph[0],bd.head[1]-ph[1],bd.head[2]-ph[2]);(bd.parent?B[bd.parent]:g2).add(bn);B[bd.name]=bn;bones.push(bn)}
     root.updateMatrixWorld(true);const skel=new T.Skeleton(bones);
     const dirOf=n=>{const b=BD[n];return new T.Vector3(b.tail[0]-b.head[0],b.tail[1]-b.head[1],b.tail[2]-b.head[2])};
-    const K={heel:M.heel,B,g2,root,ph:0,mv:0,run:0,py:B.pelvis.position.y,Lt:dirOf('thigh_l').length(),Lc:dirOf('calf_l').length(),arm:{},fk:{}};
+    const K={ch,heel:M.heel,B,g2,root,ph:0,mv:0,run:0,py:B.pelvis.position.y,Lt:dirOf('thigh_l').length(),Lc:dirOf('calf_l').length(),arm:{},fk:{}};
     for(const s of ['l','r']){const U=dirOf('upperarm_'+s),F=dirOf('lowerarm_'+s);K.arm[s]={La:U.length(),Lb:F.length(),U:U.normalize(),F:F.normalize(),E:U.clone().cross(_kZ)}}
     // 손가락: 힘 뺀 채 살짝 굽힘(K.fk: 손가락 굽히는 축, 운전대 쥘 때 더 굽힘)
     for(const s of ['l','r']){const sg=s==='l'?1:-1,h=n=>new T.Vector3().fromArray(BD[n].head),kn=h('pinky_01_'+s).sub(h('index_01_'+s)).normalize();K.fk[s]=kn;
       ['index','middle','ring','pinky'].forEach((f,i)=>{for(const [j,k] of [['01',.9],['02',1.1],['03',.8]])B[f+'_'+j+'_'+s].quaternion.setFromAxisAngle(kn,sg*(12+4*i)*k*DEG)})}
     const SN=new Set(M.G.filter(o=>/_seat$/.test(o.name)).map(o=>o.name.slice(0,-5)));
     for(const o of M.G){if(seat?SN.has(o.name):/_seat$/.test(o.name))continue;let og=o.g;if(seat&&og.userData.seat0){og=og.userData.seatG;if(!og){og=o.g.userData.seatG=new T.BufferGeometry();for(const k in o.g.attributes)og.setAttribute(k,o.g.attributes[k]);og.setIndex(o.g.index);og.morphAttributes=o.g.morphAttributes;if('morphTargetsRelative' in og)og.morphTargetsRelative=o.g.morphTargetsRelative;og.setAttribute('skinIndex',o.g.userData.seat0[0]);og.setAttribute('skinWeight',o.g.userData.seat0[1])}}/* 운전석: 치마 원래 무게(kaySkirt) */const me=new T.SkinnedMesh(og,o.mat);me.frustumCulled=false;me.renderOrder=o.order;g2.add(me);me.updateMatrixWorld(true);me.bind(skel,me.matrixWorld);if(o.g.morphAttributes.position){(K.sm||(K.sm=[])).push(me);if(!me.morphTargetInfluences)me.updateMorphTargets()}}
-    if(kayModel.ch==='odin'&&B.hand_r){   // 올드킹 지팡이 C 갈라진 끝(2026-12-13 킹2 사용자 선택, 시안 docs/mockups/odin_staff_ABCD.jpg): 모델의 prop 조각 대신 손뼈에 붙여 쥔다(주먹을 지나 위아래로). 운전석에서는 숨김(K.wand와 같이)
+    if(CH==='odin'&&B.hand_r){   // 올드킹 지팡이 C 갈라진 끝(2026-12-13 킹2 사용자 선택, 시안 docs/mockups/odin_staff_ABCD.jpg): 모델의 prop 조각 대신 손뼈에 붙여 쥔다(주먹을 지나 위아래로). 운전석에서는 숨김(K.wand와 같이)
       const h=n=>new T.Vector3().fromArray(BD[n].head),hd=dirOf('hand_r').normalize(),fk=K.fk.r,palm=hd.clone().applyAxisAngle(fk,-Math.PI/2),wd=new T.Group(),wm=new T.MeshLambertMaterial({color:0x4a2e18,emissive:0x140b05}),UP=window.__ODST||{dn:11.6,up:7.4,r:.11};
       const sf=new T.Mesh(new T.CylinderGeometry(UP.r,UP.r*1.15,UP.dn+UP.up,8),wm);sf.position.y=(UP.up-UP.dn)/2;wd.add(sf);
       for(const [q,hh] of [[-1,.9],[1,.75],[.2,.55]]){const L=Math.hypot(hh*10,3.8*q)/10*1.0,br=new T.Mesh(new T.CylinderGeometry(.07,.09,L*1,6),wm);br.position.set(.19*q,UP.up+hh/2,0);br.rotation.z=-Math.atan2(.38*q,hh);wd.add(br)}
       wd.children.forEach(o=>{o.frustumCulled=false});wd.position.copy(h('middle_01_r').add(palm.multiplyScalar(.2)).add(hd.clone().multiplyScalar(.02)).sub(h('hand_r')));wd.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),fk.clone().negate());B.hand_r.add(wd);K.wand=wd;K.staff=wd}
-    if(kayModel.ch==='pixie'&&B.spine_03){   // 요정 날개 4장(2026-12-11 요정12, tools/characters/makehuman/pixie/pixie.js의 모양): 등뼈에 붙여 몸과 함께 움직인다
+    if(CH==='pixie'&&B.spine_03){   // 요정 날개 4장(2026-12-11 요정12, tools/characters/makehuman/pixie/pixie.js의 모양): 등뼈에 붙여 몸과 함께 움직인다
       const wm=new T.MeshBasicMaterial({color:0xdff6ff,transparent:true,opacity:.34,side:T.DoubleSide,depthWrite:false}),em=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.75}),u=.95,wg=new T.Group();
       for(const sg of[1,-1])for(const [len,wid,ang,dy] of [[4.6,1.5,.55,.3],[3.4,1.1,-.35,-.7]]){const sh=new T.Shape();sh.moveTo(0,0);sh.bezierCurveTo(len*.3,wid,len*.85,wid*1.1,len,wid*.2);sh.bezierCurveTo(len*.9,-wid*.5,len*.4,-wid*.5,0,0);
         const w=new T.Group();w.add(new T.Mesh(new T.ShapeGeometry(sh,10),wm),new T.LineLoop(new T.BufferGeometry().setFromPoints(sh.getPoints(14).map(q=>new T.Vector3(q.x,q.y,0))),em));w.children.forEach(o=>{o.frustumCulled=false;o.renderOrder=9});
@@ -4891,7 +4893,7 @@ function kayInst(M,seat){   // seat: 운전석이면 '<이름>_seat' 조각(베�
         wd.add(sf,st,gl);wd.children.forEach(o=>{o.frustumCulled=false});
         wd.position.copy(h('middle_01_r').add(palm.multiplyScalar(.2)).add(hd.clone().multiplyScalar(.02)).sub(h('hand_r')));wd.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),fk.clone().negate());wd.scale.setScalar(1.2);B.hand_r.add(wd);K.wand=wd;
         for(const j of ['01','02','03'])B['thumb_'+j+'_r'].quaternion.setFromAxisAngle(hd,-22*DEG).multiply(new T.Quaternion().setFromAxisAngle(fk,-14*DEG))}}
-    kayMouth.head(M,B.head);
+    if(!ch)kayMouth.head(M,B.head);
     return {root,K};
 }
 /* 여러 인물 모델 함께 띄우기(2026-12-15 학교PO4): 주인공 말고 다른 인물(미션 학생 등) 모델. 주인공 kayModel()과 같은 불러오기를 인물 id마다 한 번씩(NPCM 캐시) 하고,
@@ -4924,6 +4926,69 @@ kaySeat.L=[];
 // 캐릭터를 바꾸면(처음 고를 때 포함, 페이지는 케이로 먼저 불러 둠) 걷는 인물·운전석 인물을 새 모델로 바꿔 끼운다
 function heroSwap(){let fk='';try{fk=localStorage.getItem('ca-fit')||''}catch(e){}if(!KAYMH||!kayMP||(kayModel.ch===heroChar()&&kayModel.fk===fk&&!heroSwap.force))return;heroSwap.force=0;kayMP=null;loadKay();for(const a of kaySeat.L)kaySeat(...a)}
 addEventListener('ca-char',()=>{heroSwap();heroLines()});
+/* 학생 조연(2026-12-15 학생들2, docs/students.md): 확정 학생 모델(chars/student_a~d)을 chars/students.json의 변형(머리색·피부색·눈색·안경·키·몸 굵기)으로 여러 명 만든다.
+   새로 빌드하지 않는다: 기본 모델 하나의 모양(geometry)·뼈 자료를 나눠 쓰고 kayInst(M,0,<기본 모델 이름>)로 인스턴스를 만든 뒤 재질 색 곱하기·크기·눈 그림 색조·머리뼈에 붙인 안경만 바꾼다.
+   학교 안 학생(extras.js wiStu)이 X.stuCrowd로 쓴다. 휴대폰 성능: 1명 약 1.2만 삼각형이라 학교 안에 있을 때만 그리고 카메라에서 STU.far(m)보다 먼 학생은 숨긴다. 끄기 ?stu=0(예전 레고 모양) */
+STU.far=22;STU.used=0;STU.G={};STU.crowds=[];
+const STU_EYE={'파랑':[60,115,200],'갈색':[105,62,32],'초록':[62,135,72],'회색':[128,138,150],'연갈색':[165,112,52]};
+function stuData(){return STU.J||(STU.J=fetch('chars/students.json').then(r=>r.json()).then(d=>d.variants))}
+function stuModel(base){   // 기본 모델(chars/<base>/<base>_game.json) 한 번만 받아 모양·그림을 변형끼리 나눠 쓴다
+  if(STU.G[base])return STU.G[base];const dir='chars/'+base+'/',T=THREE,L=new T.TextureLoader();
+  return STU.G[base]=fetch(dir+base+'_game.json').then(r=>r.json()).then(M=>new Promise((res,rej)=>{let pend=1;const done=()=>{if(--pend===0)res(M)};M.G=[];M.TX={};M.MC={};M.EY={};
+    for(const m of M.meshes){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(m.pos.flat(),3));g.setAttribute('uv',new T.Float32BufferAttribute(m.uv.flat(),2));g.setIndex(m.idx);
+      if(m.n)g.setAttribute('normal',new T.Float32BufferAttribute(m.n,3));else g.computeVertexNormals();
+      g.setAttribute('skinIndex',new T.Uint16BufferAttribute(m.skinIndex,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(m.skinWeight,4));
+      if(!M.TX[m.tex]){pend++;const t=M.TX[m.tex]=L.load(dir+m.tex,done,undefined,rej);t.anisotropy=Math.min(4,aniso)}
+      M.G.push({g,m,name:m.name,order:m.order||0})}
+    let mn=1e9;for(const m of M.meshes)for(const q of m.pos)if(q[1]<mn)mn=q[1];const th=M.bones.find(b=>b.name==='thigh_l');M.hipY=(th.head[1]-mn)*KSC;   // 서 있을 때 엉덩이 관절 높이(m, 키 1배)
+    const E=M.meshes.find(m=>m.name==='eyes');if(E){const S=[[1e9,-1e9,1e9,-1e9,-1e9],[1e9,-1e9,1e9,-1e9,-1e9]];for(const q of E.pos){const a=S[q[0]>0?0:1];a[0]=Math.min(a[0],q[0]);a[1]=Math.max(a[1],q[0]);a[2]=Math.min(a[2],q[1]);a[3]=Math.max(a[3],q[1]);a[4]=Math.max(a[4],q[2])}
+      M.eyes=S.map(a=>({x:(a[0]+a[1])/2,y:(a[2]+a[3])/2,z:a[4],r:(a[1]-a[0])/2}))}   // 안경 자리: 왼·오른 눈알 가운데·앞면·반지름(모델 단위)
+    done()}))}
+function stuEye(M,eye){   // 눈 그림 색조: 흰자(밝고 색 없는 곳)는 두고 눈동자 부분만 밝기를 지킨 채 고른 색으로 바꾼다
+  if(M.EY[eye])return M.EY[eye];const t0=M.TX[M.meshes.find(m=>m.name==='eyes').tex],im=t0.image,C=STU_EYE[eye];if(!im||!C)return t0;
+  const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;
+  for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mi=Math.min(r,g,b),lu=(r*.3+g*.59+b*.11)/255,sat=mx?(mx-mi)/mx:0;if(lu>.72&&sat<.18)continue;const k=Math.min(1.6,lu/.42);d[i]=Math.min(255,C[0]*k);d[i+1]=Math.min(255,C[1]*k);d[i+2]=Math.min(255,C[2]*k)}
+  x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[eye]=t}
+const STU_HAIR0=[232,196,130];   // 머리색 기준(금발). students.json의 hairMul은 이 색에 곱한 값이 목표 색
+function stuHair(M,m,mul){   // 머리·눈썹 그림을 다시 칠한다: 곱하기로는 검은 머리를 금발로 밝힐 수 없어서(2026-12-15 사진 확인), 밝기 무늬는 두고 평균 밝기를 목표 색에 맞춘다
+  const k=m.tex+'|'+mul.join(',');if(M.EY[k])return M.EY[k];const t0=M.TX[m.tex],im=t0.image;if(!im)return t0;
+  const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;let sl=0,n=0;
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>100){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const av=n?sl/n:128,C=STU_HAIR0.map((c,j)=>c*mul[j]*(/brow/.test(m.name)?.55:.78));   // .78: 실내 빛·발광에서 하얗게 날아가지 않게, 눈썹은 머리보다 어둡게
+  for(let i=0;i<d.length;i+=4){const f=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av;d[i]=Math.min(255,C[0]*f);d[i+1]=Math.min(255,C[1]*f);d[i+2]=Math.min(255,C[2]*f)}
+  x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[k]=t}
+function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hairMul.join(','):'');
+  if(M.MC[key])return M.MC[key];const map=ey?stuEye(M,ey):hc?stuHair(M,m,v.hairMul):M.TX[m.tex];
+  const mat=M.MC[key]=new T.MeshLambertMaterial({map,skinning:true,side:m.alpha?T.DoubleSide:T.FrontSide,transparent:!!m.alpha&&!hair,alphaTest:hair?.55:m.alpha?.35:0,depthWrite:!m.alpha||hair,emissive:0x343434,emissiveMap:map});
+  mat.userData.mul=mul;STU.mats.push(mat);return mat}
+const STU_GL={};function stuGlassMat(){return STU_GL.m||(STU_GL.m=new THREE.MeshLambertMaterial({color:0x1b1b1e,emissive:0x0a0a0c}))}
+function stuGlasses(M,K,kind){   // 안경(round 둥근 테·square 네모 테): 두 테 + 코 다리 + 귀까지 다리. 머리뼈에 붙여 고개와 함께 움직인다
+  const T=THREE,E=M.eyes,B=K.B;if(!E||!B.head)return;const hd=M.bones.find(b=>b.name==='head').head,gr=new T.Group(),mt=stuGlassMat(),r=Math.max(E[0].r,E[1].r),R=r*1.5,t=R*.13,zf=Math.max(E[0].z,E[1].z)+r*.45;
+  const add=(geo,x,y,z)=>{const me=new T.Mesh(geo,mt);me.position.set(x,y,z);me.frustumCulled=false;gr.add(me)};
+  for(const e of E){if(kind==='round')add(new T.TorusGeometry(R,t,4,18),e.x,e.y,zf);else{const w=R*2.3,h=R*1.6;add(new T.BoxGeometry(w,t*1.6,t*1.4),e.x,e.y+h/2,zf);add(new T.BoxGeometry(w,t*1.6,t*1.4),e.x,e.y-h/2,zf);for(const sx of[-1,1])add(new T.BoxGeometry(t*1.6,h,t*1.4),e.x+sx*w/2,e.y,zf)}
+    const sx=Math.sign(e.x),ox=e.x+sx*(kind==='round'?R:R*1.15),L=r*9;add(new T.BoxGeometry(t*1.3,t*1.3,L),ox,e.y+R*.3,zf-L/2)}
+  add(new T.BoxGeometry(Math.abs(E[0].x-E[1].x)-2*R*(kind==='round'?1:1.15),t*1.4,t*1.4),(E[0].x+E[1].x)/2,(E[0].y+E[1].y)/2+R*.35,zf);
+  gr.position.set(-hd[0],-hd[1],-hd[2]);const hold=new T.Group();hold.add(gr);B.head.add(hold);K.glasses=hold}
+function stuInst(M,v){   // 변형 한 명: 재질만 바꾼 모델 보기 → kayInst → 키·몸 굵기·안경
+  if(!window.__KA[v.base])window.__KA[v.base]=window.__KA.jack;   // 팔 자세는 제이미처럼 잭 값
+  const MV=Object.assign({},M,{G:M.G.map(o=>({g:o.g,mat:stuMat(M,o,v),order:o.order,name:o.name}))}),I=kayInst(MV,0,v.base),K=I.K,h=v.height||1,w=v.width||1;
+  I.root.scale.set(w,h,1+(w-1)*.7);K.hs=h;if(v.glasses)stuGlasses(M,K,v.glasses);I.v=v;kayLit();return I}
+function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: 허벅지 앞으로 90도, 종아리 아래로, 손은 무릎 위
+  for(const s of['l','r']){const sg=s==='l'?1:-1;B['thigh_'+s].quaternion.setFromAxisAngle(_kX,-90*DEG).multiply(q.setFromAxisAngle(_kZ,-sg*4*DEG));B['calf_'+s].quaternion.setFromAxisAngle(_kX,88*DEG);B['foot_'+s].quaternion.setFromAxisAngle(_kX,-4*DEG);
+    B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
+function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 같은 쓰임(put·flush·show·rnd). 모델을 다 받기 전에는 안 보인다
+  if(!KAYMH||QS.get('stu')==='0')return null;let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,T=THREE,root=new T.Group(),S=[];root.visible=false;scene.add(root);
+  for(let i=0;i<n;i++)S.push({x:0,z:0,h:0,sit:0,y0:0,sp:0,lt:0,set:0,dirty:0,dt:0,I:null,M:null});
+  const apply=q=>{const I=q.I;if(!I)return;const K=I.K,R=I.root;R.position.set(q.x,(q.y0||0)+(q.sit?.47-q.M.hipY*K.hs:0),q.z);R.rotation.y=q.h;if(!R.visible&&q.pose)return;q.pose=1;if(q.sit)stuSit(K,q.M);else kayWalk(K,q.dt,q.sp)};
+  const st=STU.used;STU.used+=n;
+  stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuModel(v.base).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>console.warn('student',e))}}).catch(()=>{});
+  const C={rnd,root,S,
+    put(i,x,z,h,sw,sit,y0){const q=S[i],now=performance.now()/1000;if(q.set&&!sit){const dt=Math.min(.1,now-q.lt),d=Math.hypot(x-q.x,z-q.z);if(dt>0){q.sp+=(Math.min(3,d/dt)-q.sp)*.25;q.dt=dt}}if(q.set&&q.x===x&&q.z===z&&!sit&&q.sp<.05)q.sp=0;
+      q.x=x;q.z=z;q.h=h;q.sit=sit;q.y0=y0||0;q.lt=now;q.set=1;q.dirty=1},
+    flush(){for(const q of S)if(q.dirty&&q.I){q.dirty=0;apply(q)}},
+    show(v){root.visible=v;if(!v)return;const c=camera.position;for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
+  STU.crowds.push(C);return C}
+XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
+window.__stu={STU,stuData,stuModel,stuInst,stuSit,kayWalk,scene,get hall(){return HALL},hallLeave:()=>hallLeave(),get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)
@@ -4964,8 +5029,8 @@ KA.odin=Object.assign({},KA.jack,{r:{r:-14,f:40,e:62,t:-50},rsw:.25});KA.odin.ru
 KA.blackred=KA.jack;KA.oak=KA.jack;KA.jamie=KA.jack;KA.rachel=KA.jack;KA.chris=KA.jack;/* 크리스(2026-12-15 크리스1): 잭 값 *//* 레이첼(2026-12-15 캐릭터11): 잭 값(서 있는 자세 사진과 같음) *//* 제이미(2026-12-15 어려운일1): 잭 값 *//* 오크(2026-12-12): 잭 값 */KA.bess=KA.kay;   // 베스(2026-12-11 공주5) 팔 자세는 케이 값   // 블랙레드 팔 자세는 잭 값으로 시작(2026-12-10)
 function kayDust(K,dt){const d=K.dust,P=d.geometry.attributes.position,C=d.geometry.attributes.color;K.dt=(K.dt||0)+dt;
   d.userData.s.forEach((q,i)=>{const u=(K.dt*q.sp+q.ph)%1,f=Math.sin(u*Math.PI)*q.k*(.75+.25*Math.sin(K.dt*9+i));P.setXYZ(i,q.sg*(q.x+.5*u),q.y-6.5*u*u,q.z-.8*u);C.setXYZ(i,.92*f,.97*f,f)});P.needsUpdate=C.needsUpdate=true}
-function kayWalk(K,dt,sp){if(K.dust&&K.dust.visible)kayDust(K,dt);
-  if(window.__kf){const f=window.__kf;sp=f.sp;dt=0;K.mv=clamp(sp/1.2,0,1);K.run=clamp((sp-KW.sp-.6)/3,0,1);K.ph=f.ph}   // 시험용: 자세를 멈춰 찍기(tools/tests/kay_run_sheet.js)
+function kayWalk(K,dt,sp){const OB=K.ch?0:walker.obk||0,KC=K.ch||kayModel.ch;/* K.ch: 학생 조연(주인공 아님) — 자기 팔 값, 지팡이 없음 */if(K.dust&&K.dust.visible)kayDust(K,dt);
+  if(window.__kf&&!K.ch){const f=window.__kf;sp=f.sp;dt=0;K.mv=clamp(sp/1.2,0,1);K.run=clamp((sp-KW.sp-.6)/3,0,1);K.ph=f.ph}   // 시험용: 자세를 멈춰 찍기(tools/tests/kay_run_sheet.js)
   const B=K.B,q=_kq;K.mv+=(clamp(sp/1.2,0,1)-K.mv)*Math.min(1,dt*9);K.run+=(clamp((sp-KW.sp-.6)/3,0,1)-K.run)*Math.min(1,dt*7);
   const mv=K.mv,run=K.run;if(sp>.1)K.ph+=dt*sp/(KW.len+(1.35+KR.len-KW.len)*run)*6.2832;
   const p=K.ph,A=(KW.A+(.42+KR.A-KW.A)*run)*mv,rm=run*mv,wk=mv*(1-run),LA=[0,0],LK=[0,0];let reach=0;
@@ -4979,7 +5044,7 @@ function kayWalk(K,dt,sp){if(K.dust&&K.dust.visible)kayDust(K,dt);
     B['thigh_'+s].quaternion.setFromAxisAngle(_kX,a).multiply(q.setFromAxisAngle(_kZ,-sg*(6-4*mv+KW.add*wk+KR.add*rm)*DEG)).multiply(q.setFromAxisAngle(_kY,sg*4*DEG));
     B['calf_'+s].quaternion.setFromAxisAngle(_kX,k);
     B['foot_'+s].quaternion.setFromAxisAngle(_kX,ft).multiply(q.setFromAxisAngle(_kZ,sg*6*DEG*(1-mv))).multiply(q.setFromAxisAngle(_kY,sg*6*DEG));if(K.heel)B['foot_'+s].quaternion.multiply(q.setFromAxisAngle(_kX,K.heel.foot*DEG));if(K.heel&&K.heel.toe)B['ball_'+s].quaternion.setFromAxisAngle(_kX,-K.heel.toe*DEG);/* toe: 발끝 뼈를 되꺾어 발 앞쪽이 바닥에 평평(펌프스 모양 2026-12-09) */   // 하이힐 옷: 발끝 세우기
-    const R=K.arm[s],KA=window.__KA[kayModel.ch]||window.__KA.kay,S0=s==='r'&&walker.obk>0?odinArm(KA[s],walker.obk):KA[s],SR=KA.run&&KA.run[s]&&!(s==='r'&&walker.obk>0)?KA.run[s]:null,S=SR?{r:S0.r+(SR.r-S0.r)*rm,f:S0.f+(SR.f-S0.f)*rm,e:S0.e+(SR.e-S0.e)*rm,t:S0.t}:S0,sw=sn*(.34+KR.sw*run*(KA.swr||1))*mv*(s==='r'&&KA.rsw!=null?KA.rsw*(1-(walker.obk||0)):1),el=S.e+(10+KR.el*run)*mv+Math.max(0,-sn)*14*mv,tw=S.t+(KR.tw-(KA.rt??25))*rm;
+    const R=K.arm[s],KA=window.__KA[KC]||window.__KA.kay,S0=s==='r'&&OB>0?odinArm(KA[s],OB):KA[s],SR=KA.run&&KA.run[s]&&!(s==='r'&&OB>0)?KA.run[s]:null,S=SR?{r:S0.r+(SR.r-S0.r)*rm,f:S0.f+(SR.f-S0.f)*rm,e:S0.e+(SR.e-S0.e)*rm,t:S0.t}:S0,sw=sn*(.34+KR.sw*run*(KA.swr||1))*mv*(s==='r'&&KA.rsw!=null?KA.rsw*(1-(OB||0)):1),el=S.e+(10+KR.el*run)*mv+Math.max(0,-sn)*14*mv,tw=S.t+(KR.tw-(KA.rt??25))*rm;
     B['upperarm_'+s].quaternion.setFromAxisAngle(_kX,sw+.1*run*mv).multiply(q.setFromAxisAngle(_kY,-sg*S.f*DEG)).multiply(q.setFromAxisAngle(_kZ,sg*S.r*DEG)).multiply(q.setFromAxisAngle(R.U,sg*tw*DEG));
     B['lowerarm_'+s].quaternion.setFromAxisAngle(_kZ,sg*(KA.fz||0)*(1-rm*(KA.fzr||0))*DEG).multiply(q.setFromAxisAngle(R.E,(el-39)*DEG));B['clavicle_'+s].quaternion.setFromAxisAngle(_kZ,sg*KA.cl*(1-rm*(KA.clr||0))*DEG).multiply(q.setFromAxisAngle(_kY,sg*(window.__sb??KA.sb??0)*DEG))}   /* sb: 어깨를 뒤로 젖히는 각도(도) */
   const fc=Math.round(rm*20)/20;if(fc!==K.fc&&KR.fist){K.fc=fc;   // 달릴 때 손을 가볍게 쥔다(걷기·서기는 힘 뺀 손 그대로, 속도에 따라 섞음)
@@ -4988,7 +5053,7 @@ function kayWalk(K,dt,sp){if(K.dust&&K.dust.visible)kayDust(K,dt);
   B.pelvis.position.y=K.py-dE-sh+KR.hop*rm*Math.sin(p)*Math.sin(p);
   B.pelvis.quaternion.setFromAxisAngle(_kY,tw*.07);
   B.spine_01.quaternion.setFromAxisAngle(_kX,(.03+KR.lean*run)*mv+Math.sin(elapsed*1.6)*.008*(1-mv)).multiply(q.setFromAxisAngle(_kY,-tw*.1));
-  const KP=window.__KA[kayModel.ch]||{},co=(window.__co??KP.co??0)*DEG,nk=(window.__nk??KP.nk??0)*DEG-co;   // co: 가슴을 펴는 각도(도, 윗등을 뒤로 젖히고 목에서 되돌림)
+  const KP=window.__KA[KC]||{},co=(window.__co??KP.co??0)*DEG,nk=(window.__nk??KP.nk??0)*DEG-co;   // co: 가슴을 펴는 각도(도, 윗등을 뒤로 젖히고 목에서 되돌림)
   B.spine_03.quaternion.setFromAxisAngle(_kY,-tw*.07).multiply(q.setFromAxisAngle(_kX,-co));   // nk: 목을 뒤로 세우는 각도(도). 머리는 같은 만큼 되돌려 얼굴은 정면 그대로(거북목 고침, 시험은 window.__nk)
   B.neck_01.quaternion.setFromAxisAngle(_kY,-1.2*DEG).multiply(q.setFromAxisAngle(_kX,.2*DEG-.06*run*mv-nk));
   B.head.quaternion.setFromAxisAngle(_kY,-1.8*DEG+tw*.05).multiply(q.setFromAxisAngle(_kX,2.4*DEG*(1-mv)-.07*run*mv+nk));
