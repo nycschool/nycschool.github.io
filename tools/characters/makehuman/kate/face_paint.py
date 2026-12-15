@@ -62,11 +62,11 @@ fade=ss(y,ey-1.25,ey-0.95); m=1+(m-1)*fade
 dark=np.clip(1-m,0,1)
 out*=m[...,None]; out*=1-dark[...,None]*sh['warm']*np.array([0.0,0.10,0.16])   # 그늘은 붉은 갈색 쪽으로
 # ---- 2) 입술 색
-lp=dict(sat=1.0,dark=0.0); lp.update(C['lip'])
-if lp['sat']!=1.0 or lp['dark']:
+lp=dict(sat=1.0,dark=0.0,mul=[1,1,1]); lp.update(C['lip'])
+if lp['sat']!=1.0 or lp['dark'] or lp['mul']!=[1,1,1]:
     r,g,b=skin[...,0],skin[...,1],skin[...,2]; lipw=ss(r-(g+b)/2,38,62)*(np.abs(y-(ey-0.66))<0.2)*(ax<0.32)*(z>ez-0.2)
     lipw=np.asarray(Image.fromarray((lipw*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))).astype(float)/255
-    g_=out.mean(2,keepdims=True); o2=(g_+(out-g_)*lp['sat'])*(1-lp['dark']); out=out*(1-lipw[...,None])+o2*lipw[...,None]
+    g_=out.mean(2,keepdims=True); o2=(g_+(out-g_)*lp['sat'])*(1-lp['dark'])*np.array(lp['mul'],float); out=out*(1-lipw[...,None])+o2*lipw[...,None]
 # ---- 3) 수염 자국(옅게)
 if C['stubble']:
     rng=np.random.default_rng(3); nz=rng.random((H,W)); st=ss(ey-0.50-y,0,0.12)*ss(y,ey-1.05,ey-0.85)*(z>ez-1.0)
@@ -101,7 +101,7 @@ if bl['a']:
     a=bl['a']*np.exp(-(((ax-bl['x'])/bl['rx'])**2+((y-(ey+bl['dy']))/bl['ry'])**2))*(z>ez-0.6)*mask
     out=out*(1-a[...,None])+np.array(bl['col'],float)*a[...,None]
 # ---- 4) 눈썹: 원래 눈썹 자리(눈썹 물체)를 따라, 굵기·기울기·짙기를 정해 털 결로 그린다
-bw=dict(on=1,thick=0.075,taper=0.38,dy=0.0,flat=0.3,tilt=0.0,xin=0.0,xout=0.01,col=[96,70,44],a=0.88,soft=0.016,inner_h=0.8,gap=0.022)
+bw=dict(on=1,thick=0.075,taper=0.38,dy=0.0,flat=0.3,tilt=0.0,xin=0.0,xout=0.01,col=[96,70,44],a=0.88,soft=0.016,inner_h=0.8,gap=0.022,arch=0.0)
 bw.update(C['brow'])
 if bw['on'] and 'brows' in ms:
     Q=np.array(ms['brows']['pos'],float).reshape(-1,3); Q=Q[Q[:,0]>0]
@@ -110,7 +110,7 @@ if bw['on'] and 'brows' in ms:
     for a in xs:
         s=Q[np.abs(Q[:,0]-a)<0.05]; cy.append((s[:,1].min()+s[:,1].max())/2)
     pc=np.polyfit(xs,cy,2); pl=np.polyfit(xs,cy,1); xm=(bw['x0']+bw['x1'])/2
-    cf=lambda v: np.polyval(pc,v)+(np.polyval(pl,v)-np.polyval(pc,v))*bw['flat']+bw['dy']+bw['tilt']*(v-xm)
+    cf=lambda v: np.polyval(pc,v)+(np.polyval(pl,v)-np.polyval(pc,v))*bw['flat']+bw['dy']+bw['tilt']*(v-xm)+bw['arch']*np.exp(-(((v-bw['x0'])/(bw['x1']-bw['x0'])-0.66)/0.22)**2)   # arch: 바깥 1/3 지점이 솟는 아치
     tf=lambda v:(lambda t: bw['thick']*(bw['inner_h']+(1-bw['inner_h'])*ss(t,0,0.25))*(1-(1-bw['taper'])*ss(t,0.5,1.0)))(np.clip((v-bw['x0'])/(bw['x1']-bw['x0']),0,1))
     Lq=np.array(ms['lashes']['pos'],float).reshape(-1,3); Lq=Lq[Lq[:,0]>0]; xe=np.linspace(Lq[:,0].min(),Lq[:,0].max(),12)
     lift=max(0,(Lq[:,1].max()+bw['gap'])-np.min(cf(xe)-tf(xe)/2)); bw['dy']+=lift      # 눈썹 아래 끝이 눈꺼풀을 덮지 않게

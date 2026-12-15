@@ -16,13 +16,13 @@
 "arms/l-upperarm-shoulder-muscle-decr": 1.0,
 "arms/r-upperarm-shoulder-muscle-decr": 1.0,
 "torso/torso-muscle-dorsi-decr": 0.6,
-"neck/neck-scale-horiz-decr": 0.8,
+"neck/neck-scale-horiz-decr": 0.55,
 "torso/torso-scale-horiz-decr": 0.15,
 "forehead/forehead-temple-decr": 1.0,
-"neck/neck-scale-vert-incr": 0.2,
+"neck/neck-scale-vert-incr": 0.0,
 "mouth/mouth-scale-horiz-incr": 0.55,
-"mouth/mouth-upperlip-volume-incr": 0.45,
-"mouth/mouth-lowerlip-volume-incr": 0.15,
+"mouth/mouth-upperlip-volume-incr": 0.25,
+"mouth/mouth-lowerlip-volume-incr": 0.1,
 "mouth/mouth-cupidsbow-incr": 0.45,
 "legs/upperlegs-height-incr": 0.25,
 "head/head-round": 0.1,
@@ -56,7 +56,7 @@
 "eyebrows/eyebrows-angle-up": 0.5,
 "eyes/l-eye-eyefold-down": 0.15,
 "eyes/r-eye-eyefold-down": 0.15,
-"head/head-oval": 0.4,
+"head/head-oval": 0.0,
 "nose/nose-nostrils-width-decr": 0.35
 },
 "parts": [
@@ -111,100 +111,57 @@
 "order": 0
 }
 ],
-"narrow": [
-0.35,
-0.55
-],
-"cap": "A 하트형 기본(직접 다듬기)",
+"cap": "A 기본(넓은 광대·아치 눈썹·작은 턱)",
 "warp": {
-"eye": 1.14,
-"eye_dx": 0.015,
-"tilt": 0.05,
-"lid": 0.14,
-"mid": 0.07,
-"chin_h": 0.07,
-"chin_w": 0.0,
-"jaw": 0,
-"gonial": 0,
-"nose_w": 0.24,
-"nose_z": 0.06,
-"nose_up": 0.03,
-"mouth_w": 0.12,
-"lip": 0.0,
-"fore": 0.1,
-"brow_dy": 0.0,
-"bake": {
-"mouth-corner-puller": 0.22,
-"mouth-elevation": 0.1
-},
-"lowlip": 0.03,
-"sil": [
-[
-0,
-1.0
-],
-[
-0.2,
-0.95
-],
-[
-0.4,
-0.86
-],
-[
-0.55,
-0.74
-],
-[
-0.7,
-0.58
-],
-[
-0.82,
-0.44
-],
-[
-0.92,
-0.29
-],
-[
-1.0,
-0.12
-]
-],
-"chin_z": 0.02,
-"under": 0.06
+"eye": 1.16,
+"lid": 0.1,
+"eye_dx": 0.01,
+"brow_dy": 0.05,
+"mid": 0.05,
+"nose_w": 0.2,
+"nose_z": 0.05,
+"nose_up": 0.02,
+"jaw": 0.05,
+"chin_w": 0.05,
+"mouth_w": 0.1,
+"chin_h": 0.05,
+"lowlip": 0.02
 },
 "paint": {
 "brow": {
-"thick": 0.062,
-"taper": 0.25,
-"flat": 0.0,
+"thick": 0.06,
+"taper": 0.2,
+"flat": 0.2,
 "col": [
-52,
-36,
-28
+58,
+40,
+30
 ],
-"a": 0.92,
-"xout": -0.03,
-"tilt": 0.06
+"a": 0.95,
+"tilt": 0.0,
+"arch": 0.04
 },
 "shade": {
-"k": 0.22,
-"cav": 0.15,
-"socket": 0.03,
-"cheek": 0.06
+"k": 0.12,
+"cav": 0.06,
+"socket": 0.0,
+"cheek": 0.0
 },
 "eye": {
-"liner": 1.0,
-"lw": 0.03,
-"shadow": 0.45,
-"under": 0.3,
-"wing": 0.05
+"liner": 0.75,
+"lw": 0.02,
+"shadow": 0.3,
+"sh_h": 0.12,
+"sh_col": [
+150,
+140,
+150
+],
+"under": 0.0
 },
 "blush": {
-"a": 0.16
+"a": 0.14
 },
-"lash": 1.8
+"lash": 1.3
 }
 }
