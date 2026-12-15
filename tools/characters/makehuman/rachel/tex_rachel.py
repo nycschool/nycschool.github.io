@@ -9,7 +9,7 @@ def L(p,mode="RGB",size=None):
     return np.asarray(im).astype(float)
 def save(a,fn,mode="RGB",mx=1024):
     im=Image.fromarray(np.clip(a,0,255).astype(np.uint8),mode); im.thumbnail((mx,mx)); im.save(OUT+"/"+fn,quality=92)
-save(L("skins/young_caucasian_female/young_lightskinned_female_diffuse.png",size=(1024,1024))*np.array([1.03,0.97,0.9]),"skin.jpg")  # 햇볕에 살짝 탄 피부
+save(L("skins/young_caucasian_female/young_lightskinned_female_diffuse.png",size=(1024,1024))*np.array([float(x) for x in __import__('os').environ.get('SKINTINT','1.03,0.97,0.9').split(',')]),"skin.jpg")  # 햇볕에 살짝 탄 피부
 o=L("clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png",size=(1024,1024)); H,W,_=o.shape
 lum=o.mean(2)/255.; sat=o.max(2)-o.min(2)
 yy,xx=np.mgrid[0:H,0:W]/np.array([H,W])[:,None,None]
