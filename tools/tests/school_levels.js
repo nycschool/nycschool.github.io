@@ -11,6 +11,6 @@ const BASE=(process.argv[2]||'http://127.0.0.1:8802/').replace(/\/?$/,'/'),SHOT=
     const r=await p.evaluate(()=>({npc:document.querySelector('#talk .m.l').firstChild.textContent,hint:document.querySelector('#talk .hint').textContent}));
     if(SHOT)await p.screenshot({path:SHOT+'_lv'+lv+'.png'});
     await p.evaluate(()=>TALK.say('banana pizza'));await p.waitForTimeout(300);
-    r.after=await p.evaluate(()=>document.querySelector('#talk .hint').textContent);
+    r.after=await p.evaluate(()=>document.querySelector('#talk .hint').textContent);r.keep=await p.evaluate(()=>window.__miss.keep.map(k=>k.who+(k.mh?'(mh)':'')).join());
     console.log(lv,JSON.stringify(r),errs.slice(0,2).join(' | '));await p.close()}
   await b.close()})();
