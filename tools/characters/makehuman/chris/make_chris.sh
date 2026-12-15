@@ -10,4 +10,5 @@ SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(18.
 python3 scale.py $O/chris.json $O/chris.json $SC >/dev/null
 if [ -n "$QUIFF" ]; then python3 chris/quiff.py $O/chris.json $O/chris_h.json; else cp $O/chris.json $O/chris_h.json; fi
 python3 chris/face_paint_c.py $O/chris_h.json $O/chris_p.json $C
+if [ "${OUTFIT:-A}" = A ]; then python3 chris/bowtie.py $O/chris_p.json $O/chris_p.json $O; fi
 rm -f $O/t.r.json $O/model.json; echo "완료: MHDIR=$O MODEL=chris_p.json"

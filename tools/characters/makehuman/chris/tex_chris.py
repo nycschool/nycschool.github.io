@@ -44,14 +44,18 @@ if 'tie' in O: out[tie]=tone(tie,O['tie'],0.5)[tie]
 else:
     a0=np.array([818,190.]);a1=np.array([700,470.]);dv=a1-a0;tt=np.clip(((X-a0[0])*dv[0]+(Y-a0[1])*dv[1])/(dv@dv),0,1)
     dist=np.hypot(X-(a0[0]+tt*dv[0]),Y-(a0[1]+tt*dv[1])); tz=(tie|(dist<40))&(Y>178)&(X>640)&(X<900)
-    out[tz]=(np.clip(lum,0.8,1)[...,None]*0+0.95)[tz]*sh   # 긴 넥타이 자리는 셔츠로
+    out[tz]=(np.clip(lum,0.8,1)[...,None]*0+0.86)[tz]*sh   # 긴 넥타이 자리는 셔츠로
     cx,cy=806,222; ax=np.array([160,70.]); ax/=np.linalg.norm(ax); ay=np.array([-ax[1],ax[0]])
     u=(X-cx)*ax[0]+(Y-cy)*ax[1]; v=(X-cx)*ay[0]+(Y-cy)*ay[1]
     bow=(np.abs(u)<44)&(np.abs(v)<8+0.40*np.abs(u))|((np.abs(u)<11)&(np.abs(v)<13))
+    bow|=(tie|(dist<40))&(Y>150)&(Y<252)&(dist<42)&(X>640)&(X<900)   # 넥타이 매듭 자리까지 나비넥타이 색으로
     B=O['bow']; B=np.array(B,float)*np.ones((H,W,1)) if np.ndim(B)==1 else B
     shade=(1-0.25*(np.abs(u)/44)**2)*(1-0.15*(np.abs(v)/30))
     knot=(np.abs(u)<11)&(np.abs(v)<13)
-    out[bow]=(B*shade[...,None])[bow]; out[knot]*=0.82
+    if os.environ.get('BOWMESH','1' if OF=='A' else ''):   # 나비넥타이를 따로 만든 물체(bowtie.py)로 달 때: 매듭 자리도 셔츠색
+        kz=bow&((tie|(dist<40))&(X>640)&(X<900)&(Y>150)); out[kz]=sh*0.86
+    else:
+        out[bow]=(B*shade[...,None])[bow]; out[knot]*=0.82
 save(out,"suit.jpg")
 s=L("clothes/shoes04/shoes04_diffuse.png"); sl=s.mean(2)/255.; save(np.clip(sl/np.median(sl),0.4,2.2)[...,None]*np.array([30,24,22]),"shoes.jpg")
 HD=os.environ.get('HAIRDIR','comm/h2892'); hf=sorted([f for f in glob.glob(S+"/"+HD+"/*.png") if 'normal' not in f and 'objnorm' not in f],key=lambda f:'diffuse' not in f)[0]
