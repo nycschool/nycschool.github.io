@@ -44,7 +44,27 @@
 - 없는 게임용 문서·도구(`docs/casino.md`, `docs/room1009*.md`, `tools/casino/`, `tools/room1009/`, `tools/dance_*`)를 지울지. 지금은 "이 저장소에 없음" 안내 줄만 붙여 두었다(2026-12-15, 목록은 `docs/tools.md` 맨 위)
 - 세계관 문서 `docs/WORLD.md`와 인물 대사 문서는 시티 아케이드 때 내용 그대로다(위 "게임 내용 바꾸기"에서 함께)
 
+## 학교 작업 (미고5 → 미고6, 2026-12-15)
+- 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담). 아래 '미고5' 줄이 한 일
+- 미고6에서 사용자에게 물을 다음 할 일(번호 보기): 1 학생 목소리 정하기(학생마다 후보 A·B·C·D 짧게 이어 한 파일, tools/voice/school_hi.py의 VO 바꿔 다시 만듦, Kokoro 모델은 jack_lines.py 준비 줄대로 스크래치에 받기) 2 레이첼·크리스 말하는 장면 찍어 확인 3 과학실·미술실에도 학생 가게(SC_ALT·SC_PAIR) 4 전부 다 하기
+- 미고6: 3번(과학실·미술실에도 학생 가게) 끝냄 — SC_ALT2(fl 2), __school.stuMove(짝,2). 남은 보기: 1 목소리 정하기 2 레이첼·크리스 말하는 장면 확인
+- 시험: 서버 8765, ?char=chris, ClaudeTest, 첫 화면 클릭(195,520) 후 #start.click(), window.__walker 옮기기, __school.stuMove(짝,층)·__school.mul(조명 배율). 행인 몸 밝기는 index.html kayLit(PED_GLOW)
+
+## 학교 작업 (미고5, 2026-12-15)
+- 미고5 끝냄(작업 브랜치 claude/gifted-tesla-pgvdp5): ① 학생 말풍선 대사 다듬음(extras.js SC_LINES, 6~7줄씩) ② 말풍선 뜰 때 목소리(sfx/jamie·chris·rachel·kate/hi_n.mp3, 만들기 tools/voice/school_hi.py. 목소리는 임시: 제이미 am_liam·크리스 am_puck·레이첼 af_heart·케이트 af_bella) ③ 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)이 45~110초마다 반반 확률로 층을 바꿈(SC_ALT·SC_PAIR, 시험 훅 __school.stuMove(짝,층)) ④ 학교 안(카메라 기준)이면 사람도 밝게: 엔진 X.litIn(0~1)·LITIN(index.html kayLit)
+- 미고5 추가: 펀치 버튼 숨김(#b-ab.punch), 악셀 버튼 → 둥근 뛰는 사람 버튼(#t-gas), 행인 몸 밤 밝히기(uGlow)가 주석에 묻혀 안 되던 것 고침(길 .25·학교 안 .6, kayLit), 학교 조명 배율 WIN.schMul(지금 1, 시험 훅 __school.mul), 모델 학생 말할 때 입(X.npcSay)
+- 남은 것: 학생 목소리 확정, 케이트 모델
+
+## 학교 작업 (미고4 → 미고5, 2026-12-15)
+- 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담)
+- 미고4 끝낸 것: 학생 4명 1층 복도 자리(extras.js 맨 아래 WIN.scStu), 제이미·레이첼·크리스 실제 모델(엔진 npcChar·npcPose, XAPI hero), 다가가면 돌아보기+말풍선(SC_LINES, 임시 대사), 숨쉬기, HALL 코드 삭제, 밤 실내 밝기(wiSchMat·WIN.schL)
+- 미고5 할 일(사용자 선택 4 = 전부): ① 학생 말풍선 대사 다듬기(인물 말투, docs/RACHEL_LINES.md 참고, 지금은 임시 4줄씩) ② 말풍선 뜰 때 목소리(목소리 파일 있는 인물부터, sfx/<id>/) ③ 2층(도서관·과학실)에도 학생이 가끔 옮겨 가 있게 ④ (사용자 "복도가 왜 이리 어둡나요") 벽·바닥은 밝혔으나 사람(행인 pedCrowd·인물 모델)이 밤 빛이라 아직 어두움 → 학교 안에서는 사람도 밝게
+- 케이트 모델은 아직 없음(브랜치 생기면 합치기만 하면 저절로 모델로 바뀜). 다른 세션 브랜치 합칠 때 index.html 충돌은 손으로(고르기 CHARS·heroChar·kayModel BR·KA·heroLines에 학생 id 모두 넣기)
+- 시험: 서버 8765, localStorage ca-player {char:'chris',name:'ClaudeTest'}, ?char=chris, 첫 화면 클릭(195,520) 후 #start.click(), window.__walker 위치 옮겨 찍기. 지금 시각이 새벽이라 밤 화면으로 찍힘
+
 ## 학교 작업 (미국고교3 → 미고4, 2026-12-15)
+- 미고4 추가: 제이미·레이첼·크리스는 실제 모델(엔진 npcChar, 다른 세션 브랜치 합침), 케이트는 모델이 생기면 저절로 바뀜. 다가가면 말풍선 대사(SC_LINES, 임시)와 돌아보기·숨쉬기
+- 미고4에서 끝냄: ② 학생 4명 1층 복도 자리(WIN.scStu 자리·머리색, 모습 정해지면 몸만 바꾸면 됨) ③ HALL 코드 삭제
 - 작업 브랜치 `claude/gifted-tesla-pgvdp5` (배포는 배포 세션 전담, main에 직접 올리지 않음)
 - 미고4 할 일(사용자 선택 2·3): ② 학생 4명(제이미·레이첼·크리스·케이트, docs/WORLD.md)을 3D 학교 안 정해진 자리에 세우기 ③ 예전 복도 장면 HALL 코드(index.html hallBuild·hallEnter·hallLeave·hallStep·hallCam, 'inhall' 클래스, __hallLeave 시험 훅) 지워 정리. 게임 시작·첫 화면은 이미 3D 학교 복도(CX.footStart·CX.titleCam)라 HALL은 안 쓰임. 지우면 footStart의 hallEnter 대신 그냥 넘어가게
 - 학교 코드: `cities/manhattan/extras.js` 맨 아래 학교 블록(1층 walkIn 'school', 2층 'school2' y 4.6, 사람 WIN.scP·scP2, 걷는 학생 WIN.scW, 사물함 WIN.scLock, 표시창·사물함 UI). 좌표 u = 21.25 - x, s = z - 372.03
