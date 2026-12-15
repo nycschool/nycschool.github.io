@@ -38,3 +38,4 @@
   - 턱: `chin/chin-height-decr` 살짝 0.35 / 더 0.7
   - 갸름: 살짝 = head-fat-decr 0.6, cheek-volume-decr 0.425, chin-width-decr 0.6, head-scale-horiz-decr 0.25 / 더 = 0.8, 0.625, 0.8, 0.35 + head-invertedtriangular 0.3
   - A 턱 살짝·갸름 살짝, B 턱 살짝·갸름 더, C 턱 더·갸름 살짝, D 턱 더·갸름 더
+- 2026-12-15 사용자 선택: A(턱 살짝 짧게 0.35 + 살짝 갸름) → **`theo.json`에 반영, 얼굴 확정**. 빌드는 `bash make_face.sh <재료> theo.json <출력>` → `theo_p.json`(+ skin_f.jpg, lash_f.png). 남은 일은 위 '다음 할 일' ③ 게임용 가벼운 모델 ④ 게임 연결, 그리고 목도리를 새 몸에 맞추기
