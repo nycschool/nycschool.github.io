@@ -22,7 +22,8 @@ let _mar=null;const marbleMat=X=>_mar||(_mar=tiled((()=>{const W=256,H=384,[a,x]
   return new THREE.MeshLambertMaterial({map:t1,emissive:0xffffff,emissiveMap:t2,color:0xcfcabe})})()));
 let _lib=null;const libMat=X=>_lib||(_lib=tiled((()=>{const m=X.windowMat('#dcd5c4',X.WARM,.22,61);m.color.setHex(0xd8d3c8);return m})()));   // 공공도서관 하얀 대리석
 let _chr=null;const chrMat=X=>_chr||(_chr=tiled((()=>{const m=X.windowMat('#9a9eac',X.MIX,.4,67);m.color.setHex(0xdfe2ea);return m})()));   // 크라이슬러 회백색 벽돌·창
-CX.lmWall=(lm,X)=>lm.dakota?dakotaMat(X):lm.gct?gctMat():lm.waldorf?waldorfMat(X):lm.ccTwin?ccGlass(X):lm.cathedral?marbleMat(X):lm.nypl?libMat(X):lm.chrysler?chrMat(X):null;
+let _jkoW=null;const jkoWall=X=>_jkoW||(_jkoW=tiled((()=>{const m=X.windowMat('#8e4a36',X.WARM,.4,71);m.color.setHex(0xc07a62);return m})()));   // 학교 옆·뒤 벽: 붉은 벽돌
+CX.lmWall=(lm,X)=>lm.jko?(lm.b&&(lm.b.noShop=1),jkoWall(X)):lm.dakota?dakotaMat(X):lm.gct?gctMat():lm.waldorf?waldorfMat(X):lm.ccTwin?ccGlass(X):lm.cathedral?marbleMat(X):lm.nypl?libMat(X):lm.chrysler?chrMat(X):null;
 const glow=(X,col,sc,o,x,y,z,night)=>{const g=new THREE.Sprite(new THREE.SpriteMaterial({map:X.texGlow,color:col,transparent:true,opacity:night?0:o,depthWrite:false,blending:THREE.AdditiveBlending}));g.position.set(x,y,z);g.scale.set(sc,sc,1);if(night){g.userData.o=o;NIGHT.spr.push(g)}X.scene.add(g);return g};
 // 여러 조각을 한 덩어리로(그리는 횟수 줄이기)
 const merge=parts=>{let n=0;const gs=parts.map(([g,m])=>{g=g.index?g.toNonIndexed():g;g.applyMatrix4(m);n+=g.attributes.position.count;return g});
@@ -34,7 +35,54 @@ CX.env=(k)=>{const w=k.win;for(const m of NIGHT.mats)m.emissiveIntensity=.05+w*1
 const textPlane=(X,txt,w,h,bg,fg,glow)=>{const W=1024,H=Math.round(W*h/w),[c,x]=X.cnv(W,H);if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}
   x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font='900 '+Math.round(H*.62)+'px "Arial Black",Arial,sans-serif';if(glow){x.shadowColor=glow;x.shadowBlur=H*.18}
   x.fillText(txt,W/2,H/2+H*.04);const t=new THREE.CanvasTexture(c);t.anisotropy=X.aniso;return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:!bg,side:THREE.DoubleSide}))};
+// 재클린 케네디 오나시스 고등학교(120 W 46th St, 2026-12-15 시안 D): 46번가 쪽 정면 그림(아래 두 층 붉은 갈색 돌, 위는 벽돌, 맨 위 아치 창, 빨간 문 아치 입구, 이름 현판) + 박공 + 성조기 + 지붕 위 이름 표시
+function jkoSchool(lm,b,X){
+  const P=b.pts,n=P.length,h=b.h;let A=0;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n];A+=a[0]*c[1]-c[0]*a[1]}const sg=A>0?1:-1;
+  let f=null;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n],dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz);if(L<6)continue;const nx=sg*dz/L,nz=-sg*dx/L;
+    if(nz<-.7&&(!f||L>f.L))f={a,c,L,nx,nz,mx:(a[0]+c[0])/2,mz:(a[1]+c[1])/2}}   // 북쪽(46번가)을 보는 가장 긴 벽
+  if(!f)return;
+  const L=f.L,W=1024,H=Math.round(W*h/L),k=W/L,[cv,x]=X.cnv(W,H),[ce,y]=X.cnv(W,H);y.fillStyle='#000';y.fillRect(0,0,W,H);
+  const Y=m=>H-m*k,fl=h/6,brick='#8e4a36',brown='#6e3b2c',stone='#c09272',win='#2c3440',lit='#ffcf7a';
+  x.fillStyle=brick;x.fillRect(0,0,W,H);
+  for(let r=0;r<H;r+=6){x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,r,W,1)}
+  x.fillStyle=brown;x.fillRect(0,Y(fl*2),W,fl*2*k);for(let r=Y(fl*2);r<H;r+=14){x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,r,W,2)}   // 아래 두 층: 거친 갈색 돌
+  for(let i=0;i<2500;i++){x.fillStyle=Math.random()<.5?'rgba(0,0,0,.06)':'rgba(255,255,255,.05)';x.fillRect(Math.random()*W,Math.random()*H,2,2)}
+  x.fillStyle=stone;for(const m of [fl*2,fl*4,h-1])x.fillRect(0,Y(m)-4,W,8);x.fillRect(0,0,W,10);   // 돌 띠·처마
+  const cx0=W/2,cw=L*.3*k;x.fillStyle='rgba(0,0,0,.18)';x.fillRect(cx0-cw/2-4,0,4,Y(fl*2));x.fillRect(cx0+cw/2,0,4,Y(fl*2));   // 가운데 나온 부분 그림자
+  const bays=Math.max(6,Math.round(L/4.4)),bw=W/bays,ww=bw*.5;
+  const rect=(c,px,py,pw,ph)=>c.fillRect(px,py,pw,ph),arch=(c,px,py,pw,ph)=>{c.beginPath();c.moveTo(px,py+ph);c.lineTo(px,py+pw/2);c.arc(px+pw/2,py+pw/2,pw/2,Math.PI,0);c.lineTo(px+pw,py+ph);c.closePath();c.fill()};
+  for(let i=0;i<bays;i++){const px=i*bw+(bw-ww)/2,mid=Math.abs(px+ww/2-cx0)<bw*.9;
+    for(let fz=0;fz<6;fz++){if(fz===0&&mid)continue;const top=Y((fz+1)*fl)+fl*k*.22,ph=fl*k*.6,isA=fz===5||fz<=1,on=Math.random()<.45;
+      const d=isA?arch:rect;x.fillStyle=stone;d(x,px-3,top-3,ww+6,ph+6);x.fillStyle=win;d(x,px,top,ww,ph);x.fillStyle='rgba(160,190,220,.35)';d(x,px+2,top+2,ww-4,ph*.4);
+      if(on){y.fillStyle=lit;d(y,px,top,ww,ph)}}}
+  const dw=4.4*k,dh=4.8*k;x.fillStyle=stone;arch(x,cx0-dw/2-14,H-dh-14,dw+28,dh+14);x.fillStyle='#b5281e';arch(x,cx0-dw/2,H-dh,dw,dh);   // 입구 아치 + 빨간 문
+  x.fillStyle='#6d120c';x.fillRect(cx0-2,H-dh*.8,4,dh*.8);x.fillStyle=win;x.fillRect(cx0-dw*.4,H-dh*.7,dw*.28,dh*.22);x.fillRect(cx0+dw*.12,H-dh*.7,dw*.28,dh*.22);
+  y.fillStyle='#ffdca0';arch(y,cx0-dw/2,H-dh,dw,dh*.35);
+  const pw=Math.min(W*.5,16*k),ph=pw*.17,py=Y(fl*2)-ph-6;x.fillStyle='#13306b';x.fillRect(cx0-pw/2,py,pw,ph);x.strokeStyle='#e8c45a';x.lineWidth=4;x.strokeRect(cx0-pw/2,py,pw,ph);   // 이름 현판
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.font=`800 ${Math.round(ph*.42)}px Arial,sans-serif`;x.fillText(lm.sign2||'JACQUELINE KENNEDY ONASSIS',cx0,py+ph*.36,pw-20);
+  x.fillStyle='#e8c45a';x.font=`800 ${Math.round(ph*.3)}px Arial,sans-serif`;x.fillText(lm.sub2||'HIGH SCHOOL',cx0,py+ph*.76,pw-20);
+  y.fillStyle='#1c2440';y.fillRect(cx0-pw/2,py,pw,ph);
+  const t1=new THREE.CanvasTexture(cv),t2=new THREE.CanvasTexture(ce);t1.anisotropy=X.aniso;
+  const fm=tiled(new THREE.MeshLambertMaterial({map:t1,emissive:0xffffff,emissiveMap:t2}));
+  const ry=Math.atan2(f.nx,f.nz),put=(o,out,yy,along)=>{const ax=-f.nz,az=f.nx;o.position.set(f.mx+f.nx*out+ax*(along||0),yy,f.mz+f.nz*out+az*(along||0));o.rotation.y=ry;X.scene.add(o);return o};
+  put(new THREE.Mesh(new THREE.PlaneGeometry(L,h),fm),.12,h/2);
+  const bm=new THREE.MeshLambertMaterial({color:0x9a5440}),sm=new THREE.MeshLambertMaterial({color:0xc09272});
+  const gw=L*.3,gs=new THREE.Shape();gs.moveTo(-gw/2,0);gs.lineTo(0,6.5);gs.lineTo(gw/2,0);gs.closePath();   // 가운데 박공(세모 지붕)
+  const gg=new THREE.ExtrudeGeometry(gs,{depth:1.2,bevelEnabled:false});put(new THREE.Mesh(gg,bm),-1.1,h);
+  const tg=new THREE.ExtrudeGeometry(gs,{depth:.3,bevelEnabled:false});const tr=put(new THREE.Mesh(tg,sm),.05,h);tr.scale.set(1.06,1.06,1);
+  put(new THREE.Mesh(new THREE.BoxGeometry(L,.7,.8),sm),.3,h-.35);   // 처마
+  for(let s=0;s<3;s++)put(new THREE.Mesh(new THREE.BoxGeometry(7-s*1.2,.18,.6),sm),.4+s*.55,.09+s*.18).position.y=(s*.18)+.09;   // 입구 계단
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,5,6),new THREE.MeshLambertMaterial({color:0xdddddd}));const pg=new THREE.Group();pg.add(pole);pole.position.y=2.5;   // 성조기(3층 높이에서 비스듬히)
+  const [fc,fx]=X.cnv(190,100);fx.fillStyle='#fff';fx.fillRect(0,0,190,100);fx.fillStyle='#c8102e';for(let i=0;i<13;i+=2)fx.fillRect(0,i*100/13,190,100/13);fx.fillStyle='#20307a';fx.fillRect(0,0,76,54);
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.4),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(fc),side:THREE.DoubleSide}));flag.position.set(.05,4.2,1.3);flag.rotation.y=Math.PI/2;pg.add(flag);
+  pg.rotation.x=.6;const pw2=new THREE.Group();pw2.add(pg);put(pw2,.2,fl*2.6,L*.22);
+  const [lc,lx]=X.cnv(512,128),txt=lm.mm||lm.n;lx.fillStyle='#fff';lx.strokeStyle='#e0483a';lx.lineWidth=10;   // 지붕 위 떠 있는 이름 표시(멀리서도 보임)
+  lx.beginPath();lx.roundRect(8,8,496,96,48);lx.fill();lx.stroke();lx.fillStyle='#e0483a';lx.beginPath();lx.moveTo(236,104);lx.lineTo(276,104);lx.lineTo(256,124);lx.fill();
+  lx.fillStyle='#b02818';lx.font='900 54px Arial,sans-serif';lx.textAlign='center';lx.textBaseline='middle';lx.fillText('🏫 '+txt,256,58,470);
+  const pin=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(lc),depthTest:false,transparent:true}));pin.scale.set(24,6,1);pin.renderOrder=5;
+  const cxm=(b.bb[0]+b.bb[2])/2,czm=(b.bb[1]+b.bb[3])/2;pin.position.set(cxm,h+16,czm);X.scene.add(pin)}
 CX.landmark=(lm,b,X)=>{
+    if(lm.jko)jkoSchool(lm,b,X);
     if(lm.ball){let cx=0,cz=0;for(const p of b.pts){cx+=p[0];cz+=p[1]}cx/=b.pts.length;cz/=b.pts.length;   // 새해 공
       const pole=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,9,8),X.ironMat);pole.position.set(cx,b.h+4.5,cz);X.scene.add(pole);
       const ball=new THREE.Mesh(new THREE.IcosahedronGeometry(2.4,1),new THREE.MeshBasicMaterial({color:0xd8f0ff}));ball.position.set(cx,b.h+9.5,cz);X.scene.add(ball);
