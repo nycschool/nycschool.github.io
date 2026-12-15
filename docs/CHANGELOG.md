@@ -1394,3 +1394,4 @@
 - 2026-12-15 레이첼2: 대사 187줄·목소리(af_aoede) sfx/rachel 연결, 게임 머리 12% 어둡게, 소개 문구 확정
 - 2026-12-15 학생들1: 학생 조연 12명 중 1묶음(A~D) 얼굴 확정(A=B후보,B=B,C=D,D=D), 게임용 모델 chars/student_a~d(게임에는 아직 연결 안 함). 만드는 법 tools/characters/makehuman/students/gen_faces.py
 - 2026-12-15 학생들2: 학교 안 학생 21명을 학생 조연 모델 변형(chars/students.json)으로 바꿈(index.html stuCrowd, extras.js wiStu). 브랜치 claude/epic-keller-ybchx8
+- 2026-12-15 학생들2 안어색개선: 머리색 이름별 목표 색(STU_HC)·머리 끝 흰 점 줄임·어두운 피부 붉은 기 줄임(students.json·variants.py SKIN)

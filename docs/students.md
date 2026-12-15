@@ -5,7 +5,7 @@
 - 확정 모델(2026-12-15 사용자 선택): `chars/student_a`(여, 금발 긴머리) `student_b`(남, 갈색) `student_c`(여, 흑발 포니테일) `student_d`(남, 붉은 머리). 만든 법·재료: `tools/characters/makehuman/students/gen_faces.py`(후보 A~D 생성), 체형·머리·색은 그 안 `ST` 표
 - 사용자 결정: 확정 모델 4명을 머리색·피부색·눈색·안경 유무·근육(몸 굵기)·키로 여러 명으로 만들어 학생들로 넣는다. 새로 확정할 때마다 같은 방식으로 계속 적용
 - **게임에 넣음(2026-12-15 학생들2, 브랜치 claude/epic-keller-ybchx8)**: index.html `stuCrowd`·`stuModel`·`stuInst`·`stuHair`·`stuEye`·`stuGlasses`·`stuSit`(grep). `kayInst(M,seat,ch)`가 인물 이름을 받아 주인공 말고도 여러 인스턴스를 만든다(`K.ch`가 있으면 kayWalk가 그 인물 팔 값을 씀). 학교 학생은 extras.js `wiStu`(21명: 1층 16·2층 5)
-  - 머리색: 곱하기로는 검은 머리를 밝힐 수 없어 머리·눈썹 그림을 다시 칠함(목표 색 = 금발 기준 `STU_HAIR0` × hairMul). 피부는 재질 색 곱하기, 눈은 눈동자만 색조 바꿈, 안경은 머리뼈에 붙인 상자·고리 모양
+  - 머리색: 곱하기로는 검은 머리를 밝힐 수 없어 머리·눈썹 그림을 다시 칠함. 목표 색은 머리색 이름별 `STU_HC`(안어색개선 4회로 맞춤), 이름이 없으면 금발 기준 × hairMul. 눈썹은 밝은 머리일수록 어둡게 피부는 재질 색 곱하기, 눈은 눈동자만 색조 바꿈, 안경은 머리뼈에 붙인 상자·고리 모양
   - 성능: 학교 안(걷는 중, 학교 범위)에 있을 때만 그리고 카메라에서 22m(`STU.far`)보다 먼 학생은 숨김. 끄기 `?stu=0`(예전 행인 모양)
   - 확인 사진: `node tools/tests/students_sheet.js <폴더> sheet`
 - (예전 메모) 변형을 게임에 넣기 계획

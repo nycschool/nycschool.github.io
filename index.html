@@ -4858,15 +4858,16 @@ function stuEye(M,eye){   // 눈 그림 색조: 흰자(밝고 색 없는 곳)는
   const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mi=Math.min(r,g,b),lu=(r*.3+g*.59+b*.11)/255,sat=mx?(mx-mi)/mx:0;if(lu>.72&&sat<.18)continue;const k=Math.min(1.6,lu/.42);d[i]=Math.min(255,C[0]*k);d[i+1]=Math.min(255,C[1]*k);d[i+2]=Math.min(255,C[2]*k)}
   x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[eye]=t}
-const STU_HAIR0=[232,196,130];   // 머리색 기준(금발). students.json의 hairMul은 이 색에 곱한 값이 목표 색
-function stuHair(M,m,mul){   // 머리·눈썹 그림을 다시 칠한다: 곱하기로는 검은 머리를 금발로 밝힐 수 없어서(2026-12-15 사진 확인), 밝기 무늬는 두고 평균 밝기를 목표 색에 맞춘다
-  const k=m.tex+'|'+mul.join(',');if(M.EY[k])return M.EY[k];const t0=M.TX[m.tex],im=t0.image;if(!im)return t0;
+const STU_HAIR0=[232,196,130];   // 머리색 기준(금발). 이름이 없으면 hairMul을 이 색에 곱한 값이 목표 색
+const STU_HC={'금발':[200,164,100],'회금발':[160,140,104],'갈색':[64,42,26],'밤색':[72,40,24],'적갈색':[112,42,22],'검정':[30,27,27]};   // 머리색 이름별 목표 색(2026-12-15 안어색개선: 곱하기 값으로는 이름과 다른 색이 나왔음)
+function stuHair(M,m,mul,hn){   // 머리·눈썹 그림을 다시 칠한다: 곱하기로는 검은 머리를 금발로 밝힐 수 없어서(2026-12-15 사진 확인), 밝기 무늬는 두고 평균 밝기를 목표 색에 맞춘다
+  const k=m.tex+'|'+mul.join(',')+'|'+(hn||'');if(M.EY[k])return M.EY[k];const t0=M.TX[m.tex],im=t0.image;if(!im)return t0;
   const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;let sl=0,n=0;
-  for(let i=0;i<d.length;i+=4)if(d[i+3]>100){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const av=n?sl/n:128,C=STU_HAIR0.map((c,j)=>c*mul[j]*(/brow/.test(m.name)?.55:.78));   // .78: 실내 빛·발광에서 하얗게 날아가지 않게, 눈썹은 머리보다 어둡게
-  for(let i=0;i<d.length;i+=4){const f=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av;d[i]=Math.min(255,C[0]*f);d[i+1]=Math.min(255,C[1]*f);d[i+2]=Math.min(255,C[2]*f)}
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>100){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const H0=STU_HC[hn]||STU_HAIR0.map((c,j)=>c*mul[j]*.78),lt=(H0[0]+H0[1]+H0[2])/3,C=/brow/.test(m.name)?H0.map(c=>c*(lt>120?.45:.85)):H0,av=n?sl/n:128;   // 눈썹: 밝은 머리는 훨씬 어둡게(하얗게 사라지지 않게)
+  for(let i=0;i<d.length;i+=4){const f=Math.min(1.25,(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av);/* 1.25: 머리 끝 밝은 점이 하얗게 튀지 않게 */d[i]=Math.min(255,C[0]*f);d[i+1]=Math.min(255,C[1]*f);d[i+2]=Math.min(255,C[2]*f)}
   x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[k]=t}
-function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hairMul.join(','):'');
-  if(M.MC[key])return M.MC[key];const map=ey?stuEye(M,ey):hc?stuHair(M,m,v.hairMul):M.TX[m.tex];
+function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hair+v.hairMul.join(','):'');
+  if(M.MC[key])return M.MC[key];const map=ey?stuEye(M,ey):hc?stuHair(M,m,v.hairMul,v.hair):M.TX[m.tex];
   const mat=M.MC[key]=new T.MeshLambertMaterial({map,skinning:true,side:m.alpha?T.DoubleSide:T.FrontSide,transparent:!!m.alpha&&!hair,alphaTest:hair?.55:m.alpha?.35:0,depthWrite:!m.alpha||hair,emissive:0x343434,emissiveMap:map});
   mat.userData.mul=mul;STU.mats.push(mat);return mat}
 const STU_GL={};function stuGlassMat(){return STU_GL.m||(STU_GL.m=new THREE.MeshLambertMaterial({color:0x1b1b1e,emissive:0x0a0a0c}))}

@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const fs=require('fs');const OUT=process.
  await p.waitForFunction(()=>{const L=document.querySelector('#loading');return !L||L.hidden},null,{timeout:90000,polling:100}).catch(()=>{});await p.waitForTimeout(3000);
  console.log(errs);console.log(await p.evaluate(()=>JSON.stringify({w:!!window.__walker,P:!!(window.__walker&&__walker.P),K:!!(window.__walker&&__walker.P&&__walker.P.K),hall:typeof HALL!=='undefined'&&HALL.on})));await p.waitForFunction(()=>window.__walker&&__walker.P&&__walker.P.K,null,{timeout:60000});
  await p.evaluate(()=>{const U=__stu;if(U.hall.on)U.hallLeave();const w=__walker;w.x=21.25;w.z=372.03+8.2;w.y=0;w.h=w.camYaw=Math.PI/2;w.px=w.x;w.pz=w.z});
- await p.click('#b-view').catch(()=>{});await p.waitForTimeout(6000);
+ await p.click('#b-view').catch(()=>{});await p.addStyleTag({content:'#toast,.toast,#banner,#news,#bigmsg{display:none!important}'}).catch(()=>{});await p.waitForTimeout(6000);
  if(MODE==='school'){for(const [i,yaw] of [[0,Math.PI/2],[1,-Math.PI/2],[2,0]]){await p.evaluate(y=>{__walker.h=__walker.camYaw=y},yaw);await p.waitForTimeout(1500);await p.screenshot({path:`${OUT}/school_${i}.png`})}
    console.log(await p.evaluate(()=>JSON.stringify({vis:__stu.STU.mats.length,tri:__stu.renderer.info.render.triangles,calls:__stu.renderer.info.render.calls})));}
  else{
