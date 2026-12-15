@@ -1249,10 +1249,10 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:4.5};const m=m0.clone();m.color.se
     const P2=wiCrowd(X,5,47);if(P2){WIN.scP2=P2;for(const [i,u,s,h,sit] of [[0,-3.4,2.25,H(1,0),1],[1,1.4,3.75,H(1,0),1],[2,10.6,12.3,H(0,1),0],[3,14.2,15.5,H(0,1),0],[4,-15.3,18.0,H(0,1),0]]){const [x,z]=wiLW(e,u,s);P2.put(i,x,z,h,0,sit,4.6)}P2.flush()}};   // 2층: 도서관 2(앉음)·과학실 2·미술실 1
 }}
 {const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!X.camera)return;if(WIN.scMk){const f=WIN.scMk;WIN.scMk=null;try{f()}catch(err){console.warn('school crowd',err)}}
-  if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=3*(2.1-.6*d)}   // 밤일수록 형광등을 세게(2026-12-15 미고5 사용자 "조명을 지금보다 3배 밝게": ×3)
+  if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||3)*(2.1-.6*d)}   // 밤일수록 형광등을 세게(2026-12-15 미고5 사용자 "조명을 지금보다 3배 밝게": ×3)
   if(WIN.scP){const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
-{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
+{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
   {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(.8-u)/7.3));return SCH.fl===2?4.6:g}}
   /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
   CX.footStart=w=>{if(!WIN.sc1)return false;w.x=21.25+10;w.z=372.03+8;w.y=0;w.h=w.camYaw=-Math.PI/2;SCH.fl=1;return true};
@@ -1337,7 +1337,7 @@ const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.
   window.__school&&(window.__school.stuMove=(a,fl)=>move(SC_PAIR[a],fl));
   const pt=SC_PAIR.map(()=>45+Math.random()*65);
   const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;dt=Math.min(dt||.016,.1);tt+=dt;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr;for(const r of WIN.scNpc)r.visible=nr;
-    {const cu=21.25-cp.x,cs=cp.z-372.03;X.litIn&&X.litIn(cu>-20&&cu<20&&cs>-.4&&cs<37&&cp.y<9.5?1:0)}   // 카메라가 학교 안이면 사람도 실내 불빛만큼 밝게
+    {const cu=21.25-cp.x,cs=cp.z-372.03;X.litIn&&X.litIn(cu>-20&&cu<20&&cs>-.4&&cs<37&&cp.y<9.5?Math.max(0,((WIN.schMul||3)-1)/2):0)}   // WIN.schMul: 학교 조명 배율(미고5 3배)   // 카메라가 학교 안이면 사람도 실내 불빛만큼 밝게
     if(boxT>0&&(boxT-=dt)<=0&&box)box.style.display='none';if(!nr)return;
     const w=window.__walker,me=X.hero&&X.hero();let near=null,nd=2.6;
     if(!WIN.scStu[0].tag){WIN.scStu.forEach((q,i)=>{q.i=i;q.fl=0});let k=0;WIN.scStu.forEach(q=>{if(!q.me)q.tag=WIN.scTag[k++]})}
