@@ -9,6 +9,9 @@ const GOOD=['Yes, I am.','Yes, here they are.',"I'm in tenth grade.",'No. Could 
   await p.goto(BASE);
   await p.waitForFunction(()=>window.__cityReady&&document.getElementById('start'),null,{timeout:90000});
   await p.waitForTimeout(800);await p.evaluate(()=>document.getElementById('start').click());
+  await p.waitForFunction(()=>window.__miss&&window.__miss.M.on,null,{timeout:40000});await p.waitForTimeout(3000);
+  const mh=await p.evaluate(()=>!!window.__miss.M.npcs[0].mh);
+  await p.evaluate(()=>{const N=window.__miss.M.npcs[0],w=window.__walker;w.x=N.x+1.8;w.px=w.x;w.z=N.z;w.pz=w.z});   // K 앞으로 옮김
   await p.waitForFunction(()=>window.TALK&&TALK.on,null,{timeout:40000});
   const who=await p.evaluate(()=>document.querySelector('#talk .hd b').textContent);
   let picks=0,wrong=0;
@@ -19,5 +22,5 @@ const GOOD=['Yes, I am.','Yes, here they are.',"I'm in tenth grade.",'No. Could 
   await p.waitForFunction(()=>!TALK.on,null,{timeout:20000});
   await p.waitForTimeout(2500);
   const r=await p.evaluate(()=>({level:LEVEL.get(),picks:TALK.picks,next:window.__miss.M.on&&window.__miss.M.on.id,done:Object.keys(window.__miss.M.done)}));
-  console.log(JSON.stringify({who,picks,wrong,...r,errs:errs.slice(0,3)}));
+  console.log(JSON.stringify({who,mh,picks,wrong,...r,errs:errs.slice(0,3)}));
   await b.close()})();

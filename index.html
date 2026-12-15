@@ -2905,7 +2905,7 @@ const TOON={
 TOON.chris={skin:0xe6b48e,shirt:0x1d2a4f,pants:0x2a2a33,shoe:0x2a2018,hair:0x2a1a10,lip:0xa8605a,female:false,h:1.04};   // 학교 미션 학생(학교PO3, 실제 모델이 생기면 바꿈). 교복 네이비 블레이저
 TOON.rachel={skin:0xf3cfb0,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x2a2018,hair:0xe8c860,lip:0xd86a7a,female:true,h:.98};
 TOON.kate={skin:0xf0c8a6,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x1a1a1a,hair:0x3a2216,lip:0xc8485a,female:true,h:.97};
-TOON.kstaff={skin:0xf0c3a1,shirt:0xff4fa3,pants:0x2a2a33,shoe:0x2a2018,hair:0x2b1a14,lip:0xc4566c,female:true,h:1.02};   // 교무실 직원 K(2026-12-15 ET2, 사용자 선택). 레고 모양, 분홍 윗옷
+TOON.kstaff={skin:0xe8bfa0,shirt:0xb8b8bc,pants:0x2a2a33,shoe:0x2a2018,hair:0xc9a46a,lip:0xc4566c,female:true,h:1.02};   // 교무실 직원 K(2026-12-15 ET2, 사용자 선택). 실제 모델(chars/kay)을 받기 전·못 받을 때 레고 모양
 TOON.hood={skin:0x9a7a66,shirt:0x111114,pants:0x1a1a20,shoe:0x111111,hair:0x111114,lip:0x6a4a44,female:false,h:1.03};
 TOON.rider={skin:0xe0b090,shirt:0xe8662c,pants:0x3a4a3a,shoe:0x5a4030,hair:0x3a2a1a,lip:0xa8605a,female:false,h:1.02};   // 손님(ride 미션) 기본: 주황 등산복
 const PED_STYLE=true;   // 주인공도 행인과 같은 모양(상자 몸통·둥근 머리)으로. 옷 색만 다르다
@@ -5302,7 +5302,10 @@ const MISS={on:null,step:0,npcs:[],talkN:null,tc:0,done:{},gem:null};
 const mU=(u,s)=>[21.25-u,372.03+s];
 function missProp(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0}),b=(w,h,dd,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);g.add(o)};   // 음향 콘솔: 받침 + 판 + 초록 화면 + 버튼
   b(1.4,.9,.7,0,.45,0,M(0x2a2a30));b(1.4,.08,.8,0,.95,.05,M(0x3a3a44));b(.6,.32,.04,0,1.18,-.25,M(0x0a2a1a,0x1aa860));for(let i=0;i<8;i++)b(.05,.04,.22,-.5+i*.14,1.01,.12,M(i%3?0x8a8a90:0xff4d6a,i%3?0:0x601020));return {root:g,prop:true}}
-function missNpc(d){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);MISS.npcs.push(N);return N}
+function missNpc(d){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);MISS.npcs.push(N);if(d.mh)missMH(N);return N}
+/* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
+function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{});
+  if(window.CharNpc){go();return}const sc=document.createElement('script');sc.src='chars/idle.js?v=374';sc.onload=go;document.head.appendChild(sc)}
 function missClear(){for(const N of MISS.npcs)N.T.root.parent&&N.T.root.parent.remove(N.T.root);MISS.npcs=[];MISS.talkN=null}
 function missStart(M){MISS.on=M;MISS.step=-1;missNext()}
 function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
@@ -5319,7 +5322,7 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
-    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.T.prop?N.d.h:N.h;if(!N.T.prop)toonWalk(N.T,dt,sp)}
+    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.T.prop?N.d.h:N.h;if(N.mh)N.mh.tick(elapsed);else if(!N.T.prop)toonWalk(N.T,dt,sp)}
   // 다음에 말할 학생 머리 위 노란 마름모
   if(!MISS.gem){MISS.gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshBasicMaterial({color:0xffd23a}));scene.add(MISS.gem)}
   const G=S&&S.N&&S.N.st==='wait'?S.N:null;MISS.gem.visible=!!G;if(G){MISS.gem.position.set(G.x,2.15+Math.sin(elapsed*3)*.08,G.z);MISS.gem.rotation.y=elapsed*2}}

@@ -139,6 +139,8 @@ function pose(K,W,t,a,u,ph){const B=K.B,e=a?sm(u/.22)*sm((1-u)/.22):0;
       const q=new T.Quaternion().setFromUnitVectors(f,new T.Vector3(0,-1,0)),bw=lo.getWorldQuaternion(new T.Quaternion()),pw=lo.parent.getWorldQuaternion(new T.Quaternion()).invert(),tg=pw.multiply(q.multiply(bw));lo.quaternion.slerp(tg,w)})}
 }
 /* 고른 카드만 3D(2026-12-11 사용자 선택, 시안 docs/mockups/char_grid.jpg): 인물이 늘어도 3D 화면이 하나뿐이게 CharIdleStop으로 앞 카드를 끄고 사진으로 돌린다 */
+/* 게임 속 서 있는 인물(2026-12-15 ET2, 교무실 직원 K): CharNpc('kay') → Promise {root(모델 단위, 앞 +z), bottom(발바닥 높이), tick(초)}. 카드와 같은 모델·숨쉬기 자세, 스트레칭은 안 함 */
+window.CharNpc=function(id){const W=WHO[id];if(!W)return Promise.reject(new Error('no '+id));return load(id).then(M=>{const K=build(M,W),ph=Math.random()*5;pose(K,W,0,null,0,ph);let mn=1e9;for(const m of M.meshes)for(const q of m.pos)if(q[1]<mn)mn=q[1];return {root:K.root,bottom:mn,tick:t=>pose(K,W,t,null,0,ph)}})};
 window.CharIdleStop=function(box){const H=box._ci;if(!H)return;box._ci=null;H.on=false;if(H.cv)H.cv.remove();if(H.r){H.r.dispose();try{H.r.forceContextLoss()}catch(e){}}const img=box.querySelector('img');if(img)img.style.visibility=''};
 window.CharIdlePlay=function(box){if(box._ci)box._ci.req=1};
 /* 말할 때 입 벌리기(2026-12-12 입벌림개선1 사용자 선택, tools/characters/mouth.js가 먼저 있어야 함): tr={open[],round[]}(Mouth.track, 초당 60), clock()=말을 시작한 뒤 지난 초 */
