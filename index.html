@@ -1757,7 +1757,15 @@ function wiBlock(x,z){const R=.36;   // true 막음, false 안(걸을 수 있음
     for(const r of e.rects)if(u>r[0]-R&&u<r[1]+R&&s>r[2]-R&&s<r[3]+R)return true;
     return false}
   return undefined}
-window.__wiBlock=wiBlock;window.__wiT={walkIn,inBuilding};   // 시험 도구용(tools/tests/walkin_shot.js, walkin_big.js)
+function wiCam(ax,az,cx,cz){   // 걷는 사람이 걸어 들어가는 곳 안에 있으면, 카메라까지 줄을 따라 방 벽(문 틈 제외)에 닿기 전까지의 비율(0~1), 아니면 1 (2026-12-15 학교: 카메라가 옆방으로 넘어가 벽이 인물을 가림)
+  for(const e of WALKIN){const a=wiLocal(e,ax,az);if(a.s<=.3||a.u<e.U0||a.u>e.U1||a.s>e.S1)continue;if(!e.rooms.some(r=>a.u>r.u0&&a.u<r.u1&&a.s>r.s0&&a.s<r.s1))continue;
+    for(let q=.1;q<=1.001;q+=.1){const p=wiLocal(e,ax+(cx-ax)*q,az+(cz-az)*q),u=p.u,s=p.s,M=.2;
+      if(e.rooms.some(r=>u>r.u0+M&&u<r.u1-M&&s>r.s0+M&&s<r.s1-M))continue;
+      if(e.ents.some(d=>Math.abs(u-d.u)<d.hw-.1&&s<.5&&s>-.5)||e.pass.some(d=>u>d[0]-.2&&u<d[1]+.2&&s>d[2]-.2&&s<d[3]+.2))continue;
+      return Math.max(.12,q-.1)}
+    return 1}
+  return 1}
+window.__wiBlock=wiBlock;window.__wiT={walkIn,inBuilding,wiCam};   // 시험 도구용(tools/tests/walkin_shot.js, walkin_big.js)
 const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
 /* 망사르 지붕 도우미 (도시 전용 CX.mansard(b,h,X) → {mh:지붕 높이, ins:안쪽으로 들어가는 폭, dormer:지붕창 벽 재질, win:지붕창 유리 재질, chim:굴뚝 재질, gap:지붕창 간격} 또는 null) */
 function mansardPlan(P,sg,MS){let Q=P.slice(),ch=true;const tol=1;   // 거의 일직선인 점과 아주 짧은 변을 지워 1m 안쪽으로 다듬는다
@@ -6100,6 +6108,7 @@ function update(dt){
   if(onFoot&&CX.camTop){const t=CX.camTop(camPos.x,camPos.z,walker.y);if(t!=null&&camPos.y>t)camPos.y=t}   // 도시 훅 CX.camTop(x,z,걷는높이): 카메라 최고 높이(2026-12-07 잠실 송파대로 굴다리 밑)
   {const cb=(x,z)=>inBuilding(x,z,.3,onFoot)||(onFoot&&CX.groundY&&CX.groundY(x,z)>camPos.y-.4);   // 건물 안이거나 땅속(낮은 산책로에서 옹벽 뒤)
    let k=1;if(cb(camPos.x,camPos.z)){k=onFoot?.3:.55;for(let q=.9;q>(onFoot?.31:.56);q-=.1)if(!cb(act.x+(camPos.x-act.x)*q,act.z+(camPos.z-act.z)*q)){k=q;break}}
+   if(onFoot&&WALKIN.length)k=Math.min(k,wiCam(act.x,act.z,camPos.x,camPos.z));   // 걸어 들어가는 곳 안: 옆방 벽 너머로 카메라가 가지 않게
     camK+=(k-camK)*Math.min(1,dt*(k<camK?14:2.5))}
   camera.position.set(act.x+(camPos.x-act.x)*camK,camPos.y,act.z+(camPos.z-act.z)*camK);
   if(shake>0){camera.position.x+=rf(-1,1)*shake*.6;camera.position.y+=rf(-1,1)*shake*.4;shake=Math.max(0,shake-dt*2.5)}
