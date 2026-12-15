@@ -25,4 +25,5 @@ rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=rachel.json"
 # 게임용(삼각형 약 1.4만, 블레이저는 줄이면 등 자국이 생겨(제이미 기록) 그대로, 모델 1.1MB + 그림 0.3MB): 머리카락은 줄이면 두피가 비쳐서 그대로 둔다
 mkdir -p $O/game && HEADY=7.6 COVERS=suit,shoes TARGET='{"body":4200,"eyes":320,"lashes":160,"shoes":400,"suit":4200,"shirt":600,"hair":99999}' python3 decimate.py $O/rachel.json $O/tmp_game.json | tail -1
 LIPS=0 SHARP=0 python3 -I textures_game.py $O/tmp_game.json $O/game/ | tail -1 && mv $O/game/hero_game.json $O/game/rachel_game.json && rm -f $O/tmp_game.json
+python3 rachel/gamefix.py $O/game/rachel_game.json   # 치마 윗단이 블레이저 밖으로 삐져나온 것(허리 뒤 빨간 점) 당겨 넣기
 echo "게임용: $O/game/ → 저장소 chars/rachel/에 복사"

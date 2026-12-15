@@ -1395,3 +1395,4 @@
 - 2026-12-15 미고4: main(제이미 모델)·claude/rachel(레이첼 모델) 합침. 학교 복도 학생은 chars/<id>/<id>_game.json이 있으면 실제 모델로 세움(엔진 npcChar, XAPI npcChar·hero), 플레이어가 고른 학생은 복도에서 뺌. 크리스·케이트는 모델이 생기면 저절로 바뀜
 - 2026-12-15 크리스1: 새 학생 크리스(척 베이스 느낌) 시안 A(체크 블레이저+나비넥타이) 선택, 입체 나비넥타이 bowtie.py. 기록 tools/characters/makehuman/chris/README.md
 - 2026-12-15 크리스1: 크리스 게임 연결(chars/chris, 고르기 맨 앞, 소개 문구 임시, 대사·목소리는 잭 것 임시), 나비넥타이 연한 하늘색
+- 2026-12-15 레이첼2: 게임용 블레이저 허리 뒤 빨간 점(치마 윗단이 삐져나옴) 고침(rachel/gamefix.py), 대사 초안 docs/RACHEL_LINES.md, 목소리 스크립트 tools/voice/rachel_lines.py
