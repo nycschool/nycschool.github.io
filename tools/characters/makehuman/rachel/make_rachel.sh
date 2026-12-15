@@ -18,6 +18,8 @@ python3 rachel/shirt.py $O
 [ -n "$NARROW" ] && python3 rachel/narrow.py $O/model.json ${NARROW/,/ }
 [ -z "$EYESIDE" ] && EYESIDE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('eyeside') or '')" $J)   # 눈 양옆 넣기 세기(eyeside.py)
 [ -n "$EYESIDE" ] && python3 rachel/eyeside.py $O/model.json $EYESIDE
+[ -z "$CHEEK" ] && CHEEK=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('cheekfill') or '')" $J)   # 볼살 채우기 양(cheekfill.py)
+[ -n "$CHEEK" ] && python3 rachel/cheekfill.py $O/model.json $CHEEK
 [ "${WAVE:-0.12}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.12} ${WAVEL:-2.0}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
