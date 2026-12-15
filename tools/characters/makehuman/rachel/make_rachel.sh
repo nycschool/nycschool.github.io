@@ -21,3 +21,7 @@ python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
 SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(17.6/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
 python3 scale.py $O/rachel.json $O/rachel.json $SC   # 맨발 키 176cm
 rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=rachel.json"
+# 게임용(삼각형 약 1.2만, 모델 1.1MB + 그림 0.3MB): 머리카락은 줄이면 두피가 비쳐서 그대로 둔다
+cd "$(dirname "$0")/.." && mkdir -p $O/game && HEADY=7.6 COVERS=suit,shoes TARGET='{"body":4600,"eyes":320,"lashes":160,"shoes":400,"suit":1400,"hair":99999}' python3 decimate.py $O/rachel.json $O/tmp_game.json | tail -1
+LIPS=0 SHARP=0 python3 -I textures_game.py $O/tmp_game.json $O/game/ | tail -1 && mv $O/game/hero_game.json $O/game/rachel_game.json && rm -f $O/tmp_game.json
+echo "게임용: $O/game/ → 저장소 chars/rachel/에 복사"
