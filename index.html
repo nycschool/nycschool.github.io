@@ -682,6 +682,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=1"></script>
 <script src="lib/GLTFLoader.js"></script>
+<script src="school/talk.js?v=1"></script>
 <!--CITY-LOAD-->
 <script>
 /* 도시 목록은 여기 한 곳(window.CITY_LIST). 새 도시는 cities/<id>/에 city.js·map.js(·extras.js)를 두고 아래에 한 줄만 넣으면 된다.
@@ -2898,6 +2899,7 @@ function loadCrewModels(inner,parts){
 const TOON={
   hero:{skin:0xf3c9a8,shirt:0xff6fa8,pants:0xf4f1ea,shoe:0xffffff,hair:0xf5c842,lip:0xd86a7a,female:true,h:1.0},
   man:{skin:0xdba27c,shirt:0x3f6fb0,pants:0x283044,shoe:0x2a2a30,hair:0x4a2e1c,lip:0xa8605a,female:false,h:1.06}};
+TOON.jamie={skin:0xe9b994,shirt:0x2d4f8a,pants:0x3a3f4f,shoe:0xf4f1ea,hair:0x3a2516,lip:0xa8605a,female:false,h:1.0};   // 복도에서 말 거는 학생 제이미(학교PO3)
 TOON.rider={skin:0xe0b090,shirt:0xe8662c,pants:0x3a4a3a,shoe:0x5a4030,hair:0x3a2a1a,lip:0xa8605a,female:false,h:1.02};   // 손님(ride 미션) 기본: 주황 등산복
 const PED_STYLE=true;   // 주인공도 행인과 같은 모양(상자 몸통·둥근 머리)으로. 옷 색만 다르다
 const HERO_MATS=[];
@@ -4926,7 +4928,7 @@ function stepWalker(dt){
   const w=walker,k=keys;
   let ix=((k.KeyD||k.ArrowRight)?1:0)-((k.KeyA||k.ArrowLeft)?1:0),iy=((k.KeyW||k.ArrowUp)?1:0)-((k.KeyS||k.ArrowDown)?1:0);
   if(touchSteer!==null){ix=touchSteer;iy=-touchY}
-  if(BIRD.on)ix=iy=0;   // 버드뷰 동안 Kay는 그 자리에
+  if(BIRD.on||(window.TALK&&TALK.on))ix=iy=0;   // 버드뷰·대화 중에는 그 자리에
   let mag=Math.min(1,Math.hypot(ix,iy));if(mag<.18)mag=0;
   const run=(k.ShiftLeft||k.ShiftRight||tGas)&&mag>0;
   let sp=0;
@@ -4943,7 +4945,7 @@ function stepWalker(dt){
     const df=wrapA(w.h-w.camYaw),c2=Math.cos(df/2);w.camYaw=wrapA(w.camYaw+df*dt*1.5*c2*c2);
   }
   w.speed=sp;w.fwdSp=sp;
-  if(HALL.on){hallStep(w);return}   // 학교 복도 안: 지도 충돌 대신 복도 벽
+  if(HALL.on){hallStep(w);if(window.TALK)hallNpc(dt);return}   // 학교 복도 안: 지도 충돌 대신 복도 벽
   // 건물, 차, 도시 경계와 충돌
   const R=.36;
   for(let it=0;it<2;it++){const b=inBuilding(w.x,w.z,R,1);if(!b)break;   // 건물 벽에 막힌다
@@ -5286,6 +5288,27 @@ function hallLeave(){const H=HALL,w=walker;H.on=false;document.documentElement.c
   let x=A[0]+(B[0]-A[0])*.75,z=A[1]+(B[1]-A[1])*.75;{const o=(e46?e46.hw:5)+1;x+=px*o;z+=pz*o}   // 도로 가장자리에서 1m 안쪽 보도(건물 앞면이 들쭉날쭉해 연석 가까이)
   const bh=Math.atan2(-dx,-dz);   // 7번가(서쪽) 쪽을 본다
   w.x=x;w.z=z;w.px=x;w.pz=z;w.y=0;w.h=w.camYaw=bh;camPos.set(x+dx*4.4,2.5,z+dz*4.4);toast('W 46th Street','You stepped out of school')}
+/* 복도 학생이 다가와 말 걸기(2026-12-15 학교PO3, 대화 창 시안 C). 가까이 가면 뛰어와 school/talk.js 대화를 연다. 한 번 들어올 때 한 번 */
+const HALL_TALK={who:'Jamie',sub:'3학년 · 방송반',face:'#e9b994',hair:'#3a2516',tag:'LOCKDOWN',steps:[
+  {npc:"Hey, new kid! Someone just locked the whole school down.",ko:"이봐, 전학생! 누가 방금 학교 전체를 잠가 버렸어."},
+  {me:{hint:"What? Who did it?",ko:"뭐? 누가 그랬어?",ok:["What? Who did it?","Who did it?","What happened?","Who did that?","Who locked it?"]}},
+  {npc:"No idea. The doors won't open, and the PA is playing creepy music. Can you help me get to the PA room?",ko:"몰라. 문이 안 열리고 방송에서 이상한 음악이 나와. 방송실까지 가게 도와줄래?"},
+  {me:{hint:"Sure, I'll help you!",ko:"좋아, 도와줄게!",ok:["Sure, I'll help you","Yes, I can help","Okay, let's go","Sure, let's go","Of course I will help"]}},
+  {npc:"Awesome! The PA room is upstairs. Follow me, and keep your voice down!",ko:"좋았어! 방송실은 위층이야. 따라와, 목소리는 낮추고!"}]};
+function hallNpc(dt){const H=HALL,w=walker;if(!H.scene)return;let N=H.npc;
+  if(!N){const T=makeToon('jamie');N=H.npc={T,x:H.HX+1.1,z:H.HZ+16,h:Math.PI*1.5,st:'wait'};T.root.position.set(N.x,0,N.z);H.scene.add(T.root)}
+  const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz);let sp=0;
+  if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*2));if(d<11&&!H.met){N.st='come';H.met=true}}
+  else if(N.st==='come'){if(d>1.9){sp=3.4;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else{N.st='talk';HALL.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);TALK.open(HALL_TALK,fin=>{N.st=fin?'go':'wait';if(fin)toast('LOCKDOWN','Follow Jamie to the PA room upstairs')})}}
+  else if(N.st==='talk'){N.h=Math.atan2(dx,dz)}
+  else if(N.st==='go'){sp=4;N.h=Math.PI;N.z-=sp*dt;if(N.z<H.HZ+.8){N.st='gone';N.T.root.visible=false}}
+  N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.h;toonWalk(N.T,dt,sp)}
+/* 대화 중 카메라: 내 어깨 너머로 제이미를 본다. 대화 창이 화면 아래 절반을 덮으므로 제이미가 위쪽 절반에 오도록 아래를 겨눈다 */
+function hallTalkCam(){const N=HALL.npc,w=walker;if(!N||N.st!=='talk')return;HALL.tc=Math.min(1,(HALL.tc||0)+.04);
+  const dx=N.x-w.x,dz=N.z-w.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,k=HALL.tc;
+  const cx=w.x-ux*1.3+uz*.45,cz=w.z-uz*1.3-ux*.45,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(1.7-c.y)*k,c.z+(cz-c.z)*k);
+  camera.lookAt(N.x,.55,N.z)}
+window.__hallNpc=()=>HALL.npc&&{st:HALL.npc.st,x:HALL.npc.x,z:HALL.npc.z};   // 시험용
 function hallStep(w){const H=HALL;if(w.P&&w.P.root.parent!==H.scene)H.scene.add(w.P.root);   // 인물 모델을 바꿔 끼우면 다시 복도 장면에 넣는다
   const r=.36;w.x=clamp(w.x,H.HX-H.W/2+.5+r*.2,H.HX+H.W/2-.5-r*.2);w.z=clamp(w.z,H.HZ+.5,H.HZ+H.L-.3);w.px=w.x;w.pz=w.z;w.y=0;
   if(w.z>H.HZ+H.L-.6&&Math.abs(w.x-H.HX)<1)hallLeave()}
@@ -6178,7 +6201,7 @@ function update(dt){
     if(fp){const I=player.parts.inner;camera.position.lerp(I.localToWorld(tmp.set(FP_EYE[0]*.5,1.55,-2.7)),e);camLook.lerp(I.localToWorld(tmp.set(FP_EYE[0]*.5,1.1,-16)),e)}   // 1인칭: 차 안에서 보면 트렁크가 하얗게 번져 가려서, 뒤 범퍼 위로 옮겨 뒤 길을 본다
     else{let d=5.5;while(d>2&&inBuilding(act.x+fx*d,act.z+fz*d,.3))d-=1;   // 차 앞 5.5m(건물이면 당김), 높이 2.6m에서 뒤로 20m 앞을 본다
       camera.position.lerp(tmp.set(act.x+fx*d,2.6+sp*.01,act.z+fz*d),e);camLook.lerp(tmp.set(act.x-fx*20,1.2,act.z-fz*20),e)}}
-  camera.lookAt(camLook);
+  camera.lookAt(camLook);if(HALL.on)hallTalkCam();
   const fov=(fp||fw?70:62)+sp*(fp?.12:.22)+(inp.boost?8:0);if(Math.abs(camera.fov-fov)>.05){camera.fov+=(fov-camera.fov)*Math.min(1,dt*4);camera.updateProjectionMatrix()}
   if(BIRD.on)birdCam(dt);
   window.__sky.position.copy(camera.position);
