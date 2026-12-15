@@ -29,15 +29,14 @@
   "chin/chin-width-decr": 0.3,
   "chin/chin-prominent-incr": 0.35,
   "chin/chin-bones-incr": 0.2,
-  "cheek/l-cheek-bones-incr": 0.25,
-  "cheek/r-cheek-bones-incr": 0.25,
+  "cheek/l-cheek-bones-incr": 0.125,
+  "cheek/r-cheek-bones-incr": 0.125,
   "nose/nose-scale-vert-incr": 0.3,
   "nose/nose-trans-down": 0.15,
   "nose/nose-point-width-incr": 0.25,
   "nose/nose-hump-decr": 0.3,
   "nose/nose-width1-decr": 0.15,
   "nose/nose-volume-decr": 0.1,
-  "mouth/mouth-scale-horiz-incr": 0.3,
   "mouth/mouth-upperlip-volume-incr": 0.35,
   "mouth/mouth-lowerlip-volume-incr": 0.5,
   "mouth/mouth-angles-up": 0.15,
@@ -53,7 +52,8 @@
   "eyebrows/eyebrows-angle-up": 0.1,
   "eyes/l-eye-scale-decr": 0.2,
   "eyes/r-eye-scale-decr": 0.2,
-  "head/head-scale-vert-decr": 0.15
+  "head/head-scale-vert-decr": 0.15,
+  "mouth/mouth-scale-horiz-decr": 0.6
  },
  "parts": [
   {
@@ -110,5 +110,8 @@
  "narrow": [
   0.22,
   0.35
- ]
+ ],
+ "eyeside": 0.3,
+ "cheekfill": 0.05,
+ "cheekbone": 0.015
 }
