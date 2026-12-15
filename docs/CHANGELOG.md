@@ -1383,3 +1383,4 @@
 - 2026-12-15 어려운일1: 테오 얼굴 후보 3차(앞머리 올림 + 눈썹·음영을 피부 그림에 직접 그리는 방식, theo/make_face.sh·hairfix.py·face_paint.py). 사용자 고르기 기다림
 - 2026-12-15 어려운일1: 테오 얼굴을 A·B 가운데 + 인중 살짝 짧게로 theo.json에 반영(make_face.sh로 빌드)
 - 2026-12-15 캐릭터11: 레이첼(세리나 닮게) 메이크휴먼 도구와 얼굴 후보 A~D 값(tools/characters/makehuman/rachel)
+- 2026-12-15 게임 시작·첫 화면을 HALL 별도 복도 대신 3D 학교 1층 사물함 복도로(CX.footStart·CX.titleCam 훅, HALL 코드는 다른 도시용으로 남김), 정문으로 나가면 'W 46th Street' 안내
