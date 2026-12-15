@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="An open world driving game: cruise, deliver, race and escape the police through real Midtown Manhattan in live New York time and weather">
-<title>City Arcade: Manhattan</title>
+<title>갑자기 미국고등학교로 전학가기: Manhattan</title>
 <link rel="icon" href="img/icon/favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="img/icon/favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="icon" href="img/icon/favicon-16.png?v=3" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bungee&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
@@ -525,7 +525,7 @@ html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
 /* 같은 페이지에서 도시 바꾸기(2026-12-08 사용자 요청, docs/decisions.md "도시 바꾸기"): 전체 화면은 맨 위 문서에 걸려 있어서 주소를 새로 열면 풀린다.
    그래서 전체 화면인 채 도시를 바꾸거나 다시 불러올 때는 맨 위 문서가 엔진을 치우고 껍데기(shell)가 되어, 게임을 틀(iframe, 주소 끝 embed=1) 안에서 연다(엔진 navTo·toShell).
    EMBED: 내가 그 틀 안인가. __rec: 껍데기가 될 때 떼어 낼 창·문서 이벤트 목록(엔진이 통째로 메모리에 남지 않게) */
-window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title='City Arcade';f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
+window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title='갑자기 미국고등학교로 전학가기';f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
   f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#000;z-index:1';
   var foc=function(){try{f.contentWindow.focus()}catch(e){}},off=function(){if(ld){ld.remove();ld=null}};
   window.__shell={ready:function(){requestAnimationFrame(function(){requestAnimationFrame(off)})}};   // 틀 안 페이지가 로딩 화면을 그릴 준비가 되면 덮개를 걷는다
@@ -615,7 +615,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 
 <div id="loading" hidden>
   <div class="ldsky"></div><div class="ldph" id="ldPh"></div><div class="ldfade"></div><div class="ldcity"></div>
-  <div class="ldbox"><div class="ldname">City Arcade</div><div class="ldsub" id="ldCity">MANHATTAN</div>
+  <div class="ldbox"><div class="ldname">갑자기 미국고등학교로 전학가기</div><div class="ldsub" id="ldCity">MANHATTAN</div>
     <div class="ldroad"><div class="ldbar"></div><div class="ldcar"></div></div><div class="ldtip" id="ldTip"></div></div>
 </div>
 <script>window.ldPhoto=function(id){var L=document.getElementById('loading'),P=document.getElementById('ldPh');if(!L||!P||!id)return;L.classList.remove('ph');var w=innerWidth>innerHeight*1.1,im=new Image(),tall='img/cities/'+id+'_ld.jpg?v=2';im.onload=function(){P.style.backgroundImage='url('+im.src+')';L.classList.add('ph')};im.onerror=function(){if(w&&im.src.indexOf('_ldw')>0){w=false;im.src=tall}};im.src=w?'img/cities/'+id+'_ldw.jpg?v=1':tall};   // 로딩 배경 사진(없으면 예전 노을 그림 그대로). PC·가로 화면은 가로 사진 _ldw(2026-12-09, 세로 사진을 늘리면 너무 당겨 보임), 없으면 세로 사진
@@ -956,7 +956,7 @@ const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*M
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
 const VERSION='0.460';
-document.title='City Arcade: '+CITY.name;
+document.title='갑자기 미국고등학교로 전학가기: '+CITY.name;
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
 $('#ver').textContent=CITY.label+' · PROTOTYPE '+VERSION;$('#eyebrow').textContent=CITY.name+' stage';$('#goalTxt').textContent=$('#goalTop').textContent=fmt(CITY.goal);$('#blurb').textContent=CITY.blurb;$('#credit').textContent=CITY.credit;
@@ -5677,7 +5677,7 @@ function takeShot(){
   try{renderer.render(scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(v,0,0);
    const k=Math.min(W,H)/390,p=Math.round(14*k);g.font=`700 ${Math.round(13*k)}px Bungee, sans-serif`;g.textBaseline='bottom';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=6*k;g.fillStyle='#fff';
-   g.fillText('CITY ARCADE · '+String(CITY.name).toUpperCase(),p,H-p);
+   g.fillText('갑자기 미국고등학교로 전학가기 · '+String(CITY.name).toUpperCase(),p,H-p);
    const url=c.toDataURL('image/png'),bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
    const name='city-arcade-'+CITY.id+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'')+'.png';
    let fl=$('#shotFlash');if(!fl){fl=document.createElement('div');fl.id='shotFlash';document.body.append(fl)}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
@@ -6337,7 +6337,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
   const orient=()=>innerWidth>innerHeight?'landscape':'portrait';
   const refNow=(()=>{const q=new URLSearchParams(location.search),u=q.get('utm_source')||q.get('ref');if(u)return u.slice(0,30);
     if(/KAKAOTALK/i.test(ua))return 'kakaotalk';if(/Instagram/.test(ua))return 'instagram';if(/FBAN|FBAV/.test(ua))return 'facebook';
-    try{const h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';return h&&h!==location.hostname&&!/^cityarcade21\.(com|github\.io)$/.test(h)?h:''}catch(e){return ''}})();
+    try{const h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';return h&&h!==location.hostname&&!/^nycschool\.github\.io$/.test(h)?h:''}catch(e){return ''}})();
   if(refNow&&!ls('ca-ref'))ls('ca-ref',refNow);   // 처음 들어온 경로는 기기에 남겨 둔다
   const ref=ls('ca-ref')||'direct';
   // 방문자 id: 입력 전에도 있다(출발 안 한 방문 기록용). 새 플레이어는 이 id를 플레이어 id로 쓴다
