@@ -20,3 +20,4 @@
 - 대사 `docs/RACHEL_LINES.md` 187줄(사용자 승인), 목소리 Kokoro af_aoede(사용자 선택 B) `sfx/rachel/` 187개, `tools/voice/rachel_lines.py`. index.html `RLINES`, 목소리 크기 0.74(케이보다 3.5dB 커서)
 - 카드 고유 동작: 머리 넘기기(rflip)·손가락 인사(rflut)·허리에 손(rhip), chars/idle.js (2026-12-15 레이첼2 사용자 선택 A·C·D). 서 있기 값은 잭 것
 - 2026-12-15 레이첼2 얼굴 다듬기(사용자 선택): 입 작게 D(mouth-scale-horiz-decr 0.6), 눈 양옆 옆선 넣기 A(`eyeside.py` 0.3), 볼살 채우기 B(`cheekfill.py` 0.05), 광대뼈 지금과 A의 중간(cheek-bones-incr 0.125 + `cheekbone.py` 0.015). 값은 rachel.json, make_rachel.sh가 narrow 다음에 차례로 돌림. 카드 서 있기는 케이 값(다리 모으고 팔 곧게)
+- 표정 사용 제한(2026-12-15 레이첼2 사용자 결정): 레이첼에게 grin(활짝 웃음)·wink(윙크)·angry(화남)·cheer(환호)는 고친 뒤에 쓴다. 그때까지 사진·영상·게임에는 neutral·smile·smug·surprise·sad·focus만 쓴다(확인 사진 rachel_faces10의 3·5·7·10번)
