@@ -10,13 +10,15 @@ FACE={ # 후보: 설명, 조절값(기본 몸 값에 더함)
 ST={ # 학생: 몸 기준, 머리, 머리색, 피부색
  'A':dict(g='f',hair='long01',hc='0.97,0.9,0.76',sk='1.03,0.97,0.9'),
  'C':dict(g='f',hair='ponytail01',hc='0.17,0.15,0.14',sk='0.95,0.88,0.8'),
- 'B':dict(g='m',hc='110,76,48'),
- 'D':dict(g='m',hc='178,86,48')}
+ 'B':dict(g='m',hc='110,76,48',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.4,'macrodetails/universal-male-young-averagemuscle-minweight':.6,'head/head-scale-horiz-decr':.2,'nose/nose-scale-vert-incr':.2},paint={'brow':{'thick':.05,'col':[70,50,34]}}),   # 마른·갸름, 짙은 갈색 눈썹
+ 'D':dict(g='m',hc='178,86,48',base={'macrodetails/universal-male-young-averagemuscle-averageweight':1.0,'macrodetails/universal-male-young-averagemuscle-minweight':0,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':0,'head/head-fat-incr':.5,'head/head-scale-horiz-incr':.3,'nose/nose-scale-horiz-incr':.4,'nose/nose-scale-depth-incr':.3,'forehead/forehead-scale-vert-incr':.2,'chin/chin-width-incr':.3,'mouth/mouth-scale-horiz-incr':.3},paint={'brow':{'thick':.13,'flat':.1,'col':[150,80,45]}})}   # 건장·둥글넓적, 굵은 붉은 눈썹
 for s in sys.argv[3:]:
     for f,(desc,tg) in FACE.items():
         out=f'{O}/{s}{f}'; os.makedirs(out,exist_ok=True)
         base=json.load(open(f'{MH}/rachel/rachel.json' if ST[s]['g']=='f' else f'{MH}/theo/theo.json'))
+        for k,v in ST[s].get('base',{}).items(): base['targets'][k]=v if k.startswith('macro') else base['targets'].get(k,0)+v
         for k,v in tg.items(): base['targets'][k]=base['targets'].get(k,0)+v
+        for k,v in ST[s].get('paint',{}).items(): base['paint'].setdefault(k,{}).update(v)
         jp=f'{out}.json'; json.dump(base,open(jp,'w'))
         e=dict(os.environ)
         if ST[s]['g']=='f':
