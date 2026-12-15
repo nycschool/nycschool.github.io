@@ -1392,3 +1392,4 @@
 - 2026-12-15 캐릭터11: 레이첼(세리나 닮게) 게임용 모델 chars/rachel, 인물 고르기 제이미 다음에 연결(대사·목소리는 케이 것 임시). 브랜치 claude/rachel, main 배포는 아직
 - 2026-12-15 레이첼2: 게임용 블레이저 허리 뒤 빨간 점(치마 윗단이 삐져나옴) 고침(rachel/gamefix.py), 대사 초안 docs/RACHEL_LINES.md, 목소리 스크립트 tools/voice/rachel_lines.py
 - 2026-12-15 레이첼2: 대사 187줄·목소리(af_aoede) sfx/rachel 연결, 게임 머리 12% 어둡게, 소개 문구 확정
+- 2026-12-15 학생들1: 학생 조연 12명 중 1묶음(A~D) 얼굴 확정(A=B후보,B=B,C=D,D=D), 게임용 모델 chars/student_a~d(게임에는 아직 연결 안 함). 만드는 법 tools/characters/makehuman/students/gen_faces.py
