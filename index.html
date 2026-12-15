@@ -5322,10 +5322,10 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
   if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id])continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
-    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
+    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));const R=D.r||(D.come?9:2.6);if(N.av&&d>R+5)N.av=0;if(S&&S.N===N&&!N.av&&d<R&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
     if(N.st==='come'){if(d>1.9){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
     if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
-      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';N.av=1;return}   // X로 닫으면 그 학생을 피한다: 멀리(말 거는 거리+5m) 갔다 와야 다시 말을 건다(2026-12-15 미션진행)
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
