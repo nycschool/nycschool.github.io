@@ -4,7 +4,7 @@
 # 기준점(눈·입·턱)은 모델에서 재므로 다른 인물에도 쓸 수 있다. 값 0은 '안 함'.
 import sys,json,numpy as np
 p=sys.argv[1]; W=dict(eye=1.0,eye_dx=0.0,eye_dy=0.0,tilt=0.0,eye_w=1.0,mid=0.0,chin_h=0.0,chin_w=0.0,jaw=0.0,cheek=0.0,nose_w=0.0,nose_z=0.0,nose_up=0.0,
-       mouth_w=0.0,mouth_up=0.0,lip=0.0,brow_dy=0.0,fore=0.0,temple=0.0,gonial=0.0,lid=0.0,bake={},lowlip=0.0,sil=None,chin_z=0.0,under=0.0,head_w=1.0)
+       mouth_w=0.0,mouth_up=0.0,lip=0.0,brow_dy=0.0,fore=0.0,temple=0.0,gonial=0.0,lid=0.0,bake={},lowlip=0.0,sil=None,chin_z=0.0,under=0.0,head_w=1.0,side=0.0)
 if len(sys.argv)>2: W.update(json.load(open(sys.argv[2])).get('warp',{}))
 M=json.load(open(p)); d={m['name']:m for m in M['meshes']}
 ss=lambda t:(lambda u:u*u*(3-2*u))(np.clip(t,0,1)); g=lambda r2:np.exp(-r2)
@@ -38,6 +38,8 @@ def field(P):
     if W['cheek']:       # 광대: +면 넓게, -면 들어가게(옆으로 좁히고 앞으로 나온 것도 조금 눌러 줌)
         wc=ss((ax-0.30)/0.40)*g(((y-(ey-0.28))/0.40)**2)*ss((z-(ez-1.45))/0.5)*(0.35+0.65*ss((ey-0.10-y)/0.16))   # 눈높이~입 높이 옆선 전체를 넓게(좁은 범위만 누르면 볼이 움푹 패임)   # 눈 둘레는 건드리지 않음(눈알이 드러남)
         D[:,0]+=sx*W['cheek']*wc*(ax/0.7); D[:,2]+=min(W['cheek'],0)*0.3*wc*front*g(((ax-0.55)/0.2)**2)
+    if W['side']:        # 눈 양옆(눈높이 옆선: 눈꼬리 바깥~귀 앞)이 튀어나온 것을 안으로. 눈 자체는 그대로
+        ws=ss((ax-0.40)/0.35)*g(((y-(ey+0.02))/0.26)**2)*ss((z-(ez-1.5))/0.5); D[:,0]-=sx*W['side']*ws*(ax/0.75)
     if W['temple']: D[:,0]-=sx*W['temple']*g(((ax-0.75)/0.25)**2+((y-(ey+0.45))/0.30)**2)*front
     # 5) 코: 폭·앞으로 나온 정도 줄이고 코끝 살짝 들기
     wn=g((x/0.20)**2+((y-ny)/0.20)**2)*ss((z-(ez+0.05))/0.15)
