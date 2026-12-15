@@ -2905,6 +2905,7 @@ const TOON={
 TOON.chris={skin:0xe6b48e,shirt:0x1d2a4f,pants:0x2a2a33,shoe:0x2a2018,hair:0x2a1a10,lip:0xa8605a,female:false,h:1.04};   // 학교 미션 학생(학교PO3, 실제 모델이 생기면 바꿈). 교복 네이비 블레이저
 TOON.rachel={skin:0xf3cfb0,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x2a2018,hair:0xe8c860,lip:0xd86a7a,female:true,h:.98};
 TOON.kate={skin:0xf0c8a6,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x1a1a1a,hair:0x3a2216,lip:0xc8485a,female:true,h:.97};
+TOON.kstaff={skin:0xf0c3a1,shirt:0xff4fa3,pants:0x2a2a33,shoe:0x2a2018,hair:0x2b1a14,lip:0xc4566c,female:true,h:1.02};   // 교무실 직원 K(2026-12-15 ET2, 사용자 선택). 레고 모양, 분홍 윗옷
 TOON.hood={skin:0x9a7a66,shirt:0x111114,pants:0x1a1a20,shoe:0x111111,hair:0x111114,lip:0x6a4a44,female:false,h:1.03};
 TOON.rider={skin:0xe0b090,shirt:0xe8662c,pants:0x3a4a3a,shoe:0x5a4030,hair:0x3a2a1a,lip:0xa8605a,female:false,h:1.02};   // 손님(ride 미션) 기본: 주황 등산복
 const PED_STYLE=true;   // 주인공도 행인과 같은 모양(상자 몸통·둥근 머리)으로. 옷 색만 다르다
@@ -5308,13 +5309,13 @@ function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
   if(!S){missClear();MISS.done[M.id]=1;TALK.goal(null);if(M.end)toast(M.end.title,M.end.sub||'');MISS.on=null;return}
   if(S.goal)TALK.goal(M.tag,S.goal,S.ko);if(S.npc)S.N=missNpc(S.npc);if(S.toast)toast(S.toast[0],S.toast[1]||'')}
 function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;
-  if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id])continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
+  if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id]||(M.skip&&M.skip()))continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
     if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
     if(N.st==='come'){if(d>1.9){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
     if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
-      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}if(D.talk.after)try{D.talk.after(TALK.picks)}catch(e){}
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}

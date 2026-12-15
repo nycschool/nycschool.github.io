@@ -52,7 +52,10 @@
     levelOf:function(word){return LV[String(word).toLowerCase()]||0},
     makeTest:makeTest,score:score,
     /* 플레이어 정보 뒤에 부른다. 레벨이 있으면 바로 done, 없으면 미니테스트를 거친 뒤 done */
-    ensure:function(done){if(me||!W.length){done&&done();return}run(done)},
+    ensure:function(done){done&&done()},   // 2026-12-15 ET2: 15문제 시험 대신 첫 교무실 대화(school/missions.js 'office')에서 LEVEL.place로 정한다. 예전 시험은 LEVEL.test(done)
+    test:function(done){run(done)},
+    /* 교무실 대화 결과 [{level,ok(처음에 맞힘)}] → 처음 레벨. 레벨이 이미 있으면 그대로 */
+    place:function(res){if(me||!res||!res.length)return;me={level:score(res),xp:0};save()},
     /* 추후: 정답이 쌓이면 레벨 상승(논의 후 정함). 지금은 xp만 쌓는다 */
     answer:function(ok){if(!me)return;me.xp=(me.xp||0)+(ok?1:0);save()},
     reset:function(){me=null;try{localStorage.removeItem(K)}catch(e){}}}
