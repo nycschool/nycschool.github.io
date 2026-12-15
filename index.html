@@ -499,6 +499,21 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #loading.go .ldbar{animation:ldfill 1.5s cubic-bezier(.4,.1,.3,1) forwards}#loading.go .ldcar{animation:ldcar 1.5s cubic-bezier(.4,.1,.3,1) forwards}
 @keyframes ldfill{to{width:100%}}@keyframes ldcar{to{left:100%}}
 #loading .ldtip{font:600 13px var(--f-body);color:#d8d0e8;min-height:18px}
+/* 로딩 화면 새 디자인 A 복도(2026-12-15 사용자 선택, 시안 A): 사물함 복도 끝 밝은 문, 막대가 차오름. 예전 석양·도시·자동차는 숨김 */
+#loading .ldph,#loading .ldfade,#loading .ldcity,#loading .ldcar{display:none!important}
+#loading .ldsky{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
+#loading .ldsky::before{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,#d9c9a8,#8c7a58);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+#loading .ldsky::after{left:50%;top:42%;width:17%;height:14%;margin:-7% 0 0 -8.5%;border-radius:2px;background:#fff8d8;box-shadow:0 0 60px 20px rgba(255,248,216,.55)}
+#loading .ldbox{position:absolute;inset:0;width:auto;padding:0 20px}
+#loading .ldbox::before,#loading .ldbox::after{content:'';position:absolute;top:24%;width:38%;height:40%}
+#loading .ldbox::before{left:0;background:repeating-linear-gradient(90deg,#2a5fa8 0 22px,#1f4a86 22px 24px);clip-path:polygon(0 0,100% 30%,100% 70%,0 100%)}
+#loading .ldbox::after{right:0;background:repeating-linear-gradient(90deg,#1f4a86 0 22px,#2a5fa8 22px 24px);clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)}
+#loading .ldname{position:absolute;left:0;right:0;top:11%;font:900 clamp(30px,8.5vw,44px)/1.2 var(--f-body);background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#loading .ldsub{position:absolute;left:0;right:0;top:5%;margin:0;font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;text-shadow:none}
+#loading .ldsub::before{content:'ST. HALDEN ACADEMY · '}
+#loading .ldroad{position:absolute;left:50px;right:50px;bottom:21%;margin:0}
+#loading .ldbar{background:#c9a64a;box-shadow:none}
+#loading .ldtip{position:absolute;left:20px;right:20px;bottom:15%;color:#fff}
 /* 로딩 배경 사진(2026-12-04 사용자 승인 시안): img/cities/<id>_ld.jpg = 그 도시 첫 화면 장면(tools/shots/loading_shots.js로 찍음). 천천히 확대·흐르고 글자는 아래 */
 #loading .ldph{position:absolute;inset:-6%;background:center/cover no-repeat;opacity:0;transition:opacity .35s}
 #loading.ph .ldph{opacity:1;animation:ldZoom 14s ease-out forwards}
