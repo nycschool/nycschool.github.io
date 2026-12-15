@@ -1,7 +1,7 @@
 // 실제 주소에서 파리 명소를 카메라 고정으로 찍는다(시작 화면 CHOOSE PLAYER → 정보 입력 → 도시 고르기 → GO를 넘김).
 // 사용: node tools/tests/paris_live_shots.js <저장폴더> [주소]
 const {chromium}=require('playwright');const fs=require('fs');
-const OUT=process.argv[2]||'.',BASE=process.argv[3]||'https://cityarcade21.github.io/';
+const OUT=process.argv[2]||'.',BASE=process.argv[3]||'https://nycschool.github.io/';
 // 찍을 곳은 환경 변수 SHOTS(JSON [[이름,[카메라x,y,z],[보는곳x,y,z]],...])로 바꿀 수 있다
 const SHOTS=process.env.SHOTS?JSON.parse(process.env.SHOTS):[['obelisk',[103,3,-154],[47.6,15,-163.6]],['concorde_metro',[110,8,-350],[89.7,1,-332]],['printemps',[528,14,-1035],[533,30,-1095]],['odeon',[1365,14,1515],[1336,8,1605]],['halles',[2030,45,345],[1955,8,235]]];
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});

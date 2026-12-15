@@ -1,5 +1,5 @@
 /* 모든 도시 한 번에 확인(스모크 시험). 도시 목록은 index.html의 window.CITY_LIST에서 읽으므로 새 도시를 넣어도 이 파일은 고칠 것 없음
-   사용: node tools/tests/cities_smoke.js [주소]   (주소 기본값 http://127.0.0.1:8802/, 실제 사이트는 https://cityarcade21.github.io/)
+   사용: node tools/tests/cities_smoke.js [주소]   (주소 기본값 http://127.0.0.1:8802/, 실제 사이트는 https://nycschool.github.io/)
    로컬은 저장소 맨 위에서 python3 -m http.server 8802 --bind 127.0.0.1 을 먼저 띄운다
    도시마다: 페이지 오류 없음, 내 사이트 파일 404 없음, 출발(GO) 뒤 차가 움직이고(속도>0, 위치 바뀜), 거리 이름(#loc)이 나오는지 본다
    하나라도 실패하면 끝에 FAIL과 함께 종료 코드 1 */

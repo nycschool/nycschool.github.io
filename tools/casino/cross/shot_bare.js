@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),fs=require('fs');
 (async()=>{const out=process.argv[2],cands=JSON.parse(fs.readFileSync(process.argv[3])),dsf=+(process.argv[4]||1);
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:390,height:560},deviceScaleFactor:dsf});
  p.on('pageerror',e=>console.log('ERR',e.message));
- const RT='/home/user/cityarcade21.github.io/room1009/outfits/';
+ const RT='/home/user/nycschool.github.io/room1009/outfits/';
  await p.route('**/chars/kay/hero_game.json*',r=>{const M=JSON.parse(fs.readFileSync(RT+'base.json'));M.meshes=M.meshes.filter(m=>!['slippers','teeth','tongue'].includes(m.name));r.fulfill({json:M})});
  await p.route(/chars\/kay\/(eyes|brows|lashes|hair|hoop)\.(jpg|png)/,r=>{const f=RT+r.request().url().split('/').pop().split('?')[0];fs.existsSync(f)?r.fulfill({path:f}):r.continue()});
  await p.goto('http://localhost:8815/casino/?fit=tee');await p.waitForTimeout(2500);

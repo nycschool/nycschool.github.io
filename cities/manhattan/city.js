@@ -16,14 +16,32 @@ window.CITY={
   features:{plaza:true,park:true,landmarks:true,curb:true},
   // 걷는 사람(2026-12-09 사용자 선택): 130명, 절반 남짓은 명소 둘레에 몰림. 첫 곳(타임스퀘어)이 가장 넓어 사람도 가장 많음
   style:{pedHero:4,pedPal:[1.5,1,1.7,.5],peds:130,treeMul:.5,crowdShare:.55,crowd:[{lon:-73.9855,lat:40.7580,r:230},{lon:-73.9787,lat:40.7587,r:110},{lon:-73.9760,lat:40.7585,r:80},{lon:-73.9772,lat:40.7527,r:100},{lon:-73.9733,lat:40.7641,r:110},{lon:-73.9840,lat:40.7538,r:80}]},   // 타임스퀘어, 록펠러 센터, 세인트 패트릭, 그랜드 센트럴, 그랜드 아미 플라자(플라자·애플 큐브). 콜럼버스 서클은 지도 끝이라 넣으면 한곳에 쏠려 뺌
-  goal:20000,                     // 다음 도시로 가는 여행 경비 목표
+  goal:20000,                     // 수학여행 경비 목표(2026-12-15 학교 이야기로 바꿈)
   // 시작 화면 소개 문구에서 도시마다 다른 한 문장
-  blurb:'Real Midtown streets, live New York time and weather.',
+  blurb:'Suddenly a transfer student at a real Midtown high school. Real streets, live New York time and weather.',
   credit:'Map data: NYC Open Data (street centerlines, building footprints, shoreline) · © OpenStreetMap contributors (Central Park)',
   // 전광판 글자(타임스스퀘어 주변 벽)
   billboards:['BROADWAY','NYC','LIVE','NEWS','SHOW','JAZZ','TAXI','24H'],
-  // 화물 배달 미션의 목적지 이름(지도 위 실제 위치와는 상관없는 이야기용 이름)
-  places:['Times Square','a SoHo loft','Chelsea Market','Central Park West','Wall Street','a Harlem jazz club','the East Village','the Brooklyn Bridge'],
+  // 심부름 미션의 목적지 이름(지도 위 실제 위치와는 상관없는 이야기용 이름)
+  places:['the school library','a classmate\'s stoop','the bodega by school','the gym entrance','the art room door','the bus stop on 6th','the band room','the front office'],
+  // 심부름 미션의 물건 이름
+  cargo:['a forgotten gym bag','a science fair volcano','the band\'s trumpet','yearbook proofs','a stack of permission slips','pizza for the study group','a lost textbook','cheer squad pom-poms'],
+  // 학교생활 미션(2026-12-15 사용자 선택: 학교생활 미션, 글·설정만). 움직임은 엔진 기본(ride·delivery·walk·race·escape)을 그대로 쓰고 글자만 바꾼다. 뜻은 index.html '도시별 미션' 설명
+  // 학교: 재클린 케네디 오나시스 고등학교(120 W 46th St, 6~7번 애비뉴 사이). docs/decisions.md '학교 위치'
+  missions:{passenger:false,use:['carpool','errand','handover','belldash','truancy'],add:{
+    carpool:{base:'ride',tag:'CARPOOL',name:'Ride to school',short:'CARPOOL',active:'BEFORE THE BELL',color:0xffc34d,
+      cargo:['a sleepy classmate','your new lab partner','two band kids','a nervous freshman','the debate captain','a late goalkeeper'],
+      to:[[-73.98335,40.75778,'JKO High School']],pick:['Classmate aboard','Get to {place} before the bell'],done:'Made the bell',late:'The bell rang. Tardy slip'},
+    errand:{base:'delivery',tag:'ERRAND',name:'Favor for a friend',short:'ERRAND',active:'ERRAND',color:0x7dff8a,noStar:1,
+      pick:['Got {cargo}','Take it to {place}'],done:'Favor done',late:'Your friend found another way'},
+    handover:{base:'walk',tag:'HAND IT OVER',name:'Deliver in person',short:'ON FOOT',active:'HAND IT OVER',color:0x5ad8ff,noStar:1,
+      cargo:['homework for a sick friend','club flyers','a hall pass','a signed field trip form','a borrowed calculator'],
+      places:['the front office','the nurse\'s door','the main entrance','the cafeteria line','the locker hall'],
+      pick:['Got {cargo}','Park near {place} and walk it over'],done:'Handed over',late:'Too late. They already left'},
+    belldash:{base:'race',tag:'BELL DASH',name:'Passing period dash',short:'BELL DASH',active:'BELL DASH',color:0xff4fa3,
+      pick:['The bell rang','Pass 6 checkpoints before the next class'],done:'Made it to class',late:'Late for class. Try the next bell'},
+    truancy:{base:'escape',tag:'SKIP DAY',name:'Truancy patrol',short:'SKIP DAY',active:'Truancy patrol',color:0xff3b55,
+      run:'Stay out of sight until every star is gone',pick:['The truancy patrol spotted you','Lose them until every star is gone'],done:'Back in class'}}},
   // 명소(미니맵 이름표, 간판, 특별한 모양). x·z는 게임 좌표(m). 값의 뜻은 index.html의 LANDMARKS 설명
   landmarks:[
     {n:'TIMES SQ',plaza:1,big:1},
@@ -33,7 +51,8 @@ window.CITY={
     {n:'ROCKEFELLER CTR',x:222,z:88,sign:'30 ROCKEFELLER PLAZA',st:'rock',rock30:1,h:45},
     {n:'MoMA',x:230,z:-215,moma:1},{n:'RESIDENCE INN',x:87,z:968,resinn:1,noMap:1},{n:'BANK OF AMERICA',x:35,z:642,boa:1,noMap:1},{n:'NEW YORK TIMES',x:-353,z:810,nyt:1,noMap:1},{n:'ONE VANDERBILT',x:629,z:644,ov:1,h:30,noMap:1},{n:'53W53',x:176,z:-220,w53:1,noMap:1},{n:'MUSEUM TOWER',x:269,z:-220,mtw:1,noMap:1},{n:'MoMA 1939',x:300,z:-220,gws:1,noMap:1},
     {n:"ST. PATRICK'S",x:520,z:1,cathedral:1},
-    {n:'CHRYSLER BUILDING',x:937,z:645,mm:'CHRYSLER',chrysler:1,h:70},{n:'NY PUBLIC LIBRARY',x:346,z:771,mm:'LIBRARY',nypl:1,h:22},   // 2026-12-09 영역을 바꾸면서 지도 안으로 들어옴(예전에는 지도 밖, 보이기만 했음. 2026-12-08 시안 6·8)
+    {n:'CHRYSLER BUILDING',x:937,z:645,mm:'CHRYSLER',chrysler:1,h:70},{n:'NY PUBLIC LIBRARY',x:346,z:771,mm:'LIBRARY',nypl:1,h:22},{n:'ELLIS HARTMAN HIGH SCHOOL',x:16,z:390,mm:'엘리스 하트먼 고등학교',sign2:'ELLIS HARTMAN',sub2:'HIGH SCHOOL',jko:1,h:30},   // 2026-12-15 게임 속 고등학교(지어낸 이름, 건물은 실제 120 W 46th St 재클린 케네디 오나시스 고, 시안 D)
+       // 2026-12-09 영역을 바꾸면서 지도 안으로 들어옴(예전에는 지도 밖, 보이기만 했음. 2026-12-08 시안 6·8)
     {n:'THE PLAZA',x:315,z:-658,sign:'THE PLAZA',st:'plaza',plazaH:1,noShop:1},
     {n:'CENTRAL PARK TOWER',x:-277,z:-566,mm:'CENTRAL PARK TWR',cpt:1},
     {n:'STEINWAY TOWER',x:58,z:-560,steinway:1,h:330},

@@ -21,7 +21,7 @@ const HEADREL=['face','chin','salute','head','heart'];
 const people=[];LAY.forEach((ids,k)=>{const row=2-k,xs=row===2?[-6.6,0,6.6]:row===1?[-7.9,0,7.9]:[-6.6,0,6.9];
  ids.forEach((id,i)=>{const x=xs[i],n=people.length,hr=Object.values(PLAN[id].sig).some(g=>HEADREL.includes(g)),yaw=hr?0:Math.round(-x*2.2),tilt=hr?0:[5,-4,0,-6,3,6,-5,0,4][n];
   people.push({id,x,row,yaw,t:n*.9,w:{fin:7,fins:null},head:[0,-yaw*.75,tilt],spine:[0,0,-tilt/2]})})});
-const scene={people,title:'CITY ARCADE',cam:{z:190,y:22,ly:17.5,fov:17}};
+const scene={people,title:'갑자기 미국고등학생이 되었다',cam:{z:190,y:22,ly:17.5,fov:17}};
 (async()=>{const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'gv-'));
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:2});
  p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()==='error')console.log('CON',m.text())});await p.addInitScript(s=>{window.__scene=s},scene);

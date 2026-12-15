@@ -132,7 +132,7 @@ def sc_stars(L,t,i):
     punch(L,475,690,'CITY',F(BUN,170),(255,255,255),u,start=1.9,shadow=(10,10))
     punch(L,475,860,'ARCADE',F(BUN,170),(255,255,255),u-0.12,start=1.9,shadow=(10,10))
     if u>0.45:letters(L,SAFE[0]+60,990,'DRIVE THE REAL WORLD',F(CHK,52),HOT,u-0.45,per=0.02,mode='up',stroke=4)
-    if u>0.7:typew(L,SAFE[0]+70,1080,'cityarcade21.github.io',F(CHK,50),MINT,u-0.7,cps=60)
+    if u>0.7:typew(L,SAFE[0]+70,1080,'nycschool.github.io',F(CHK,50),MINT,u-0.7,cps=60)
 SC=[('wind',range(0,96),sc_wind,(1.25,1.9)),('ripio',range(0,84),sc_ripio,None),('guanaco',range(0,96),sc_guan,None),
     ('village',range(10,90),sc_vill,None),('stars',range(0,108),sc_stars,None)]
 XF=6   # 장면 넘김 프레임 수(빠른 옆 밀기 + 흐림)
