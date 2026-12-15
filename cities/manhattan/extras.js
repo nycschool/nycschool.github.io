@@ -1124,7 +1124,7 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       const [x,z]=wiLW(e,q.p[0],q.p[1]);P.put(i,x,z,q.h,sw,0)});P.flush()}}}
 /* 학교 실내 재질(2026-12-15 미고4, 사용자 "복도가 왜 이리 어둡나요"): 햇빛·하늘빛은 절반만 받고(낮에 하얗게 뜨지 않게), 형광등 빛(꼭짓점 빛색 emi)은 WIN.schL배.
    밤에는 해가 없어 벽·바닥이 꺼멓게 보였다 → 시각에 따라 schL을 낮 1.5 ~ 밤 2.1로(아래 학교 tick) */
-const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:4.5};const m=m0.clone();m.color.setScalar(.5);m.onBeforeCompile=s=>{m0.onBeforeCompile(s);s.uniforms.uSchL=WIN.schL;
+const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.setScalar(.5);m.onBeforeCompile=s=>{m0.onBeforeCompile(s);s.uniforms.uSchL=WIN.schL;
   s.fragmentShader=s.fragmentShader.replace('varying vec3 vEmi;','varying vec3 vEmi;uniform float uSchL;').replace('vec3 totalEmissiveRadiance = vEmi;','vec3 totalEmissiveRadiance = vEmi*uSchL;')};m.customProgramCacheKey=()=>'school-emi';return m};
 /* ---- 2026-12-15 엘리스 하트먼 고등학교 안 걷기(시안 A, 사용자 선택). 46번가 정면 빨간 문 → 0 로비(경비 책상·트로피장·WELCOME 현판·바닥 학교 문장)
    → 1 사물함 복도(양쪽 파란 사물함) → 2 교실 101(책상 줄·화이트보드·성조기·시계·창) / 3 카페테리아(긴 탁자·급식대·자판기) / 4 옆 통로(사물함·게시판) → 5 강당(빨간 의자 휘어진 줄·무대·커튼)
@@ -1249,7 +1249,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:4.5};const m=m0.clone();m.color.se
     const P2=wiCrowd(X,5,47);if(P2){WIN.scP2=P2;for(const [i,u,s,h,sit] of [[0,-3.4,2.25,H(1,0),1],[1,1.4,3.75,H(1,0),1],[2,10.6,12.3,H(0,1),0],[3,14.2,15.5,H(0,1),0],[4,-15.3,18.0,H(0,1),0]]){const [x,z]=wiLW(e,u,s);P2.put(i,x,z,h,0,sit,4.6)}P2.flush()}};   // 2층: 도서관 2(앉음)·과학실 2·미술실 1
 }}
 {const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!X.camera)return;if(WIN.scMk){const f=WIN.scMk;WIN.scMk=null;try{f()}catch(err){console.warn('school crowd',err)}}
-  if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||3)*(2.1-.6*d)}   // 밤일수록 형광등을 세게(2026-12-15 미고5 사용자 "조명을 지금보다 3배 밝게": ×3)
+  if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||1)*(2.1-.6*d)}   // 밤일수록 형광등을 세게. WIN.schMul 배율(미고5: 3배로 올렸다가, 어두운 건 복도가 아니라 학생이었어서 1로 되돌림)
   if(WIN.scP){const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
 {const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
@@ -1337,7 +1337,7 @@ const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.
   window.__school&&(window.__school.stuMove=(a,fl)=>move(SC_PAIR[a],fl));
   const pt=SC_PAIR.map(()=>45+Math.random()*65);
   const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;dt=Math.min(dt||.016,.1);tt+=dt;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr;for(const r of WIN.scNpc)r.visible=nr;
-    {const cu=21.25-cp.x,cs=cp.z-372.03;X.litIn&&X.litIn(cu>-20&&cu<20&&cs>-.4&&cs<37&&cp.y<9.5?Math.max(0,((WIN.schMul||3)-1)/2):0)}   // WIN.schMul: 학교 조명 배율(미고5 3배)   // 카메라가 학교 안이면 사람도 실내 불빛만큼 밝게
+    {const cu=21.25-cp.x,cs=cp.z-372.03;X.litIn&&X.litIn(cu>-20&&cu<20&&cs>-.4&&cs<37&&cp.y<9.5?1:0)}   // 카메라가 학교 안이면 사람도 실내 불빛만큼 밝게
     if(boxT>0&&(boxT-=dt)<=0&&box)box.style.display='none';if(!nr)return;
     const w=window.__walker,me=X.hero&&X.hero();let near=null,nd=2.6;
     if(!WIN.scStu[0].tag){WIN.scStu.forEach((q,i)=>{q.i=i;q.fl=0});let k=0;WIN.scStu.forEach(q=>{if(!q.me)q.tag=WIN.scTag[k++]})}
