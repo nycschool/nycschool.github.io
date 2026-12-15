@@ -684,6 +684,8 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=1"></script>
 <script src="lib/GLTFLoader.js"></script>
+<script src="school/talk.js?v=4"></script>
+<script src="school/missions.js?v=1"></script>
 <!--CITY-LOAD-->
 <script>
 /* 도시 목록은 여기 한 곳(window.CITY_LIST). 새 도시는 cities/<id>/에 city.js·map.js(·extras.js)를 두고 아래에 한 줄만 넣으면 된다.
@@ -2900,6 +2902,10 @@ function loadCrewModels(inner,parts){
 const TOON={
   hero:{skin:0xf3c9a8,shirt:0xff6fa8,pants:0xf4f1ea,shoe:0xffffff,hair:0xf5c842,lip:0xd86a7a,female:true,h:1.0},
   man:{skin:0xdba27c,shirt:0x3f6fb0,pants:0x283044,shoe:0x2a2a30,hair:0x4a2e1c,lip:0xa8605a,female:false,h:1.06}};
+TOON.chris={skin:0xe6b48e,shirt:0x1d2a4f,pants:0x2a2a33,shoe:0x2a2018,hair:0x2a1a10,lip:0xa8605a,female:false,h:1.04};   // 학교 미션 학생(학교PO3, 실제 모델이 생기면 바꿈). 교복 네이비 블레이저
+TOON.rachel={skin:0xf3cfb0,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x2a2018,hair:0xe8c860,lip:0xd86a7a,female:true,h:.98};
+TOON.kate={skin:0xf0c8a6,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x1a1a1a,hair:0x3a2216,lip:0xc8485a,female:true,h:.97};
+TOON.hood={skin:0x9a7a66,shirt:0x111114,pants:0x1a1a20,shoe:0x111111,hair:0x111114,lip:0x6a4a44,female:false,h:1.03};
 TOON.rider={skin:0xe0b090,shirt:0xe8662c,pants:0x3a4a3a,shoe:0x5a4030,hair:0x3a2a1a,lip:0xa8605a,female:false,h:1.02};   // 손님(ride 미션) 기본: 주황 등산복
 const PED_STYLE=true;   // 주인공도 행인과 같은 모양(상자 몸통·둥근 머리)으로. 옷 색만 다르다
 const HERO_MATS=[];
@@ -4928,7 +4934,7 @@ function stepWalker(dt){
   const w=walker,k=keys;
   let ix=((k.KeyD||k.ArrowRight)?1:0)-((k.KeyA||k.ArrowLeft)?1:0),iy=((k.KeyW||k.ArrowUp)?1:0)-((k.KeyS||k.ArrowDown)?1:0);
   if(touchSteer!==null){ix=touchSteer;iy=-touchY}
-  if(BIRD.on)ix=iy=0;   // 버드뷰 동안 Kay는 그 자리에
+  if(BIRD.on||(window.TALK&&TALK.on))ix=iy=0;   // 버드뷰·대화 중에는 그 자리에
   let mag=Math.min(1,Math.hypot(ix,iy));if(mag<.18)mag=0;
   const run=(k.ShiftLeft||k.ShiftRight||tGas)&&mag>0;
   let sp=0;
@@ -5250,7 +5256,7 @@ function switchCar(c,list){
 }
 /* 차 없이 걷기만(2026-12-15 사용자 결정: 자동차 게임이 아님). 시작하면 바로 걷고, 다시 타지 않으며, 내 차는 숨긴다 */
 const NOCAR=true;if(NOCAR)document.documentElement.classList.add('nocar');
-function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false;hallEnter()}
+function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false;const w=walker;if(CX.footStart&&CX.footStart(w)){w.px=w.x;w.pz=w.z;camPos.set(w.x-Math.sin(w.h)*4,2.5+(w.y||0),w.z-Math.cos(w.h)*4)}else hallEnter()}   // 도시가 시작 자리를 주면 거기서(맨해튼: 3D 학교 1층 복도, 2026-12-15), 아니면 별도 복도 장면
 /* 학교 복도(2026-12-15 사용자 선택 A, 시안 hall A): 맨해튼 지도와 떨어진 별도 장면. 시작하면 여기서 걷고, 끝의 EXIT 문으로 나가면 실제 학교 앞(120 W 46th St)으로 나온다.
    좌표는 지도에서 아주 먼 곳(HX,HZ)이라 지도 건물·물과 겹치지 않는다. 길이 L(앞 +z), 너비 W, 높이 H */
 const HALL={on:false,scene:null,HX:-60000,HZ:-60000,L:42,W:3.8,H:3.3};
@@ -5288,6 +5294,40 @@ function hallLeave(){const H=HALL,w=walker;H.on=false;document.documentElement.c
   let x=A[0]+(B[0]-A[0])*.75,z=A[1]+(B[1]-A[1])*.75;{const o=(e46?e46.hw:5)+1;x+=px*o;z+=pz*o}   // 도로 가장자리에서 1m 안쪽 보도(건물 앞면이 들쭉날쭉해 연석 가까이)
   const bh=Math.atan2(-dx,-dz);   // 7번가(서쪽) 쪽을 본다
   w.x=x;w.z=z;w.px=x;w.pz=z;w.y=0;w.h=w.camYaw=bh;camPos.set(x+dx*4.4,2.5,z+dz*4.4);toast('W 46th Street','You stepped out of school')}
+/* ---------- 학교 대화 미션(2026-12-15 학교PO3): 학생이 다가와 말을 걸고 마이크 영어 대답으로 진행. 대화 창 school/talk.js, 미션 내용 school/missions.js(window.SCHOOL_MISSIONS)
+   미션 = {id, tag, start:{u,s}(이 자리 근처 학교 안에 들어오면 시작), steps:[{goal:'위 알림 글', ko, npc:{kind,who,sub,face,hair,u,s,h, come:true(다가옴)|false, r:말 거는 거리, flee:[u,s](말 끝나면 뛰어감), talk:{steps}}, end:{title,sub}}]}
+   좌표 u·s는 학교 좌표(cities/manhattan/extras.js 학교 블록: x = 21.25 - u, z = 372.03 + s). 표시: 다음에 말할 학생 머리 위에 노란 마름모 ---------- */
+const MISS={on:null,step:0,npcs:[],talkN:null,tc:0,done:{},gem:null};
+const mU=(u,s)=>[21.25-u,372.03+s];
+function missProp(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0}),b=(w,h,dd,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);g.add(o)};   // 음향 콘솔: 받침 + 판 + 초록 화면 + 버튼
+  b(1.4,.9,.7,0,.45,0,M(0x2a2a30));b(1.4,.08,.8,0,.95,.05,M(0x3a3a44));b(.6,.32,.04,0,1.18,-.25,M(0x0a2a1a,0x1aa860));for(let i=0;i<8;i++)b(.05,.04,.22,-.5+i*.14,1.01,.12,M(i%3?0x8a8a90:0xff4d6a,i%3?0:0x601020));return {root:g,prop:true}}
+function missNpc(d){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);MISS.npcs.push(N);return N}
+function missClear(){for(const N of MISS.npcs)N.T.root.parent&&N.T.root.parent.remove(N.T.root);MISS.npcs=[];MISS.talkN=null}
+function missStart(M){MISS.on=M;MISS.step=-1;missNext()}
+function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
+  if(!S){missClear();MISS.done[M.id]=1;TALK.goal(null);if(M.end)toast(M.end.title,M.end.sub||'');MISS.on=null;return}
+  if(S.goal)TALK.goal(M.tag,S.goal,S.ko);if(S.npc)S.N=missNpc(S.npc);if(S.toast)toast(S.toast[0],S.toast[1]||'')}
+function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;
+  if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id])continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
+  const S=MISS.on.steps[MISS.step];
+  for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
+    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
+    if(N.st==='come'){if(d>1.9){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
+    if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}
+        if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
+    else if(N.st==='talk')N.h=Math.atan2(dx,dz);
+    else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
+    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.T.prop?N.d.h:N.h;if(!N.T.prop)toonWalk(N.T,dt,sp)}
+  // 다음에 말할 학생 머리 위 노란 마름모
+  if(!MISS.gem){MISS.gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshBasicMaterial({color:0xffd23a}));scene.add(MISS.gem)}
+  const G=S&&S.N&&S.N.st==='wait'?S.N:null;MISS.gem.visible=!!G;if(G){MISS.gem.position.set(G.x,2.15+Math.sin(elapsed*3)*.08,G.z);MISS.gem.rotation.y=elapsed*2}}
+/* 대화 중 카메라: 내 어깨 너머로 말하는 학생을 본다. 대화 창이 화면 아래 절반을 덮으므로 학생이 위쪽 절반에 오도록 아래를 겨눈다 */
+function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,MISS.tc+.04);
+  const dx=N.x-w.x,dz=N.z-w.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,k=MISS.tc;
+  const cx=w.x-ux*1.3+uz*.45,cz=w.z-uz*1.3-ux*.45,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(1.7-c.y)*k,c.z+(cz-c.z)*k);
+  camera.lookAt(N.x,.55,N.z)}
+window.__miss={M:MISS,start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))}};   // 시험용
 function hallStep(w){const H=HALL;if(w.P&&w.P.root.parent!==H.scene)H.scene.add(w.P.root);   // 인물 모델을 바꿔 끼우면 다시 복도 장면에 넣는다
   const r=.36;w.x=clamp(w.x,H.HX-H.W/2+.5+r*.2,H.HX+H.W/2-.5-r*.2);w.z=clamp(w.z,H.HZ+.5,H.HZ+H.L-.3);w.px=w.x;w.pz=w.z;w.y=0;
   if(w.z>H.HZ+H.L-.6&&Math.abs(w.x-H.HX)<1)hallLeave()}
@@ -5768,6 +5808,7 @@ function fpSet(on){const P=player.parts;if(on&&P.inner)fpCockpit(P);
 let fpCar=null,fpWk=false;
 /* 걷기 1인칭(2026-12-08 사용자 승인 1안): 1P가 켜진 채 걸으면 눈높이 시점. 버드 모드·전망 카메라 동안은 3인칭으로 돌아가고 몸도 다시 보인다 */
 function fpWalk(){return onFoot&&!!walker.P&&fpv()&&!VP.k&&!BIRD.on}
+window.__fpWalk=fpWalk;
 function fpFoot(on){if(onFoot&&walker.P)walker.P.root.visible=!on;if(on===fpWk)return;fpWk=on;camera.near=on||fpOn?.05:.5;camera.updateProjectionMatrix()}
 function fpGloss(P,on){let r=P.inner;while(r.parent&&!r.parent.isScene)r=r.parent;r.traverse(o=>{if(!o.isMesh||!o.material)return;if(on){if(o.__fm)return;o.__fm=o.material;const cl=m=>{if(!m.specular&&m.roughness===undefined)return m;const c=m.clone();c.__fp=1;if(Object.prototype.hasOwnProperty.call(m,"onBeforeCompile")){c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey}if(c.specular)c.specular.setRGB(0,0,0);if(c.roughness!==undefined){c.roughness=1;c.metalness=0}return c};o.material=Array.isArray(o.material)?o.material.map(cl):cl(o.material)}else if(o.__fm){for(const m of [].concat(o.material))if(m.__fp)m.dispose();o.material=o.__fm;delete o.__fm}})}   // 1인칭 동안 내 차 재질만 복사해 반사를 끈다(보닛 하얀 번짐). 같은 색 다른 차와 2초마다 도는 낮밤 광택 조정은 원본 재질이라 영향 없음
 function fpHide(P,on){const m=P.models&&P.models[0];if(m&&m.KD){m.KD.K.g2.visible=!on;return}if(!m||!m.T)return;m.T.neck.visible=!on;for(const o of m.T.torso.children)if(o.isMesh)o.visible=!on;m.T.la.sh.visible=m.T.ra.sh.visible=!on}   // 몸통·팔은 숨기고 핸들에 붙인 손만 보인다
@@ -6080,7 +6121,7 @@ function update(dt){
   else boost=Math.min(1,boost+dt*.04);   // 쓰지 않을 때는 천천히 저절로 찬다 (가득 차는 데 약 25초)
   if(!NOCAR)updatePickups(dt);
   const hit=stepVehicle(player,onFoot?IDLE_INP:inp,dt,player.parts===myParts?PLAYER_P:OTHER_P);
-  if(onFoot)stepWalker(dt);stepPunch(dt);stepLaser(dt);stepShake(dt);stepOak(dt);
+  if(onFoot)stepWalker(dt);try{missStep(dt)}catch(err){console.error(err)}stepPunch(dt);stepLaser(dt);stepShake(dt);stepOak(dt);
   if(CX.tick)CX.tick(dt,TICK);   // 도시 전용 매 프레임 일(파리: 알마 지하차도 순간 이동)
   if(VPTS.length)stepViewpoint(dt);
   if(STY.windPush)stepWind(dt);
@@ -6146,7 +6187,8 @@ function update(dt){
 
   // 카메라
   const fp=fpv()&&!onFoot&&player.parts.inner&&!VP.k&&!BIRD.on;fpSet(fp);const fw=fpWalk();fpFoot(fw);
-  const cyaw=onFoot?walker.camYaw:player.h,fx=Math.sin(cyaw),fz=Math.cos(cyaw),sp=onFoot?0:player.speed;
+  let cyaw=onFoot?walker.camYaw:player.h;if(onFoot&&!fw&&CX.camYaw){const v=CX.camYaw(walker);if(v!=null)cyaw=v}   // 도시 훅 CX.camYaw(걷는사람): 걷기 카메라 방향 바꾸기(2026-12-15 학교 교실 문·교실 안)
+  const fx=Math.sin(cyaw),fz=Math.cos(cyaw),sp=onFoot?0:player.speed;
   let back=onFoot?4.4:8.6+sp*.06,up=onFoot?2.5+walker.y:3.5+sp*.025;if(onFoot&&walker.og>0){const os=oakScale();back*=os;up=walker.y+2.5*os}   // OAK 쑥 자라기: 커진 만큼 카메라를 물린다
   /* 좁은 골목 카메라(2026-12-05, 카트만두 타멜·방콕 소이): 차가 벽 쪽에 붙어 달리면 바로 뒤 카메라도 벽에 붙어 벽이 화면 절반을 가렸다.
      카메라 자리 양옆 3.2m 안의 건물을 살펴 두 벽의 가운데로 옮기고(최대 2.2m), 좁을수록 조금 당긴다. 돌 때 늦게 따라온 카메라가 건물 안이면 차 쪽으로 당긴다. 넓은 길에서는 예전과 같다 */
@@ -6181,7 +6223,7 @@ function update(dt){
     if(fp){const I=player.parts.inner;camera.position.lerp(I.localToWorld(tmp.set(FP_EYE[0]*.5,1.55,-2.7)),e);camLook.lerp(I.localToWorld(tmp.set(FP_EYE[0]*.5,1.1,-16)),e)}   // 1인칭: 차 안에서 보면 트렁크가 하얗게 번져 가려서, 뒤 범퍼 위로 옮겨 뒤 길을 본다
     else{let d=5.5;while(d>2&&inBuilding(act.x+fx*d,act.z+fz*d,.3))d-=1;   // 차 앞 5.5m(건물이면 당김), 높이 2.6m에서 뒤로 20m 앞을 본다
       camera.position.lerp(tmp.set(act.x+fx*d,2.6+sp*.01,act.z+fz*d),e);camLook.lerp(tmp.set(act.x-fx*20,1.2,act.z-fz*20),e)}}
-  camera.lookAt(camLook);
+  camera.lookAt(camLook);if(MISS.talkN)missCam();
   const fov=(fp||fw?70:62)+sp*(fp?.12:.22)+(inp.boost?8:0);if(Math.abs(camera.fov-fov)>.05){camera.fov+=(fov-camera.fov)*Math.min(1,dt*4);camera.updateProjectionMatrix()}
   if(BIRD.on)birdCam(dt);
   window.__sky.position.copy(camera.position);
@@ -6215,14 +6257,14 @@ function frame(now){
   applyEnv(dt);
   if(running&&!paused){const steps=dt>.025?2:1;try{for(let s=0;s<steps;s++)update(dt/steps)}catch(err){console.error(err)}}   // 한 곳에서 오류가 나도 화면은 계속 그린다
   else if(!running){ // 타이틀 화면: 천천히 도는 카메라
-    elapsed+=dt;if(NOCAR){if(!HALL.scene)hallBuild();const H=HALL,t=elapsed*.08,zz=H.HZ+4+(1-Math.cos(t))*11;camera.position.set(H.HX+Math.sin(t*1.7)*.5,1.75,zz);camera.lookAt(H.HX+Math.sin(t*1.3)*.8,1.5,zz+10)}else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
+    elapsed+=dt;if(NOCAR&&CX.titleCam)CX.titleCam(elapsed,camera);else if(NOCAR){if(!HALL.scene)hallBuild();const H=HALL,t=elapsed*.08,zz=H.HZ+4+(1-Math.cos(t))*11;camera.position.set(H.HX+Math.sin(t*1.7)*.5,1.75,zz);camera.lookAt(H.HX+Math.sin(t*1.3)*.8,1.5,zz+10)}else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
     const a=elapsed*.06;const TR=CITY.titleR||150;camera.position.set(TITLE_C[0]+Math.sin(a)*TR,CITY.titleH||70,TITLE_C[1]+Math.cos(a)*TR);camera.lookAt(TITLE_C[0],10,TITLE_C[1])}   // titleR·titleH: 도시별 시작 화면 카메라 거리·높이(잠실 2026-12-09)window.__sky.position.copy(camera.position);
     for(const t of traffic){updateTraffic(t,dt);syncMesh(t,false)}
   }
   if(running){try{updateHUD(dt);drawMini()}catch(err){console.error(err)}}
   if(STREAM){const fly=running&&!BIRD.on,c=fly?act:camera.position;TILES.t-=dt;if(TILES.t<=0){TILES.t=.25;fly?streamCity(c.x,c.z):streamCity(c.x,c.z,player.x,player.z)}pumpCity(fly?TKEY(c.x,c.z):null)}   // 버드뷰: 새 아래 지도를 불러온다(차 둘레도 남김)
   camera.updateMatrixWorld();cullFar(camera);carLOD(traffic,camera.position);carLOD(police,camera.position);carLOD(parked,camera.position);
-  renderer.render(HALL.on||(NOCAR&&!running)?HALL.scene:scene,camera);
+  renderer.render(HALL.on||(NOCAR&&!running&&!CX.titleCam)?HALL.scene:scene,camera);
 }
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
