@@ -47,6 +47,11 @@ mk('beckon',4.6,u=>{const k=en(u);return{k,r:{r:-18,f:55,e:80,t:-75,p:-70},fr:40
 mk('flame',5,u=>{const k=en(u);return{k,r:{r:-14,f:40,e:100,t:-62,p:-80},fr:14,hd:[10*k,-14*k,0],fx:{r:sm((u-.15)/.15)*sm((.9-u)/.15),s:.7}}});
 mk('snap',3.6,u=>{const k=en(u),q=sm((u-.45)/.04);return{k,r:{...UP,r:-12,e:128},fr:[30+50*q,70,80,85],hd:[0,8*k,-4*k],fx:{r:q*sm((.75-u)/.2),s:.55}}});
 mk('flame2',5,u=>{const k=en(u),a={r:-28,f:48,e:96,t:-25,p:-60},v=sm((u-.15)/.15)*sm((.9-u)/.15);return{k,l:a,r:a,fl:14,fr:14,hd:[9*k,0,0],fx:{l:v,r:v,s:.6}}});
+/* 레이첼 고유 동작 후보(2026-12-15 레이첼2 시안): A 머리 넘기기, B 휴대폰 보기, C 손가락 인사, D 허리에 손 */
+mk('rflip',4.4,u=>{const k=en(u,.25,.2),s=sm((u-.5)/.3);return{k,r:{r:14-12*s,f:-5-20*s,e:160-10*s,t:-150+35*s,p:40},fr:30,hd:[-4*k-5*s*k,-6*k-6*s*k,-8*k+14*s*k],sp:[0,0,2*k]}});   // 손을 머리 옆으로 올렸다가 뒤로 넘김
+mk('rphone',5,u=>{const k=en(u,.22,.22),g=sm((u-.6)/.15)*sm((.95-u)/.1);return{k,r:{r:-12,f:30,e:112,t:-15,p:-85},fr:[20,45,60,65],hd:[16*k-12*g,-6*k+10*g,4*g],sp:[3*k,0,0]}});
+mk('rflut',4,u=>{const k=en(u);return{k,r:{r:-14,f:52,e:128,t:-55,p:40},fr:[0,1,2,3].map(i=>25+40*Math.max(0,S(u*5-i*.12))),hd:[0,6*k,-9*k],sp:[0,0,2*k]}});
+mk('rhip',5,u=>{const k=en(u,.25,.25);return{k,l:{r:-8,f:-10,e:85,t:85,p:10},fl:35,hd:[-3*k,-10*k,9*k],sp:[0,-6*k,-3*k]}});
 mk('curtsy',4.6,u=>{const k=en(u,.3,.3),a={r:-16,f:-8,e:32,t:0};return{k,l:a,r:a,fl:58,fr:58,dy:-.9*k,sp:[9*k,0,0],hd:[10*k,0,0]}});
 mk('royal',4.6,u=>{const k=en(u);return{k,r:{...UP,e:132},fr:18,wr:[0,16*S(u*3)],hd:[0,0,-3*k]}});
 mk('haughty',5,u=>{const k=en(u,.3,.3);return{k,hd:[-9*k,26*S(u/2)*k,0],cl:[0,5*k]}});
