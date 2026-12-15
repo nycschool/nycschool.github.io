@@ -1437,3 +1437,4 @@
 - 2026-12-15 ET2: 교무실 직원 K를 실제 모델(chars/kay hero_game.json)로. chars/idle.js CharNpc(id) 추가, 미션 인물 d.mh로 씀(서서 숨쉬기, 다가오지 않음). K는 복도 u-6에서 기다림
 - 2026-12-15 ET2: 1층 교무실 방(시안 B, extras.js 학교 방 7, u -16~-6 s 0~6, 복도 앞벽 u -10 문) + K는 카운터 뒤. 영어 경험치(LEVEL.gain: 고르기 처음 맞힘 +3·다시 +1, 마이크 처음 +4·다시 +2, 번역보기 -1, 레벨업 20+레벨×5, LEVEL UP 알림 숫자 없음)
 - 2026-12-15 ET2: 레벨대별 대사. 쉬움(1~3) 단계 easy 문장·느린 말(.8), 보통(4~7) 원래, 어려움(8~10) hard 문장·빠른 말(1.05)·마이크 힌트는 한 번 틀린 뒤 보임. LOCKDOWN 대사 전부에 easy/hard. 시험 tools/tests/school_levels.js
+- 2026-12-15 미니맵(지도·방위 동그라미·300m/1km/ALL 버튼)을 화면에서 뺌(CSS #miniwrap display:none, 사용자 요청)
