@@ -11,10 +11,11 @@ python3 hairtex_any.py "$HT" $O h$HAIR
 python3 kate/hairbrown.py $O/hn_h$HAIR.png ${HAIRCOL:-0.34,0.23,0.17}
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.argv[2],tex='hn_h'+sys.argv[3]+'.png') for p in d['parts'] if p['name']=='hair'];json.dump(d,open(sys.argv[4],'w'))" $J $HD $HAIR $O/cfg.json
 python3 -I build.py $M $R/sys $O $O/cfg.json | tail -1
-LID=${LID:-0.22} python3 -I makeup.py $M $O $O/model.json skin_mk.jpg ${MK:-1.0} | tail -1
+LID=${LID:-0.12} python3 -I makeup.py $M $O $O/model.json skin_mk.jpg ${MK:-1.0} | tail -1
 python3 rachel/suitfix.py $O
 [ -z "$NARROW" ] && NARROW=$(python3 -c "import json,sys;n=json.load(open(sys.argv[1])).get('narrow');print(','.join(map(str,n)) if n else '')" $J)
 [ -n "$NARROW" ] && python3 rachel/narrow.py $O/model.json ${NARROW/,/ }
+[ "${VOL:-1}" = 1 ] && python3 kate/hairvol.py $O/model.json ${VTOP:-0.08} ${VSIDE:-0.18}
 # 곱슬: 귀 아래부터 굵고 촘촘한 물결(블레어 사진의 굵은 컬)
 [ "${WAVE:-0.2}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.18} ${WAVEL:-1.15} ${WAVEY:-9.5}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null

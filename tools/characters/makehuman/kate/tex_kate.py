@@ -4,7 +4,7 @@ import sys, numpy as np
 from PIL import Image
 S,OUT=sys.argv[1],sys.argv[2]
 sk=Image.open(S+"/skins/young_caucasian_female/young_lightskinned_female_diffuse.png").convert("RGB").resize((1024,1024))
-Image.fromarray(np.clip(np.asarray(sk).astype(float)*np.array([1.03,0.99,0.97]),0,255).astype(np.uint8)).save(OUT+"/skin.jpg",quality=92)
+Image.fromarray(np.clip(np.asarray(sk).astype(float)*np.array([1.05,0.98,0.93]),0,255).astype(np.uint8)).save(OUT+"/skin.jpg",quality=92)
 Image.open(S+"/eyes/materials/brown_eye.png").save(OUT+"/eye.png")
 e=np.asarray(Image.open(OUT+"/eye.png").convert("RGBA")).astype(float); es=e[...,:3].max(2)-e[...,:3].min(2)
 k=np.clip((es-20)/40,0,1)[...,None]; e[...,:3]=e[...,:3]*(1-k)+e[...,:3]*np.array([0.62,0.5,0.42])*k   # 눈동자 더 짙은 갈색

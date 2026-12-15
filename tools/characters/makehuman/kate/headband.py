@@ -9,8 +9,8 @@ SRC = sys.argv[1]; DST = sys.argv[2] if len(sys.argv) > 2 else SRC
 M = json.load(open(SRC)); B = Body(M); bi = {b['name']: i for i, b in enumerate(M['bones'])}
 HP = np.array(next(m for m in M['meshes'] if m['name'] == 'hair')['pos'], float).reshape(-1, 3)
 top = B.P[:, 1].max(); hd = B.P[B.P[:, 1] > top - 2.2]
-c = np.array([0, top - 1.0, (hd[:, 2].max() + hd[:, 2].min()) / 2 + E('HBZ', 0.1)])
-W, T, TILT, A = E('HBW', 0.27), E('HBT', 0.035), np.radians(E('HBTILT', 30)), E('HBA', 88)
+c = np.array([0, top - 1.0, (hd[:, 2].max() + hd[:, 2].min()) / 2 + E('HBZ', 0.18)])
+W, T, TILT, A = E('HBW', 0.27), E('HBT', 0.035), np.radians(E('HBTILT', 40)), E('HBA', 88)
 Rx = np.array([[1, 0, 0], [0, np.cos(TILT), -np.sin(TILT)], [0, np.sin(TILT), np.cos(TILT)]])
 nrm = Rx @ np.array([0, 0, 1.0])   # 띠 면의 법선(앞뒤 방향)
 phis = np.radians(np.linspace(-A, A, 61))
