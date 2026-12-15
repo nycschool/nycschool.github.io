@@ -21,7 +21,7 @@ const GOOD=['Yes, I am.','Yes, here they are.',"I'm in tenth grade.",'No. Could 
     await p.evaluate(G=>[...document.querySelectorAll('#talk .ch:not([disabled])')].find(b=>G.includes(b.textContent)).click(),GOOD);picks++}
   await p.waitForFunction(()=>!TALK.on,null,{timeout:20000});
   await p.waitForTimeout(2500);
-  const r=await p.evaluate(()=>({room:document.body.innerText.includes('교무실'),level:LEVEL.get(),picks:TALK.picks,next:window.__miss.M.on&&window.__miss.M.on.id,done:Object.keys(window.__miss.M.done)}));
+  const r=await p.evaluate(()=>({room:document.body.innerText.includes('교무실'),level:LEVEL.get(),picks:TALK.picks,next:window.__miss.M.on&&window.__miss.M.on.id,keep:window.__miss.keep,done:Object.keys(window.__miss.M.done)}));
   const lv=await p.evaluate(()=>{let ups=0;addEventListener('ns-levelup',()=>ups++);LEVEL.reset();LEVEL.place([{level:1,ok:true}]);const a=LEVEL.get();for(let i=0;i<40;i++)LEVEL.gain('pick1');const b=LEVEL.get();LEVEL.gain('tr');return {a,b,ups}});   // 경험치·레벨업
   console.log(JSON.stringify({who,mh,lv,picks,wrong,...r,errs:errs.slice(0,3)}));
   await b.close()})();

@@ -5298,20 +5298,29 @@ function hallLeave(){const H=HALL,w=walker;H.on=false;document.documentElement.c
 /* ---------- 학교 대화 미션(2026-12-15 학교PO3): 학생이 다가와 말을 걸고 마이크 영어 대답으로 진행. 대화 창 school/talk.js, 미션 내용 school/missions.js(window.SCHOOL_MISSIONS)
    미션 = {id, tag, start:{u,s}(이 자리 근처 학교 안에 들어오면 시작), steps:[{goal:'위 알림 글', ko, npc:{kind,who,sub,face,hair,u,s,h, come:true(다가옴)|false, r:말 거는 거리, flee:[u,s](말 끝나면 뛰어감), talk:{steps}}, end:{title,sub}}]}
    좌표 u·s는 학교 좌표(cities/manhattan/extras.js 학교 블록: x = 21.25 - u, z = 372.03 + s). 표시: 다음에 말할 학생 머리 위에 노란 마름모 ---------- */
-const MISS={on:null,step:0,npcs:[],talkN:null,tc:0,done:{},gem:null};
+const MISS={on:null,step:0,npcs:[],keep:[],talkN:null,tc:0,done:{},gem:null};
 const mU=(u,s)=>[21.25-u,372.03+s];
 function missProp(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0}),b=(w,h,dd,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);g.add(o)};   // 음향 콘솔: 받침 + 판 + 초록 화면 + 버튼
   b(1.4,.9,.7,0,.45,0,M(0x2a2a30));b(1.4,.08,.8,0,.95,.05,M(0x3a3a44));b(.6,.32,.04,0,1.18,-.25,M(0x0a2a1a,0x1aa860));for(let i=0;i<8;i++)b(.05,.04,.22,-.5+i*.14,1.01,.12,M(i%3?0x8a8a90:0xff4d6a,i%3?0:0x601020));return {root:g,prop:true}}
-function missNpc(d){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);MISS.npcs.push(N);if(d.mh)missMH(N);return N}
+function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);if(d.mh)missMH(N);return N}
 /* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
 function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{});
   if(window.CharNpc){go();return}const sc=document.createElement('script');sc.src='chars/idle.js?v=374';sc.onload=go;document.head.appendChild(sc)}
-function missClear(){for(const N of MISS.npcs)N.T.root.parent&&N.T.root.parent.remove(N.T.root);MISS.npcs=[];MISS.talkN=null}
+function missClear(){for(const N of MISS.npcs){if(N.d.stay&&N.st!=='gone'){N.st='keep';N.cool=1;MISS.keep.push(N)}else N.T.root.parent&&N.T.root.parent.remove(N.T.root)}MISS.npcs=[];MISS.talkN=null}
+/* 미션이 끝나도 남는 인물(d.stay, 2026-12-15 ET2: 교무실 K는 카운터에 계속 서 있음). 미션을 이미 했거나 건너뛰는 접속에서는 처음부터 그 자리에 세운다.
+   가까이 가면 d.again 대화(짧은 인사)를 한 번 하고, 멀어졌다가 다시 오면 또 한다 */
+function keepStep(dt){const w=walker;
+  if(!MISS.kinit&&running){MISS.kinit=1;for(const M of SCHOOL_MISSIONS)if(MISS.done[M.id]||(M.skip&&M.skip()))for(const S of M.steps)if(S.npc&&S.npc.stay){const N=missNpc(S.npc,MISS.keep);N.st='keep'}}
+  for(const N of MISS.keep){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;
+    if(d<12&&N!==MISS.talkN)N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*3));
+    if(D.again&&onFoot&&!TALK.on&&!MISS.talkN){if(N.cool){if(d>(D.r||2.6)+1.5)N.cool=0}else if(d<(D.r||2.6)&&w.y<2){N.cool=1;MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair},D.again),()=>{MISS.talkN=null})}}
+    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.h;if(N.mh)N.mh.tick(elapsed)}}
 function missStart(M){MISS.on=M;MISS.step=-1;missNext()}
 function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
   if(!S){missClear();MISS.done[M.id]=1;TALK.goal(null);if(M.end)toast(M.end.title,M.end.sub||'');MISS.on=null;return}
   if(S.goal)TALK.goal(M.tag,S.goal,S.ko);if(S.npc)S.N=missNpc(S.npc);if(S.toast)toast(S.toast[0],S.toast[1]||'')}
-function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;
+function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;keepStep(dt);
   if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id]||(M.skip&&M.skip()))continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
@@ -5332,7 +5341,7 @@ function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,M
   const cx=w.x-ux*1.3+uz*.45,cz=w.z-uz*1.3-ux*.45,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(1.7-c.y)*k,c.z+(cz-c.z)*k);
   camera.lookAt(N.x,.55,N.z)}
 window.addEventListener('ns-levelup',()=>{try{toast('LEVEL UP!','영어가 한 단계 더 잘 들려요')}catch(e){}});   // 영어 레벨업 알림(숫자는 안 보임, 2026-12-15 ET2)
-window.__miss={M:MISS,start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))}};   // 시험용
+window.__miss={M:MISS,start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
 function hallStep(w){const H=HALL;if(w.P&&w.P.root.parent!==H.scene)H.scene.add(w.P.root);   // 인물 모델을 바꿔 끼우면 다시 복도 장면에 넣는다
   const r=.36;w.x=clamp(w.x,H.HX-H.W/2+.5+r*.2,H.HX+H.W/2-.5-r*.2);w.z=clamp(w.z,H.HZ+.5,H.HZ+H.L-.3);w.px=w.x;w.pz=w.z;w.y=0;
   if(w.z>H.HZ+H.L-.6&&Math.abs(w.x-H.HX)<1)hallLeave()}
