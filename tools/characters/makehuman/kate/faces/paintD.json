@@ -115,7 +115,7 @@
 "order": 0
 }
 ],
-"cap": "D 입술 F + 갸름하게 많이",
+"cap": "D 가로·세로 둘 다 더",
 "warp": {
 "eye": 0.754,
 "lid": 0.04,
@@ -125,13 +125,15 @@
 "nose_w": 0.2,
 "nose_z": 0.05,
 "nose_up": 0.02,
-"jaw": 0.18,
-"chin_w": 0.14,
+"jaw": 0.08,
+"chin_w": 0.07,
 "mouth_w": 0.0,
 "chin_h": 0.05,
 "lowlip": 0.02,
-"head_w": 0.88,
-"cheek": -0.18
+"head_w": 0.91,
+"cheek": -0.18,
+"temple": 0.08,
+"fore": 0.1
 },
 "paint": {
 "brow": {
