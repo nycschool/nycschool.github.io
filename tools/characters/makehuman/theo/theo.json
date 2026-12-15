@@ -5,12 +5,44 @@
   "macrodetails/height/male-young-averagemuscle-averageweight-maxheight": 0.2,
   "macrodetails/caucasian-male-young": 1.0,
   "macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions": 1.0,
-  "chin/chin-width-decr": 0.2,
-  "neck/neck-scale-horiz-decr": 0.1,
+  "chin/chin-width-decr": 0.4,
+  "neck/neck-scale-horiz-decr": 0.35,
   "torso/torso-scale-horiz-decr": 0.15,
   "arms/l-upperarm-scale-horiz-decr": 0.2,
   "arms/r-upperarm-scale-horiz-decr": 0.2,
-  "nose/nose-scale-vert-incr": 0.1
+  "nose/nose-scale-vert-incr": 0.0,
+  "head/head-scale-horiz-decr": 0.15,
+  "head/head-fat-decr": 0.3,
+  "head/head-oval": 0.6,
+  "chin/chin-triangle": 0.2,
+  "cheek/l-cheek-volume-decr": 0.175,
+  "cheek/r-cheek-volume-decr": 0.175,
+  "eyes/l-eye-height2-decr": 0.325,
+  "eyes/r-eye-height2-decr": 0.325,
+  "eyes/l-eye-eyefold-down": 0.4,
+  "eyes/r-eye-eyefold-down": 0.4,
+  "eyes/l-eye-push1-in": 0.35,
+  "eyes/r-eye-push1-in": 0.35,
+  "eyes/l-eye-push2-in": 0.35,
+  "eyes/r-eye-push2-in": 0.35,
+  "eyebrows/eyebrows-trans-down": 0.45,
+  "nose/nose-scale-horiz-decr": 0.5,
+  "nose/nose-hump-decr": 0.4,
+  "mouth/mouth-upperlip-volume-decr": 0.3,
+  "mouth/mouth-lowerlip-volume-decr": 0.1,
+  "forehead/forehead-scale-vert-decr": 0.7,
+  "head/head-age-decr": 0.5,
+  "eyes/l-eye-bag-decr": 0.6,
+  "eyes/r-eye-bag-decr": 0.6,
+  "eyes/l-eye-corner2-up": 0.3,
+  "eyes/r-eye-corner2-up": 0.3,
+  "eyes/l-eye-scale-incr": 0.3,
+  "eyes/r-eye-scale-incr": 0.3,
+  "mouth/mouth-angles-up": 0.325,
+  "nose/nose-scale-vert-decr": 0.2,
+  "chin/chin-prominent-incr": 0.15,
+  "nose/nose-point-up": 0.2,
+  "mouth/mouth-trans-up": 0.45
  },
  "parts": [
   {
@@ -63,5 +95,28 @@
    "tex": "tongue.jpg",
    "order": 0
   }
- ]
+ ],
+ "paint": {
+  "brow": {
+   "thick": 0.072,
+   "taper": 0.38,
+   "dy": 0.0,
+   "flat": 0.325,
+   "tilt": 0.0,
+   "col": [
+    106.0,
+    79.0,
+    50.0
+   ],
+   "a": 0.85
+  },
+  "shade": {
+   "k": 0.3,
+   "cav": 0.3,
+   "socket": 0.04,
+   "cheek": 0.025,
+   "jaw": 0.0
+  },
+  "lash": 1.6
+ }
 }

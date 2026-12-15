@@ -33,3 +33,4 @@
 - 목도리(scarf.py)는 턱선을 가려 얼굴 시안에서는 뺌. 새 후보 몸에 붙이면 어깨까지 넓게 퍼져 보였음(확인 필요)
 - 다음: 사용자가 고르면 미세 조정 1번 → theo.json에 반영(paint 포함) → README 위쪽 '다음 할 일' ③④
 - 2026-12-15 사용자: "A·B 사이" → 두 값을 섞은 `theo_faceAB{25,50,75}.json`(숫자 = B 쪽 비율)을 A·B·C로 보여 줌(고르기 기다림). face_sheet.py는 후보 폴더에 cap.json이 있으면 그 이름표·설명을 씀
+- 2026-12-15 사용자 선택: 가운데(AB50) + "인중 살짝 더 짧게" → `mouth/mouth-trans-up` 0.45(입을 약 3mm 위로)를 더해 **`theo.json`에 반영함**(targets + paint). 이제 테오는 `bash make_face.sh <재료> theo.json <출력>`으로 만든다(make_theo.sh는 앞머리 정리·얼굴 그림이 빠진 옛 방식). 사용자 확인 기다림
