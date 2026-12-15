@@ -8,8 +8,8 @@ FACE={ # 후보: 설명, 조절값(기본 몸 값에 더함)
  'C':('각진·강한 턱',{'head/head-square':.5,'chin/chin-prominent-incr':.5,'nose/nose-scale-vert-incr':.3,'forehead/forehead-scale-vert-decr':.3}),
  'D':('하트형·도톰한 입',{'head/head-invertedtriangular':.6,'mouth/mouth-cupidsbow-incr':.4,'nose/nose-width1-decr':.5,'chin/chin-triangle':.4})}
 ST={ # 학생: 몸 기준, 머리, 머리색, 피부색
- 'A':dict(g='f',hair='long01',hc='0.97,0.9,0.76',sk='1.03,0.97,0.9'),
- 'C':dict(g='f',hair='ponytail01',hc='0.17,0.15,0.14',sk='0.95,0.88,0.8'),
+ 'A':dict(g='f',hair='long01',hc='0.97,0.9,0.76',sk='1.03,0.97,0.9',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.45,'macrodetails/universal-female-young-averagemuscle-minweight':.55,'head/head-scale-horiz-decr':.25,'nose/nose-scale-vert-incr':.15}),   # 마르고 갸름
+ 'C':dict(g='f',hair='ponytail01',hc='0.17,0.15,0.14',sk='0.95,0.88,0.8',base={'macrodetails/universal-female-young-averagemuscle-averageweight':1.0,'macrodetails/universal-female-young-averagemuscle-minweight':0,'head/head-fat-incr':.3,'head/head-scale-horiz-incr':.2,'nose/nose-scale-horiz-incr':.3,'mouth/mouth-scale-horiz-incr':.3,'forehead/forehead-scale-vert-incr':.15}),   # 통통·부드러움
  'B':dict(g='m',hc='110,76,48',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.4,'macrodetails/universal-male-young-averagemuscle-minweight':.6,'head/head-scale-horiz-decr':.2,'nose/nose-scale-vert-incr':.2},paint={'brow':{'thick':.05,'col':[70,50,34]}}),   # 마른·갸름, 짙은 갈색 눈썹
  'D':dict(g='m',hc='178,86,48',base={'macrodetails/universal-male-young-averagemuscle-averageweight':1.0,'macrodetails/universal-male-young-averagemuscle-minweight':0,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':0,'head/head-fat-incr':.5,'head/head-scale-horiz-incr':.3,'nose/nose-scale-horiz-incr':.4,'nose/nose-scale-depth-incr':.3,'forehead/forehead-scale-vert-incr':.2,'chin/chin-width-incr':.3,'mouth/mouth-scale-horiz-incr':.3},paint={'brow':{'thick':.13,'flat':.1,'col':[150,80,45]}})}   # 건장·둥글넓적, 굵은 붉은 눈썹
 for s in sys.argv[3:]:
