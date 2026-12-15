@@ -44,6 +44,13 @@
 - 없는 게임용 문서·도구(`docs/casino.md`, `docs/room1009*.md`, `tools/casino/`, `tools/room1009/`, `tools/dance_*`)를 지울지. 지금은 "이 저장소에 없음" 안내 줄만 붙여 두었다(2026-12-15, 목록은 `docs/tools.md` 맨 위)
 - 세계관 문서 `docs/WORLD.md`와 인물 대사 문서는 시티 아케이드 때 내용 그대로다(위 "게임 내용 바꾸기"에서 함께)
 
+## 학교 작업 (미고4 → 미고5, 2026-12-15)
+- 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담)
+- 미고4 끝낸 것: 학생 4명 1층 복도 자리(extras.js 맨 아래 WIN.scStu), 제이미·레이첼·크리스 실제 모델(엔진 npcChar·npcPose, XAPI hero), 다가가면 돌아보기+말풍선(SC_LINES, 임시 대사), 숨쉬기, HALL 코드 삭제, 밤 실내 밝기(wiSchMat·WIN.schL)
+- 미고5 할 일(사용자 선택 4 = 전부): ① 학생 말풍선 대사 다듬기(인물 말투, docs/RACHEL_LINES.md 참고, 지금은 임시 4줄씩) ② 말풍선 뜰 때 목소리(목소리 파일 있는 인물부터, sfx/<id>/) ③ 2층(도서관·과학실)에도 학생이 가끔 옮겨 가 있게 ④ (사용자 "복도가 왜 이리 어둡나요") 벽·바닥은 밝혔으나 사람(행인 pedCrowd·인물 모델)이 밤 빛이라 아직 어두움 → 학교 안에서는 사람도 밝게
+- 케이트 모델은 아직 없음(브랜치 생기면 합치기만 하면 저절로 모델로 바뀜). 다른 세션 브랜치 합칠 때 index.html 충돌은 손으로(고르기 CHARS·heroChar·kayModel BR·KA·heroLines에 학생 id 모두 넣기)
+- 시험: 서버 8765, localStorage ca-player {char:'chris',name:'ClaudeTest'}, ?char=chris, 첫 화면 클릭(195,520) 후 #start.click(), window.__walker 위치 옮겨 찍기. 지금 시각이 새벽이라 밤 화면으로 찍힘
+
 ## 학교 작업 (미국고교3 → 미고4, 2026-12-15)
 - 미고4 추가: 제이미·레이첼·크리스는 실제 모델(엔진 npcChar, 다른 세션 브랜치 합침), 케이트는 모델이 생기면 저절로 바뀜. 다가가면 말풍선 대사(SC_LINES, 임시)와 돌아보기·숨쉬기
 - 미고4에서 끝냄: ② 학생 4명 1층 복도 자리(WIN.scStu 자리·머리색, 모습 정해지면 몸만 바꾸면 됨) ③ HALL 코드 삭제

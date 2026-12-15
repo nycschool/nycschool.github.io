@@ -1122,6 +1122,10 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
         if(L<.3){q.p=[q.t[0],q.t[1]];const b=[q.p[0],q.p[1]];q.t=(()=>{for(let k=0;k<12;k++){const c=[-28+P.rnd()*66,16+P.rnd()*33];const dd=Math.max(0,Math.min(1,((0-b[0])*(c[0]-b[0])+(32.5-b[1])*(c[1]-b[1]))/(((c[0]-b[0])**2+(c[1]-b[1])**2)||1)));if(Math.hypot(b[0]+(c[0]-b[0])*dd,b[1]+(c[1]-b[1])*dd-32.5)>3.8)return c}return b})();if(P.rnd()<.2)q.wait=2+P.rnd()*5}
         else{const st=Math.min(L,q.sp*dt);q.p[0]+=du/L*st;q.p[1]+=ds/L*st;q.h=wiLH(e,du,ds);q.ph+=dt*q.sp*4.2;sw=Math.sin(q.ph)*.55}}
       const [x,z]=wiLW(e,q.p[0],q.p[1]);P.put(i,x,z,q.h,sw,0)});P.flush()}}}
+/* 학교 실내 재질(2026-12-15 미고4, 사용자 "복도가 왜 이리 어둡나요"): 햇빛·하늘빛은 절반만 받고(낮에 하얗게 뜨지 않게), 형광등 빛(꼭짓점 빛색 emi)은 WIN.schL배.
+   밤에는 해가 없어 벽·바닥이 꺼멓게 보였다 → 시각에 따라 schL을 낮 1.5 ~ 밤 2.1로(아래 학교 tick) */
+const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.setScalar(.5);m.onBeforeCompile=s=>{m0.onBeforeCompile(s);s.uniforms.uSchL=WIN.schL;
+  s.fragmentShader=s.fragmentShader.replace('varying vec3 vEmi;','varying vec3 vEmi;uniform float uSchL;').replace('vec3 totalEmissiveRadiance = vEmi;','vec3 totalEmissiveRadiance = vEmi*uSchL;')};m.customProgramCacheKey=()=>'school-emi';return m};
 /* ---- 2026-12-15 엘리스 하트먼 고등학교 안 걷기(시안 A, 사용자 선택). 46번가 정면 빨간 문 → 0 로비(경비 책상·트로피장·WELCOME 현판·바닥 학교 문장)
    → 1 사물함 복도(양쪽 파란 사물함) → 2 교실 101(책상 줄·화이트보드·성조기·시계·창) / 3 카페테리아(긴 탁자·급식대·자판기) / 4 옆 통로(사물함·게시판) → 5 강당(빨간 의자 휘어진 줄·무대·커튼)
    좌표: u = -(x-21.25)(서쪽 +), s = z-372.03(안쪽). 가운데 뒤 빈 마당(u -8.65~1.05, s 16.9~29.9)은 비움. 기록 docs/HANDOFF.md '학교 작업' */
@@ -1199,7 +1203,7 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       for(let r=10.6,row=0;r<17;r+=1.05,row++){const n=Math.floor(r*1.1/.58);for(let i=-n;i<=n;i++){const t=i*.58/r,u=11.5+r*Math.sin(t),s=40-r*Math.cos(t);if(u<5.4||u>18||Math.abs(u-11.5)<.7||s<22.6)continue;seat(u,s,-t)}}
     }});
   /* ---- 2층(엔진 walkIn y 4.6) + 계단. 계단 길(u -6.5~0.8, s 13.25~15.55)은 CX.groundY가 비탈 높이를 주고, 위·아래 끝에서 층(SCH.fl)을 바꾼다 ---- */
-  for(const me of SG.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi){const m=me.material.clone();m.onBeforeCompile=me.material.onBeforeCompile;m.color.setScalar(.5);me.material=m}   // 실내라 햇빛·하늘빛을 절반만(낮에 바닥·벽이 하얗게 뜨지 않게), 빛색(emi)은 그대로
+  for(const me of SG.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi)me.material=wiSchMat(me.material)   // 실내라 햇빛·하늘빛을 절반만(낮에 바닥·벽이 하얗게 뜨지 않게), 빛색(emi)은 그대로
   const HALL={wall:0xd6d0bc,wallE:0x38352c,floor:0xa49c88,floorE:0x302e26},CLS={wall:0xdcd6c2,wallE:0x3a372c,floor:0xa8875a,floorE:0x302414},LAB={wall:0xd8e0dc,wallE:0x343a38,floor:0xb8bcb8,floorE:0x303432},ART={wall:0xf0ecdc,wallE:0x3c3a32,floor:0xa49a88,floorE:0x302c26};
   const books=wiTex(256,128,(x,W,H)=>{x.fillStyle='#4a3018';x.fillRect(0,0,W,H);const C=['#a4161c','#1f5fbf','#2a7a3a','#d8a020','#5a2a7a','#e8e0d0','#222','#c05a20'];for(let r=0;r<3;r++){x.fillStyle='#2a1a0a';x.fillRect(0,r*H/3+H/3-4,W,4);for(let u=2;u<W-6;){const bw=5+((u*7+r*13)%7);x.fillStyle=C[(u+r*3)%8];x.fillRect(u,r*H/3+6+((u*3)%7),bw,H/3-12-((u*3)%7));u+=bw+1}}});
   const desks=(A,sg,cs)=>{const {bx}=A;for(const s of [1.3,2.7,4.1])for(const d of [1.6,3.2,4.8,6.4,8]){const u=sg*(6+d);bx(u,.72,s,.46,.04,.62,0xd8c49a,0x2a2214,1);bx(u,.36,s,.06,.7,.06,0x666666);bx(u-sg*.55,.43,s,.4,.04,.42,cs,0x0c1a30,1);bx(u-sg*.76,.66,s,.04,.4,.42,cs,0x0c1a30);bx(u-sg*.55,.21,s,.05,.42,.05,0x666666)}};
@@ -1237,7 +1241,7 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       /* 계단 위(4): 비탈이 아닌 빈 곳은 막음 */
       block(-6.5,1.2,10,13.2);block(-6.5,1.2,15.6,16.6);
     }});
-  for(const me of SG2.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi){const m=me.material.clone();m.onBeforeCompile=me.material.onBeforeCompile;m.color.setScalar(.5);me.material=m}
+  for(const me of SG2.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi)me.material=wiSchMat(me.material)
   WIN.sc1=window.__wi.find(q=>q.name==='school');WIN.sc2=window.__wi.find(q=>q.name==='school2');
   WIN.scMk=()=>{const P=wiCrowd(X,16,31);if(!P)return;WIN.scP=P;const H=(du,ds)=>wiLH(e,du,ds);
     for(const [i,u,s,h,sit] of [[0,3.4,3.2,H(-1,0),0],[1,-8,6.95,H(0,-1),0],[2,-7.3,7.4,H(-1,0),0],[3,13,9.1,H(0,1),0],[4,-16.55,14.3,H(1,0),1],[5,-15.25,15.6,H(-1,0),1],[6,-11.05,21.2,H(-1,0),1],[7,10.4,14.35,H(0,1),1],[8,14,12.75,H(0,1),1],[9,12.2,16.0,H(0,1),1]]){const [x,z]=wiLW(e,u,s);P.put(i,x,z,h,0,sit)}P.flush();
@@ -1245,6 +1249,7 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
     const P2=wiCrowd(X,5,47);if(P2){WIN.scP2=P2;for(const [i,u,s,h,sit] of [[0,-3.4,2.25,H(1,0),1],[1,1.4,3.75,H(1,0),1],[2,10.6,12.3,H(0,1),0],[3,14.2,15.5,H(0,1),0],[4,-15.3,18.0,H(0,1),0]]){const [x,z]=wiLW(e,u,s);P2.put(i,x,z,h,0,sit,4.6)}P2.flush()}};   // 2층: 도서관 2(앉음)·과학실 2·미술실 1
 }}
 {const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!X.camera)return;if(WIN.scMk){const f=WIN.scMk;WIN.scMk=null;try{f()}catch(err){console.warn('school crowd',err)}}
+  if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=2.1-.6*d}   // 밤일수록 형광등을 세게
   if(WIN.scP){const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
 {const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
