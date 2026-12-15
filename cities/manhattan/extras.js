@@ -1170,8 +1170,8 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       pl(new THREE.CircleGeometry(.26,24).translate(12,2.75,-21.96),0xffffff,0x9a9a9a);pl(new THREE.RingGeometry(.26,.3,24).translate(12,2.75,-21.955),0x222222);bx(12,2.78,21.94,.02,.18,.01,0x111111);bx(12.06,2.75,21.94,.13,.02,.01,0x111111);   // 시계
       mesh(new THREE.PlaneGeometry(1.1,.6).translate(16.3,2.55,-21.95),new THREE.MeshLambertMaterial({emissive:0x606060,map:wiTex(190,100,(x,W,H)=>{for(let k=0;k<13;k++){x.fillStyle=k%2?'#f2f2f2':'#b22234';x.fillRect(0,k*H/13,W,H/13+1)}x.fillStyle='#3c3b6e';x.fillRect(0,0,W*.4,H*7/13)})}));bx(15.72,2.5,21.93,.03,.9,.03,GOLD);   // 성조기
       for(const s of [12.5,15.5,18.5]){mesh(new THREE.PlaneGeometry(1.8,1.6).rotateY(-Math.PI/2).translate(17.97,1.85,-s),new THREE.MeshLambertMaterial({color:0xa8d0ec,emissive:0x7aa0c0}));bx(17.95,1.85,s,.05,1.6,.06,0xf0f0f0);bx(17.95,1.85,s,.05,.06,1.8,0xf0f0f0);bx(17.9,1.02,s,.15,.06,1.9,0xe0e0e0)}
-      for(const s of [11.7,13.3,14.9,16.5])for(const u of [8.6,10.4,12.2,14,15.8]){bx(u,.72,s,.62,.04,.46,0xd8c49a,0x2a2214,1);bx(u,.36,s,.06,.7,.06,0x666666);bx(u,.43,s-.55,.42,.04,.4,0x2a5aa0,0x0c1a30,1);bx(u,.66,s-.76,.42,.4,.04,0x2a5aa0,0x0c1a30);bx(u,.21,s-.55,.05,.42,.05,0x666666)}
-      bx(10.4,.85,14.9,.2,.24,.04,0x8a3a3a);bx(14,.8,13.3,.3,.03,.22,0xf0f0f0);   // 책·공책 조금
+      for(const s of [11.7,13.3,14.9,16.5])for(const u of [10,11.5,13,14.5,16]){bx(u,.72,s,.62,.04,.46,0xd8c49a,0x2a2214,1);bx(u,.36,s,.06,.7,.06,0x666666);bx(u,.43,s-.55,.42,.04,.4,0x2a5aa0,0x0c1a30,1);bx(u,.66,s-.76,.42,.4,.04,0x2a5aa0,0x0c1a30);bx(u,.21,s-.55,.05,.42,.05,0x666666)}
+      bx(11.5,.85,14.9,.2,.24,.04,0x8a3a3a);bx(14,.8,13.3,.3,.03,.22,0xf0f0f0);   // 책·공책 조금
       /* --- 3 카페테리아 --- */
       const Q=[];for(let u=-18.4,i=0;u<-9.2;u+=.92,i++)for(let s=10,j=0;s<28;s+=.92,j++)if((i+j)&1)Q.push([[u,.04,s],[Math.min(-9.2,u+.92),.04,s],[Math.min(-9.2,u+.92),.04,Math.min(28,s+.92)],[u,.04,Math.min(28,s+.92)]]);pl(wiQuads(Q),0x8a2a30,0x2a0a0c);
       for(const u of [-15.9,-11.7])for(const [s0,s1] of [[12.6,18.4],[19.6,24.4]]){const L=s1-s0,c=(s0+s1)/2;bx(u,.74,c,.95,.05,L,0xe8e2d4,0x3a3830,1);bx(u,.37,c,.5,.72,.1,0x888888);for(const d of [-.75,.75])bx(u+d,.42,c,.32,.06,L,0x13306b,0x08142c,1)}
@@ -1289,4 +1289,35 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
     btn.style.display=cur&&!SCH.door&&card.style.display!=='block'?'block':'none';
 }}
 
+/* 교실 들어가기(2026-12-15 사용자 선택 1: 카지노 VIP룸 방식, 버튼 없음). 교실 문에 파란 두짝 문 — 다가가면 열림, 문 앞 1.6m 안에서 문 쪽으로 걸으면 문 폭으로 끌어 줌,
+   복도에서 문 3.5m 안이면 카메라가 문 쪽으로 조금 돎, 교실 안에서는 카메라가 칠판 쪽을 봄. 조이스틱 방향은 손을 뗐을 때만 카메라를 따라감. 시험 훅 window.__cls */
+{const CL=[{fl:0,u:8,s:10,i:1,no:'101',ri:2,vy:0},{fl:1,u:12,s:6,i:-1,no:'201',ri:2,vy:-Math.PI/2},{fl:1,u:-12,s:6,i:-1,no:'202',ri:3,vy:Math.PI/2},{fl:1,u:8,s:10,i:1,no:'LAB',ri:4,vy:0},{fl:1,u:-13.8,s:10,i:1,no:'ART',ri:6,vy:0}];
+  const wr=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+  const S=window.__cls={CL,cy:null,room:null,near:null};let built=false;
+  const build=()=>{const X=WIN.X,e=WIN.sc;if(!X||!e)return;built=true;
+    const tex=wiTex(64,160,(x,W,H)=>{x.fillStyle='#1f5fbf';x.fillRect(0,0,W,H);x.fillStyle='#163f80';x.fillRect(0,0,W,4);x.fillRect(0,0,4,H);x.fillRect(W-4,0,4,H);x.fillRect(0,H-4,W,4);
+      x.fillStyle='#0d2f66';x.fillRect(20,18,24,46);x.fillStyle='#bcd4ee';x.fillRect(23,21,18,40);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(25,23,4,30);x.fillStyle='#c9ccd2';x.fillRect(8,84,48,6);x.fillStyle='#8a8f96';x.fillRect(8,90,48,2);x.fillStyle='#123a76';x.fillRect(8,150,48,4)});
+    const dm=new THREE.MeshLambertMaterial({map:tex,emissive:0x3a3a3a,emissiveMap:tex}),fm=new THREE.MeshLambertMaterial({color:0x5a4a36,emissive:0x1a140c});
+    for(const c of CL){const hold=new THREE.Group();hold.position.set(e.x,c.fl?4.6:0,e.z);hold.rotation.y=Math.PI;X.scene.add(hold);const z=-c.s;
+      for(const sg of [-1,1]){const f=new THREE.Mesh(new THREE.BoxGeometry(.1,2.36,.34),fm);f.position.set(c.u+sg*.93,1.18,z);hold.add(f)}
+      const t=new THREE.Mesh(new THREE.BoxGeometry(1.96,.1,.34),fm);t.position.set(c.u,2.33,z);hold.add(t);
+      c.L=[];for(const sg of [-1,1]){const pv=new THREE.Group();pv.position.set(c.u+sg*.88,0,z);const d=new THREE.Mesh(new THREE.BoxGeometry(.87,2.2,.05),dm);d.position.set(-sg*.44,1.12,0);if(sg>0)d.scale.x=-1;pv.add(d);hold.add(pv);c.L.push({pv,sg})}
+      c.a=0}};
+  const T0=CX.tick;CX.tick=(dt,T)=>{T0&&T0(dt,T);if(!WIN.sc1||!WIN.X)return;if(!built)build();if(!built)return;dt=Math.min(dt||.016,.1);
+    const w=window.__walker,on=T&&T.onFoot,u=21.25-w.x,s=w.z-372.03,fl=(WIN.sch&&WIN.sch.fl||1)-1,lv=Math.abs(w.y-fl*4.6)<.4,E=fl?WIN.sc2:WIN.sc1;
+    let room=null,near=null,nd=1e9;
+    for(const c of CL){const d=Math.hypot(u-c.u,s-c.s),open=on&&lv&&c.fl===fl&&d<2.4;c.a+=((open?1.45:0)-c.a)*Math.min(1,dt*6);for(const L of c.L)L.pv.rotation.y=L.sg<0?c.i*c.a:-c.i*c.a;
+      if(!on||!lv||c.fl!==fl)continue;const r=E&&E.rooms[c.ri];if(r&&u>r.u0&&u<r.u1&&s>r.s0&&s<r.s1)room=c;else if(d<nd){nd=d;near=c}}
+    S.room=room;S.near=nd<3.5?near:null;
+    if(S.lx!=null&&Math.hypot(w.x-S.lx,w.z-S.lz)>3)S.cy=null;S.lx=w.x;S.lz=w.z;   // 순간 이동(시작·나가기)하면 카메라 방향 기억을 버림
+    // 문 앞 1.6m 안에서 문 쪽으로 걸으면 문 폭 안으로 끌어 줌
+    if(on&&lv&&w.speed>.1){for(const c of CL){if(c.fl!==fl)continue;const ds=s-c.s,du=c.u-u;if(Math.abs(ds)>1.6||Math.abs(du)>1.6||Math.abs(du)<.08)continue;const vs=Math.cos(w.h);if(vs*ds>=0||Math.abs(vs)<.3)continue;
+      const nu=u+Math.sign(du)*Math.min(Math.abs(du),dt*2.4*Math.abs(vs)),nx=21.25-nu;if(window.__wiBlock&&window.__wiBlock(nx,w.z,w.y)===true)continue;w.x=nx;break}}
+    // 카메라 방향
+    let tg=null;if(on&&!(window.__fpWalk&&window.__fpWalk())){if(room)tg=room.vy;else if(S.near){const c=S.near,dy=c.i>0?0:Math.PI,k=.45*Math.max(0,(3.5-nd)/3.5);tg=w.camYaw+wr(dy-w.camYaw)*k}}
+    if(tg==null){if(S.cy!=null){S.cy+=wr(w.camYaw-S.cy)*Math.min(1,dt*3);if(Math.abs(wr(w.camYaw-S.cy))<.02)S.cy=null}}
+    else{if(S.cy==null)S.cy=w.camYaw;S.cy=wr(S.cy+wr(tg-S.cy)*Math.min(1,dt*(room?2.2:3)))}
+    if(S.cy!=null&&w.speed<.05&&!(window.TALK&&TALK.on))w.camYaw=S.cy;   // 손을 뗐을 때만 조작 방향이 카메라를 따라감
+  };
+  const Y0=CX.camYaw;CX.camYaw=w=>{const v=Y0&&Y0(w);return v!=null?v:S.cy}}
 return CX})();

@@ -5805,6 +5805,7 @@ function fpSet(on){const P=player.parts;if(on&&P.inner)fpCockpit(P);
 let fpCar=null,fpWk=false;
 /* 걷기 1인칭(2026-12-08 사용자 승인 1안): 1P가 켜진 채 걸으면 눈높이 시점. 버드 모드·전망 카메라 동안은 3인칭으로 돌아가고 몸도 다시 보인다 */
 function fpWalk(){return onFoot&&!!walker.P&&fpv()&&!VP.k&&!BIRD.on}
+window.__fpWalk=fpWalk;
 function fpFoot(on){if(onFoot&&walker.P)walker.P.root.visible=!on;if(on===fpWk)return;fpWk=on;camera.near=on||fpOn?.05:.5;camera.updateProjectionMatrix()}
 function fpGloss(P,on){let r=P.inner;while(r.parent&&!r.parent.isScene)r=r.parent;r.traverse(o=>{if(!o.isMesh||!o.material)return;if(on){if(o.__fm)return;o.__fm=o.material;const cl=m=>{if(!m.specular&&m.roughness===undefined)return m;const c=m.clone();c.__fp=1;if(Object.prototype.hasOwnProperty.call(m,"onBeforeCompile")){c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey}if(c.specular)c.specular.setRGB(0,0,0);if(c.roughness!==undefined){c.roughness=1;c.metalness=0}return c};o.material=Array.isArray(o.material)?o.material.map(cl):cl(o.material)}else if(o.__fm){for(const m of [].concat(o.material))if(m.__fp)m.dispose();o.material=o.__fm;delete o.__fm}})}   // 1인칭 동안 내 차 재질만 복사해 반사를 끈다(보닛 하얀 번짐). 같은 색 다른 차와 2초마다 도는 낮밤 광택 조정은 원본 재질이라 영향 없음
 function fpHide(P,on){const m=P.models&&P.models[0];if(m&&m.KD){m.KD.K.g2.visible=!on;return}if(!m||!m.T)return;m.T.neck.visible=!on;for(const o of m.T.torso.children)if(o.isMesh)o.visible=!on;m.T.la.sh.visible=m.T.ra.sh.visible=!on}   // 몸통·팔은 숨기고 핸들에 붙인 손만 보인다
@@ -6183,7 +6184,8 @@ function update(dt){
 
   // 카메라
   const fp=fpv()&&!onFoot&&player.parts.inner&&!VP.k&&!BIRD.on;fpSet(fp);const fw=fpWalk();fpFoot(fw);
-  const cyaw=onFoot?walker.camYaw:player.h,fx=Math.sin(cyaw),fz=Math.cos(cyaw),sp=onFoot?0:player.speed;
+  let cyaw=onFoot?walker.camYaw:player.h;if(onFoot&&!fw&&CX.camYaw){const v=CX.camYaw(walker);if(v!=null)cyaw=v}   // 도시 훅 CX.camYaw(걷는사람): 걷기 카메라 방향 바꾸기(2026-12-15 학교 교실 문·교실 안)
+  const fx=Math.sin(cyaw),fz=Math.cos(cyaw),sp=onFoot?0:player.speed;
   let back=onFoot?4.4:8.6+sp*.06,up=onFoot?2.5+walker.y:3.5+sp*.025;if(onFoot&&walker.og>0){const os=oakScale();back*=os;up=walker.y+2.5*os}   // OAK 쑥 자라기: 커진 만큼 카메라를 물린다
   /* 좁은 골목 카메라(2026-12-05, 카트만두 타멜·방콕 소이): 차가 벽 쪽에 붙어 달리면 바로 뒤 카메라도 벽에 붙어 벽이 화면 절반을 가렸다.
      카메라 자리 양옆 3.2m 안의 건물을 살펴 두 벽의 가운데로 옮기고(최대 2.2m), 좁을수록 조금 당긴다. 돌 때 늦게 따라온 카메라가 건물 안이면 차 쪽으로 당긴다. 넓은 길에서는 예전과 같다 */
