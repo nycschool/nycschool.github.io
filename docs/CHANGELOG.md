@@ -1377,3 +1377,4 @@
 - 2026-12-15 학생 테오 3D 첫 모델(지금 방식 A·MPFB 방식 B 비교용, tools/characters/makehuman/theo/)
 - 2026-12-15 테오 목도리(theo/scarf.py), 인수인계를 캐릭터2 세션으로
 >>>>>>> ffe049ad26940c7e09e78008ecef1fc658a8dec9
+- 2026-12-15 어려운일1: 테오 얼굴 후보 3차(앞머리 올림 + 눈썹·음영을 피부 그림에 직접 그리는 방식, theo/make_face.sh·hairfix.py·face_paint.py). 사용자 고르기 기다림

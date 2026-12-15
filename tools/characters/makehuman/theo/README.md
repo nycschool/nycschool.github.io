@@ -21,3 +21,14 @@
 - 2차 후보 `theo_face{A,B,C,D}.json`(지금 파일): 얼굴 폭↓, 턱끝 좁게(V자), 볼살↓, 눈 작고 가늘게, 눈꺼풀 덮기, 콧날 좁게, 입술 얇게 + 눈썹 그림을 짙은 갈색·굵게(스크래치 brow_dark.py: 알파 MaxFilter(5)×1.3, 색 92,66,40)
 - 사용자: "넷 다 같은 거 같다" → 메이크휴먼 target 값만으로는 후보 차이·네이트 인상을 살리기 어려움 → 어려운 일 세션에 요청(사용자 지시)
 - 만드는 법: theo_faceX.json을 make_theo.sh의 theo/theo.json 자리에 넣어 빌드 → brow_dark → scarf.py → `gallery/run.py <face_shots.json>`(jack/stand_shots.json의 5번째 장면=얼굴 정면, 같은 장면 yaw 35=비스듬히)
+
+## 얼굴 후보 3차 (2026-12-15 "어려운일1" 세션, 사용자 고르기 기다림)
+- 원인: ① 앞머리가 눈썹·이마를 다 덮음 ② 조절값(target)은 1.0까지 줘도 이 화면(밋밋한 조명)에서 거의 안 보임(24개 하나씩 찍어 확인) ③ 눈썹 물체(eyebrow001)가 가늘고 옅음 → 값만 바꾼 후보는 다 같아 보임
+- 새 방식 `bash make_face.sh <재료> theo_faceX.json <출력>`: 빌드 → `hairfix.py`(앞머리를 이마선 위로 올림, 옆·뒤 삐친 가닥 당김) → `face_paint.py`(피부 그림 2048에 직접 그림: 눈썹을 원래 눈썹 자리 따라 굵기·곧기·기울기·색으로, 빛·오목함 음영, 눈두덩·볼·턱 그늘, 속눈썹 짙게. 눈썹 물체는 뺌)
+  - 그리는 값은 theo_faceX.json의 `"paint"`(brow: thick·flat·tilt·taper·col·a, shade: k·cav·socket·cheek·jaw, lash). 체형 값은 `"targets"`
+  - 입술 색 바꾸기(lip)·수염 자국(stubble)은 얼룩이 생겨 끔(값을 주지 않음)
+- 지금 후보 `theo_face{A,B,C,D}.json`: A 갸름·낮고 곧은 눈썹·가는 눈 / B 부드러운 소년·큰 눈·옅은 눈썹 / C 각진 턱·짙은 일자 눈썹·깊은 눈 / D V자 턱·올라간 눈꼬리·날렵한 눈썹
+  - 공통: 머리통 폭은 조금만 줄이고(head-scale-horiz-decr 0.2) 볼·턱으로 갸름하게, 이마 짧게, head-age-decr로 어려 보이게. 값을 0.8 넘게 주면 마르고 나이 들어 보였음
+- 사진: `MHDIR=<출력> MODEL=theo_p.json VW=1080 VH=1350 python3 ../gallery/run.py theo/face_shots.json <출력>/f`(정면, yaw -50) → 한 장 `python3 theo/face_sheet.py <후보폴더(o_A..o_D)> <참고 정면> <참고 비스듬히> <저장.jpg>`(참고 사진은 저장소에 넣지 않음)
+- 목도리(scarf.py)는 턱선을 가려 얼굴 시안에서는 뺌. 새 후보 몸에 붙이면 어깨까지 넓게 퍼져 보였음(확인 필요)
+- 다음: 사용자가 고르면 미세 조정 1번 → theo.json에 반영(paint 포함) → README 위쪽 '다음 할 일' ③④
