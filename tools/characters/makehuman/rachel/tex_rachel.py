@@ -14,7 +14,7 @@ o=L("clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png",size=(1024,1
 lum=o.mean(2)/255.; sat=o.max(2)-o.min(2)
 yy,xx=np.mgrid[0:H,0:W]/np.array([H,W])[:,None,None]
 bg=(sat<14)                                      # 회색 바탕(치마+빈 곳)
-skirt=bg&(yy<0.56)&(xx<0.8)
+skirt=bg&(yy<0.56)&(xx<0.76)
 jacket=~bg
 out=np.zeros((H,W,3))
 # 블레이저: 줄무늬를 지우고 네이비 단색(밝기 결만 조금)
@@ -33,10 +33,10 @@ save(out,"suit.jpg")
 s=L("clothes/shoes03/shoes03_diffuse.png") if os.path.exists(S+"/clothes/shoes03/shoes03_diffuse.png") else None
 if s is not None:
     sl=s.mean(2)/255.; save(np.clip(sl/np.median(sl),0.4,2.2)[...,None]*np.array([28,22,22]),"shoes.jpg")   # 검은 구두
-for src,dst in [("eyes/materials/bluegreen_eye.png","eye.png"),("eyebrows/eyebrow010/eyebrow010.png","brow.png"),("eyelashes/eyelashes02/eyelashes02.png","lash.png")]:
+for src,dst in [("eyes/materials/bluegreen_eye.png","eye.png"),("eyebrows/eyebrow010/eyebrow010.png","brow.png"),("eyelashes/eyelashes01/eyelashes01.png","lash.png")]:
     Image.open(S+"/"+src).save(OUT+"/"+dst)
 e=np.asarray(Image.open(OUT+"/eye.png").convert("RGBA")).astype(float); es=e[...,:3].max(2)-e[...,:3].min(2)
-k=np.clip((es-25)/40,0,1)[...,None]; e[...,:3]=e[...,:3]*(1-k)+e[...,:3]*np.array([0.62,0.74,0.8])*k; Image.fromarray(e.clip(0,255).astype(np.uint8),"RGBA").save(OUT+"/eye.png")   # 눈동자만 짙은 청록(세리나 사진)
+k=np.clip((es-25)/40,0,1)[...,None]; g=e[...,:3].mean(2,keepdims=True); ir=(e[...,:3]*0.55+g*0.45)*np.array([0.4,0.52,0.62]); e[...,:3]=e[...,:3]*(1-k)+ir*k; Image.fromarray(e.clip(0,255).astype(np.uint8),"RGBA").save(OUT+"/eye.png")   # 눈동자만 짙은 청록(세리나 사진)
 for src,dst in [("teeth/teeth_base","teeth.jpg"),("tongue/tongue01","tongue.jpg")]:
     f=[x for x in glob.glob(S+"/"+src+"/*") if x.endswith(("png","jpg")) and "normal" not in x and "spec" not in x][0]
     im=Image.open(f).convert("RGB"); im.thumbnail((512,512)); im.save(OUT+"/"+dst)

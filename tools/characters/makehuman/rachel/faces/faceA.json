@@ -73,7 +73,7 @@
   },
   {
    "name": "lashes",
-   "dir": "eyelashes/eyelashes02",
+   "dir": "eyelashes/eyelashes01",
    "tex": "lash.png",
    "alpha": true,
    "order": 2

@@ -9,5 +9,5 @@ tan=np.stack([-out[:,2],np.zeros(len(H)),out[:,0]],1)
 ang=np.arctan2(H[:,0],H[:,2]-cz)
 d=np.clip(Y0-H[:,1],0,None); ramp=np.clip(d/0.9,0,1)
 ph=2*np.pi*d/L+ang*2.0
-H=H+out*(A*ramp*(0.55+0.45*np.sin(ph)))[:,None]+tan*(A*0.6*ramp*np.cos(ph))[:,None]
+H=H+out*(A*ramp*(0.55+0.45*np.sin(ph)))[:,None]+tan*(A*0.3*ramp*np.cos(ph))[:,None]
 h["pos"]=H.round(5).tolist(); json.dump(ms,open(p,"w")); print("wave",A,L,Y0)
