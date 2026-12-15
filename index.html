@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="An open world driving game: cruise, deliver, race and escape the police through real Midtown Manhattan in live New York time and weather">
-<title>갑자기 미국고등학교로 전학가기: Manhattan</title>
+<title>갑자기 미국고등학생이 되었다: Manhattan</title>
 <link rel="icon" href="img/icon/favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="img/icon/favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="icon" href="img/icon/favicon-16.png?v=3" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bungee&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&text=PRESNT&display=block">   <!-- 회사 로고 PRESENTS 글꼴(2026-12-08 사용자 선택 1번). 그 글자만 받아 가볍게, 다른 글꼴로 비쳤다 바뀌지 않게 block -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&text=hakjongfighter.comPRESNT&display=block">   <!-- 회사 로고 PRESENTS 글꼴(2026-12-08 사용자 선택 1번). 그 글자만 받아 가볍게, 다른 글꼴로 비쳤다 바뀌지 않게 block -->
 <style>
 /* 레이아웃: 화면 전체가 3D 도시, 네 모서리에 얇은 HUD, 터치 기기는 아래쪽에 조작 패드 */
 :root{
@@ -497,26 +497,27 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 <div id="splash"><div class="spW" id="spW"></div><div class="spP" id="spP"></div><div class="spL"><span id="spBar"></span><b id="spPct">LOADING</b></div></div>
 <style>
 #splash{position:fixed;inset:0;z-index:90;background:#05030c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;overflow:hidden}
-#splash:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
+#splash:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
 #splash.out{animation:spOut .45s steps(5) forwards}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
-.spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(157,255,200,.75));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
+.spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(255,255,255,.6));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
 .spW{gap:var(--g)}.spP{gap:var(--g)}
 .spC{display:grid;grid-template-columns:repeat(5,var(--c));grid-auto-rows:var(--c);gap:var(--gp);transform:scale(0)}
-.spC i{background:#9dffc8}.spC u{background:transparent}
+.spC i{background:#fff}.spC u{background:transparent}
 .spW .spC{animation:spPop .34s steps(4) forwards}
 .spP .spC{animation:spPop .16s steps(2) forwards}
-#spP{zoom:1;align-items:center;font:400 11px/1 'Silkscreen',monospace;letter-spacing:.32em;color:#9dffc8;filter:drop-shadow(0 0 4px rgba(157,255,200,.7))}   /* PRESENTS: Silkscreen 글꼴, 지금의 약 65% 크기(2026-12-08 사용자 선택 1번, 시안 docs/mockups/splash_presents_font.html) */
+#spP{zoom:1;align-items:center;font:400 16px/1 'Montserrat',sans-serif;letter-spacing:.5em;margin-right:-.5em;color:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}   /* PRESENTS: Silkscreen 글꼴, 지금의 약 65% 크기(2026-12-08 사용자 선택 1번, 시안 docs/mockups/splash_presents_font.html) */
 #spP b{font-weight:400;opacity:0;animation:spTy .01s forwards}@keyframes spTy{to{opacity:1}}
-#spP .spCur{width:.6em;height:.9em;margin-left:.2em}
+#spP .spCur{display:none}
+#spW{zoom:1;font:600 26px/1 'Montserrat',sans-serif;color:#fff;gap:0}#spW b{font-weight:600;opacity:0;animation:spTy .01s forwards}   /* 회사 이름 일반 글꼴 Montserrat, 가로줄 없음(2026-12-15 사용자 선택 A) */
 @keyframes spPop{0%{transform:scale(0) translateY(40%)}50%{transform:scale(1.55) translateY(-25%)}75%{transform:scale(.85)}100%{transform:scale(1)}}
 
-.spCur{width:calc(var(--c)*3);height:calc(var(--c)*5 + var(--gp)*4);background:#9dffc8;margin-left:var(--g);animation:spBl .5s steps(1) infinite;opacity:0}
+.spCur{width:calc(var(--c)*3);height:calc(var(--c)*5 + var(--gp)*4);background:#fff;margin-left:var(--g);animation:spBl .5s steps(1) infinite;opacity:0}
 @keyframes spBl{50%{opacity:0}0%{opacity:1}}
-.spL{display:flex;align-items:center;gap:10px;margin-top:60px;font:700 12px/1 monospace;color:#5d8f75;letter-spacing:.15em}
-#spBar{position:relative;width:117px;height:9px;background:repeating-linear-gradient(90deg,#1b3a2b 0 9px,transparent 9px 12px)}
-#spBar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9dffc8 0 9px,transparent 9px 12px);filter:drop-shadow(0 0 4px #9dffc8);transform-origin:left;transform:scaleX(0);animation:spFill 8s steps(7) forwards}
+.spL{display:flex;align-items:center;gap:10px;margin-top:60px;font:700 12px/1 monospace;color:#fff;letter-spacing:.15em}
+#spBar{position:relative;width:117px;height:9px;background:repeating-linear-gradient(90deg,#161a2a 0 9px,transparent 9px 12px)}
+#spBar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#1C2A5E 0 9px,transparent 9px 12px);filter:drop-shadow(0 0 4px rgba(90,120,220,.8))   /* hakjongfighter 고유 남색(2026-12-15 사용자 요청) */;transform-origin:left;transform:scaleX(0);animation:spFill 8s steps(7) forwards}
 #splash.full #spBar:after{animation:none;transform:scaleX(1)}
 @keyframes spFill{to{transform:scaleX(.72)}}   /* 메인 작업이 바빠도 돌도록 CSS로(장면이 준비되면 .full로 다 채움) */
 #spPct{animation:spBl 1s steps(1) infinite}
@@ -525,7 +526,7 @@ html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
 /* 같은 페이지에서 도시 바꾸기(2026-12-08 사용자 요청, docs/decisions.md "도시 바꾸기"): 전체 화면은 맨 위 문서에 걸려 있어서 주소를 새로 열면 풀린다.
    그래서 전체 화면인 채 도시를 바꾸거나 다시 불러올 때는 맨 위 문서가 엔진을 치우고 껍데기(shell)가 되어, 게임을 틀(iframe, 주소 끝 embed=1) 안에서 연다(엔진 navTo·toShell).
    EMBED: 내가 그 틀 안인가. __rec: 껍데기가 될 때 떼어 낼 창·문서 이벤트 목록(엔진이 통째로 메모리에 남지 않게) */
-window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title='갑자기 미국고등학교로 전학가기';f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
+window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title='갑자기 미국고등학생이 되었다';f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
   f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#000;z-index:1';
   var foc=function(){try{f.contentWindow.focus()}catch(e){}},off=function(){if(ld){ld.remove();ld=null}};
   window.__shell={ready:function(){requestAnimationFrame(function(){requestAnimationFrame(off)})}};   // 틀 안 페이지가 로딩 화면을 그릴 준비가 되면 덮개를 걷는다
@@ -541,13 +542,13 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 <script>
 (function(){var S=document.getElementById('splash');
  if(/[?&]go=1/.test(location.search)){document.documentElement.classList.add('go1');S.remove();return}   // 도시 바꾸기로 넘어온 경우: 로고 대신 처음부터 출발 로딩 화면을 보인다(첫 화면이 잠깐 비치지 않게)
- var F={E:'1111110000111101000011111',C:'0111110000100001000001111',O:'0111010001100011000101110',N:'1000111001101011001110001',P:'1111010001111101000010000',L:'1000010000100001000011111',R:'1111010001111101010010010',S:'0111110000011100000111110',T:'1111100100001000010000100'};   // 5×5 정사각형 도트 글자(2026-12-04 사용자 승인 시안 A)
+ var F={E:'1111110000111101000011111',C:'0111110000100001000001111',O:'0111010001100011000101110',N:'1000111001101011001110001',P:'1111010001111101000010000',L:'1000010000100001000011111',R:'1111010001111101010010010',S:'0111110000011100000111110',T:'1111100100001000010000100',H:'1000110001111111000110001',A:'0111010001111111000110001',K:'1000110010111001001010001',J:'0001100001000011000101110',G:'0111110000101111000101111',F:'1111110000111101000010000',I:'1111100100001000010011111',M:'1000111011101011000110001','.':'0000000000000000000000100'};   // 5×5 정사각형 도트 글자(2026-12-04 사용자 승인 시안 A)
  function word(el,txt,c,gp,g,d0,dt){el.style.setProperty('--c',c+'px');el.style.setProperty('--gp',gp+'px');el.style.setProperty('--g',g+'px');
   txt.split('').forEach(function(ch,k){var b=document.createElement('div');b.className='spC';b.style.animationDelay=(d0+k*dt)+'s';
    b.innerHTML=F[ch].split('').map(function(v){return v==='1'?'<i></i>':'<u></u>'}).join('');el.appendChild(b)});return d0+txt.length*dt}
  var w=Math.min(innerWidth,520),c=Math.max(4,Math.floor((w-48)/53)-1);
- word(document.getElementById('spW'),'ECONOPOLE',c,1,c+1,.25,.16);
- var pP=document.getElementById('spP'),t1=1.85+8*.09;pP.innerHTML='PRESENTS'.split('').map(function(ch,k){return '<b style="animation-delay:'+(1.85+k*.09).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 글자가 한 자씩 찍힌다
+ document.getElementById('spW').innerHTML='hakjongfighter.com'.split('').map(function(ch,k){return '<b style="animation-delay:'+(.05+k*.025).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 회사 이름 hakjongfighter.com(2026-12-15 사용자 요청)
+ var pP=document.getElementById('spP'),t1=.55+7*.05;pP.innerHTML='PRESENT'.split('').map(function(ch,k){return '<b style="animation-delay:'+(.55+k*.05).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 글자가 한 자씩 찍힌다
  var cur=document.createElement('div');cur.className='spCur';cur.style.animationDelay=t1+'s';pP.appendChild(cur);
  // 효과음: 낮은 쿵 + 글자마다 반짝 + 끝에 차임(2026-12-08 사용자 선택 3번). 로고 화면에선 브라우저가 허용할 때만 나고,
  // 막혔으면 처음 TAP TO START를 누를 때 짧게 줄여 한 번 낸다(2026-12-08 사용자 요청). 로고에서 이미 났으면 다시 안 낸다
@@ -558,13 +559,13 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
   for(var i=0;i<9;i++)bp(t0+dl+.135+i*dp,1200+i*90,.12,.04,'triangle');
   var e=t0+end;[1047,1319,1568,2093].forEach(function(f,i){bp(e+i*.06,f,.6,.06,'sine')});setTimeout(function(){A.close()},(end+1.2)*1000)}
  try{var A=new (window.AudioContext||window.webkitAudioContext)();
-  var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.2,.16,t1+.1)};
+  var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.05,.05,t1+.05)};
   A.state==='running'?go():Promise.race([A.resume(),new Promise(function(r){setTimeout(r,150)})]).then(go,go)}catch(e){}
  window.__logoSfx=function(){if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
  var t0=performance.now(),frames=-1,done=false;
  function tick(now){if(done)return;var ready=window.__cityReady;if(ready)frames++;
   var el=(now-t0)/1000;
-  if((ready&&frames>=20&&el>=2.7)||el>24){done=true;S.classList.add('full');
+  if((ready&&frames>=20&&el>=1)||el>24)   /* 로고 최소 1초(2026-12-15 사용자 요청) */{done=true;S.classList.add('full');
    setTimeout(function(){S.classList.add('out');setTimeout(function(){S.remove()},500)},250);return}
   requestAnimationFrame(tick)}
  requestAnimationFrame(tick)})();
@@ -615,7 +616,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 
 <div id="loading" hidden>
   <div class="ldsky"></div><div class="ldph" id="ldPh"></div><div class="ldfade"></div><div class="ldcity"></div>
-  <div class="ldbox"><div class="ldname">갑자기 미국고등학교로 전학가기</div><div class="ldsub" id="ldCity">MANHATTAN</div>
+  <div class="ldbox"><div class="ldname">갑자기<br>미국고등학생이<br>되었다</div><div class="ldsub" id="ldCity">MANHATTAN</div>
     <div class="ldroad"><div class="ldbar"></div><div class="ldcar"></div></div><div class="ldtip" id="ldTip"></div></div>
 </div>
 <script>window.ldPhoto=function(id){var L=document.getElementById('loading'),P=document.getElementById('ldPh');if(!L||!P||!id)return;L.classList.remove('ph');var w=innerWidth>innerHeight*1.1,im=new Image(),tall='img/cities/'+id+'_ld.jpg?v=2';im.onload=function(){P.style.backgroundImage='url('+im.src+')';L.classList.add('ph')};im.onerror=function(){if(w&&im.src.indexOf('_ldw')>0){w=false;im.src=tall}};im.src=w?'img/cities/'+id+'_ldw.jpg?v=1':tall};   // 로딩 배경 사진(없으면 예전 노을 그림 그대로). PC·가로 화면은 가로 사진 _ldw(2026-12-09, 세로 사진을 늘리면 너무 당겨 보임), 없으면 세로 사진
@@ -624,7 +625,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="title" class="over">
   <div class="arcTop"><span id="arcCredit">Credit $0</span><span>Goal <span id="goalTop">$20,000</span></span></div>
   <div class="card">
-    <h1>갑자기<br>미국고등학교로<br>전학가기</h1>
+    <h1>갑자기<br>미국고등학생이<br>되었다</h1>
     <div class="eyebrow" id="eyebrow" hidden>Manhattan stage</div>
     <div id="cityIntro" hidden></div>
     <button class="go tap" id="tapStart" type="button">Tap to start</button>
@@ -689,20 +690,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
    주소 끝 ?city=<도시>로 그 도시의 파일을 불러온다(없으면 무작위, 모르는 이름이면 맨해튼). document.write로 넣어야 아래 엔진 스크립트보다 먼저, 순서대로 읽힌다 */
 (function(){
   const ALL=[
-    {id:'manhattan',lat:40.7614,lon:-73.9776,tz:'America/New_York',name:'Manhattan',country:'USA',flag:'US',goal:20000,extras:1},
-    {id:'paris',lat:48.8640,lon:2.3205,tz:'Europe/Paris',name:'Paris',country:'France',flag:'FR',goal:20000,extras:1},
-    {id:'seoul',lat:37.4979,lon:127.0276,tz:'Asia/Seoul',name:'Seoul Gangnam',country:'Korea',flag:'KR',goal:20000,extras:1},
-    {id:'patagonia',lat:-49.3305,lon:-72.8878,tz:'America/Argentina/Rio_Gallegos',terrain:1,name:'Patagonia',country:'Argentina',flag:'AR',goal:20000,test:1,extras:1},
-    {id:'vik',lat:63.4188,lon:-19.0055,tz:'Atlantic/Reykjavik',name:'Vík',country:'Iceland',flag:'IS',goal:20000,test:1,extras:1,terrain:1},
-    {id:'lofoten',lat:67.933,lon:13.089,tz:'Europe/Oslo',name:'Lofoten',country:'Norway',flag:'NO',goal:20000,test:1,extras:1},
-    {id:'bangkok',lat:13.7370,lon:100.5603,tz:'Asia/Bangkok',name:'Bangkok',country:'Thailand',flag:'TH',goal:20000,test:1,extras:1},   // 방콕 수쿰윗 시험판(docs/cities/bangkok.md). 2026-12-04 사용자 선택으로 도시 고르기에 BETA, 카드 사진 후보 1번
-    {id:'kathmandu',lat:27.7100,lon:85.3115,tz:'Asia/Kathmandu',name:'Kathmandu',country:'Nepal',flag:'NP',goal:20000,test:1,extras:1,terrain:1},   // 카트만두 시험판(docs/cities/kathmandu.md). 2026-12-04 시작, 2026-12-05 사용자 선택으로 카드 사진을 넣은 뒤 도시 고르기에 BETA(히말라야 사진 후보 1번)
-    {id:'jamsil',lat:37.5095,lon:127.1035,tz:'Asia/Seoul',name:'Seoul Jamsil',country:'Korea',flag:'KR',goal:20000,test:1,extras:1},   // 잠실 석촌호수 시험판(docs/cities/jamsil.md). 2026-12-05 시작, 같은 날 사용자 선택으로 도시 고르기에 BETA 공개
-    {id:'fiji',lat:-18.1420,lon:177.5080,tz:'Pacific/Fiji',name:'Fiji',country:'Fiji',flag:'FJ',goal:20000,test:1,extras:1,terrain:1},   // 피지 시가토카·코럴 코스트 시험판(docs/cities/fiji.md). 2026-12-05 시작
-    {id:'geneva',lat:46.2066,lon:6.1497,tz:'Europe/Zurich',name:'Geneva',country:'Switzerland',flag:'CH',goal:20000,test:1,extras:1},   // 제네바 시험판(docs/cities/geneva.md). 2026-12-09 시작, 같은 날 사용자 선택으로 도시 고르기에 BETA 공개
-    {id:'honolulu',lat:21.2715,lon:-157.8225,tz:'Pacific/Honolulu',name:'Honolulu',country:'USA',flag:'US',goal:20000,test:1,extras:1},   // 호놀룰루 시험판(docs/cities/honolulu.md). 2026-12-05 시작, 같은 날 사용자 선택으로 도시 고르기에 BETA 공개
-    {id:'lille',lat:50.6180,lon:3.1360,tz:'Europe/Paris',name:'Lille Campus',country:'France',flag:'FR',goal:20000,test:1,extras:1},   // 릴 대학가 시험판(docs/cities/lille.md). 2026-12-09 시작, 같은 날 사용자 선택으로 도시 고르기에 BETA 공개
-    {id:'valley',lat:37.03,lon:-110.11,tz:'America/Denver',name:'Valley Road',country:'USA',flag:'US',goal:20000,test:1,extras:1,terrain:1}];   // 모뉴먼트 밸리 시험판(docs/cities/valley.md). 2026-12-04 사용자 선택으로 도시 고르기에 노출(BETA), 카드 사진 img/cities/valley.jpg
+    {id:'manhattan',lat:40.7614,lon:-73.9776,tz:'America/New_York',name:'Manhattan',country:'USA',flag:'US',goal:20000,extras:1}];   // 맨해튼만 둔다(2026-12-15 사용자 요청: 도시 고르기 없음, 다른 도시 삭제)
   ALL.forEach(c=>{c.url='/?city='+c.id});   // 맨해튼도 ?city=manhattan(주소 '/'는 무작위 도시라서)
   window.CITY_LIST=ALL.filter(c=>!c.soon&&!c.hide);   // hide:1 = 도시 고르기 목록에서만 빼고 ?city=로는 열림(시험판, 2026-12-04 모뉴먼트 밸리 요청)
   let C=ALL[0];
@@ -956,7 +944,7 @@ const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*M
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
 const VERSION='0.460';
-document.title='갑자기 미국고등학교로 전학가기: '+CITY.name;
+document.title='갑자기 미국고등학생이 되었다: '+CITY.name;
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
 $('#ver').textContent=CITY.label+' · PROTOTYPE '+VERSION;$('#eyebrow').textContent=CITY.name+' stage';$('#goalTxt').textContent=$('#goalTop').textContent=fmt(CITY.goal);$('#blurb').textContent=CITY.blurb;$('#credit').textContent=CITY.credit;
@@ -5677,7 +5665,7 @@ function takeShot(){
   try{renderer.render(scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(v,0,0);
    const k=Math.min(W,H)/390,p=Math.round(14*k);g.font=`700 ${Math.round(13*k)}px Bungee, sans-serif`;g.textBaseline='bottom';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=6*k;g.fillStyle='#fff';
-   g.fillText('갑자기 미국고등학교로 전학가기 · '+String(CITY.name).toUpperCase(),p,H-p);
+   g.fillText('갑자기 미국고등학생이 되었다 · '+String(CITY.name).toUpperCase(),p,H-p);
    const url=c.toDataURL('image/png'),bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
    const name='city-arcade-'+CITY.id+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'')+'.png';
    let fl=$('#shotFlash');if(!fl){fl=document.createElement('div');fl.id='shotFlash';document.body.append(fl)}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
@@ -6482,7 +6470,8 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
    const ic=k===0?(day?'☀️':'🌙'):k<=2?(day?'⛅':'☁️'):k===3?'☁️':k<=48?'🌫️':k>=95?'⛈️':snow?'🌨️':'🌧️',q=CPW[ty];
    return `<span class="cpW" style="--wb:${q[2]};--wc:${q[1]}" title="${day?'Day':'Night'}"><i>${ic}</i><b>${w.t}°</b><span>${q[0]}</span></span>`}
  setInterval(()=>{if(!$('#cityPanel').hidden&&WX.d)draw()},30000);   // 열려 있으면 30초마다 시각 새로
- const open=()=>{try{window.__logoSfx&&window.__logoSfx()}catch(e){}goFullscreen();if(!STATS.has()){STATS.ask(open);return}sel=L.some(c=>c.id===last)?last:CITY.id;loadWx();draw();$('#cityPanel').hidden=false;const on=$('#cpList .cp.on');if(on)try{on.scrollIntoView({block:'center'})}catch(e){}};   // 1열 탑승권이라 고른 도시가 아래에 있으면 그 자리로   // 플레이어 정보가 없으면 먼저 받는다. 도시 고르기부터 전체 화면(2026-12-04 사용자 요청)
+ const open=()=>{try{window.__logoSfx&&window.__logoSfx()}catch(e){}goFullscreen();if(!STATS.has()){STATS.ask(open);return}sel=CITY.id;$('#start').click()};   // 도시가 맨해튼 하나라 고르기 창 없이 바로 출발(2026-12-15 사용자 요청)
+ //   // 1열 탑승권이라 고른 도시가 아래에 있으면 그 자리로   // 플레이어 정보가 없으면 먼저 받는다. 도시 고르기부터 전체 화면(2026-12-04 사용자 요청)
  $('#tapStart').addEventListener('click',open);
  $('#cpBack').addEventListener('click',()=>{$('#cityPanel').hidden=true});
  $('#cpChar').addEventListener('click',()=>{$('#cityPanel').hidden=true;STATS.change(open)});   // 캐릭터·플레이어 정보 바꾸기(2026-12-07 사용자 선택)

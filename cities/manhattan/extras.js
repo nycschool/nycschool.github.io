@@ -35,7 +35,7 @@ CX.env=(k)=>{const w=k.win;for(const m of NIGHT.mats)m.emissiveIntensity=.05+w*1
 const textPlane=(X,txt,w,h,bg,fg,glow)=>{const W=1024,H=Math.round(W*h/w),[c,x]=X.cnv(W,H);if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}
   x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font='900 '+Math.round(H*.62)+'px "Arial Black",Arial,sans-serif';if(glow){x.shadowColor=glow;x.shadowBlur=H*.18}
   x.fillText(txt,W/2,H/2+H*.04);const t=new THREE.CanvasTexture(c);t.anisotropy=X.aniso;return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:!bg,side:THREE.DoubleSide}))};
-// 재클린 케네디 오나시스 고등학교(120 W 46th St, 2026-12-15 시안 D): 46번가 쪽 정면 그림(아래 두 층 붉은 갈색 돌, 위는 벽돌, 맨 위 아치 창, 빨간 문 아치 입구, 이름 현판) + 박공 + 성조기 + 지붕 위 이름 표시
+// 게임 속 고등학교 '엘리스 하트먼 고등학교'(건물은 실제 120 W 46th St 재클린 케네디 오나시스 고, 2026-12-15 시안 D): 46번가 쪽 정면 그림(아래 두 층 붉은 갈색 돌, 위는 벽돌, 맨 위 아치 창, 빨간 문 아치 입구, 이름 현판) + 박공 + 성조기 + 지붕 위 이름 표시
 function jkoSchool(lm,b,X){
   const P=b.pts,n=P.length,h=b.h;let A=0;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n];A+=a[0]*c[1]-c[0]*a[1]}const sg=A>0?1:-1;
   let f=null;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n],dx=c[0]-a[0],dz=c[1]-a[1],L=Math.hypot(dx,dz);if(L<6)continue;const nx=sg*dz/L,nz=-sg*dx/L;
@@ -76,10 +76,10 @@ function jkoSchool(lm,b,X){
   const [fc,fx]=X.cnv(190,100);fx.fillStyle='#fff';fx.fillRect(0,0,190,100);fx.fillStyle='#c8102e';for(let i=0;i<13;i+=2)fx.fillRect(0,i*100/13,190,100/13);fx.fillStyle='#20307a';fx.fillRect(0,0,76,54);
   const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.4),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(fc),side:THREE.DoubleSide}));flag.position.set(.05,4.2,1.3);flag.rotation.y=Math.PI/2;pg.add(flag);
   pg.rotation.x=.6;const pw2=new THREE.Group();pw2.add(pg);put(pw2,.2,fl*2.6,L*.22);
-  const [lc,lx]=X.cnv(512,128),txt=lm.mm||lm.n;lx.fillStyle='#fff';lx.strokeStyle='#e0483a';lx.lineWidth=10;   // 지붕 위 떠 있는 이름 표시(멀리서도 보임)
-  lx.beginPath();lx.roundRect(8,8,496,96,48);lx.fill();lx.stroke();lx.fillStyle='#e0483a';lx.beginPath();lx.moveTo(236,104);lx.lineTo(276,104);lx.lineTo(256,124);lx.fill();
-  lx.fillStyle='#b02818';lx.font='900 54px Arial,sans-serif';lx.textAlign='center';lx.textBaseline='middle';lx.fillText('🏫 '+txt,256,58,470);
-  const pin=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(lc),depthTest:false,transparent:true}));pin.scale.set(24,6,1);pin.renderOrder=5;
+  const [lc,lx]=X.cnv(768,128),txt=lm.mm||lm.n;lx.fillStyle='#fff';lx.strokeStyle='#e0483a';lx.lineWidth=10;   // 지붕 위 떠 있는 이름 표시(멀리서도 보임)
+  lx.beginPath();lx.roundRect(8,8,752,96,48);lx.fill();lx.stroke();lx.fillStyle='#e0483a';lx.beginPath();lx.moveTo(364,104);lx.lineTo(404,104);lx.lineTo(384,124);lx.fill();
+  lx.fillStyle='#b02818';lx.font='900 54px Arial,sans-serif';lx.textAlign='center';lx.textBaseline='middle';lx.fillText('🏫 '+txt,384,58,720);
+  const pin=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(lc),depthTest:false,transparent:true}));pin.scale.set(36,6,1);pin.renderOrder=5;
   const cxm=(b.bb[0]+b.bb[2])/2,czm=(b.bb[1]+b.bb[3])/2;pin.position.set(cxm,h+16,czm);X.scene.add(pin)}
 CX.landmark=(lm,b,X)=>{
     if(lm.jko)jkoSchool(lm,b,X);

@@ -33,7 +33,7 @@ window.CITY={
     {n:'ROCKEFELLER CTR',x:222,z:88,sign:'30 ROCKEFELLER PLAZA',st:'rock',rock30:1,h:45},
     {n:'MoMA',x:230,z:-215,moma:1},{n:'RESIDENCE INN',x:87,z:968,resinn:1,noMap:1},{n:'BANK OF AMERICA',x:35,z:642,boa:1,noMap:1},{n:'NEW YORK TIMES',x:-353,z:810,nyt:1,noMap:1},{n:'ONE VANDERBILT',x:629,z:644,ov:1,h:30,noMap:1},{n:'53W53',x:176,z:-220,w53:1,noMap:1},{n:'MUSEUM TOWER',x:269,z:-220,mtw:1,noMap:1},{n:'MoMA 1939',x:300,z:-220,gws:1,noMap:1},
     {n:"ST. PATRICK'S",x:520,z:1,cathedral:1},
-    {n:'CHRYSLER BUILDING',x:937,z:645,mm:'CHRYSLER',chrysler:1,h:70},{n:'NY PUBLIC LIBRARY',x:346,z:771,mm:'LIBRARY',nypl:1,h:22},{n:'JKO HIGH SCHOOL',x:16,z:390,mm:'JKO 고등학교',jko:1,h:30},   // 2026-12-15 게임 속 고등학교(120 W 46th St, 시안 D). 이름은 바뀔 수 있음
+    {n:'CHRYSLER BUILDING',x:937,z:645,mm:'CHRYSLER',chrysler:1,h:70},{n:'NY PUBLIC LIBRARY',x:346,z:771,mm:'LIBRARY',nypl:1,h:22},{n:'ELLIS HARTMAN HIGH SCHOOL',x:16,z:390,mm:'엘리스 하트먼 고등학교',sign2:'ELLIS HARTMAN',sub2:'HIGH SCHOOL',jko:1,h:30},   // 2026-12-15 게임 속 고등학교(지어낸 이름, 건물은 실제 120 W 46th St 재클린 케네디 오나시스 고, 시안 D)
        // 2026-12-09 영역을 바꾸면서 지도 안으로 들어옴(예전에는 지도 밖, 보이기만 했음. 2026-12-08 시안 6·8)
     {n:'THE PLAZA',x:315,z:-658,sign:'THE PLAZA',st:'plaza',plazaH:1,noShop:1},
     {n:'CENTRAL PARK TOWER',x:-277,z:-566,mm:'CENTRAL PARK TWR',cpt:1},
