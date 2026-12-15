@@ -35,10 +35,16 @@
 - 없는 게임용 문서·도구(`docs/casino.md`, `docs/room1009*.md`, `tools/casino/`, `tools/room1009/`, `tools/dance_*`)를 지울지. 지금은 "이 저장소에 없음" 안내 줄만 붙여 두었다(2026-12-15, 목록은 `docs/tools.md` 맨 위)
 - 세계관 문서 `docs/WORLD.md`와 인물 대사 문서는 시티 아케이드 때 내용 그대로다(위 "게임 내용 바꾸기"에서 함께)
 
+## 학교 작업 (미국고교3 → 미고4, 2026-12-15)
+- 작업 브랜치 `claude/gifted-tesla-pgvdp5` (배포는 배포 세션 전담, main에 직접 올리지 않음)
+- 미고4 할 일(사용자 선택 2·3): ② 학생 4명(제이미·레이첼·크리스·케이트, docs/WORLD.md)을 3D 학교 안 정해진 자리에 세우기 ③ 예전 복도 장면 HALL 코드(index.html hallBuild·hallEnter·hallLeave·hallStep·hallCam, 'inhall' 클래스, __hallLeave 시험 훅) 지워 정리. 게임 시작·첫 화면은 이미 3D 학교 복도(CX.footStart·CX.titleCam)라 HALL은 안 쓰임. 지우면 footStart의 hallEnter 대신 그냥 넘어가게
+- 학교 코드: `cities/manhattan/extras.js` 맨 아래 학교 블록(1층 walkIn 'school', 2층 'school2' y 4.6, 사람 WIN.scP·scP2, 걷는 학생 WIN.scW, 사물함 WIN.scLock, 표시창·사물함 UI). 좌표 u = 21.25 - x, s = z - 372.03
+- 시험: 스크래치에 있던 도구는 사라질 수 있음. 서버 8765 + playwright로 시작 후 window.__walker 위치를 옮겨 찍으면 됨(계단은 0.25m씩 옮겨야 오름). 시험 훅 window.__school(SCH·cam·T)
+
 ## 학교 작업 (미국고교2 → 미국고교3, 2026-12-15)
 - 작업 브랜치 `claude/gifted-tesla-pgvdp5` (main 1df4593까지 합침, main에는 아직 안 올림. 사용자: 배포는 다른 작업과 모아서 나중에)
 - 끝난 것: 맨해튼 46번가 남쪽(지도 건물 1218번, 120 W 46th St)에 학교 건물 겉모습(시안 D). 이름은 지어낸 **엘리스 하트먼 고등학교**(현판 ELLIS HARTMAN / HIGH SCHOOL, 지붕 위 떠 있는 이름, 미니맵). 코드: `cities/manhattan/city.js` landmarks `jko:1`, `cities/manhattan/extras.js` `jkoSchool()`. 기록: `docs/decisions.md` '학교 위치'
-- 학교 안 걷기 1층 완성(미국고교3, 2026-12-15): `cities/manhattan/extras.js` 맨 아래 '엘리스 하트먼 고등학교 안 걷기' 블록(walkIn name 'school'). 로비·사물함 복도·교실 101·카페테리아·옆 통로·강당 + 학생 10명. 실내라 햇빛을 절반만 받게 재질 색을 0.5로. 엔진 `wiCam`(index.html): 걸어 들어가는 곳 안에서 카메라가 옆방 벽을 넘지 않게. 2층·계단·사물함 열기·표시창·걷는 학생도 넣음(같은 블록 아래쪽, 2026-12-15 main 배포). 2층은 walkIn y 4.6, 계단 길(u -6.5~0.8, s 13.25~15.55)은 CX.groundY 비탈, 층 상태 WIN.sch.fl. 시험 훅 window.__school(SCH·cam·T)
+- 학교 안 걷기 1층 완성(미국고교3, 2026-12-15): `cities/manhattan/extras.js` 맨 아래 '엘리스 하트먼 고등학교 안 걷기' 블록(walkIn name 'school'). 로비·사물함 복도·교실 101·카페테리아·옆 통로·강당 + 학생 10명. 실내라 햇빛을 절반만 받게 재질 색을 0.5로. 엔진 `wiCam`(index.html): 걸어 들어가는 곳 안에서 카메라가 옆방 벽을 넘지 않게. 2층·계단·사물함 열기·표시창·걷는 학생도 넣음(같은 블록 아래쪽, 2026-12-15 main 배포). 2층은 walkIn y 4.6, 계단 길(u -6.5~0.8, s 13.25~15.55)은 CX.groundY 비탈, 층 상태 WIN.sch.fl. 시험 훅 window.__school(SCH·cam·T). 게임 시작·첫 화면도 3D 학교 1층 복도(엔진 훅 CX.footStart·CX.titleCam, 없으면 예전 HALL 장면). 이 변경은 작업 브랜치에만 있음(배포는 배포 세션)
 - (지난 계획) **학교 안 3D로 걸어 다니기(시안 A, 2026-12-15 사용자 선택)**. 엔진 `X.walkIn`(index.html 1672줄 설명, 예: extras.js 레지던스 인·그랜드 센트럴)으로 1층에 방을 만든다. 시안 그림은 지난 세션 스크래치에만 있음(파란 사물함 복도를 뒤에서 따라가는 화면, 사물함 앞 '사물함 열기' 버튼, 남은 시간·위치 표시)
 - 정면 문: 정면 벽(가장 긴 북쪽 벽, x 2.4~40.1, z≈372.2) 가운데 x 21.25. walkIn o = {x:21.25, z:372.03, nx:0, nz:-1, front:'doors', doors:[{u:0,hw:1.6}], doorH 3.6}. 좌표 u = -(x-21.25)(서쪽이 +), s = z-372.03(안쪽 깊이)
 - 건물 윤곽 주의: 가운데 뒤쪽에 빈 마당(u -8.65~1.05, s 16.9~29.9)이 있어 그 자리엔 방을 두지 않는다. 쓸 수 있는 범위 u -18.8~18.8, s 0~37(서쪽 뒤 일부는 더 좁음)

@@ -5250,7 +5250,7 @@ function switchCar(c,list){
 }
 /* 차 없이 걷기만(2026-12-15 사용자 결정: 자동차 게임이 아님). 시작하면 바로 걷고, 다시 타지 않으며, 내 차는 숨긴다 */
 const NOCAR=true;if(NOCAR)document.documentElement.classList.add('nocar');
-function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false;hallEnter()}
+function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false;const w=walker;if(CX.footStart&&CX.footStart(w)){w.px=w.x;w.pz=w.z;camPos.set(w.x-Math.sin(w.h)*4,2.5+(w.y||0),w.z-Math.cos(w.h)*4)}else hallEnter()}   // 도시가 시작 자리를 주면 거기서(맨해튼: 3D 학교 1층 복도, 2026-12-15), 아니면 별도 복도 장면
 /* 학교 복도(2026-12-15 사용자 선택 A, 시안 hall A): 맨해튼 지도와 떨어진 별도 장면. 시작하면 여기서 걷고, 끝의 EXIT 문으로 나가면 실제 학교 앞(120 W 46th St)으로 나온다.
    좌표는 지도에서 아주 먼 곳(HX,HZ)이라 지도 건물·물과 겹치지 않는다. 길이 L(앞 +z), 너비 W, 높이 H */
 const HALL={on:false,scene:null,HX:-60000,HZ:-60000,L:42,W:3.8,H:3.3};
@@ -6235,14 +6235,14 @@ function frame(now){
   applyEnv(dt);
   if(running&&!paused){const steps=dt>.025?2:1;try{for(let s=0;s<steps;s++)update(dt/steps)}catch(err){console.error(err)}}   // 한 곳에서 오류가 나도 화면은 계속 그린다
   else if(!running){ // 타이틀 화면: 천천히 도는 카메라
-    elapsed+=dt;if(NOCAR){if(!HALL.scene)hallBuild();const H=HALL,t=elapsed*.08,zz=H.HZ+4+(1-Math.cos(t))*11;camera.position.set(H.HX+Math.sin(t*1.7)*.5,1.75,zz);camera.lookAt(H.HX+Math.sin(t*1.3)*.8,1.5,zz+10)}else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
+    elapsed+=dt;if(NOCAR&&CX.titleCam)CX.titleCam(elapsed,camera);else if(NOCAR){if(!HALL.scene)hallBuild();const H=HALL,t=elapsed*.08,zz=H.HZ+4+(1-Math.cos(t))*11;camera.position.set(H.HX+Math.sin(t*1.7)*.5,1.75,zz);camera.lookAt(H.HX+Math.sin(t*1.3)*.8,1.5,zz+10)}else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
     const a=elapsed*.06;const TR=CITY.titleR||150;camera.position.set(TITLE_C[0]+Math.sin(a)*TR,CITY.titleH||70,TITLE_C[1]+Math.cos(a)*TR);camera.lookAt(TITLE_C[0],10,TITLE_C[1])}   // titleR·titleH: 도시별 시작 화면 카메라 거리·높이(잠실 2026-12-09)window.__sky.position.copy(camera.position);
     for(const t of traffic){updateTraffic(t,dt);syncMesh(t,false)}
   }
   if(running){try{updateHUD(dt);drawMini()}catch(err){console.error(err)}}
   if(STREAM){const fly=running&&!BIRD.on,c=fly?act:camera.position;TILES.t-=dt;if(TILES.t<=0){TILES.t=.25;fly?streamCity(c.x,c.z):streamCity(c.x,c.z,player.x,player.z)}pumpCity(fly?TKEY(c.x,c.z):null)}   // 버드뷰: 새 아래 지도를 불러온다(차 둘레도 남김)
   camera.updateMatrixWorld();cullFar(camera);carLOD(traffic,camera.position);carLOD(police,camera.position);carLOD(parked,camera.position);
-  renderer.render(HALL.on||(NOCAR&&!running)?HALL.scene:scene,camera);
+  renderer.render(HALL.on||(NOCAR&&!running&&!CX.titleCam)?HALL.scene:scene,camera);
 }
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();

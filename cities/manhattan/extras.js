@@ -1249,6 +1249,10 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
 {const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
   {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(.8-u)/7.3));return SCH.fl===2?4.6:g}}
+  /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
+  CX.footStart=w=>{if(!WIN.sc1)return false;w.x=21.25+10;w.z=372.03+8;w.y=0;w.h=w.camYaw=-Math.PI/2;SCH.fl=1;return true};
+  CX.titleCam=(t,cam)=>{const u=-14+(1-Math.cos(t*.07))*14,x=21.25-u,z=372.03+8+Math.sin(t*.23)*.35;cam.position.set(x,1.75,z);cam.lookAt(x-10,1.5+Math.sin(t*.31)*.1,z+Math.sin(t*.17)*1.2)};
+  let wasIn=false;
   const NM=[['로비','사물함 복도','교실 101','카페테리아','옆 통로','강당','계단'],['도서관','2층 복도','교실 201','교실 202','과학실','계단','미술실']];
   const ITEMS=['📕 미국 역사 교과서','📗 대수 II 문제집','📓 공책 세 권','🗓️ 시간표','🖼️ 문에 붙인 사진','👟 체육복과 운동화','🍎 사과 하나','🎧 이어폰','✏️ 필통','🔑 자물쇠 번호 쪽지','🧥 후드티','🏀 농구공'];
   let hud=null,btn=null,card=null,cur=null,lastT='';
@@ -1277,6 +1281,7 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
     const P=WIN.scP,e=WIN.sc;if(P&&WIN.scW){dt=Math.min(dt||.016,.1);for(const q of WIN.scW){let sw=0;if(q.wait>0)q.wait-=dt;else{const du=q.t-q.u;if(Math.abs(du)<.2){q.t=-16+P.rnd()*32;if(P.rnd()<.3)q.wait=1+P.rnd()*3}else{q.u+=Math.sign(du)*Math.min(Math.abs(du),q.sp*dt);q.h=wiLH(e,Math.sign(du),0);q.ph+=dt*q.sp*4.2;sw=Math.sin(q.ph)*.55}}
       const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,sw,0)}P.flush()}
     const E=SCH.fl===2?WIN.sc2:WIN.sc1;let ri=-1;if(on&&E&&s>.25)ri=E.rooms.findIndex(r=>u>r.u0&&u<r.u1&&s>r.s0&&s<r.s1);
+    if(ri>=0)wasIn=true;else if(wasIn&&on&&s<-.4&&Math.abs(u)<4){wasIn=false;try{T.toast('W 46th Street','You stepped out of school')}catch(err){}}else if(!on||s<-2)wasIn=false;
     if(ri<0){hud.style.display=btn.style.display='none';cur=null;return}
     const ct=clockTxt(),txt='<b>🏫 '+SCH.fl+'층 · '+NM[SCH.fl-1][ri]+'</b><br>'+ct;if(txt!==lastT){hud.innerHTML=txt;lastT=txt}hud.style.display='block';
     cur=null;if(Math.abs(w.y-(SCH.fl-1)*4.6)<.3)for(let j=0;j<WIN.scLock.length;j++){const L=WIN.scLock[j];if(L.fl!==SCH.fl-1)continue;const a=L.ax==='s'?u:s,b=L.ax==='s'?s:u,dd=(b-L.at)*L.f;if(a<L.a0+.05||a>L.a1-.05||dd<0||dd>1.1)continue;
