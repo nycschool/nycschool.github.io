@@ -128,7 +128,7 @@
 
 ## "마녀5" → "마녀6" 인수인계 (2026-12-11)
 
-- 브랜치 `claude/modest-bardeen-nyugcb`. 게임 연결 끝(딥다크 고르기 6번째, 대사 DLINES 182줄, 목소리 sfx/deepdark/ af_nicole). 배포 세션에 커밋 3142e70 배포 요청함(0.358 main 포함). **실제 주소 반영은 아직 확인 안 함**: `git fetch origin main` 후 CHANGELOG에 딥다크 배포 줄이 있는지, 실제 주소 VERSION이 0.359 이상인지 본 뒤 `node tools/tests/deepdark_game_shot.js` 방식으로 https://cityarcade21.github.io/ 를 열어 확인(주소만 바꿔서)
+- 브랜치 `claude/modest-bardeen-nyugcb`. 게임 연결 끝(딥다크 고르기 6번째, 대사 DLINES 182줄, 목소리 sfx/deepdark/ af_nicole). 배포 세션에 커밋 3142e70 배포 요청함(0.358 main 포함). **실제 주소 반영은 아직 확인 안 함**: `git fetch origin main` 후 CHANGELOG에 딥다크 배포 줄이 있는지, 실제 주소 VERSION이 0.359 이상인지 본 뒤 `node tools/tests/deepdark_game_shot.js` 방식으로 https://nycschool.github.io/ 를 열어 확인(주소만 바꿔서)
 - 사용자에게 낸 질문(답 기다림): 1 배포 뒤 실제 주소 확인(권장) / 2 도시 전용 대사(city_*·pg_*·vr_*, 잭처럼 도시마다 몇 줄) / 3 머리 가닥 끝·이마 / 4 전부 다 하기
 - 재료 다시 받기(세션이 바뀌면 사라짐): 위 "마녀2 인수인계" 방법(MPFB2·기본 재료·머리 h2667, 약 1분). 만들기 `bash witch/make_witch.sh <재료> <출력>`이 게임용 `<출력>/game/witch_game.json`까지 만든다(게임 폴더 이름은 deepdark_game.json). 목소리는 Kokoro venv + model-files-v1.0, `tools/voice/deepdark_lines.py`
 - 들어 보기 `docs/mockups/deepdark_lines_sample.mp3`(8줄), 게임용 비교 `docs/mockups/witch_game.jpg`
@@ -164,7 +164,7 @@
 
 ## "마녀7" → "딥다크8" 인수인계 (2026-12-11)
 
-- 브랜치 `claude/modest-bardeen-nyugcb`. 게임 반영·배포 요청 끝난 것: 가슴 맨몸 0cm + 옷 입은 모델 SOFT 2cm, 코르셋 윗선 테두리 없음(CBC=none), 출렁임 뼈(JIG=1). 배포 세션에 커밋 9e978af로 요청함 → 실제 주소(https://cityarcade21.github.io/ VERSION·CHANGELOG)에서 `?char=deepdark`로 직접 확인해야 완료
+- 브랜치 `claude/modest-bardeen-nyugcb`. 게임 반영·배포 요청 끝난 것: 가슴 맨몸 0cm + 옷 입은 모델 SOFT 2cm, 코르셋 윗선 테두리 없음(CBC=none), 출렁임 뼈(JIG=1). 배포 세션에 커밋 9e978af로 요청함 → 실제 주소(https://nycschool.github.io/ VERSION·CHANGELOG)에서 `?char=deepdark`로 직접 확인해야 완료
 - 재료(세션마다 다시 받음): mpfb2 zip → `<재료>/mpfb/`, 기본 재료 zip → `<재료>/sys/`, 머리 Q(nid 2667) → `<재료>/sys/comm/h2667/`(hair.png = diffuse). 약 1분. scipy 필요(`pip install scipy`)
 - 칵테일 드레스 시안(게임 미반영): 위 "케이 옷 입히기 시안" 항목. 앞단 6.5cm(DEPTH 0.65 + SIDEFIX=1) — 사용자가 6.5를 말함, 고른 것인지 확정 질문은 아직. 남은 흠: 부츠 위끝 들쭉날쭉·발가락 비침(케이 하이힐로 바꿀 것), 화장 없는 피부 그림(bare 몸이 skin_base라서. 드레스 몸은 paint_witch 화장만 칠한 그림 필요). 가슴 둘로 나누기는 하지 않음(케이 칵테일 때 사용자가 "한 덩어리처럼"을 원함). 게임 옷 갈아입기는 딥다크에 없음
 - 팔 IK `gallery/armik.js`(위 항목). 사용자: "개선되면 스킬로 저장해야 될 듯" → 후보 A~D(뒤통수·정수리·목 뒤·넓게) 보냈고 어느 것을 쓸지·100장 다시 만들지 답 없음

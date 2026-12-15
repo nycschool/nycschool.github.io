@@ -24,7 +24,7 @@ for k,(fn,t1,t2,y) in enumerate(S):
   f1=fit(d,t1,96,mw);f2=fit(d,t2,44,mw)
   text(d,(LEFT+10,y),t1,f1,(255,255,255,255));text(d,(LEFT+14,y+f1.size+22),t2,f2,(255,207,110,255))
   if k==len(S)-1:   # 끝 장면: 게임 이름
-    f3=ImageFont.truetype(FB,40);text(d,(LEFT+14,y+f1.size+90),'cityarcade21.github.io',f3,(157,255,200,255))
+    f3=ImageFont.truetype(FB,40);text(d,(LEFT+14,y+f1.size+90),'nycschool.github.io',f3,(157,255,200,255))
   im.save(os.path.join(D,f'cap{k}.png'))
 DUR=3.2;XF=0.4;FPS=30;N=int(DUR*FPS)
 args=['ffmpeg','-loglevel','error','-y']

@@ -2,7 +2,7 @@
 import json,sys,numpy as np
 d=json.load(open(sys.argv[1]));m=d['meshes'][0];f=float(sys.argv[3])
 P=np.array(m['pos'],float);N=np.array(m['n'],float).reshape(-1,3)
-bn=[b['name'] for b in json.load(open('/home/user/cityarcade21.github.io/room1009/outfits/base.json'))['bones']]
+bn=[b['name'] for b in json.load(open('/home/user/nycschool.github.io/room1009/outfits/base.json'))['bones']]
 SI=np.array(m['skinIndex']).reshape(-1,4);SWt=np.array(m['skinWeight']).reshape(-1,4)
 L=np.array([[w if bn[i].endswith('_l') else 0 for i,w in zip(a,b)] for a,b in zip(SI,SWt)]).sum(1)
 R=np.array([[w if bn[i].endswith('_r') else 0 for i,w in zip(a,b)] for a,b in zip(SI,SWt)]).sum(1)
@@ -27,7 +27,7 @@ for sd in (-1,1):
   P[q,0]=X+(P[q,0]-X)*k[q];P[q,2]=Z+(P[q,2]-Z)*k[q]
 if TUBE:
   # 좁힌 통의 안쪽 벽이 몸 허벅지 안쪽보다 바깥이면(가랑이~허벅지 중간) 다리 사이로 뒤가 비쳐 보인다 → 안쪽 절반만 몸 안쪽 선-MG까지 넓힘
-  BP=np.array(json.load(open('/home/user/cityarcade21.github.io/room1009/outfits/base.json'))['meshes'][0]['pos'],float).reshape(-1,3)
+  BP=np.array(json.load(open('/home/user/nycschool.github.io/room1009/outfits/base.json'))['meshes'][0]['pos'],float).reshape(-1,3)
   MG=float(__import__('os').environ.get('MG',0.1));yb=np.arange(-3.4,0.61,0.1)
   bi=np.array([np.abs(BP[(np.abs(BP[:,1]-y)<0.12)&(np.abs(BP[:,0])<1.2),0]).min() for y in yb])
   bi=np.array([bi[max(0,i-2):i+3].min() for i in range(len(bi))]);bi=np.convolve(np.pad(bi,2,mode='edge'),np.ones(5)/5,'valid')

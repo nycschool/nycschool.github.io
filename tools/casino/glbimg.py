@@ -25,6 +25,6 @@ def put_i(f,i,data,out):  # same slot, so the new file must not be bigger than t
   open(out,'wb').write(b'glTF'+struct.pack('<II',2,tot)+struct.pack('<I',len(js))+b'JSON'+js+rest)
 if __name__=='__main__':
   import glob,os
-  for f in sorted(glob.glob('/home/user/cityarcade21.github.io/casino/models/*.glb')):
+  for f in sorted(glob.glob('/home/user/nycschool.github.io/casino/models/*.glb')):
     if 'anim_' in f:continue
     d,mt=get(f);n=os.path.basename(f)[:-4];open(n+('.png' if 'png' in mt else '.jpg'),'wb').write(d);print(n,mt,len(d))

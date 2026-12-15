@@ -500,7 +500,7 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #splash:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
 #splash.out{animation:spOut .45s steps(5) forwards}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
-html.go1 #loading{display:flex!important}html.nocar #speedo,html.nocar #b-foot,html.nocar #fuelRing,html.nocar #fuelCard{display:none!important}html.inhall #miniwrap,html.inhall #mpill,html.inhall #mission{visibility:hidden}   /* 차 없음: 속도계·내리기 버튼 숨김 */
+html.go1 #loading{display:flex!important}html.nocar #speedo,html.nocar #b-foot,html.nocar #fuelRing,html.nocar #fuelCard,html.nocar .cash,html.nocar #goal,html.nocar #mpill,html.nocar #mission,html.nocar #stars,html.nocar #heatlbl,html.nocar #heat,html.nocar #bust,html.nocar #saved{display:none!important}html.inhall #miniwrap,html.inhall #mpill,html.inhall #mission{visibility:hidden}   /* 차 없음: 속도계·내리기 버튼 숨김 */
 html.go1 #title{display:none!important}
 .spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(255,255,255,.6));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
 .spW{gap:var(--g)}.spP{gap:var(--g)}
@@ -5831,7 +5831,7 @@ function drawMini(){
   for(const lm of LANDMARKS){if(Z&&!lm.big||lm.noMap)continue;   // noMap: 미니맵에 이름 안 씀(near 안내만)
     const dx=(lm.x-ctr.x)*scale,dz=(lm.z-ctr.z)*scale,x=dx*ct-dz*st,y=dx*st+dz*ct;if(Math.max(Math.abs(x),Math.abs(y))>C-18)continue;
     const t=lm.mm||lm.n;mini.font=(lm.big?'800 22px ':'700 18px ')+(STY.mmFont||'Arial,sans-serif');mini.lineWidth=5;mini.strokeStyle='rgba(10,6,18,.9)';mini.strokeText(t,C+x,C+y);mini.fillStyle=lm.park?'#9dffc8':lm.big?'#ffd23f':'#ffffff';mini.fillText(t,C+x,C+y)}
-  if(onFoot||BV)dot(player.x,player.z,'#3ff0ff',7,true);
+  if(onFoot||BV)NOCAR||dot(player.x,player.z,'#3ff0ff',7,true);
   if(mission.cps&&mission.phase==='active')for(let k=mission.idx+1;k<mission.cps.length;k++)dot(mission.cps[k][0],mission.cps[k][1],'rgba(255,79,163,.45)',5,false);
   if(marker.g.visible)dot(mission.x,mission.z,mission.phase==='start'?MTYPE[mission.type].dot:mission.base==='race'?'#ff4fa3':mission.base==='walk'?'#ff9a5c':'#3ff0ff',9,true);
   {const [ax,ay]=ALL?P2(me.x,me.z):[C,C];mini.save();mini.translate(ax,ay);   // 내 화살표: 지도가 진행 방향으로 돌므로 늘 위를 향함(전체 지도에서는 내 자리에)
@@ -6067,7 +6067,7 @@ function update(dt){
   readInput();
   if(inp.boost&&!onFoot){boost-=dt*.4;if(boost<=0){if(nitro>0){nitro--;boost=1}else boost=0}}
   else boost=Math.min(1,boost+dt*.04);   // 쓰지 않을 때는 천천히 저절로 찬다 (가득 차는 데 약 25초)
-  updatePickups(dt);
+  if(!NOCAR)updatePickups(dt);
   const hit=stepVehicle(player,onFoot?IDLE_INP:inp,dt,player.parts===myParts?PLAYER_P:OTHER_P);
   if(onFoot)stepWalker(dt);stepPunch(dt);stepLaser(dt);stepShake(dt);stepOak(dt);
   if(CX.tick)CX.tick(dt,TICK);   // 도시 전용 매 프레임 일(파리: 알마 지하차도 순간 이동)
@@ -6122,7 +6122,7 @@ function update(dt){
   }else bustT=0;
 
   // 미션
-  updateMission(dt);
+  if(!NOCAR)updateMission(dt);   // 걷는 학생 게임: 차 임무(손님·배달·추격) 없음(2026-12-15 학교PO3)
   try{kayAmbient(dt)}catch(e){}
   if(cash>best){best=cash;try{localStorage.setItem(CITY.bestKey||'solmare-best',String(best))}catch(e){}}
   if(running){saveT-=dt;if(saveT<=0){saveT=2;saveTrip()}}
@@ -6235,9 +6235,9 @@ function boot(data){
   syncMesh(player,true);
   for(let k=0;k<(STY.cars??44);k++)spawnTraffic();   // 다른 차 수: style.cars (엘 찰텐처럼 작은 마을은 적게)
   setupStalls();initPeds();
-  for(let k=0;k<14;k++)spawnPickup(true);
+  if(!NOCAR)for(let k=0;k<14;k++)spawnPickup(true);
   for(const sx of [-.55,.55]){const f=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlow,color:0x66d8ff,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));f.position.set(sx,.42,-2.75);f.visible=false;player.parts.inner.add(f);(player.parts.flames=player.parts.flames||[]).push(f)}
-  newPickup();
+  if(!NOCAR)newPickup();else marker.g.visible=false;
   camPos.set(player.x,6,player.z+10);
   requestAnimationFrame(frame);
   if(data&&data.running)startGame();
@@ -6250,7 +6250,8 @@ function startGame(){
   NOCAR?toast('School hallway','Walk to the EXIT at the end of the hall'):toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
 }
 // 시작 버튼: 전체화면으로 바꾸고, 잠깐 로딩 화면을 보여 준 뒤 시작한다
-const TIPS=['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
+window.__hallLeave=()=>hallLeave();window.__nocar=()=>({running,onFoot,hall:HALL.on,mk:marker.g.visible,pk:pickups.length,stars,tr:traffic.length});   // 시험용
+const TIPS=NOCAR?['Walk to the EXIT at the end of the school hallway','Out on W 46th St you can walk anywhere in Midtown','Cars stop for you at crosswalks. Mostly']:['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
 /* 주소 옮기기·다시 불러오기는 모두 여기로(2026-12-08 사용자 요청: Tap에서 켠 전체 화면이 끝까지 유지되게, 어떤 경로로도 맨 위 페이지를 새로 열지 않기).
    url: 갈 주소('/?city=paris&go=1'), 없으면 지금 도시 다시 불러오기. top: 주소창에 보일 주소('/?city=paris')
    틀 안(EMB)이면 틀만 바꾼다(맨 위 문서는 그대로라 전체 화면 유지). 맨 위 문서이고 전체 화면이면 toShell로 껍데기가 된다. 전체 화면이 아니면(아이폰·PC 창) 예전처럼 주소를 연다 */

@@ -28,7 +28,7 @@
    node tools/tests/cities_smoke.js
    ```
 
-   모든 도시를 열어 오류·404·출발(차가 움직이는지)·거리 이름을 본다. 실제 사이트는 주소를 붙인다: `node tools/tests/cities_smoke.js https://cityarcade21.github.io/`
+   모든 도시를 열어 오류·404·출발(차가 움직이는지)·거리 이름을 본다. 실제 사이트는 주소를 붙인다: `node tools/tests/cities_smoke.js https://nycschool.github.io/`
 
 지도 출처 표시는 `credit:'Map data: © OpenStreetMap contributors (ODbL)'` (시작용 city.js에 들어 있음).
 2026-12-03에 시부야 둘레(1.6×1.8km, 건물 7,700채, 칸 25개, 644KB)로 만들어 엔진에서 열고 달려 봄.
