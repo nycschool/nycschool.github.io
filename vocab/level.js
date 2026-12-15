@@ -47,6 +47,7 @@
       q.options.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
         b.onclick=function(){res.push({level:q.level,ok:o===q.answer});i++;ask()};el.querySelector('.box').appendChild(b)})}
     intro()}
+  var XP={pick1:3,pick2:1,say1:4,say2:2,tap:0,tr:-1},NEED=function(l){return 20+l*5};
   window.LEVEL={
     get:function(){return me?me.level:0},has:function(){return !!me},
     levelOf:function(word){return LV[String(word).toLowerCase()]||0},
@@ -57,6 +58,13 @@
     /* 교무실 대화 결과 [{level,ok(처음에 맞힘)}] → 처음 레벨. 레벨이 이미 있으면 그대로 */
     place:function(res){if(me||!res||!res.length)return;me={level:score(res),xp:0};save()},
     /* 추후: 정답이 쌓이면 레벨 상승(논의 후 정함). 지금은 xp만 쌓는다 */
-    answer:function(ok){if(!me)return;me.xp=(me.xp||0)+(ok?1:0);save()},
+    answer:function(ok){LEVEL.gain(ok?'pick1':'none')},
+    /* 경험치(2026-12-15 ET2 사용자 결정: 대화 성공이 많고 번역보기를 적게 누를수록 오르고, 일정 수치가 되면 레벨업). 화면에 숫자는 안 보임
+       pick1 대답 고르기 처음에 맞힘 +3, pick2 다시 골라 맞힘 +1, say1 마이크로 처음에 맞게 말함 +4, say2 다시 말해 맞힘 +2, tap 말 대신 문장 누름 +0, tr 번역보기 누름 -1(그 레벨 0 아래로는 안 감)
+       레벨업 기준 NEED(레벨) = 20 + 레벨×5. 오르면 window에 'ns-levelup' 이벤트(detail: 새 레벨) */
+    XP:XP,need:NEED,
+    gain:function(kind){if(!me)return;var v=XP[kind]||0;me.n=me.n||{};me.n[kind]=(me.n[kind]||0)+1;me.xp=Math.max(0,(me.xp||0)+v);
+      var up=0;while(me.level<10&&me.xp>=NEED(me.level)){me.xp-=NEED(me.level);me.level++;up=1}if(me.level>=10)me.xp=Math.min(me.xp,NEED(10));
+      save();if(up)try{window.dispatchEvent(new CustomEvent('ns-levelup',{detail:me.level}))}catch(e){}},
     reset:function(){me=null;try{localStorage.removeItem(K)}catch(e){}}}
 })();

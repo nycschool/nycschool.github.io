@@ -1143,7 +1143,8 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       {u:-13.8,s:10,w:9.2,d:18,h:4,from:1,door:{at:-13.8,hw:1.6,h:2.6},k:{wall:0xe4d49a,wallE:0x3a3420,floor:0xd8d2c4,floorE:0x34322c}},
       {u:3.5,s:10,w:4,d:12,h:3.4,from:1,door:'open',k:{wall:0xd6d0bc,wallE:0x38352c,floor:0xa49c88,floorE:0x302e26}},
       {u:10,s:22,w:17,d:14,h:7,from:4,door:{at:3.5,hw:1.4,h:2.6},k:{wall:0x4a3633,wallE:0x1c1412,floor:0x6a2a2e,floorE:0x200c0e,ceil:0x2a2424,ceilE:0x2a2622}},
-      {u:-4,s:10,w:10,d:6.6,h:4.6,from:1,door:{at:-.2,hw:1.1,h:2.6},nc:true,bare:true,k:{wall:0xd6d0bc,wallE:0x38352c,floor:0xa49c88,floorE:0x302e26}}],
+      {u:-4,s:10,w:10,d:6.6,h:4.6,from:1,door:{at:-.2,hw:1.1,h:2.6},nc:true,bare:true,k:{wall:0xd6d0bc,wallE:0x38352c,floor:0xa49c88,floorE:0x302e26}},
+      {u:-11,s:0,w:10,d:6,h:3.2,from:1,door:{at:-10,hw:.9,h:2.3},tables:false,counter:false,k:{wall:0xe2dcc8,wallE:0x3a372e,floor:0x8a8f96,floorE:0x2a2c30}}],   // 7 교무실(2026-12-15 ET2, 사용자 선택 시안 B 따로 된 방): 복도 앞벽 문(u -10) → 긴 카운터·게시판·성조기·대기 의자
     build(A){const {bx,pl,mesh,block}=A,rot=(geo,a,u,y,s)=>geo.rotateY(a).translate(u,y,-s);
       /* --- 0 로비 --- */
       pl(new THREE.CircleGeometry(1.5,40).rotateX(-Math.PI/2).translate(0,.035,-3),GOLD,0x3a2a08);pl(new THREE.CircleGeometry(1.32,40).rotateX(-Math.PI/2).translate(0,.04,-3),NAVY,0x0a1430);   // 바닥 학교 문장
@@ -1159,10 +1160,22 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       for(const u of [-2.6,2.6]){bx(u,2.6,.3,.04,1.4,.6,0x111111);mesh(new THREE.PlaneGeometry(.55,1.3).rotateY(u<0?Math.PI/2:-Math.PI/2).translate(u+(u<0?.03:-.03),2.6,-.3),new THREE.MeshLambertMaterial({color:u<0?0xa4161c:0x13306b,emissive:0x202020}))}
       /* --- 1 복도: 파란 사물함(앞벽·뒷벽, 문 자리 비움) --- */
       const lk=mkLk(A,0);
-      for(const [a,b] of [[-17.9,-4.3],[4.3,17.9]])lk(a,b,6.25,1);
+      for(const [a,b] of [[-17.9,-11.1],[-8.9,-4.3],[4.3,17.9]])lk(a,b,6.25,1);   // 앞벽 u -10은 교무실 문 자리(2026-12-15 ET2)
       for(const [a,b] of [[-17.9,-15.7],[-11.9,-1.6],[5.8,7],[9,17.9]])lk(a,b,9.75,-1);
       for(const [u,t,w] of [[8,'101',1],[-13.8,'CAFETERIA',2.4],[3.5,'AUDITORIUM →',2.6],[-.2,'STAIRS ↑ 2F',2.2]]){const g=new THREE.PlaneGeometry(w,.36);mesh(g.translate(u,u===3.5?3.05:2.75,u===3.5?-10.02:-9.96),sign(t,w,.36,'#13306b','#fff'))}
       for(const u of [-12,-7,12])bx(u,2.95,6.3,.9,.6,.05,0x13306b),mesh(new THREE.PlaneGeometry(.84,.54).rotateY(Math.PI).translate(u,2.95,-6.33),sign(u<0?'GO HAWKS!':'SPIRIT WEEK',.84,.54,'#a4161c','#fff',.3));
+      /* --- 7 교무실(2026-12-15 ET2): 방 u -16~-6, s 0~6. 문 위 간판, 카운터(s 2.6~3.3, 뒤에 직원 K), 카운터 앞 FRONT OFFICE 판, 게시판·성조기·창·시계·대기 의자 --- */
+      mesh(new THREE.PlaneGeometry(2.2,.36).rotateY(Math.PI).translate(-10,2.6,-6.3),sign('FRONT OFFICE',2.2,.36,'#13306b','#fff'));
+      bx(-11.6,.55,2.95,7.6,1.1,.6,0x5a3a24,0x20140a,1);bx(-11.6,1.13,2.95,7.8,.06,.72,0x2a2a2a);   // 카운터(u -15.4~-7.8, 오른쪽 끝 u -7.8~-6은 직원 드나드는 틈)
+      mesh(new THREE.PlaneGeometry(2.4,.36).rotateY(Math.PI).translate(-11,.78,-3.27),sign('FRONT OFFICE',2.4,.36,'#13306b','#fff'));
+      bx(-13.4,1.32,2.85,.42,.3,.05,0x222222);bx(-13.4,1.32,2.88,.38,.24,.01,0x4a8ad0,0x2a5a90);bx(-13.4,1.17,2.8,.12,.06,.12,0x333333);   // 모니터
+      bx(-9.6,1.17,3.05,.34,.02,.26,0xf6f6f0);bx(-9.2,1.2,3.0,.1,.08,.1,0xc9a646);   // 서류·종
+      mesh(new THREE.PlaneGeometry(2,1.2).rotateY(Math.PI).translate(-12,1.9,-.06),new THREE.MeshLambertMaterial({color:0xa8d0ec,emissive:0x7aa0c0}));bx(-12,1.9,.08,2.1,.06,.06,0xf0f0f0);bx(-12,1.9,.08,.06,1.3,.06,0xf0f0f0);   // 정면 창(46번가 쪽)
+      mesh(new THREE.PlaneGeometry(1.6,1).rotateY(Math.PI/2).translate(-15.95,1.8,-1.8),new THREE.MeshLambertMaterial({emissive:0x4a3a20,map:wiTex(256,160,(x,W,H)=>{x.fillStyle='#c8a777';x.fillRect(0,0,W,H);x.strokeStyle='#7a5a3a';x.lineWidth=12;x.strokeRect(0,0,W,H);
+        for(const [a,b,c] of [[30,30,'#fff8b0'],[110,50,'#ffd0d8'],[170,24,'#cfe8ff'],[60,96,'#fff'],[150,100,'#fff8b0']]){x.fillStyle=c;x.fillRect(a,b,52,40)}x.fillStyle='#13306b';x.font='bold 16px Arial';x.fillText('NEWS',100,148)})}));   // 게시판
+      mesh(new THREE.PlaneGeometry(.9,.5).rotateY(Math.PI).translate(-7.6,2.4,-.06),new THREE.MeshLambertMaterial({emissive:0x606060,map:wiTex(190,100,(x,W,H)=>{for(let k=0;k<13;k++){x.fillStyle=k%2?'#f2f2f2':'#b22234';x.fillRect(0,k*H/13,W,H/13+1)}x.fillStyle='#3c3b6e';x.fillRect(0,0,W*.4,H*7/13)})}));   // 성조기
+      pl(new THREE.CircleGeometry(.22,24).translate(-9.6,2.55,-.07),0xffffff,0x9a9a9a);pl(new THREE.RingGeometry(.22,.26,24).translate(-9.6,2.55,-.065),0x222222);   // 시계
+      for(const u of [-15.4,-14.8,-14.2])bx(u,.43,5.4,.5,.06,.46,0x13306b,0x0a1430,1),bx(u,.7,5.62,.5,.5,.05,0x13306b,0x0a1430),bx(u,.2,5.4,.05,.4,.05,0x666666);   // 대기 의자
       /* --- 2 교실 101 --- */
       mesh(new THREE.PlaneGeometry(5,1.3).translate(12,1.65,-21.95),new THREE.MeshLambertMaterial({emissive:0x3a3a3a,map:wiTex(512,132,(x,W,H)=>{x.fillStyle='#fbfbf8';x.fillRect(0,0,W,H);x.strokeStyle='#9a9a9a';x.lineWidth=6;x.strokeRect(0,0,W,H);
         x.fillStyle='#1b4fa0';x.font='bold 22px "Comic Sans MS",Arial';x.fillText('Welcome to U.S. History!',20,34);x.fillStyle='#c0282e';x.font='18px "Comic Sans MS",Arial';x.fillText('Unit 1: The Thirteen Colonies',20,64);x.fillStyle='#333';x.fillText('HW: read p.12-20',20,92);x.fillText('Quiz on Friday!',300,92)})}));
@@ -1253,7 +1266,7 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
   CX.footStart=w=>{if(!WIN.sc1)return false;w.x=21.25+10;w.z=372.03+8;w.y=0;w.h=w.camYaw=-Math.PI/2;SCH.fl=1;return true};
   CX.titleCam=(t,cam)=>{const u=-14+(1-Math.cos(t*.07))*14,x=21.25-u,z=372.03+8+Math.sin(t*.23)*.35;cam.position.set(x,1.75,z);cam.lookAt(x-10,1.5+Math.sin(t*.31)*.1,z+Math.sin(t*.17)*1.2)};
   let wasIn=false;
-  const NM=[['로비','사물함 복도','교실 101','카페테리아','옆 통로','강당','계단'],['도서관','2층 복도','교실 201','교실 202','과학실','계단','미술실']];
+  const NM=[['로비','사물함 복도','교실 101','카페테리아','옆 통로','강당','계단','교무실'],['도서관','2층 복도','교실 201','교실 202','과학실','계단','미술실']];
   const ITEMS=['📕 미국 역사 교과서','📗 대수 II 문제집','📓 공책 세 권','🗓️ 시간표','🖼️ 문에 붙인 사진','👟 체육복과 운동화','🍎 사과 하나','🎧 이어폰','✏️ 필통','🔑 자물쇠 번호 쪽지','🧥 후드티','🏀 농구공'];
   let hud=null,btn=null,card=null,cur=null,lastT='';
   const mk=()=>{if(hud)return;const css=document.createElement('style');css.textContent='#schHud{position:fixed;top:96px;left:calc(50% + 26px);transform:translateX(-50%);z-index:40;pointer-events:none;background:rgba(14,26,60,.82);color:#fff;border:1.5px solid #e8c45a;border-radius:14px;padding:5px 12px;font:600 12px/1.35 system-ui,sans-serif;text-align:center;display:none;white-space:nowrap}#schHud b{color:#e8c45a;font-size:13px}'+

@@ -81,9 +81,11 @@ async function translate(t,ko){if(LB==='ko'&&ko)return ko;const key=LANG+'|'+t;i
 /* 번역보기 글자 하나 붙이기: box 안 .ko(번역 자리)를 눌러서 보였다 숨겼다 */
 function trLink(box,t,ko,onCls){if(!NEED_TR)return null;const a=document.createElement('span');a.className='tr';a.textContent=TRL[0];let shown=false,busy=false;
   a.addEventListener('click',async()=>{if(busy)return;const k=box.querySelector('.ko,.hko');if(shown){shown=false;box.classList.remove(onCls);a.textContent=TRL[0];return}
+    if(!a._n){a._n=1;gain('tr')}
     if(!k.textContent){busy=true;a.textContent='…';k.textContent=await translate(t,ko);busy=false;if(!k.textContent){a.textContent=TRL[0];return}}
     shown=true;box.classList.add(onCls);a.textContent=TRL[1];log&&box.closest('.log')&&(log.scrollTop=log.scrollHeight)});
   return a}
+const gain=k=>{try{window.LEVEL&&LEVEL.gain&&LEVEL.gain(k)}catch(e){}};
 let el,log,mic,hintEl,stEl,wave,cur=null,rec=null,listening=false,tries=0;
 function build(){if(el)return;const st=document.createElement('style');st.textContent=css;document.head.append(st);
   el=document.createElement('div');el.id='talk';el.innerHTML=`<div class="hd"><div class="av"></div><div><b></b><small></small></div><span class="tag" hidden></span><button class="x" type="button" aria-label="Close">×</button></div><div class="log"></div>
@@ -112,7 +114,7 @@ function pick(P){const ft=el.querySelector('.ft'),box=el.querySelector('.chs');f
   const os=P.opts.slice();for(let i=os.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[os[i],os[j]]=[os[j],os[i]]}
   for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';b.textContent=o.t;box.append(b);
     b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(o.t));
-      if(o.ok){if(P.lv)TALK.picks.push({level:P.lv,ok:first});box.querySelectorAll('.ch').forEach(q=>q.disabled=true);setTimeout(next,700);return}
+      if(o.ok){if(P.lv)TALK.picks.push({level:P.lv,ok:first});gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);setTimeout(next,700);return}
       first=false;b.disabled=true;b.classList.add('bad');
       if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
         d.querySelector('.sp').addEventListener('click',()=>speak(o.re));speak(o.re)}})}
@@ -130,7 +132,7 @@ function stopRec(){try{rec&&rec.stop()}catch(e){}}
 function answer(said,tapped,alts){const s=cur&&cur.step;if(!s||!s.me)return;
   const ok=tapped||match(said,s.me.ok||[s.me.hint])||(alts||[]).some(a=>match(a,s.me.ok||[s.me.hint]));
   add('m r'+(ok?'':' bad'),esc(said));
-  if(ok){add('ok',tapped?'✓ 다음으로':'✓ 잘 들렸어요');mic.disabled=true;setTimeout(next,700)}
+  if(ok){gain(tapped?'tap':tries?'say2':'say1');add('ok',tapped?'✓ 다음으로':'✓ 잘 들렸어요');mic.disabled=true;setTimeout(next,700)}
   else{tries++;add('ok no','다시 말해 볼까요? 노란 문장처럼 말해 보세요');if(tries>=2){hintEl.classList.add('tap');status('어려우면 노란 문장을 소리 내 읽고 눌러도 돼요')}}}
 function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
   el.querySelector('.av').style.background=D.face||'#e9b994';el.querySelector('.av').style.borderColor=D.hair||'#3a2516';
