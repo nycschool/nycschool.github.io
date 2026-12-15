@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="An open world driving game: cruise, deliver, race and escape the police through real Midtown Manhattan in live New York time and weather">
-<title>갑자기 미국고등학교로 전학가기: Manhattan</title>
+<title>갑자기 미국고등학생이 되었다: Manhattan</title>
 <link rel="icon" href="img/icon/favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="img/icon/favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="icon" href="img/icon/favicon-16.png?v=3" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bungee&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&text=PRESNT&display=block">   <!-- 회사 로고 PRESENTS 글꼴(2026-12-08 사용자 선택 1번). 그 글자만 받아 가볍게, 다른 글꼴로 비쳤다 바뀌지 않게 block -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&text=hakjongfighter.comPRESNT&display=block">   <!-- 회사 로고 PRESENTS 글꼴(2026-12-08 사용자 선택 1번). 그 글자만 받아 가볍게, 다른 글꼴로 비쳤다 바뀌지 않게 block -->
 <style>
 /* 레이아웃: 화면 전체가 3D 도시, 네 모서리에 얇은 HUD, 터치 기기는 아래쪽에 조작 패드 */
 :root{
@@ -497,26 +497,28 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 <div id="splash"><div class="spW" id="spW"></div><div class="spP" id="spP"></div><div class="spL"><span id="spBar"></span><b id="spPct">LOADING</b></div></div>
 <style>
 #splash{position:fixed;inset:0;z-index:90;background:#05030c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;overflow:hidden}
-#splash:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 2px,transparent 2px 4px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
+#splash:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
 #splash.out{animation:spOut .45s steps(5) forwards}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
-html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
-.spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(157,255,200,.75));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
+html.go1 #loading{display:flex!important}html.nocar #speedo,html.nocar #b-foot,html.nocar #fuelRing,html.nocar #fuelCard{display:none!important}html.inhall #miniwrap,html.inhall #mpill,html.inhall #mission{visibility:hidden}   /* 차 없음: 속도계·내리기 버튼 숨김 */
+html.go1 #title{display:none!important}
+.spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(255,255,255,.6));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
 .spW{gap:var(--g)}.spP{gap:var(--g)}
 .spC{display:grid;grid-template-columns:repeat(5,var(--c));grid-auto-rows:var(--c);gap:var(--gp);transform:scale(0)}
-.spC i{background:#9dffc8}.spC u{background:transparent}
+.spC i{background:#fff}.spC u{background:transparent}
 .spW .spC{animation:spPop .34s steps(4) forwards}
 .spP .spC{animation:spPop .16s steps(2) forwards}
-#spP{zoom:1;align-items:center;font:400 11px/1 'Silkscreen',monospace;letter-spacing:.32em;color:#9dffc8;filter:drop-shadow(0 0 4px rgba(157,255,200,.7))}   /* PRESENTS: Silkscreen 글꼴, 지금의 약 65% 크기(2026-12-08 사용자 선택 1번, 시안 docs/mockups/splash_presents_font.html) */
+#spP{zoom:1;align-items:center;font:400 16px/1 'Montserrat',sans-serif;letter-spacing:.5em;margin-right:-.5em;color:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}   /* PRESENTS: Silkscreen 글꼴, 지금의 약 65% 크기(2026-12-08 사용자 선택 1번, 시안 docs/mockups/splash_presents_font.html) */
 #spP b{font-weight:400;opacity:0;animation:spTy .01s forwards}@keyframes spTy{to{opacity:1}}
-#spP .spCur{width:.6em;height:.9em;margin-left:.2em}
+#spP .spCur{display:none}
+#spW{zoom:1;font:600 26px/1 'Montserrat',sans-serif;color:#fff;gap:0}#spW b{font-weight:600;opacity:0;animation:spTy .01s forwards}   /* 회사 이름 일반 글꼴 Montserrat, 가로줄 없음(2026-12-15 사용자 선택 A) */
 @keyframes spPop{0%{transform:scale(0) translateY(40%)}50%{transform:scale(1.55) translateY(-25%)}75%{transform:scale(.85)}100%{transform:scale(1)}}
 
-.spCur{width:calc(var(--c)*3);height:calc(var(--c)*5 + var(--gp)*4);background:#9dffc8;margin-left:var(--g);animation:spBl .5s steps(1) infinite;opacity:0}
+.spCur{width:calc(var(--c)*3);height:calc(var(--c)*5 + var(--gp)*4);background:#fff;margin-left:var(--g);animation:spBl .5s steps(1) infinite;opacity:0}
 @keyframes spBl{50%{opacity:0}0%{opacity:1}}
-.spL{display:flex;align-items:center;gap:10px;margin-top:60px;font:700 12px/1 monospace;color:#5d8f75;letter-spacing:.15em}
-#spBar{position:relative;width:117px;height:9px;background:repeating-linear-gradient(90deg,#1b3a2b 0 9px,transparent 9px 12px)}
-#spBar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9dffc8 0 9px,transparent 9px 12px);filter:drop-shadow(0 0 4px #9dffc8);transform-origin:left;transform:scaleX(0);animation:spFill 8s steps(7) forwards}
+.spL{display:flex;align-items:center;gap:10px;margin-top:60px;font:700 12px/1 monospace;color:#fff;letter-spacing:.15em}
+#spBar{position:relative;width:117px;height:9px;background:repeating-linear-gradient(90deg,#161a2a 0 9px,transparent 9px 12px)}
+#spBar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#1C2A5E 0 9px,transparent 9px 12px);filter:drop-shadow(0 0 4px rgba(90,120,220,.8))   /* hakjongfighter 고유 남색(2026-12-15 사용자 요청) */;transform-origin:left;transform:scaleX(0);animation:spFill 8s steps(7) forwards}
 #splash.full #spBar:after{animation:none;transform:scaleX(1)}
 @keyframes spFill{to{transform:scaleX(.72)}}   /* 메인 작업이 바빠도 돌도록 CSS로(장면이 준비되면 .full로 다 채움) */
 #spPct{animation:spBl 1s steps(1) infinite}
@@ -525,7 +527,7 @@ html.go1 #loading{display:flex!important}html.go1 #title{display:none!important}
 /* 같은 페이지에서 도시 바꾸기(2026-12-08 사용자 요청, docs/decisions.md "도시 바꾸기"): 전체 화면은 맨 위 문서에 걸려 있어서 주소를 새로 열면 풀린다.
    그래서 전체 화면인 채 도시를 바꾸거나 다시 불러올 때는 맨 위 문서가 엔진을 치우고 껍데기(shell)가 되어, 게임을 틀(iframe, 주소 끝 embed=1) 안에서 연다(엔진 navTo·toShell).
    EMBED: 내가 그 틀 안인가. __rec: 껍데기가 될 때 떼어 낼 창·문서 이벤트 목록(엔진이 통째로 메모리에 남지 않게) */
-window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title='갑자기 미국고등학교로 전학가기';f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
+window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title='갑자기 미국고등학생이 되었다';f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
   f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#000;z-index:1';
   var foc=function(){try{f.contentWindow.focus()}catch(e){}},off=function(){if(ld){ld.remove();ld=null}};
   window.__shell={ready:function(){requestAnimationFrame(function(){requestAnimationFrame(off)})}};   // 틀 안 페이지가 로딩 화면을 그릴 준비가 되면 덮개를 걷는다
@@ -541,13 +543,13 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 <script>
 (function(){var S=document.getElementById('splash');
  if(/[?&]go=1/.test(location.search)){document.documentElement.classList.add('go1');S.remove();return}   // 도시 바꾸기로 넘어온 경우: 로고 대신 처음부터 출발 로딩 화면을 보인다(첫 화면이 잠깐 비치지 않게)
- var F={E:'1111110000111101000011111',C:'0111110000100001000001111',O:'0111010001100011000101110',N:'1000111001101011001110001',P:'1111010001111101000010000',L:'1000010000100001000011111',R:'1111010001111101010010010',S:'0111110000011100000111110',T:'1111100100001000010000100'};   // 5×5 정사각형 도트 글자(2026-12-04 사용자 승인 시안 A)
+ var F={E:'1111110000111101000011111',C:'0111110000100001000001111',O:'0111010001100011000101110',N:'1000111001101011001110001',P:'1111010001111101000010000',L:'1000010000100001000011111',R:'1111010001111101010010010',S:'0111110000011100000111110',T:'1111100100001000010000100',H:'1000110001111111000110001',A:'0111010001111111000110001',K:'1000110010111001001010001',J:'0001100001000011000101110',G:'0111110000101111000101111',F:'1111110000111101000010000',I:'1111100100001000010011111',M:'1000111011101011000110001','.':'0000000000000000000000100'};   // 5×5 정사각형 도트 글자(2026-12-04 사용자 승인 시안 A)
  function word(el,txt,c,gp,g,d0,dt){el.style.setProperty('--c',c+'px');el.style.setProperty('--gp',gp+'px');el.style.setProperty('--g',g+'px');
   txt.split('').forEach(function(ch,k){var b=document.createElement('div');b.className='spC';b.style.animationDelay=(d0+k*dt)+'s';
    b.innerHTML=F[ch].split('').map(function(v){return v==='1'?'<i></i>':'<u></u>'}).join('');el.appendChild(b)});return d0+txt.length*dt}
  var w=Math.min(innerWidth,520),c=Math.max(4,Math.floor((w-48)/53)-1);
- word(document.getElementById('spW'),'ECONOPOLE',c,1,c+1,.25,.16);
- var pP=document.getElementById('spP'),t1=1.85+8*.09;pP.innerHTML='PRESENTS'.split('').map(function(ch,k){return '<b style="animation-delay:'+(1.85+k*.09).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 글자가 한 자씩 찍힌다
+ document.getElementById('spW').innerHTML='hakjongfighter.com'.split('').map(function(ch,k){return '<b style="animation-delay:'+(.05+k*.025).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 회사 이름 hakjongfighter.com(2026-12-15 사용자 요청)
+ var pP=document.getElementById('spP'),t1=.55+7*.05;pP.innerHTML='PRESENT'.split('').map(function(ch,k){return '<b style="animation-delay:'+(.55+k*.05).toFixed(2)+'s">'+ch+'</b>'}).join('');   // 글자가 한 자씩 찍힌다
  var cur=document.createElement('div');cur.className='spCur';cur.style.animationDelay=t1+'s';pP.appendChild(cur);
  // 효과음: 낮은 쿵 + 글자마다 반짝 + 끝에 차임(2026-12-08 사용자 선택 3번). 로고 화면에선 브라우저가 허용할 때만 나고,
  // 막혔으면 처음 TAP TO START를 누를 때 짧게 줄여 한 번 낸다(2026-12-08 사용자 요청). 로고에서 이미 났으면 다시 안 낸다
@@ -558,13 +560,13 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
   for(var i=0;i<9;i++)bp(t0+dl+.135+i*dp,1200+i*90,.12,.04,'triangle');
   var e=t0+end;[1047,1319,1568,2093].forEach(function(f,i){bp(e+i*.06,f,.6,.06,'sine')});setTimeout(function(){A.close()},(end+1.2)*1000)}
  try{var A=new (window.AudioContext||window.webkitAudioContext)();
-  var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.2,.16,t1+.1)};
+  var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.05,.05,t1+.05)};
   A.state==='running'?go():Promise.race([A.resume(),new Promise(function(r){setTimeout(r,150)})]).then(go,go)}catch(e){}
  window.__logoSfx=function(){if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
  var t0=performance.now(),frames=-1,done=false;
  function tick(now){if(done)return;var ready=window.__cityReady;if(ready)frames++;
   var el=(now-t0)/1000;
-  if((ready&&frames>=20&&el>=2.7)||el>24){done=true;S.classList.add('full');
+  if((ready&&frames>=20&&el>=1)||el>24)   /* 로고 최소 1초(2026-12-15 사용자 요청) */{done=true;S.classList.add('full');
    setTimeout(function(){S.classList.add('out');setTimeout(function(){S.remove()},500)},250);return}
   requestAnimationFrame(tick)}
  requestAnimationFrame(tick)})();
@@ -615,7 +617,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 
 <div id="loading" hidden>
   <div class="ldsky"></div><div class="ldph" id="ldPh"></div><div class="ldfade"></div><div class="ldcity"></div>
-  <div class="ldbox"><div class="ldname">갑자기 미국고등학교로 전학가기</div><div class="ldsub" id="ldCity">MANHATTAN</div>
+  <div class="ldbox"><div class="ldname">갑자기<br>미국고등학생이<br>되었다</div><div class="ldsub" id="ldCity">MANHATTAN</div>
     <div class="ldroad"><div class="ldbar"></div><div class="ldcar"></div></div><div class="ldtip" id="ldTip"></div></div>
 </div>
 <script>window.ldPhoto=function(id){var L=document.getElementById('loading'),P=document.getElementById('ldPh');if(!L||!P||!id)return;L.classList.remove('ph');var w=innerWidth>innerHeight*1.1,im=new Image(),tall='img/cities/'+id+'_ld.jpg?v=2';im.onload=function(){P.style.backgroundImage='url('+im.src+')';L.classList.add('ph')};im.onerror=function(){if(w&&im.src.indexOf('_ldw')>0){w=false;im.src=tall}};im.src=w?'img/cities/'+id+'_ldw.jpg?v=1':tall};   // 로딩 배경 사진(없으면 예전 노을 그림 그대로). PC·가로 화면은 가로 사진 _ldw(2026-12-09, 세로 사진을 늘리면 너무 당겨 보임), 없으면 세로 사진
@@ -624,7 +626,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="title" class="over">
   <div class="arcTop"><span id="arcCredit">Credit $0</span><span>Goal <span id="goalTop">$20,000</span></span></div>
   <div class="card">
-    <h1>갑자기<br>미국고등학교로<br>전학가기</h1>
+    <h1>갑자기<br>미국고등학생이<br>되었다</h1>
     <div class="eyebrow" id="eyebrow" hidden>Manhattan stage</div>
     <div id="cityIntro" hidden></div>
     <button class="go tap" id="tapStart" type="button">Tap to start</button>
@@ -943,7 +945,7 @@ const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*M
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
 const VERSION='0.460';
-document.title='갑자기 미국고등학교로 전학가기: '+CITY.name;
+document.title='갑자기 미국고등학생이 되었다: '+CITY.name;
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
 $('#ver').textContent=CITY.label+' · PROTOTYPE '+VERSION;$('#eyebrow').textContent=CITY.name+' stage';$('#goalTxt').textContent=$('#goalTop').textContent=fmt(CITY.goal);$('#blurb').textContent=CITY.blurb;$('#credit').textContent=CITY.credit;
@@ -4933,6 +4935,7 @@ function stepWalker(dt){
     const df=wrapA(w.h-w.camYaw),c2=Math.cos(df/2);w.camYaw=wrapA(w.camYaw+df*dt*1.5*c2*c2);
   }
   w.speed=sp;w.fwdSp=sp;
+  if(HALL.on){hallStep(w);return}   // 학교 복도 안: 지도 충돌 대신 복도 벽
   // 건물, 차, 도시 경계와 충돌
   const R=.36;
   for(let it=0;it<2;it++){const b=inBuilding(w.x,w.z,R,1);if(!b)break;   // 건물 벽에 막힌다
@@ -5235,8 +5238,54 @@ function switchCar(c,list){
   if(list===traffic){spawnTraffic();stars=Math.min(5,stars+1);escapeT=0;toast('You took another driver\'s car','The car was reported stolen');sfx('down')}
   else toast(player.parts===myParts?'Back in your own car':'Back in your parked car');
 }
+/* 차 없이 걷기만(2026-12-15 사용자 결정: 자동차 게임이 아님). 시작하면 바로 걷고, 다시 타지 않으며, 내 차는 숨긴다 */
+const NOCAR=true;if(NOCAR)document.documentElement.classList.add('nocar');
+function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false;hallEnter()}
+/* 학교 복도(2026-12-15 사용자 선택 A, 시안 hall A): 맨해튼 지도와 떨어진 별도 장면. 시작하면 여기서 걷고, 끝의 EXIT 문으로 나가면 실제 학교 앞(120 W 46th St)으로 나온다.
+   좌표는 지도에서 아주 먼 곳(HX,HZ)이라 지도 건물·물과 겹치지 않는다. 길이 L(앞 +z), 너비 W, 높이 H */
+const HALL={on:false,scene:null,HX:-60000,HZ:-60000,L:42,W:3.8,H:3.3};
+function hallBuild(){const S=new THREE.Scene(),T=THREE,H=HALL,X=H.HX,Z=H.HZ,w=H.W/2;S.background=new T.Color(0xe9dfc6);
+  const M=c=>new T.MeshLambertMaterial({color:c}),box=(sx,sy,sz,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(sx,sy,sz),m);o.position.set(X+x,y,Z+z);S.add(o);return o};
+  S.add(new T.HemisphereLight(0xfffbea,0x8a7d66,.95));const dl=new T.DirectionalLight(0xffffff,.55);dl.position.set(X+1,6,Z-4);dl.target.position.set(X,0,Z+10);S.add(dl,dl.target);
+  // 바닥(테라조: 밝은 판 + 줄눈), 천장, 벽
+  const fl=document.createElement('canvas');fl.width=fl.height=128;{const g=fl.getContext('2d');g.fillStyle='#b9ab92';g.fillRect(0,0,128,128);for(let i=0;i<500;i++){g.fillStyle=['#cfc3ab','#9c8f78','#e2d8c4','#857a66'][i%4];g.fillRect(Math.random()*128,Math.random()*128,1.5,1.5)}g.fillStyle='#8d806a';g.fillRect(0,0,128,2);g.fillRect(0,0,2,128)}
+  const ft=new T.CanvasTexture(fl);ft.wrapS=ft.wrapT=T.RepeatWrapping;ft.repeat.set(H.W/2,H.L/2);
+  box(H.W,.1,H.L,0,-.05,H.L/2,new T.MeshLambertMaterial({map:ft}));
+  box(H.W,.1,H.L,0,H.H+.05,H.L/2,M(0xefeae0));
+  const wall=M(0xe9dfc6),tile=M(0xcdbf9c),lockA=M(0x5d7690),lockB=M(0x52697f),vent=M(0x33475a),door=M(0x7a5634),glass=new T.MeshLambertMaterial({color:0xbfe0ff,emissive:0x405060}),frame=M(0x4a3420);
+  for(const sd of[-1,1]){box(.1,H.H,H.L,sd*(w+.05),H.H/2,H.L/2,wall);box(.02,.12,H.L,sd*(w-.01),1.95,H.L/2,tile);box(.02,.25,H.L,sd*(w-.01),.12,H.L/2,M(0x6d6250));
+    for(let z=1;z<H.L-1;){const isDoor=[8,20,32].some(d=>Math.abs(z-d)<.5);
+      if(isDoor){box(.06,2.2,1.0,sd*(w-.03),1.1,z+.5,door);box(.07,.5,.3,sd*(w-.04),1.5,z+.5,glass);box(.07,2.3,.08,sd*(w-.04),1.15,z-.02,frame);box(.07,2.3,.08,sd*(w-.04),1.15,z+1.02,frame);
+        const nc=document.createElement('canvas');nc.width=64;nc.height=32;const g=nc.getContext('2d');g.fillStyle='#1c2a5e';g.fillRect(0,0,64,32);g.fillStyle='#fff';g.font='bold 20px sans-serif';g.textAlign='center';g.fillText(String(200+z+(sd>0?1:0)),32,24);
+        const pl=new T.Mesh(new T.PlaneGeometry(.32,.16),new T.MeshBasicMaterial({map:new T.CanvasTexture(nc)}));pl.position.set(X+sd*(w-.07),2.35,Z+z+.5);pl.rotation.y=-sd*Math.PI/2;S.add(pl);z+=1.4;continue}
+      for(let k=0;k<3&&z<H.L-1;k++,z+=.4){const lk=box(.45,1.8,.38,sd*(w-.23),.25+.9,z+.2,k%2?lockA:lockB);box(.02,.25,.2,sd*(w-.46),1.75,z+.2,vent)}
+      if(Math.round(z*10)%37===0){const bb=box(.04,.8,1.3,sd*(w-.02),2.6,z,M(0xb5834e));box(.05,.3,.22,sd*(w-.04),2.65,z-.3,M(0xffffff));box(.05,.32,.24,sd*(w-.04),2.55,z+.25,M(0xffe36e))}}}
+  // 형광등
+  const lm=new T.MeshBasicMaterial({color:0xfffbe8});for(let z=3;z<H.L;z+=4)box(1.2,.04,.35,0,H.H-.03,z,lm);
+  // 두 끝 벽: 뒤는 막힘, 앞은 EXIT 문
+  box(H.W,H.H,.1,0,H.H/2,-.05,wall);box(H.W,H.H,.1,0,H.H/2,H.L+.05,wall);
+  box(1.8,2.3,.06,0,1.15,H.L-.03,M(0x6b4a2a));box(.45,.6,.07,-.45,1.5,H.L-.05,glass);box(.45,.6,.07,.45,1.5,H.L-.05,glass);box(1.4,.05,.08,0,1.05,H.L-.07,M(0xcfcfcf));
+  const ec=document.createElement('canvas');ec.width=128;ec.height=48;{const g=ec.getContext('2d');g.fillStyle='#1a1a1a';g.fillRect(0,0,128,48);g.fillStyle='#ff3b30';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('EXIT',64,37)}
+  const es=new T.Mesh(new T.PlaneGeometry(.6,.22),new T.MeshBasicMaterial({map:new T.CanvasTexture(ec)}));es.position.set(X,2.6,Z+H.L-.1);es.rotation.y=Math.PI;S.add(es);
+  H.scene=S}
+function hallEnter(){const H=HALL;if(!H.scene)hallBuild();H.on=true;const w=walker;w.x=H.HX;w.z=H.HZ+2.5;w.y=0;w.h=w.camYaw=0;w.px=w.x;w.pz=w.z;
+  camPos.set(w.x,2.5,w.z-4);if(w.P)H.scene.add(w.P.root);document.documentElement.classList.add('inhall')}
+function hallLeave(){const H=HALL,w=walker;H.on=false;document.documentElement.classList.remove('inhall');if(w.P)scene.add(w.P.root);
+  // 학교 앞(120 W 46th St, 6~7번 애비뉴 사이 남쪽 보도). 46번가 남쪽 연석 바로 안쪽 보도. 몸은 7번가(타임스스퀘어) 쪽
+  const e46=EDGES.find(e=>e.name==='W 46 ST'&&Math.min(e.pts[0][0],e.pts[e.pts.length-1][0])<-100&&Math.max(e.pts[0][0],e.pts[e.pts.length-1][0])>100);   // 지도 도로선(7번가~6번가 구간)
+  let A=e46?e46.pts[0]:LL(-73.9851,40.7590),B=e46?e46.pts[e46.pts.length-1]:LL(-73.9822,40.7577);if(B[0]<A[0])[A,B]=[B,A];   // A 7번가 쪽(서쪽), B 6번가 쪽
+  const L=Math.hypot(B[0]-A[0],B[1]-A[1]),dx=(B[0]-A[0])/L,dz=(B[1]-A[1])/L;let px=-dz,pz=dx;if(pz<0){px=-px;pz=-pz}
+  let x=A[0]+(B[0]-A[0])*.75,z=A[1]+(B[1]-A[1])*.75;{const o=(e46?e46.hw:5)+1;x+=px*o;z+=pz*o}   // 도로 가장자리에서 1m 안쪽 보도(건물 앞면이 들쭉날쭉해 연석 가까이)
+  const bh=Math.atan2(-dx,-dz);   // 7번가(서쪽) 쪽을 본다
+  w.x=x;w.z=z;w.px=x;w.pz=z;w.y=0;w.h=w.camYaw=bh;camPos.set(x+dx*4.4,2.5,z+dz*4.4);toast('W 46th Street','You stepped out of school')}
+function hallStep(w){const H=HALL;if(w.P&&w.P.root.parent!==H.scene)H.scene.add(w.P.root);   // 인물 모델을 바꿔 끼우면 다시 복도 장면에 넣는다
+  const r=.36;w.x=clamp(w.x,H.HX-H.W/2+.5+r*.2,H.HX+H.W/2-.5-r*.2);w.z=clamp(w.z,H.HZ+.5,H.HZ+H.L-.3);w.px=w.x;w.pz=w.z;w.y=0;
+  if(w.z>H.HZ+H.L-.6&&Math.abs(w.x-H.HX)<1)hallLeave()}
+function hallCam(){const H=HALL,c=camera.position;c.x=clamp(c.x,H.HX-H.W/2+.15,H.HX+H.W/2-.15);c.z=clamp(c.z,H.HZ+.15,H.HZ+H.L-.15);c.y=Math.min(c.y,H.H-.25)}
+
 function toggleFoot(){
   if(!running||paused||bustedT>0)return;
+  if(NOCAR&&onFoot)return;
   if(!onFoot){
     if(!walker.P){toast('Try again in a moment','The character models are still loading');return}
     if(player.speed>10){toast('Slow down before getting out');return}
@@ -5661,10 +5710,10 @@ const GOAL=CITY.goal;let goalDone=!!(trip&&trip.goal);
  const v=document.createElement('button');v.id='b-view';v.type='button';v.setAttribute('aria-label','Driver view on / off');v.textContent='1P';v.classList.toggle('on',fpv());v.addEventListener('click',toggleView);$('#wx').after(g);g.after(v);/* 1인칭 버튼은 톱니 아래(윗줄에 넣으면 좁은 휴대폰에서 돈 상자와 겹침) */g.addEventListener('click',()=>{if(!paused)togglePause()})}$('#hud').append($('#mpill'));   // 오른쪽 위: 내리기 아이콘, 날씨 / 맨 위 가운데: 미션 한 줄
 // 화면 캡처: 누르는 순간 한 번 더 그려서 바로 읽는다(버퍼 보존 옵션 없이). 안드로이드·PC는 PNG를 바로 내려받아 저장(안드로이드는 사진첩에 보임), 아이폰만 공유 창.
 function takeShot(){
-  try{renderer.render(scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
+  try{renderer.render(HALL.on?HALL.scene:scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(v,0,0);
    const k=Math.min(W,H)/390,p=Math.round(14*k);g.font=`700 ${Math.round(13*k)}px Bungee, sans-serif`;g.textBaseline='bottom';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=6*k;g.fillStyle='#fff';
-   g.fillText('갑자기 미국고등학교로 전학가기 · '+String(CITY.name).toUpperCase(),p,H-p);
+   g.fillText('갑자기 미국고등학생이 되었다 · '+String(CITY.name).toUpperCase(),p,H-p);
    const url=c.toDataURL('image/png'),bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
    const name='city-arcade-'+CITY.id+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'')+'.png';
    let fl=$('#shotFlash');if(!fl){fl=document.createElement('div');fl.id='shotFlash';document.body.append(fl)}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
@@ -6101,6 +6150,7 @@ function update(dt){
    let k=1;if(cb(camPos.x,camPos.z)){k=onFoot?.3:.55;for(let q=.9;q>(onFoot?.31:.56);q-=.1)if(!cb(act.x+(camPos.x-act.x)*q,act.z+(camPos.z-act.z)*q)){k=q;break}}
     camK+=(k-camK)*Math.min(1,dt*(k<camK?14:2.5))}
   camera.position.set(act.x+(camPos.x-act.x)*camK,camPos.y,act.z+(camPos.z-act.z)*camK);
+  if(HALL.on)hallCam();
   if(shake>0){camera.position.x+=rf(-1,1)*shake*.6;camera.position.y+=rf(-1,1)*shake*.4;shake=Math.max(0,shake-dt*2.5)}
   camLook.set(act.x+fx*(onFoot?2:5),onFoot?1.45+walker.y:1.2,act.z+fz*(onFoot?2:5));
   if(VP.k>0){const v=VP.on||VP.last,e=VP.k*VP.k*(3-2*VP.k);if(VP.on)VP.last=VP.on;   // 전망 카메라: 차 뒤 위쪽에서 바라볼 곳으로
@@ -6153,13 +6203,14 @@ function frame(now){
   applyEnv(dt);
   if(running&&!paused){const steps=dt>.025?2:1;try{for(let s=0;s<steps;s++)update(dt/steps)}catch(err){console.error(err)}}   // 한 곳에서 오류가 나도 화면은 계속 그린다
   else if(!running){ // 타이틀 화면: 천천히 도는 카메라
-    elapsed+=dt;const a=elapsed*.06;const TR=CITY.titleR||150;camera.position.set(TITLE_C[0]+Math.sin(a)*TR,CITY.titleH||70,TITLE_C[1]+Math.cos(a)*TR);camera.lookAt(TITLE_C[0],10,TITLE_C[1]);   // titleR·titleH: 도시별 시작 화면 카메라 거리·높이(잠실 2026-12-09)window.__sky.position.copy(camera.position);
+    elapsed+=dt;if(NOCAR){if(!HALL.scene)hallBuild();const H=HALL,t=elapsed*.08,zz=H.HZ+4+(1-Math.cos(t))*11;camera.position.set(H.HX+Math.sin(t*1.7)*.5,1.75,zz);camera.lookAt(H.HX+Math.sin(t*1.3)*.8,1.5,zz+10)}else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
+    const a=elapsed*.06;const TR=CITY.titleR||150;camera.position.set(TITLE_C[0]+Math.sin(a)*TR,CITY.titleH||70,TITLE_C[1]+Math.cos(a)*TR);camera.lookAt(TITLE_C[0],10,TITLE_C[1])}   // titleR·titleH: 도시별 시작 화면 카메라 거리·높이(잠실 2026-12-09)window.__sky.position.copy(camera.position);
     for(const t of traffic){updateTraffic(t,dt);syncMesh(t,false)}
   }
   if(running){try{updateHUD(dt);drawMini()}catch(err){console.error(err)}}
   if(STREAM){const fly=running&&!BIRD.on,c=fly?act:camera.position;TILES.t-=dt;if(TILES.t<=0){TILES.t=.25;fly?streamCity(c.x,c.z):streamCity(c.x,c.z,player.x,player.z)}pumpCity(fly?TKEY(c.x,c.z):null)}   // 버드뷰: 새 아래 지도를 불러온다(차 둘레도 남김)
   camera.updateMatrixWorld();cullFar(camera);carLOD(traffic,camera.position);carLOD(police,camera.position);carLOD(parked,camera.position);
-  renderer.render(scene,camera);
+  renderer.render(HALL.on||(NOCAR&&!running)?HALL.scene:scene,camera);
 }
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
@@ -6195,8 +6246,8 @@ function startGame(){
   if(running)return;running=true;try{localStorage.setItem('ca-last-city',CITY.id)}catch(e){}heroLines();heroSwap();$('#title').hidden=true;$('#hud').hidden=false;$('#touch').hidden=!isTouch;
   if(!AC)initAudio();else AC.resume();
   camPos.set(player.x,6,player.z+10);
-  STATS.start();
-  toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
+  STATS.start();footStart();
+  NOCAR?toast('School hallway','Walk to the EXIT at the end of the hall'):toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
 }
 // 시작 버튼: 전체화면으로 바꾸고, 잠깐 로딩 화면을 보여 준 뒤 시작한다
 const TIPS=['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
