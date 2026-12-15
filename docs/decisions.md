@@ -122,3 +122,7 @@
   - 케이(댄스 번호 40~51, 12벌): mh23 UNDERWEAR, mh26 LEGGINGS, mh27 LOOSE PANTS, mh132 PINK PANTY, mh133 PINK PANTY II, mh138 STOCKINGS, mh140 STRING PANTY, mh246 HERO TEE, mh294 FISHNET STOCKINGS, mh295 FISHNET STOCKINGS II, mh338 PANTIES, mh674 HOODED CARDIGAN
   - 베스·세리나(댄스 번호 6~19, 14벌씩): 위 12벌 + mh3440 WIND SKIRT, mh3453 WHITE OUTFIT
 - 표시: `chars/<kay|bess|ember>/outfits/dance_list.json` 해당 항목에 `"secret": true`. dance_list를 읽는 다른 화면은 secret을 걸러야 한다(카지노 `casino/kay.js` girlFit에 적용함). 새 옷 목록을 만들 때도 이 표시를 지킨다.
+
+## 학교 위치 (2026-12-15 사용자 선택, 미국고등학교과정 1)
+- 게임 속 고등학교는 맨해튼 지도 안의 실제 학교 **재클린 케네디 오나시스 고등학교**(Jacqueline Kennedy Onassis High School, 120 W 46th St, 6~7번 애비뉴 사이, 9~12학년 공립)로 한다. 지도 밖 학교는 쓰지 않는다.
+- 하루 일과 화면 시안 A·B·C·D(시간표 카드·쉬는 시간 달리기·학교 앱·하루 진행바)는 보냈으나 아직 고르지 않음.
