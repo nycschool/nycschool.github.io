@@ -5,18 +5,18 @@
   "macrodetails/height/male-young-averagemuscle-averageweight-maxheight": 0.2,
   "macrodetails/caucasian-male-young": 1.0,
   "macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions": 1.0,
-  "chin/chin-width-decr": 0.4,
+  "chin/chin-width-decr": 0.6,
   "neck/neck-scale-horiz-decr": 0.35,
   "torso/torso-scale-horiz-decr": 0.15,
   "arms/l-upperarm-scale-horiz-decr": 0.2,
   "arms/r-upperarm-scale-horiz-decr": 0.2,
   "nose/nose-scale-vert-incr": 0.0,
-  "head/head-scale-horiz-decr": 0.15,
-  "head/head-fat-decr": 0.3,
+  "head/head-scale-horiz-decr": 0.25,
+  "head/head-fat-decr": 0.6,
   "head/head-oval": 0.6,
   "chin/chin-triangle": 0.2,
-  "cheek/l-cheek-volume-decr": 0.175,
-  "cheek/r-cheek-volume-decr": 0.175,
+  "cheek/l-cheek-volume-decr": 0.425,
+  "cheek/r-cheek-volume-decr": 0.425,
   "eyes/l-eye-height2-decr": 0.325,
   "eyes/r-eye-height2-decr": 0.325,
   "eyes/l-eye-eyefold-down": 0.4,
@@ -42,7 +42,8 @@
   "nose/nose-scale-vert-decr": 0.2,
   "chin/chin-prominent-incr": 0.15,
   "nose/nose-point-up": 0.2,
-  "mouth/mouth-trans-up": 0.45
+  "mouth/mouth-trans-up": 0.45,
+  "chin/chin-height-decr": 0.35
  },
  "parts": [
   {
