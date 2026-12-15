@@ -268,6 +268,23 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 /* 캐릭터 바꾸기: 오른쪽 위 사람 아이콘 동그라미(2026-12-08 사용자 선택 시안 1, docs/mockups/city_player_button.html). 예전 '캐릭터 · 닉네임 Change' 줄은 지움 */
 #cpChar{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);background:rgba(63,240,255,.1);color:var(--cyan)}#cpChar svg{width:21px;height:21px}
 @media (orientation:landscape) and (max-height:500px){#chPanel .cpIn{max-width:600px}#chPanel h2{font-size:20px;margin:0}#chPanel .idSub{margin:0 0 8px}.idStep{margin-top:0}#chList svg{max-width:84px}#chList .chF{height:130px}#chPanel #chList .chF{height:96px!important}#chSoon{display:none}#chGo{padding:9px;font-size:17px;margin-top:10px}#idMe{grid-area:pm;padding:4px 8px}#idMe svg{width:30px;height:42px}#idPanel .idStep{grid-area:st;text-align:left}}
+/* 캐릭터 고르기 새 디자인 B 학생증(2026-12-15 사용자 선택, 시안 B): 남색 띠 + 흰 학생증 카드, 크림 바탕, 버건디 버튼 */
+#chPanel{background:linear-gradient(180deg,#1C2A5E 0,#1C2A5E 150px,#f1ece0 150px)}
+#chPanel .idHd{margin-top:0}#chPanel .idStep,#chPanel .cpBack{color:#fff;opacity:.8}
+#chPanel h2{font:800 15px Georgia,serif;letter-spacing:.25em;color:#fff;text-shadow:none;margin:2px 0 0}
+#chPanel .idSub{font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;margin:0 0 30px;text-transform:uppercase}
+#chPanel #chWrap{margin-top:auto;margin-bottom:auto}
+#chPanel #chList:not(:has(>button:nth-of-type(2))){grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto}
+#chPanel #chList .chMore{display:none}
+#chPanel.one .chArw,#chPanel.one #chPg{display:none}
+#chPanel #chList button{background:#fff;border:0;border-radius:16px;padding:0 0 14px;box-shadow:0 14px 30px rgba(0,0,0,.28);color:#1a2547;overflow:hidden}
+#chPanel #chList button[aria-checked="true"]{background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 0 3px #6a1b2e}
+#chPanel #chList button[aria-checked="true"]::after{background:#6a1b2e}
+#chPanel #chList .chF{margin:0 0 6px;background:linear-gradient(180deg,#dfe4f2,#fff);padding-top:10px;-webkit-mask:none;mask:none;max-height:44vh}
+#chPanel #chList b{font:900 28px Georgia,serif;letter-spacing:.04em;text-align:left;padding:0 18px;margin-top:6px;color:#1a2547}#chPanel #chList b.long{font-size:20px}
+#chPanel #chList i{font:italic 15px Georgia,serif;color:#6a1b2e;text-align:left;padding:0 18px}
+#chPanel #chList button::before{content:'GRADE 11 · NEW STUDENT · NYC';order:9;margin:10px 18px 0;padding-top:8px;border-top:2px solid #6a1b2e;font-size:10px;letter-spacing:.15em;color:#667;text-align:left}
+#chPanel .go{background:#6a1b2e;color:#fff;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
 @media (orientation:landscape) and (max-height:500px){
   #idForm{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;max-width:720px;align-content:start;min-height:0;
@@ -644,7 +661,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
    <symbol id="ch-jack" viewBox="0 0 120 170"><rect x="51" y="78" width="18" height="18" fill="#c9966e"/><ellipse cx="60" cy="56" rx="22" ry="27" fill="#dcaa82"/><path d="M37 52Q35 26 60 25Q86 25 83 51Q81 39 72 36Q60 40 47 36Q40 42 37 52Z" fill="#161412"/><circle cx="51" cy="58" r="2.6" fill="#3b2516"/><circle cx="69" cy="58" r="2.6" fill="#3b2516"/><path d="M45 50L56 49M64 49L75 50" stroke="#161412" stroke-width="2.6"/><path d="M60 58L58 67L62 67" stroke="#b78562" stroke-width="1.6" fill="none"/><path d="M53 73Q60 77 67 73" stroke="#9a5a48" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M20 170Q22 102 60 96Q98 102 100 170Z" fill="#f4f3f0"/><path d="M50 97L60 114L70 97Z" fill="#dcaa82"/><path d="M47 96L56 116L60 104M73 96L64 116L60 104" stroke="#cfcdc8" stroke-width="2" fill="#fbfbfa"/><path d="M60 116V170" stroke="#dddbd6" stroke-width="1.6"/></symbol>
   </defs></svg>
   <div id="chPanel" hidden><div class="cpIn">
-    <div class="cpHd idHd"><button class="cpBack" id="chBack" type="button" hidden>‹ Back</button><div class="idStep" id="chStep">STEP 1 / 2</div></div><h2>Choose player</h2><p class="idSub">Who's behind the wheel?</p>
+    <div class="cpHd idHd"><button class="cpBack" id="chBack" type="button" hidden>‹ Back</button><div class="idStep" id="chStep">STEP 1 / 2</div></div><h2>ST. HALDEN ACADEMY</h2><p class="idSub">Student ID</p>
     <div id="chWrap"><div id="chList" role="radiogroup" aria-label="Players"></div><button class="chArw" id="chPrev" type="button" aria-label="Previous players">‹</button><button class="chArw" id="chNext" type="button" aria-label="More players">›</button></div>
     <div id="chPg"><button type="button" id="chPgL" aria-label="Previous players">◀</button><span id="chPgN">1 / 1</span><button type="button" id="chPgR" aria-label="More players">▶</button></div>
     <button class="go" id="chGo" type="button">Next ▶</button>
@@ -6463,13 +6480,13 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
     fetch('sfx/'+(id==='jamie'?'jack':id)+'/welcome_'+(Math.random()*(id==='blackred'?6:10)|0)+'.mp3').then(r=>r.arrayBuffer()).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==chN||char!==id||$('#chPanel').hidden)return;
       const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=heroVol(id);s.connect(g);g.connect(master);const t0=AC.currentTime;s.start();chSrc=s;
       CharIdleTalk(box,Mouth.track(Mouth.feats(b.getChannelData(0),b.sampleRate,60),60,.8),()=>AC.currentTime-t0)}).catch(()=>{})};
-  let chPg=0,chMv=0;const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/3));n=Math.max(0,Math.min(N-1,n));
+  let chPg=0,chMv=0;const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/3));$('#chPanel').classList.toggle('one',N===1);n=Math.max(0,Math.min(N-1,n));
     if(an&&n!==chPg&&!matchMedia('(prefers-reduced-motion:reduce)').matches){if(chMv)return;chMv=1;const d=n>chPg?1:-1,w=$('#chWrap');w.classList.add('mv');cl.style.transition='transform .17s ease-in';cl.style.transform='translateX('+(-d*112)+'%)';   // 옆으로 밀려 나가고, 새 쪽이 반대편에서 들어온다
       setTimeout(()=>{chPage(n);cl.style.transition='none';cl.style.transform='translateX('+(d*112)+'%)';cl.offsetWidth;cl.style.transition='transform .22s ease-out';cl.style.transform='';setTimeout(()=>{w.classList.remove('mv');cl.style.transition='';chMv=0},230)},170);return}
     chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/3|0)!==chPg));
     $('#chPrev').disabled=$('#chPgL').disabled=chPg===0;$('#chNext').disabled=$('#chPgR').disabled=chPg===N-1;$('#chPgN').textContent=(chPg+1)+' / '+N;chLive()};
   const chLive=()=>{if(!window.CharIdle)return;for(const x of $('#chList').children){const f=x.querySelector('.chF');if(!f)continue;if(!x.classList.contains('off'))CharIdle(f,x.dataset.id);else CharIdleStop(f)}};   // 보이는 3명만 3D, 나머지는 끔(2026-12-11 사용자 선택 B)
-  const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=e?'Done ✓':'Next ▶';for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터
+  const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=e?'Done ✓':'Enroll ▶';for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터
   // 관리자(2026-12-10 사용자 요청): 관리자 페이지에서 지정한 플레이어에게만 옷 변경 메뉴가 보인다. 서버에 참/거짓만 묻는다(Code.gs act=me)
   let adm=false;const chkAdm=()=>{if(!URL_||!me)return;fetch(URL_+'?act=me&pid='+encodeURIComponent(me.pid),{cache:'no-store'}).then(r=>r.json()).then(j=>{adm=adm||!!(j&&j.admin);dispatchEvent(new Event('ca-admin'))}).catch(()=>{})};
   // 저장소 파일 방식(2026-12-10 사용자 선택 2번): admin-pids.json의 pids에 들어 있으면 Apps Script 없이도 관리자. 서버 방식과 둘 중 하나만 맞아도 관리자
