@@ -47,7 +47,7 @@
 - 휴대폰 성능 확인
 
 ## 릴1 → 릴2 인수인계 (2026-12-09)
-- 브랜치 `claude/gracious-curie-kmioaw`, 마지막 커밋 f698aeb(main 합침)로 배포 세션에 배포 요청함(BETA 공개). **실제 주소 확인 남음**: https://cityarcade21.github.io/?city=lille 출발, 도시 고르기 'Lille Campus' BETA 카드
+- 브랜치 `claude/gracious-curie-kmioaw`, 마지막 커밋 f698aeb(main 합침)로 배포 세션에 배포 요청함(BETA 공개). **실제 주소 확인 남음**: https://nycschool.github.io/?city=lille 출발, 도시 고르기 'Lille Campus' BETA 카드
 - 사용자 새 요청(아직 시작 안 함):
   1. 미니맵에 지하철역 표시: 파리 extras.js `CX.mini`의 메트로 M 동그라미 방식(200m 안, 300m 보기에서 이름)을 따르면 됨. 역 자리는 `CITY_X.stations`·map.js metro.st(지하역은 땅 위 입구 자리도 있음). 지금 릴 CX.mini는 노란 선만 그림
   2. 오텔 드 빌(Hôtel de Ville) 역과 오샹(Auchan) 대형마트(V2 쇼핑몰, 대략 3.130,50.620 근처, Aushopping V2)를 만들기: 실제 사진 찾아 시안 먼저(3~4안). 실제 상호 'Auchan'은 쓰지 않고 가상 이름(예: 잠실 롯데→SKY NEEDLE)으로 바꾸는 것이 규칙 — 이름은 사용자에게 번호 선택지로 묻기. 지금 Hôtel de Ville 역은 OSM상 지하역이라 땅 위 벽돌 입구만 있음
@@ -55,7 +55,7 @@
 - 시험·찍기 도구: scratchpad에만 있던 것은 사라짐. 찍기는 `node tools/tests/cam_shot.js '?city=lille&hour=15&at=경도,위도' '[["이름",[x,y,z],[x,y,z]]]' 저장앞글자 http://127.0.0.1:8802/`. 좌표 변환: x=(경도-3.136)*70700, z=-(위도-50.618)*110574. 카메라를 낮게 두면 건물 안에 들어가기 쉬우니 높이 25m 안팎에서 내려다보기
 
 ## 릴2 → 릴3 인수인계 (2026-12-09)
-- 브랜치 `claude/gracious-curie-kmioaw`. 릴2가 한 일: 미니맵 역 M 표시, V2 쇼핑몰·Auchan·오텔 드 빌 역 유리 출구(위 구역). 커밋 ebf6169로 배포 세션에 배포 요청함. **실제 주소 확인 남음**: `git fetch origin main` 후 ebf6169가 main에 들어갔는지 보고, https://cityarcade21.github.io/?city=lille 에서 역·쇼핑몰(아치, Auchan 글자, 주차장 차, 유리 출구, 미니맵 M)을 찍어 확인
+- 브랜치 `claude/gracious-curie-kmioaw`. 릴2가 한 일: 미니맵 역 M 표시, V2 쇼핑몰·Auchan·오텔 드 빌 역 유리 출구(위 구역). 커밋 ebf6169로 배포 세션에 배포 요청함. **실제 주소 확인 남음**: `git fetch origin main` 후 ebf6169가 main에 들어갔는지 보고, https://nycschool.github.io/?city=lille 에서 역·쇼핑몰(아치, Auchan 글자, 주차장 차, 유리 출구, 미니맵 M)을 찍어 확인
 - 사용자에게 물어 둔 것(답 없음 = 하지 않음): 1 실제 주소 확인(권장) 2 주차 칸 흰 줄 3 기숙사 꾸미기 시안 4 전부 다 하기
 - 찍기 도구: `tools/tests/cam_shot.js`는 모든 물체를 보이게 해서 먼 칸의 낮은 단계 상자가 겹쳐 보임. 릴2는 안개만 끄고 찍는 간단한 스크립트를 썼음(카메라 근처를 at=으로 주기). 좌표: x=(경도-3.136)*70700, z=-(위도-50.618)*110574. 역 앞 광장 구도: 카메라 [-336,2,-112] → 아치 [-378,4.5,-99]
 - 'Auchan'은 사용자가 고른 실제 상호(로고는 안 그림). 바꾸려면 extras.js buildV2의 fillText('Auchan')
@@ -74,7 +74,7 @@
   - 기숙사 31채(사용자 선택: 섞기+둘레, Galois는 사진 모양만) — 위 "기숙사" 구역. 배포 요청 e5c06f2 → main에 들어감(실제 주소 확인 남음)
   - Resto24 = 옛 RU Pariselle(사용자 선택: lille_resto24_old2 2번 + 사용자 사진) — 위 "기숙사" 구역 Resto24 줄. 배포 요청 e850120(main 합침, extras.js 캐시 v=93). **반영 확인 남음**
   - Auchan 간판·주차 줄(766976d)도 main에 들어감. **실제 주소 확인 남음**
-- 남은 일: 실제 주소 https://cityarcade21.github.io/?city=lille 에서 Auchan 간판(낮·밤)·주차 줄·기숙사(Galois 3.1489,50.6090 / Camus 쪽 3.1359,50.6112)·Resto24(Galois 앞, 3.1478,50.6080) 확인. Camus T·U·X 동은 칸 건물과 안 맞아 꾸미지 못함(사용자에게 물어 둠: 1 실제 주소 확인 2 Camus T·U·X 3 Resto24 손보기 4 전부)
+- 남은 일: 실제 주소 https://nycschool.github.io/?city=lille 에서 Auchan 간판(낮·밤)·주차 줄·기숙사(Galois 3.1489,50.6090 / Camus 쪽 3.1359,50.6112)·Resto24(Galois 앞, 3.1478,50.6080) 확인. Camus T·U·X 동은 칸 건물과 안 맞아 꾸미지 못함(사용자에게 물어 둠: 1 실제 주소 확인 2 Camus T·U·X 3 Resto24 손보기 4 전부)
 - 찍기: 로컬은 index.html 사본에 `window.__cullFar=(c)=>cullFar(c);`를 넣고 새 카메라로 cullFar 후 window.__R로 렌더(cam_shot.js처럼 visible=true를 쓰면 먼 건물 상자가 겹쳐 보임). 실제 주소는 이 방법을 못 쓰니 at=으로 차를 가까이 두고 게임 화면을 찍는다
 - OSM 받기: maps.mail.ru overpass가 가끔 504 → 잠시 뒤 다시. Wikimedia API는 이 환경에서 자주 막힘 → thumb.wikimedia.org 주소로 직접 받기
 
