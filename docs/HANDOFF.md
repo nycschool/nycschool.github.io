@@ -11,7 +11,12 @@
 - 끊은 것: `CNAME`(지움), 통계 주소(`stats-config.js` 비움, `admin/`은 통계가 없어 지금은 쓸모없음)
 - 바꾼 것: 제목 글자(페이지 제목, 불러오기 화면 이름, 공유 그림 글자, 바깥 유입 판별 주소)를 새 이름으로
 
-- 2026-12-15 학교PO2: 제목 '갑자기 미국고등학생이 되었다', 회사 로고 hakjongfighter.com(Montserrat 흰 글씨, 로딩바 남색 #1C2A5E, 최소 1초), 차 없이 걷기(NOCAR), 시작은 학교 복도(HALL, 지도와 분리) → EXIT로 W 46th St. 컨셉은 docs/decisions.md '게임 컨셉·제목'
+- 2026-12-15 학교PO2: 제목 '갑자기 미국고등학생이 되었다', 회사 로고 hakjongfighter.com(Montserrat 흰 글씨, 로딩바 남색 #1C2A5E, 최소 1초), 차 없이 걷기(NOCAR), 시작은 학교 복도(HALL, 지도와 분리) → EXIT로 W 46th St, 첫 화면 배경도 복도. 모두 main 배포·실제 주소 확인(dfea25e). 컨셉은 docs/decisions.md '게임 컨셉·제목'
+
+## 학교PO2 → 학교PO3 인수인계 (2026-12-15)
+- 복도 코드: index.html `HALL`·`hallBuild`·`hallEnter`·`hallLeave`·`hallStep`·`hallCam`(grep). 차 없음은 `NOCAR`·`footStart`. 복도 안에서는 render가 HALL.scene을 그림(첫 화면도)
+- 복도 시안 A·B·C·D는 스크래치에만 있었음(A 적용). 실제 학교 복도 사진은 못 찾음
+- 시험: 실제 주소에서 첫 화면→복도→EXIT→46번가 확인함. 로컬 시험은 localStorage ca-player {char:'kay',name:'ClaudeTest'} 넣고 #start 클릭
 
 ## 남은 할 일 (사용자가 고르기 전엔 하지 않음)
 - 길의 다른 차·차 임무(손님 태우기·배달·추격)는 아직 그대로
