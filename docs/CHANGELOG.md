@@ -1398,3 +1398,4 @@
 - 2026-12-15 레이첼2: 게임용 블레이저 허리 뒤 빨간 점(치마 윗단이 삐져나옴) 고침(rachel/gamefix.py), 대사 초안 docs/RACHEL_LINES.md, 목소리 스크립트 tools/voice/rachel_lines.py
 - 2026-12-15 미고4: claude/chris-chuck(크리스 모델)·claude/rachel(대사 초안) 합침(index.html 충돌 손으로 합침: 고르기 제이미·레이첼·크리스). 학교 복도 학생 대사: 2.6m 안이면 플레이어 쪽으로 돌아보고 말풍선 한 줄(영어+한국어, extras.js SC_LINES, 임시 대사), 서 있는 숨쉬기(엔진 XAPI npcPose). 케이트는 모델이 없어 교복 색 몸
 - 2026-12-15 미고4: 학교 실내 밤에 어두움 고침(사용자 질문). 실내 재질 wiSchMat: 형광등 빛 배율 WIN.schL 낮 1.5~밤 2.1(시각 따라). 사람(행인·인물 모델)은 아직 밤 빛 그대로라 어두움
+- 2026-12-15 미고5: 학교 학생 말풍선 대사 다듬기(6~7줄씩)·목소리(sfx/<id>/hi_n.mp3, tools/voice/school_hi.py, 목소리는 임시)·짝지어 2층(복도·도서관)으로 가끔 옮김·학교 안에서 사람 밤 밝기(엔진 X.litIn/LITIN)

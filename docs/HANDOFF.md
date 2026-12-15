@@ -44,6 +44,10 @@
 - 없는 게임용 문서·도구(`docs/casino.md`, `docs/room1009*.md`, `tools/casino/`, `tools/room1009/`, `tools/dance_*`)를 지울지. 지금은 "이 저장소에 없음" 안내 줄만 붙여 두었다(2026-12-15, 목록은 `docs/tools.md` 맨 위)
 - 세계관 문서 `docs/WORLD.md`와 인물 대사 문서는 시티 아케이드 때 내용 그대로다(위 "게임 내용 바꾸기"에서 함께)
 
+## 학교 작업 (미고5, 2026-12-15)
+- 미고5 끝냄(작업 브랜치 claude/gifted-tesla-pgvdp5): ① 학생 말풍선 대사 다듬음(extras.js SC_LINES, 6~7줄씩) ② 말풍선 뜰 때 목소리(sfx/jamie·chris·rachel·kate/hi_n.mp3, 만들기 tools/voice/school_hi.py. 목소리는 임시: 제이미 am_liam·크리스 am_puck·레이첼 af_heart·케이트 af_bella) ③ 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)이 45~110초마다 반반 확률로 층을 바꿈(SC_ALT·SC_PAIR, 시험 훅 __school.stuMove(짝,층)) ④ 학교 안(카메라 기준)이면 사람도 밝게: 엔진 X.litIn(0~1)·LITIN(index.html kayLit)
+- 남은 것: 학생 목소리 확정, 말할 때 입 움직임(모델 학생), 케이트 모델
+
 ## 학교 작업 (미고4 → 미고5, 2026-12-15)
 - 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담)
 - 미고4 끝낸 것: 학생 4명 1층 복도 자리(extras.js 맨 아래 WIN.scStu), 제이미·레이첼·크리스 실제 모델(엔진 npcChar·npcPose, XAPI hero), 다가가면 돌아보기+말풍선(SC_LINES, 임시 대사), 숨쉬기, HALL 코드 삭제, 밤 실내 밝기(wiSchMat·WIN.schL)

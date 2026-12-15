@@ -1315,21 +1315,39 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
   // 게임 모델이 있는 학생(chars/<id>/<id>_game.json, 다른 세션에서 만든 것)은 그 모델로 바꿔 세운다. 없으면 교복 색 행인 몸 그대로
   WIN.scNpc=[];if(X.npcChar)ST.forEach((q,i)=>!q.me&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)return;return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
     P.put(i,x,z,0,0,0,-60);P.flush()})}).catch(err=>console.warn('student model',q.id,err)))}}}
-/* 학생 대사(2026-12-15 미고4): 2.6m 안으로 다가가면 그 학생이 플레이어 쪽으로 돌아보고 화면 아래 말풍선에 한 줄(영어 + 한국어). 같은 학생은 9초 뒤에 다시. ab: 그 학생 이야기라 그 학생으로 플레이할 땐 빼는 줄 */
-const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Chris owes me twenty bucks.","크리스가 나한테 20달러 빚졌어.",'chris'],["Seen Rachel around?","레이첼 봤어?",'rachel']],
-  chris:[["Skip first period with me.","1교시 나랑 땡땡이 치자."],["Relax. My dad donates.","진정해. 우리 아빠가 기부하거든."],["Jamie's broke again. Classic.","제이미 또 빈털터리야. 늘 그렇지.",'jamie'],["Kate looks good today. Don't tell her.","케이트 오늘 예쁘네. 말하지 마.",'kate']],
-  rachel:[["Morning! You look half asleep.","좋은 아침! 반쯤 자는 얼굴이네."],["Walk me to class?","교실까지 같이 갈래?"],["Kate's late again. Shocking.","케이트 또 늦는대. 놀랍지도 않다.",'kate'],["Chris keeps texting me. Ugh.","크리스가 자꾸 문자 해. 으.",'chris']],
-  kate:[["Don't block my light. I'm filming.","내 조명 가리지 마. 찍는 중이야."],["Shopping after school. Obviously.","방과 후엔 쇼핑. 당연하지."],["Homework? Never heard of it.","숙제? 처음 듣는데."],["Rachel copied my bag. Again.","레이첼이 또 내 가방 따라 샀어.",'rachel']]};
-{let box=null,boxT=0,tt=0;const say=(q,me)=>{const L=SC_LINES[q.id].filter(l=>l[2]!==me);q.k=((q.k??Math.floor(Math.random()*L.length))+1)%L.length;const l=L[q.k];
+/* 학생 대사(2026-12-15 미고4, 미고5 다듬음): 2.6m 안으로 다가가면 그 학생이 플레이어 쪽으로 돌아보고 화면 아래 말풍선에 한 줄(영어 + 한국어)과 목소리(sfx/<id>/hi_<번호>.mp3, 번호는 아래 줄 순서 0부터,
+   만들기 tools/voice/school_hi.py). 같은 학생은 9초 뒤에 다시. 셋째 값: 그 학생 이야기라 그 학생으로 플레이할 땐 빼는 줄. 말투: 제이미 담담·자조, 크리스 거들먹·장난, 레이첼 밝고 짧게(제이미 이름은 안 부름), 케이트 도도한 셀럽 */
+const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Lunch is on you. Kidding. Mostly.","점심은 네가 사. 농담이야. 거의."],["Same blazer as last year. Still works.","작년이랑 같은 블레이저. 아직 멀쩡해."],["Chris owes me twenty bucks.","크리스가 나한테 20달러 빚졌어.",'chris'],["Is Rachel here yet? Just asking.","레이첼 왔어? 그냥 물어보는 거야.",'rachel']],
+  chris:[["Skip first period with me.","1교시 나랑 땡땡이 치자."],["Relax. My dad donates.","진정해. 우리 아빠가 기부하거든."],["Detention? Been there. Twice today.","방과 후 남기? 오늘만 벌써 두 번째야."],["Nice shoes. Mine cost more.","신발 예쁘네. 내 건 더 비싸."],["Jamie's broke again. Classic.","제이미 또 빈털터리야. 늘 그렇지.",'jamie'],["Rachel smiled at me. Twice.","레이첼이 나 보고 웃었어. 두 번이나.",'rachel'],["Kate looks good today. Don't tell her.","케이트 오늘 예쁘네. 말하지 마.",'kate']],
+  rachel:[["Morning! You look half asleep.","좋은 아침! 반쯤 자는 얼굴이네."],["Walk me to class?","교실까지 같이 갈래?"],["Hair's fine. Mostly. Right?","머리 괜찮지? 거의. 그렇지?"],["Smile first. Panic later.","일단 웃고, 당황은 나중에."],["Kate's late again. Shocking.","케이트 또 늦는대. 놀랍지도 않다.",'kate'],["Chris keeps texting me. Ugh.","크리스가 자꾸 문자 해. 으.",'chris'],["Is he here yet? Never mind.","걔 왔어? 아냐, 됐어.",'jamie']],
+  kate:[["Don't block my light. I'm filming.","내 조명 가리지 마. 찍는 중이야."],["Shopping after school. Obviously.","방과 후엔 쇼핑. 당연하지."],["Homework? Never heard of it.","숙제? 처음 듣는데."],["Smile. You're in my story.","웃어. 너 내 스토리에 나와."],["This bag? Paris. Last week.","이 가방? 파리. 지난주."],["Rachel copied my bag. Again.","레이첼이 또 내 가방 따라 샀어.",'rachel']]};
+/* 2층으로 옮겨 가기(2026-12-15 미고5): 친구끼리 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)으로 45~110초마다 반반 확률로 층을 바꾼다.
+   플레이어가 두 자리 어느 쪽에서든 12m 안이면 옮기지 않는다(눈앞에서 사라지지 않게). 자리: u·s·보는 쪽 */
+const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.9,[.7,-.8]],kate:[3.9,4.3,[-1,.5]]},SC_PAIR=[['jamie','chris'],['rachel','kate']];
+{let box=null,boxT=0,tt=0,vSrc=null,vN=0;
+  const voice=(id,n)=>{const A=WIN.T&&WIN.T.audio;if(!A)return;const {AC,master}=A;if(AC.state==='suspended')AC.resume();try{vSrc&&vSrc.stop()}catch(err){}vSrc=null;const k=++vN;
+    fetch('sfx/'+id+'/hi_'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==vN)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.95;s.connect(g);g.connect(master);s.start();vSrc=s}).catch(()=>{})};
+  const say=(q,me)=>{const all=SC_LINES[q.id],L=all.map((l,n)=>[l,n]).filter(([l])=>l[2]!==me);q.k=((q.k??Math.floor(Math.random()*L.length))+1)%L.length;const [l,n]=L[q.k];
     if(!box){box=document.createElement('div');box.id='scSay';box.style.cssText='position:fixed;left:50%;top:242px;transform:translateX(-50%);width:min(330px,calc(100vw - 32px));background:rgba(19,48,107,.93);border:2px solid #c9a646;border-radius:14px;padding:9px 13px;color:#fff;font:15px/1.35 sans-serif;z-index:30;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35)';document.body.appendChild(box)}
-    box.innerHTML='<b style="color:#e8c96a">'+q.n+'</b><br>'+l[0]+'<br><span style="opacity:.8;font-size:13px">'+l[1]+'</span>';box.style.display='block';boxT=3.8};
+    box.innerHTML='<b style="color:#e8c96a">'+q.n+'</b><br>'+l[0]+'<br><span style="opacity:.8;font-size:13px">'+l[1]+'</span>';box.style.display='block';boxT=3.8;voice(q.id,n)};
+  const spot=q=>q.fl?SC_ALT[q.id]:[q.u,q.s,q.f];
+  const place=q=>{const e=WIN.sc,X=WIN.X,[u,s0,f]=spot(q),[x,z]=wiLW(e,u,s0),y=q.fl?4.6:0;q.x=x;q.z=z;q.y=y;q.h0=q.hh=wiLH(e,f[0],f[1]);
+    if(q.root){q.root.position.set(x,y,z);q.root.rotation.y=q.h0;WIN.scSP.put(q.i,x,z,0,0,0,-60)}else WIN.scSP.put(q.i,x,z,q.h0,0,0,y);WIN.scSP.flush();if(q.tag)q.tag.position.set(x,y+2.05+(q.i%2)*.27,z)};
+  const move=(pr,fl)=>{for(const id of pr){const q=WIN.scStu.find(o=>o.id===id);if(q&&!q.me){q.fl=fl;place(q)}}};
+  window.__school&&(window.__school.stuMove=(a,fl)=>move(SC_PAIR[a],fl));
+  const pt=SC_PAIR.map(()=>45+Math.random()*65);
   const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;dt=Math.min(dt||.016,.1);tt+=dt;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr;for(const r of WIN.scNpc)r.visible=nr;
+    {const cu=21.25-cp.x,cs=cp.z-372.03;X.litIn&&X.litIn(cu>-20&&cu<20&&cs>-.4&&cs<37&&cp.y<9.5?1:0)}   // 카메라가 학교 안이면 사람도 실내 불빛만큼 밝게
     if(boxT>0&&(boxT-=dt)<=0&&box)box.style.display='none';if(!nr)return;
-    const w=window.__walker,me=X.hero&&X.hero(),on=w&&Math.abs((w.y||0))<.5;let near=null,nd=2.6;
-    WIN.scStu.forEach((q,i)=>{if(q.me)return;const [x,z]=wiLW(e,q.u,q.s);q.cd=Math.max(0,(q.cd||0)-dt);const d=on?Math.hypot(w.x-x,w.z-z):99;if(d<nd){nd=d;near=q}
+    const w=window.__walker,me=X.hero&&X.hero();let near=null,nd=2.6;
+    if(!WIN.scStu[0].tag){WIN.scStu.forEach((q,i)=>{q.i=i;q.fl=0});let k=0;WIN.scStu.forEach(q=>{if(!q.me)q.tag=WIN.scTag[k++]})}
+    SC_PAIR.forEach((pr,a)=>{if((pt[a]-=dt)>0)return;pt[a]=45+Math.random()*65;if(Math.random()<.5)return;const Q=pr.map(id=>WIN.scStu.find(o=>o.id===id));
+      const far=Q.every(q=>{const [x0,z0]=wiLW(e,q.u,q.s),[x1,z1]=wiLW(e,SC_ALT[q.id][0],SC_ALT[q.id][1]);return Math.hypot(w.x-x0,w.z-z0)>12&&Math.hypot(w.x-x1,w.z-z1)>12});if(far)move(pr,Q[0].fl?0:1)});
+    WIN.scStu.forEach((q,i)=>{if(q.me)return;if(q.x===undefined||(q.root&&!q.rp&&(q.rp=1)))place(q);   // 모델이 늦게 도착하면 지금 층 자리로 다시
+      const x=q.x,z=q.z;q.cd=Math.max(0,(q.cd||0)-dt);const d=w&&Math.abs((w.y||0)-q.y)<.5?Math.hypot(w.x-x,w.z-z):99;if(d<nd){nd=d;near=q}
       const look=d<3.5?Math.atan2(w.x-x,w.z-z):q.h0;   // 가까이 오면 몸을 플레이어 쪽으로
       if(q.root){let dh=look-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*3);X.npcPose(q.id,q.K,dt)}
-      else{const h0=q.hh??q.h0;q.hh=h0+Math.atan2(Math.sin(look-h0),Math.cos(look-h0))*Math.min(1,dt*3);P.put(i,x,z,q.hh,Math.sin(tt*1.3+i)*.035,0)}});   // 모델 없는 학생: 팔 살짝 흔들며 숨쉬기
+      else{const h0=q.hh??q.h0;q.hh=h0+Math.atan2(Math.sin(look-h0),Math.cos(look-h0))*Math.min(1,dt*3);P.put(i,x,z,q.hh,Math.sin(tt*1.3+i)*.035,0,q.y)}});   // 모델 없는 학생: 팔 살짝 흔들며 숨쉬기
     P.flush();if(near&&!near.cd&&boxT<=0){say(near,me);near.cd=9}}}
 
 return CX})();
