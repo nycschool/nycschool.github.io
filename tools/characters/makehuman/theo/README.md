@@ -34,3 +34,7 @@
 - 다음: 사용자가 고르면 미세 조정 1번 → theo.json에 반영(paint 포함) → README 위쪽 '다음 할 일' ③④
 - 2026-12-15 사용자: "A·B 사이" → 두 값을 섞은 `theo_faceAB{25,50,75}.json`(숫자 = B 쪽 비율)을 A·B·C로 보여 줌(고르기 기다림). face_sheet.py는 후보 폴더에 cap.json이 있으면 그 이름표·설명을 씀
 - 2026-12-15 사용자 선택: 가운데(AB50) + "인중 살짝 더 짧게" → `mouth/mouth-trans-up` 0.45(입을 약 3mm 위로)를 더해 **`theo.json`에 반영함**(targets + paint). 이제 테오는 `bash make_face.sh <재료> theo.json <출력>`으로 만든다(make_theo.sh는 앞머리 정리·얼굴 그림이 빠진 옛 방식). 사용자 확인 기다림
+- 2026-12-15 사용자: "턱도 살짝 짧게, 얼굴은 좀 더 갸름하게" → theo.json에 값을 더한 후보 A·B·C·D를 보여 줌(고르기 기다림, theo.json은 아직 그대로)
+  - 턱: `chin/chin-height-decr` 살짝 0.35 / 더 0.7
+  - 갸름: 살짝 = head-fat-decr 0.6, cheek-volume-decr 0.425, chin-width-decr 0.6, head-scale-horiz-decr 0.25 / 더 = 0.8, 0.625, 0.8, 0.35 + head-invertedtriangular 0.3
+  - A 턱 살짝·갸름 살짝, B 턱 살짝·갸름 더, C 턱 더·갸름 살짝, D 턱 더·갸름 더
