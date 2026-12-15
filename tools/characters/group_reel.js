@@ -44,7 +44,7 @@ if(!BUSY)for(const id in ACT){const n=['oak','navis','pixie','blackred','deepdar
 const people=[];LAY.forEach((ids,k)=>{const row=2-k;ids.forEach((id,i)=>{const x=XS[k][i],n=people.length,hr=track[id].some(e=>Object.values(e.arms).some(g=>HEADREL.includes(g))),yaw=hr?0:Math.round(-x*2.2),tilt=hr?0:[5,-4,0,-6,3,6,-5,0,4][n];
  people.push({id,x,row,yaw,t:n*.9,w:{fin:7,fins:null},head:[0,-yaw*.75,tilt],spine:[0,0,-tilt/2]})})});
 const CAM={wf:BUSY?2.3:1.5,z0:+(process.env.CZ||100),z1:+(process.env.CZ1||94),y:+(process.env.CY||24),ly:+(process.env.CLY||21.5)};
-const scene={people,title:'CITY ARCADE',rise:7,cam:{z:CAM.z0,y:CAM.y,ly:CAM.ly,fov:17}};
+const scene={people,title:'갑자기 미국고등학교로 전학가기',rise:7,cam:{z:CAM.z0,y:CAM.y,ly:CAM.ly,fov:17}};
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:2});
  p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(s=>{window.__scene=s},scene);
  await p.goto(`http://127.0.0.1:${PORT}/tools/characters/group_photo.html`);await p.waitForFunction(()=>document.title!=='',null,{timeout:180000});console.log(await p.title());

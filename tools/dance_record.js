@@ -1,8 +1,8 @@
+// (이 저장소에는 댄스게임(dance/)이 없다. 시티 아케이드 때 쓰던 도구로, 방식 참고용)
 // 댄스경연대회 실제 속도 점검 영상(소리 포함) — tools/room1009/record_video.js 방식(2026-12-15 댄스게임6)
-// 쓰는 법: node tools/dance_record.js <저장.mp4> [쿼리] [주소, 실제: https://cityarcade21.com/dance/]  CH=kay,bess,ember SEC=10(인물마다 초, 반쯤에서 앞뒤 돌림)
+// 쓰는 법: node tools/dance_record.js <저장.mp4> [쿼리] [주소]  CH=kay,bess,ember SEC=10(인물마다 초, 반쯤에서 앞뒤 돌림)
 // 쓰는 법: 저장소 맨 위에서 python3 -m http.server 8811 --bind 127.0.0.1 을 띄운 뒤
 //   node tools/room1009/record_video.js <저장할.mp4> [주소 뒤 쿼리, 예: "spin&outfit=cocktail_05"] [기본 주소]
-//   (실제 사이트: 세 번째 인자에 https://cityarcade21.github.io/room1009/)
 //   노크 전에 기다릴 초는 PRE=6 처럼 앞에 붙임(방 안 소리 들려 줄 때)
 // 방식: 브라우저 시계를 멈춰 40ms씩 넘기며 화면을 찍고(25fps), 소리는 AudioContext를 OfflineAudioContext로 바꿔
 //   같은 가짜 시계에 맞춰 예약된 소리(노크·걸쇠·문·목소리)를 끝에 한꺼번에 렌더링 → ffmpeg로 합침. 노크부터 KNOCK AGAIN까지 전체.

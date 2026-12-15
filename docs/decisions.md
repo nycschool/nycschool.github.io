@@ -18,6 +18,7 @@
 - 문서 고치기(사용자 선택): 인수인계 문서는 큰 변화가 있을 때만 몰아서 고친다. 작은 조정은 개선 기록(docs/CHANGELOG.md)에 한 줄만 쌓는다
 - 미리보기는 스크린샷으로만 보여 준다. 영상은 만들지 않는다(사용자 요청)
 
+- (2026-12-15) 이 저장소의 게임 이름은 "갑자기 미국고등학교로 전학가기"다. 아래 "시티 아케이드 / City Arcade" 이야기는 복제 전 기록이다
 - 게임 이름은 "시티 아케이드 / City Arcade"(0.27부터, 사용자 요청). 맨해튼 말고 다른 도시로도 넓힐 예정이라 도시 이름을 뺐다. 도시는 부제로 붙인다(시작 화면 맨 위 MANHATTAN, 탭 이름 City Arcade: Manhattan). 제목 아래 한 줄은 DRIVE THE REAL CITY(분홍)
   - 예전 이름(솔마레 나이트 런, 맨해튼 나이트 런, 맨해튼 나이트 드라이브, 맨해튼 드라이브)은 쓰지 않는다
   - 찾아본 것(2026-12-02): "City Arcade"라는 게임은 안 보였다(비슷한 것: 오락실 운영 게임 City Of Arcade). "City Drive"는 같은 이름의 운전 게임이 여럿이라 뺐다
@@ -59,6 +60,7 @@
 
 ## 끝난 일: 주소 옮기기
 
+- (2026-12-15) 이 저장소의 주소는 https://nycschool.github.io/ (조직 nycschool, GitHub Pages가 main을 그대로 올림). 아래 주소 옮기기는 시티 아케이드 때의 기록이다
 - 주소 옮기기 (2026-12-03 끝남): GitHub 조직 cityarcade21을 만들어 저장소를 넘기고, 저장소 이름을 cityarcade21.github.io로 바꿔 https://cityarcade21.github.io/ 로 연다. 새 계정이 아니라 조직이다(무료 계정은 한 사람에 하나라는 GitHub 약관 때문). 나중에 새 계정으로 옮길 수도 있다: 조직 이름을 바꿔 cityarcade21을 비우고, 그 이름으로 계정을 만들어 저장소를 넘기면 주소가 같다(이름이 바로 풀리는지는 확실하지 않음)
   - 순서: 조직 만들기 → nightdrive 저장소를 조직으로 Transfer → 이름을 cityarcade21.github.io로 → Settings → Pages에서 main, /(root) → 조직에 Claude GitHub 앱 설치 → 새 세션은 새 저장소를 골라 연다
   - 옮긴 뒤 할 일(끝남): 예전 주소를 넘겨 주는 페이지 올리기(trimarrai/trimarrai.github.io의 nightdrive/ 폴더), CLAUDE.md·이 문서·README·tools/tests/live4.js의 주소 바꾸기
@@ -111,6 +113,7 @@
 - 예전 기록: 운전게임 인물과 카지노 손님 순서: 1 잭 2 케이 3 블랙레드 4 픽시 5 네이비스 6 마녀(딥다크) 7 공주(엘리자베스) 8 스칼렛(세리나) (2026-12-11 PO10에서 사용자가 마녀를 6번으로 올림, 예전: 6 공주 7 스칼렛 8 마녀)
 
 ## 도메인 cityarcade21.com (2026-12-12)
+- (2026-12-15) 시티 아케이드의 도메인이다. 이 저장소는 이 도메인을 쓰지 않고 `CNAME` 파일도 없다
 - 사용자가 cityarcade21.com을 삼. DNS는 Cloudflare(chan·chuck.ns.cloudflare.com)
 - Cloudflare DNS에 넣을 것(모두 회색 구름 "DNS only"): A @ 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153, CNAME www → cityarcade21.github.io
 - 저장소 맨 위 `CNAME` 파일(cityarcade21.com)은 DNS가 잡힌 뒤에 배포한다. 먼저 올리면 github.io 주소가 아직 안 열리는 새 주소로 넘어가 사이트가 끊긴다

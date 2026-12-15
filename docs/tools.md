@@ -3,6 +3,18 @@
 
 원래 docs/HANDOFF.md에 있던 내용을 2026-12-04에 그대로 옮겼다. 이 주제를 고칠 때만 읽는다.
 
+## 이 저장소에 대상이 없는 도구 (2026-12-15)
+
+시티 아케이드에서 복제할 때 카지노(`casino/`)·댄스게임(`dance/`)·Room1009(`room1009/`)·시안 자료(`docs/mockups`·`docs/videos`·`docs/reels`)를 뺐다. 아래 도구는 그 폴더를 읽거나 열기 때문에 여기서는 그대로 돌아가지 않는다. 방식 참고용으로 남겨 두었다.
+
+- `tools/casino/`, `tools/voice/casino_*.py`, `tools/tests/casino_face_shot.js`: 카지노용
+- `tools/dance_*.py`, `tools/dance_*.js`: 댄스게임용
+- `tools/room1009/`: Room1009용. `record_video.js`의 소리 넣는 방식(OfflineAudioContext + ffmpeg)은 다른 페이지 영상에도 그대로 따른다
+- `tools/mockups/`: 시안 그림 도구. 결과를 두던 `docs/mockups/`가 없으니 저장 자리를 스크래치로 바꿔 쓴다
+- `tools/characters/makehuman/outfits/`의 일부(`pants_slim.py`, `game_outfit.py` 등): `room1009/outfits/base.json`을 읽는다. 본게임의 케이 옷은 `chars/kay/outfits/`에 있다
+- 실제 주소를 여는 시험 도구(`tools/tests/live4.js`, `insta_shot.js`, `paris_live_shots.js`, `cities_smoke.js`)의 기본 주소는 https://nycschool.github.io/ 로 바꿨다
+- 단체사진·릴스 도구(`tools/characters/group_*.js`, `group_photo.html`)의 기본 제목은 '갑자기 미국고등학교로 전학가기'로 바꿨다
+
 ## tools 폴더 주의 사항
 
 이 스크립트들은 사라지는 임시 작업 폴더에서 쓰던 것을 그대로 옮긴 것이라, 그대로는 돌아가지 않는다. 다시 쓰려면 아래를 고쳐야 한다.

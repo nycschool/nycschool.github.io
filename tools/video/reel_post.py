@@ -101,7 +101,7 @@ def render_frame(t):
         text_c(dd, 700 + (1 - k1) * 50, "이 거리를", font(104), (255, 255, 255, int(255 * k1)))
         text_c(dd, 830 + (1 - k1) * 50, "직접 달려 보세요", font(104), (255, 255, 255, int(255 * k1)))
         if k2 > 0:
-            f = font(52); s = "cityarcade21.github.io"; w = dd.textlength(s, font=f)
+            f = font(52); s = "nycschool.github.io"; w = dd.textlength(s, font=f)
             y = 1035 + (1 - k2) * 30
             dd.rounded_rectangle([W / 2 - w / 2 - 34, y - 14, W / 2 + w / 2 + 34, y + 76], 44, fill=(255, 205, 40, int(240 * k2)))
             text_c(dd, y - 2, s, f, (20, 18, 30, int(255 * k2)), shadow=False)
