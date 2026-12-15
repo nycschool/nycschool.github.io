@@ -14,6 +14,8 @@ const WHO={jack:{sig:['wave', 'watch', 'fist'],tw:22,tuck:0,tf:0,file:'jack_game
            deepdark:{sig:['ripple', 'stare', 'beckon'],tw:20,tuck:9,tf:0,file:'deepdark_game.json',arm:-31,fwd:0,el:10,leg:0,clav:0,hang:0,fz:0,fin:30,fins:[12,42,34,18],pl:{r:30,f:-15,e:115,t:80},pr:{r:-5,f:35,e:135,t:-60},asp:284/531,cut:.47},   // 딥다크 손(2026-12-11 딥다크8 사용자 선택 B 우아한 손): fins=[검지,중지,약지,새끼] 굽힘. pl·pr 팔별 값 = 자세 C 왼손 허리·오른손 얼굴 옆 마법 손짓(2026-12-12 딥다크9 사용자 선택 B), 없으면 fin+3*i
            ember:{fx:1,sig:['flame', 'snap', 'flame2'],tw:20,tuck:0,tf:0,file:'ember_game.json',arm:-21,fwd:-3,el:8,leg:5.5,clav:-7,hang:0,fz:-18,fin:34,asp:309/583,cut:.50}};   // 세리나(2026-12-11, 파일 이름 ember): 시안 촬영과 같은 서 있기(잭 값)   // 딥다크(2026-12-11 마녀5): 케이 값 복사
 WHO.oak=Object.assign({},WHO.jack,{file:'oak_game.json'});WHO.jamie=Object.assign({},WHO.jack,{file:'jamie_game.json'});WHO.rachel=Object.assign({},WHO.jack,{file:'rachel_game.json'});/* 레이첼(2026-12-15): 잭 값 복사 *//* 제이미(2026-12-15): 잭 값 복사 */   // 오크(2026-12-12): 잭 값 복사
+WHO.oak=Object.assign({},WHO.jack,{file:'oak_game.json'});   // 오크(2026-12-12): 잭 값 복사
+WHO.chris=Object.assign({},WHO.jack,{file:'chris_game.json'});   // 크리스(2026-12-15 크리스1): 잭 값 복사
 WHO.bess=Object.assign({},WHO.kay,{file:'hero_game.json',sig:['curtsy','royal','haughty']});
 WHO.odin=Object.assign({},WHO.jack,{file:'odin_game.json',sig:['otap','obeard','ofar','ohail'],staff:1,sx:.7,tp:2.6,cut:1.2,pr:{r:-14,f:40,e:62,t:-50}});   // sx: 지팡이가 카드 틀 안에 들게 몸을 오른쪽으로 옮김   // 올드킹(2026-12-13 킹2): 잭 값 + 오른손 지팡이(게임 kayInst와 같은 모양)
 /* 2026-12-12 사용자 선택(캐릭터선택화면모션1): 대기 동작 5가지 모두 + 인물별 고유 동작(sig) 3개를 섞어 랜덤. 카드를 고르면 고유 동작 하나를 바로 한다(CharIdlePlay) */
