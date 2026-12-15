@@ -1442,3 +1442,4 @@
 - 2026-12-15 복도 학생 말풍선(scSay): 영어만 보이고 기기 언어가 영어가 아니면 '번역보기'를 눌러야 번역(talk.js v6에서 trLink 공개, extras.js v102)
 - 2026-12-15 학생들1: 학생 조연 12명 중 1묶음(A~D) 얼굴 확정(A=B후보,B=B,C=D,D=D), 게임용 모델 chars/student_a~d(게임에는 아직 연결 안 함). 만드는 법 tools/characters/makehuman/students/gen_faces.py
 - 2026-12-15 학생들2: 학교 안 학생 21명을 학생 조연 모델 변형(chars/students.json)으로 바꿈(index.html stuCrowd, extras.js wiStu). 브랜치 claude/epic-keller-ybchx8
+- 2026-12-15 게임하는법(HOW TO PLAY) 4개 언어를 걷기·학교 생활 내용으로 바꿈(차 운전·미션·부스터·내비 설명 뺌)
