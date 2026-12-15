@@ -16,6 +16,8 @@ python3 rachel/suitfix.py $O
 python3 rachel/shirt.py $O
 [ -z "$NARROW" ] && NARROW=$(python3 -c "import json,sys;n=json.load(open(sys.argv[1])).get('narrow');print(','.join(map(str,n)) if n else '')" $J)   # 몸값 json의 narrow 값(눈높이, 턱)
 [ -n "$NARROW" ] && python3 rachel/narrow.py $O/model.json ${NARROW/,/ }
+[ -z "$EYESIDE" ] && EYESIDE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('eyeside') or '')" $J)   # 눈 양옆 넣기 세기(eyeside.py)
+[ -n "$EYESIDE" ] && python3 rachel/eyeside.py $O/model.json $EYESIDE
 [ "${WAVE:-0.12}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.12} ${WAVEL:-2.0}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
