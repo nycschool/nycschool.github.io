@@ -66,3 +66,11 @@
 - 시티 아케이드 때의 인수인계 기록: `docs/HANDOFF_cityarcade.md`(지난 일 참고용, 평소엔 읽지 않음)
 - 코드 위치: `docs/CODEMAP.md` / 결정 기록: `docs/decisions.md` / 게임: `docs/game.md` / 도시: `docs/cities/<도시>.md`
 - 작은 조정은 `docs/CHANGELOG.md` 맨 아래에 한 줄
+
+## 학교 대화 미션 (학교PO3, 2026-12-15, 브랜치 claude/school-po3)
+- 게임 주목적은 비영어권 학생의 영어 학습. 학생이 다가와 말을 걸고 마이크로 영어 대답(docs/decisions.md '게임 컨셉·제목')
+- 대화 창 `school/talk.js`(시안 C 메신저형, TALK.open·TALK.goal·TALK.say 시험용). 미션 내용 `school/missions.js`(window.SCHOOL_MISSIONS, 학교 좌표 u·s)
+- 엔진 index.html '학교 대화 미션'(MISS·missStep·missCam, 시험 window.__miss). 학생은 지금 단순 모형(TOON.chris·rachel·kate·hood). 실제 모델로 바꾸려면 주인공 모델 하나만 불러오는 kayModel을 여러 인물용으로 고치는 엔진 작업이 먼저 필요
+- 첫 미션 LOCKDOWN: 복도 크리스 → 카페테리아 레이첼(열쇠 카드) → 옆 통로 케이트(코드 1984) → 강당 후드티(도망) → 무대 앞 음향 콘솔에 코드·명령 말하기. 끝: 'To be continued'
+- 미고4가 학생 4명을 학교에 세우면 미션 학생과 겹칠 수 있음. 미션 학생은 미션 중에만 나타남
+- 예전 HALL 복도의 제이미 대화는 지움(HALL은 미국고교3 학교로 바뀜)
