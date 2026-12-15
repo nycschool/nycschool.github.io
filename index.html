@@ -1767,7 +1767,7 @@ function wiCam(ax,az,cx,cz,y){   // 걷는 사람이 걸어 들어가는 곳 안
     return 1}
   return 1}
 window.__wiBlock=wiBlock;window.__wiT={walkIn,inBuilding,wiCam};   // 시험 도구용(tools/tests/walkin_shot.js, walkin_big.js)
-const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
+const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),npcChar:c=>npcChar(c),hero:()=>heroChar(),get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
 /* 망사르 지붕 도우미 (도시 전용 CX.mansard(b,h,X) → {mh:지붕 높이, ins:안쪽으로 들어가는 폭, dormer:지붕창 벽 재질, win:지붕창 유리 재질, chim:굴뚝 재질, gap:지붕창 간격} 또는 null) */
 function mansardPlan(P,sg,MS){let Q=P.slice(),ch=true;const tol=1;   // 거의 일직선인 점과 아주 짧은 변을 지워 1m 안쪽으로 다듬는다
   while(ch&&Q.length>3){ch=false;for(let i=0;i<Q.length&&Q.length>3;i++){const a=Q[(i+Q.length-1)%Q.length],b=Q[i],c=Q[(i+1)%Q.length],L=Math.hypot(c[0]-a[0],c[1]-a[1])||1;
@@ -4730,7 +4730,7 @@ function bessFile(){const F={dress:'hero_game.json',suit:'suit_game.json',longte
 function emberPick(){if(emberPick.v!=null)return emberPick.v;let f=QS.get('fit');if(!f)try{const c=JSON.parse(localStorage.getItem('ca-fit')||'null');if(c&&c.c==='ember')f=c.id}catch(e){}   /* 세리나 새 옷(2026-12-14 댄스게임3, 사용자 "세리나는 123 3개 적용"): 제복·코트·새 옷 3벌(chars/ember/outfits/list.json, 케이 옷을 tools/fit_other.py로 옮김) 중 하나. 새 옷은 비키니 몸(bikini_game.json) 위에 입는다 */
   return emberPick.v=f||(Math.random()<.6?'mh':'')}
 function emberFile(){const f=emberPick();if(/^mh/.test(f))return 'bikini_game.json';return (f==='officer'||(f!=='coat'&&Math.random()<.5))?'officer_game.json':'ember_game.json'}
-function heroChar(){const q=QS.get('char');if(q==='jack'||q==='kay'||q==='blackred'||q==='pixie'||q==='navis'||q==='deepdark'||q==='ember'||q==='oak'||q==='bess'||q==='jamie'||q==='rachel')return q;try{return STATS.char()}catch(e){return 'kay'}}
+let NPC_CH=null;function heroChar(){if(NPC_CH)return NPC_CH;const q=QS.get('char');if(q==='jack'||q==='kay'||q==='blackred'||q==='pixie'||q==='navis'||q==='deepdark'||q==='ember'||q==='oak'||q==='bess'||q==='jamie'||q==='rachel')return q;try{return STATS.char()}catch(e){return 'kay'}}
 /* 치마 깨짐 고침(2026-12-12 어려운 일 16, 룸1009호8이 넘김): 케이가 치마 옷을 입고 걷거나 달리면 앞 밑단이 톱니처럼 갈라지고 허벅지가 뚫고 나왔다.
    까닭: 옷 점의 골반·허벅지 무게가 이웃끼리 들쭉날쭉. 골반+양 허벅지 몫의 합은 두고 위치로만 다시 나눈다(Room1009 K.cover와 같은 식, .claude/skills/skirt-fix).
    걷기가 늘 돌아가므로 옷을 받을 때 한 번 바꿔 둔다. 건너뜀: 종아리 무게가 있는 옷(바지·긴 치마), 가랑이가 있는 조각(반바지·속살), 골반·허벅지 점 50개 이하(구두). 끄기 시험 ?skirt=0 */
@@ -4771,6 +4771,9 @@ function kayModel(){   // 모델·그림은 한 번만 받아 걷는 케이와 �
     kayLit.M=Object.values(MC);kayLit();kayMouth.prep(M,J?'jack':BR?ch:'kay');done()})))}
 const KSC=.11;   // 케이 크기(모델 단위→m). 2026-12-06 사용자 승인: 행인보다 작아 보여 1.1배(.1 → .11), 걷는 케이·운전석 케이 모두
 const KSC_CH={pixie:.10};   // 인물별 크기: 요정은 1.1배를 빼고 원래 크기(154cm, 2026-12-12 픽시17 사용자 선택 "전체반영")
+/* 다른 인물을 서 있는 사람(NPC)으로(2026-12-15 미고4: 학교 복도 학생). npcChar(id) → Promise {root,K}. 주인공 모델 캐시(kayMP·kayModel.ch)는 건드리지 않게 잠깐 바꿨다 되돌린다 */
+const NPCM={};function npcSwap(c,f){const s=[kayMP,kayModel.ch,kayModel.fk,kayModel.force,window.__kayFit];NPC_CH=c;kayModel.ch=c;try{return f()}finally{NPC_CH=null;[kayMP,kayModel.ch,kayModel.fk,kayModel.force,window.__kayFit]=s}}
+function npcChar(c){const P=NPCM[c]||(NPCM[c]=npcSwap(c,()=>{kayMP=null;return kayModel()}));return P.then(M=>npcSwap(c,()=>{const I=kayInst(M);kayWalk(I.K,0,0);return I}))}
 function kayInst(M,seat){   // seat: 운전석이면 '<이름>_seat' 조각(베스 앉은 치마)을 원래 조각 대신 그린다
     const T=THREE,root=new T.Group(),g2=new T.Group(),ksc=KSC_CH[kayModel.ch]||KSC;g2.scale.setScalar(ksc);
     let mn=1e9;for(const m of M.meshes)for(const q of m.pos)if(q[1]<mn)mn=q[1];g2.position.y=-mn*ksc+.01+(M.heel?M.heel.lift*10*ksc:0);root.add(g2);   /* heel.lift: Room1009 단위(몸 0.1배) → 몸 단위 ×10. 굽 높이만큼 몸을 올린다 */

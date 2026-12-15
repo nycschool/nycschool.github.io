@@ -1294,10 +1294,10 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
 {const A9=CX.afterLandmarks;CX.afterLandmarks=X=>{A9&&A9(X);const mk=WIN.scMk;if(!mk||!WIN.sc)return;WIN.scMk=()=>{mk();
   const e=WIN.sc,NV=0x1c2a5e,BG=0x6e1a2a,WH=0xf4f2ee;
   const ST=WIN.scStu=[   // n 이름, g 여학생, hr 머리색, sk 피부, u·s 자리, f 보는 쪽(du,ds)
-    {n:'제이미',g:0,hr:0xc8a060,sk:0xeec6a6,u:4.4,s:9.15,f:[-1,-.7]},
-    {n:'크리스',g:0,hr:0x2a1a10,sk:0xe6bc98,u:3.5,s:8.6,f:[1,.6]},
-    {n:'레이첼',g:1,hr:0xe2c272,sk:0xf2cdb0,u:-2.5,s:6.85,f:[.5,1]},
-    {n:'케이트',g:1,hr:0x3a2010,sk:0xf0c8a8,u:-1.6,s:7.35,f:[-1,-.3]}];
+    {id:'jamie',n:'제이미',g:0,hr:0xc8a060,sk:0xeec6a6,u:4.4,s:9.15,f:[-1,-.7]},
+    {id:'chris',n:'크리스',g:0,hr:0x2a1a10,sk:0xe6bc98,u:3.5,s:8.6,f:[1,.6]},
+    {id:'rachel',n:'레이첼',g:1,hr:0xe2c272,sk:0xf2cdb0,u:-2.5,s:6.85,f:[.5,1]},
+    {id:'kate',n:'케이트',g:1,hr:0x3a2010,sk:0xf0c8a8,u:-1.6,s:7.35,f:[-1,-.3]}];
   const P=wiCrowd(X,4,77,(i,L,B)=>{const q=ST[i],m=L.mk;m[0]=m[1]=m[2]=0;const on=p=>{m[(p/22)|0]|=1<<(p%22)};
     for(const k of ['HS','LSLV','TIE','COLLAR','SL','SR'])on(B[k]);if(q.g){on(B.HL);on(B.SKIRT)}else on(B.SHIRTV);
     L.mk0=m.slice();L.cols=[q.sk,q.hr,0x2a2a2a,0];L.col2=[q.g?BG:WH,BG,0x2a1a10,0];L.top=NV;L.pants=q.g?q.sk:0x3a3e48;L.arm=0;L.lh=L.rh=0});
@@ -1305,7 +1305,11 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
   const tag=t=>{const c=document.createElement('canvas');c.width=256;c.height=80;const x=c.getContext('2d');x.fillStyle='rgba(19,48,107,.88)';x.beginPath();x.roundRect(8,10,240,60,30);x.fill();
     x.strokeStyle='#c9a646';x.lineWidth=4;x.stroke();x.fillStyle='#fff';x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,42);
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(.75,.235,1);return s};
-  WIN.scTag=[];ST.forEach((q,i)=>{const [x,z]=wiLW(e,q.u,q.s);P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0);const s=tag(q.n);s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s)});P.flush()}}}
-{const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr}}
+  WIN.scTag=[];const me=X.hero&&X.hero();ST.forEach((q,i)=>{const [x,z]=wiLW(e,q.u,q.s);if(q.id===me){q.me=1;P.put(i,x,z,0,0,0,-60);return}   // 플레이어가 고른 학생은 복도에 세우지 않음
+  P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0);const s=tag(q.n);s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s)});P.flush();
+  // 게임 모델이 있는 학생(chars/<id>/<id>_game.json, 다른 세션에서 만든 것)은 그 모델로 바꿔 세운다. 없으면 교복 색 행인 몸 그대로
+  WIN.scNpc=[];if(X.npcChar)ST.forEach((q,i)=>!q.me&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)return;return X.npcChar(q.id).then(({root})=>{const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
+    P.put(i,x,z,0,0,0,-60);P.flush()})}).catch(err=>console.warn('student model',q.id,err)))}}}
+{const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr;for(const r of WIN.scNpc)r.visible=nr}}
 
 return CX})();

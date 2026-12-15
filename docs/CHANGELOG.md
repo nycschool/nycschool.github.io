@@ -1392,3 +1392,4 @@
 - 2026-12-15 캐릭터11: 레이첼(세리나 닮게) 게임용 모델 chars/rachel, 인물 고르기 제이미 다음에 연결(대사·목소리는 케이 것 임시). 브랜치 claude/rachel, main 배포는 아직
 - 2026-12-15 게임 시작·첫 화면을 HALL 별도 복도 대신 3D 학교 1층 사물함 복도로(CX.footStart·CX.titleCam 훅, HALL 코드는 다른 도시용으로 남김), 정문으로 나가면 'W 46th Street' 안내
 - 2026-12-15 미고4: 학교 1층 사물함 복도에 학생 4명(제이미·크리스 동쪽, 레이첼·케이트 로비 앞) 교복 색+이름표로 세움(extras.js 맨 아래, 엔진 pedCrowd look에 생김새 함수 f). 예전 HALL 복도 장면 코드·inhall·__hallLeave 지움
+- 2026-12-15 미고4: main(제이미 모델)·claude/rachel(레이첼 모델) 합침. 학교 복도 학생은 chars/<id>/<id>_game.json이 있으면 실제 모델로 세움(엔진 npcChar, XAPI npcChar·hero), 플레이어가 고른 학생은 복도에서 뺌. 크리스·케이트는 모델이 생기면 저절로 바뀜
