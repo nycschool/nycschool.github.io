@@ -20,10 +20,10 @@
 "torso/torso-scale-horiz-decr": 0.15,
 "forehead/forehead-temple-decr": 1.0,
 "neck/neck-scale-vert-incr": 0.0,
-"mouth/mouth-scale-horiz-incr": 0.55,
-"mouth/mouth-upperlip-volume-incr": 0.25,
+"mouth/mouth-scale-horiz-incr": 0.0,
+"mouth/mouth-upperlip-volume-incr": 0.15,
 "mouth/mouth-lowerlip-volume-incr": 0.1,
-"mouth/mouth-cupidsbow-incr": 0.45,
+"mouth/mouth-cupidsbow-incr": 1.0,
 "legs/upperlegs-height-incr": 0.25,
 "head/head-round": 0.1,
 "head/head-invertedtriangular": 0.35,
@@ -57,7 +57,11 @@
 "eyes/l-eye-eyefold-down": 0.15,
 "eyes/r-eye-eyefold-down": 0.15,
 "head/head-oval": 0.0,
-"nose/nose-nostrils-width-decr": 0.35
+"nose/nose-nostrils-width-decr": 0.35,
+"mouth/mouth-trans-up": 0.35,
+"mouth/mouth-scale-horiz-decr": 0.35,
+"mouth/mouth-scale-vert-decr": 0.3,
+"mouth/mouth-upperlip-middle-down": 0.4
 },
 "parts": [
 {
@@ -111,7 +115,7 @@
 "order": 0
 }
 ],
-"cap": "C 눈 65% + 광대 들어감 중간",
+"cap": "C 입술 F + 갸름하게 더",
 "warp": {
 "eye": 0.754,
 "lid": 0.04,
@@ -121,13 +125,13 @@
 "nose_w": 0.2,
 "nose_z": 0.05,
 "nose_up": 0.02,
-"jaw": 0.05,
-"chin_w": 0.05,
-"mouth_w": 0.1,
+"jaw": 0.14,
+"chin_w": 0.11,
+"mouth_w": 0.0,
 "chin_h": 0.05,
 "lowlip": 0.02,
-"head_w": 0.92,
-"cheek": -0.07
+"head_w": 0.89,
+"cheek": -0.18
 },
 "paint": {
 "brow": {
