@@ -678,6 +678,8 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="nogl" class="over" hidden><div class="card"><h2 style="font:32px var(--f-display)">3D graphics are unavailable</h2><p class="tag">WebGL is turned off in this browser. Please open the game in a recent version of Chrome or Safari.</p></div></div>
 
 <script src="stats-config.js?v=1"></script>
+<script src="vocab/words.js?v=1"></script>
+<script src="vocab/level.js?v=1"></script>
 <script src="lib/three.min.js"></script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=1"></script>
@@ -6532,7 +6534,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
    const ic=k===0?(day?'☀️':'🌙'):k<=2?(day?'⛅':'☁️'):k===3?'☁️':k<=48?'🌫️':k>=95?'⛈️':snow?'🌨️':'🌧️',q=CPW[ty];
    return `<span class="cpW" style="--wb:${q[2]};--wc:${q[1]}" title="${day?'Day':'Night'}"><i>${ic}</i><b>${w.t}°</b><span>${q[0]}</span></span>`}
  setInterval(()=>{if(!$('#cityPanel').hidden&&WX.d)draw()},30000);   // 열려 있으면 30초마다 시각 새로
- const open=()=>{try{window.__logoSfx&&window.__logoSfx()}catch(e){}goFullscreen();if(!STATS.has()){STATS.ask(open);return}sel=CITY.id;$('#start').click()};   // 도시가 맨해튼 하나라 고르기 창 없이 바로 출발(2026-12-15 사용자 요청)
+ const open=()=>{try{window.__logoSfx&&window.__logoSfx()}catch(e){}goFullscreen();if(!STATS.has()){STATS.ask(open);return}LEVEL.ensure(()=>{sel=CITY.id;$('#start').click()})};   // 플레이어 정보 뒤 영어 미니테스트로 레벨 1~10 정함(vocab/level.js)   // 도시가 맨해튼 하나라 고르기 창 없이 바로 출발(2026-12-15 사용자 요청)
  //   // 1열 탑승권이라 고른 도시가 아래에 있으면 그 자리로   // 플레이어 정보가 없으면 먼저 받는다. 도시 고르기부터 전체 화면(2026-12-04 사용자 요청)
  $('#tapStart').addEventListener('click',open);
  $('#cpBack').addEventListener('click',()=>{$('#cityPanel').hidden=true});

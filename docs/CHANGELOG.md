@@ -1393,3 +1393,4 @@
 - 2026-12-15 레이첼2: 게임용 블레이저 허리 뒤 빨간 점(치마 윗단이 삐져나옴) 고침(rachel/gamefix.py), 대사 초안 docs/RACHEL_LINES.md, 목소리 스크립트 tools/voice/rachel_lines.py
 - 2026-12-15 레이첼2: 대사 187줄·목소리(af_aoede) sfx/rachel 연결, 게임 머리 12% 어둡게, 소개 문구 확정
 - 2026-12-15 영어학습: vocab/words.js(학종파이터 퀴즈 단어장 1097개 사본), tools/vocab/count.js(대사 속 단어 세기)
+- 2026-12-15 영어 레벨 1~10 미니테스트(vocab/level.js, 플레이어 정보 뒤 15문제)
