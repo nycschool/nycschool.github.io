@@ -32,3 +32,4 @@
 - 사진: `MHDIR=<출력> MODEL=theo_p.json VW=1080 VH=1350 python3 ../gallery/run.py theo/face_shots.json <출력>/f`(정면, yaw -50) → 한 장 `python3 theo/face_sheet.py <후보폴더(o_A..o_D)> <참고 정면> <참고 비스듬히> <저장.jpg>`(참고 사진은 저장소에 넣지 않음)
 - 목도리(scarf.py)는 턱선을 가려 얼굴 시안에서는 뺌. 새 후보 몸에 붙이면 어깨까지 넓게 퍼져 보였음(확인 필요)
 - 다음: 사용자가 고르면 미세 조정 1번 → theo.json에 반영(paint 포함) → README 위쪽 '다음 할 일' ③④
+- 2026-12-15 사용자: "A·B 사이" → 두 값을 섞은 `theo_faceAB{25,50,75}.json`(숫자 = B 쪽 비율)을 A·B·C로 보여 줌(고르기 기다림). face_sheet.py는 후보 폴더에 cap.json이 있으면 그 이름표·설명을 씀
