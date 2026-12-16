@@ -304,6 +304,16 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 #chPanel #chList b{font:900 28px Georgia,serif;letter-spacing:.04em;text-align:left;padding:0 18px;margin-top:6px;color:#1a2547}#chPanel #chList b.long{font-size:20px}
 #chPanel #chList i{font:italic 15px Georgia,serif;color:#1C2A5E;text-align:left;padding:0 18px}
 #chPanel #chList button::before{content:'GRADE 11 · NEW STUDENT · NYC';order:9;margin:10px 18px 0;padding-top:8px;border-top:2px solid #c9a64a;font-size:10px;letter-spacing:.15em;color:#667;text-align:left}
+/* 캐릭터 고르기 반응형 2×2(2026-12-16 사용자 요청): 세로 화면은 2열 2줄, 가로로 넓으면 4열 1줄. 한 쪽 4명 */
+#chPanel #chList{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#chPanel #chList .chF{max-height:21vh;margin-bottom:2px}
+#chPanel #chList b{font-size:22px;padding:0 12px;margin-top:4px}#chPanel #chList b.long{font-size:16px}
+#chPanel #chList i{font-size:13px;padding:0 12px;line-height:1.2}
+#chPanel #chList button::before{content:none!important;display:none}   /* 맨 아래 GRADE 11 · NEW STUDENT · NYC 줄 삭제(2026-12-16 사용자 요청) */
+#chPanel #chList .chF{overflow:hidden;position:relative;margin-bottom:10px}
+#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
+#chPanel #chList:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))::after{content:'NEW STUDENT\A COMING SOON';white-space:pre;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(201,166,74,.55);border-radius:16px;color:#c9a64a;font:600 11px Georgia,serif;letter-spacing:.2em;min-height:120px}   /* 학생 4명 중 아직 없는 자리 */
+@media (min-aspect-ratio:1/1){#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr))}#chPanel #chList .chF{max-height:44vh}}
 #chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
 @media (orientation:landscape) and (max-height:500px){
@@ -629,7 +639,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
  try{var A=new (window.AudioContext||window.webkitAudioContext)();
   var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.05,.05,t1+.05)};
   A.state==='running'?go():Promise.race([A.resume(),new Promise(function(r){setTimeout(r,150)})]).then(go,go)}catch(e){}
- window.__logoSfx=function(){if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
+ window.__logoSfx=function(){return;/* 로딩 소리 제거(2026-12-16 사용자 요청) */if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
  var t0=performance.now(),frames=-1,done=false;
  function tick(now){if(done)return;var ready=window.__cityReady;if(ready)frames++;
   var el=(now-t0)/1000;
@@ -6642,10 +6652,10 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
     fetch('sfx/'+(id==='jamie'?'jack':id)+'/welcome_'+(Math.random()*(id==='blackred'?6:10)|0)+'.mp3').then(r=>r.arrayBuffer()).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==chN||char!==id||$('#chPanel').hidden)return;
       const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=heroVol(id);s.connect(g);g.connect(master);const t0=AC.currentTime;s.start();chSrc=s;
       CharIdleTalk(box,Mouth.track(Mouth.feats(b.getChannelData(0),b.sampleRate,60),60,.8),()=>AC.currentTime-t0)}).catch(()=>{})};
-  let chPg=0,chMv=0;const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/3));$('#chPanel').classList.toggle('one',N===1);n=Math.max(0,Math.min(N-1,n));
+  const CHPP=4;let chPg=0,chMv=0;   /* 한 쪽 4명: 좁은 화면 2×2, 가로로 넓은 화면 4×1(2026-12-16 사용자 요청 반응형) */const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/CHPP));$('#chPanel').classList.toggle('one',N===1);n=Math.max(0,Math.min(N-1,n));
     if(an&&n!==chPg&&!matchMedia('(prefers-reduced-motion:reduce)').matches){if(chMv)return;chMv=1;const d=n>chPg?1:-1,w=$('#chWrap');w.classList.add('mv');cl.style.transition='transform .17s ease-in';cl.style.transform='translateX('+(-d*112)+'%)';   // 옆으로 밀려 나가고, 새 쪽이 반대편에서 들어온다
       setTimeout(()=>{chPage(n);cl.style.transition='none';cl.style.transform='translateX('+(d*112)+'%)';cl.offsetWidth;cl.style.transition='transform .22s ease-out';cl.style.transform='';setTimeout(()=>{w.classList.remove('mv');cl.style.transition='';chMv=0},230)},170);return}
-    chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/3|0)!==chPg));
+    chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/CHPP|0)!==chPg));
     $('#chPrev').disabled=$('#chPgL').disabled=chPg===0;$('#chNext').disabled=$('#chPgR').disabled=chPg===N-1;$('#chPgN').textContent=(chPg+1)+' / '+N;chLive()};
   const chLive=()=>{if(!window.CharIdle)return;for(const x of $('#chList').children){const f=x.querySelector('.chF');if(!f)continue;if(!x.classList.contains('off'))CharIdle(f,x.dataset.id);else CharIdleStop(f)}};   // 보이는 3명만 3D, 나머지는 끔(2026-12-11 사용자 선택 B)
   const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=e?'Done ✓':'Enroll ▶';for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터
