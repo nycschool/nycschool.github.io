@@ -146,6 +146,15 @@ body.birdOn #b-ab{display:none!important}#b-ab.punch{display:none!important}/* �
 #t-boost{border-color:rgba(63,240,255,.5)!important}
 #touch.foot #steer{width:132px;height:132px;border-radius:50%}
 #touch.foot #steer span{display:none}
+/* 걷기 이동 패드·시점 버튼: 배그식(2026-12-16 사용자 선택 A, 시안 view_abc): 반투명 판 + ▲▼◀▶ + 회색 손잡이, 패드 오른쪽 아래 둥근 시점 버튼(1인칭일 때 TPP, 3인칭일 때 FPP) */
+#touch.foot #steer{width:150px;height:150px;background:radial-gradient(circle,rgba(0,0,0,.18) 0 58%,rgba(0,0,0,.28) 59% 100%);border:2px solid rgba(255,255,255,.35)}
+#touch.foot #steer span{display:block;font-size:13px;color:rgba(255,255,255,.8)}
+#touch.foot #steer .l{left:8px}#touch.foot #steer .r{right:8px}
+#touch.foot #steer .u,#touch.foot #steer .d{left:50%;transform:translateX(-50%)}#touch.foot #steer .u{top:6px}#touch.foot #steer .d{top:auto;bottom:6px}
+#touch.foot #knob{background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,.12));border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 0 7px rgba(0,0,0,.12)}
+#b-view{position:relative}#b-view svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#b-view b{position:relative;font:800 11px system-ui,sans-serif;letter-spacing:.3px;color:#fff}
+#touch #b-view{position:absolute;left:calc(var(--sl) + 14px + 154px);bottom:calc(var(--sb) + 4px);width:48px;height:48px;margin:0;border-radius:50%;background:rgba(10,12,20,.45);border:0;box-shadow:none;touch-action:none}
+#touch:not(.foot) #b-view{display:none}
 #b-boost,.btns button{white-space:nowrap}
 #touch.foot #t-hand,#touch.foot #t-brake,#touch.foot #t-boost{visibility:hidden}
 
@@ -304,6 +313,16 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 #chPanel #chList b{font:900 28px Georgia,serif;letter-spacing:.04em;text-align:left;padding:0 18px;margin-top:6px;color:#1a2547}#chPanel #chList b.long{font-size:20px}
 #chPanel #chList i{font:italic 15px Georgia,serif;color:#1C2A5E;text-align:left;padding:0 18px}
 #chPanel #chList button::before{content:'GRADE 11 · NEW STUDENT · NYC';order:9;margin:10px 18px 0;padding-top:8px;border-top:2px solid #c9a64a;font-size:10px;letter-spacing:.15em;color:#667;text-align:left}
+/* 캐릭터 고르기 반응형 2×2(2026-12-16 사용자 요청): 세로 화면은 2열 2줄, 가로로 넓으면 4열 1줄. 한 쪽 4명 */
+#chPanel #chList{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#chPanel #chList .chF{max-height:21vh;margin-bottom:2px}
+#chPanel #chList b{font-size:22px;padding:0 12px;margin-top:4px}#chPanel #chList b.long{font-size:16px}
+#chPanel #chList i{font-size:13px;padding:0 12px;line-height:1.2}
+#chPanel #chList button::before{content:none!important;display:none}   /* 맨 아래 GRADE 11 · NEW STUDENT · NYC 줄 삭제(2026-12-16 사용자 요청) */
+#chPanel #chList .chF{overflow:hidden;position:relative;margin-bottom:10px}
+#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
+#chPanel #chList:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))::after{content:'NEW STUDENT\A COMING SOON';white-space:pre;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(201,166,74,.55);border-radius:16px;color:#c9a64a;font:600 11px Georgia,serif;letter-spacing:.2em;min-height:120px}   /* 학생 4명 중 아직 없는 자리 */
+@media (min-aspect-ratio:1/1){#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr))}#chPanel #chList .chF{max-height:44vh}}
 #chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
 @media (orientation:landscape) and (max-height:500px){
@@ -629,7 +648,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
  try{var A=new (window.AudioContext||window.webkitAudioContext)();
   var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.05,.05,t1+.05)};
   A.state==='running'?go():Promise.race([A.resume(),new Promise(function(r){setTimeout(r,150)})]).then(go,go)}catch(e){}
- window.__logoSfx=function(){if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
+ window.__logoSfx=function(){return;/* 로딩 소리 제거(2026-12-16 사용자 요청) */if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
  var t0=performance.now(),frames=-1,done=false;
  function tick(now){if(done)return;var ready=window.__cityReady;if(ready)frames++;
   var el=(now-t0)/1000;
@@ -671,7 +690,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 
 <button id="b-ab" type="button" hidden aria-label="Ability"><svg class="i-punch" viewBox="0 0 24 24"><path d="M6 9a2 2 0 0 1 4 0V8a2 2 0 0 1 4 0 2 2 0 0 1 4 0v1a2 2 0 0 1 2 2v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 0-4z" fill="#fff"/></svg><svg class="i-wand" viewBox="0 0 24 24"><path d="M3 21l10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 2l1.6 3.6 3.9.4-2.9 2.6.8 3.9L16 10.5 12.6 12.5l.8-3.9-2.9-2.6 3.9-.4z" fill="#fff"/></svg><svg class="i-laser" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3.5" fill="#fff"/><path d="M9 12h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M10 7l3 2M10 17l3-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-2 9 9-12h-6l3-8z" fill="#fff"/></svg><svg class="i-oak" viewBox="0 0 24 24"><path d="M12 2c-5 3-8 8-6 13 1 3 4 4 6 4s5-1 6-4c2-5-1-10-6-13z" fill="#fff"/><path d="M12 22V7M12 12l-3-2M12 15l3-2" stroke="#3f8a2a" stroke-width="1.6" fill="none"/></svg><svg class="i-shake" viewBox="0 0 24 24"><path d="M12 4a7 7 0 0 0-7 7c0 4 3 8 7 8s7-4 7-8a7 7 0 0 0-7-7zm0 2v12" fill="#fff" stroke="#d6408f" stroke-width="1.4"/><path d="M1 9l2 2-2 2M23 9l-2 2 2 2" stroke="#fff" stroke-width="1.6" fill="none"/></svg><svg class="i-crow" viewBox="0 0 24 24"><path d="M2 13c3-1 5-4 8-4 1-2 3-3 5-2l2 1 3-1-2 3c0 3-2 5-5 6l1 4-2-1-1-3c-3 0-6-1-9-3z" fill="#fff"/></svg><svg class="i-fire" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#fff"/></svg><svg class="i-fog" viewBox="0 0 24 24"><path d="M3 8h14M6 12h15M3 16h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><svg class="i-eye" viewBox="0 0 24 24"><path d="M1 12q11-11 22 0q-11 11-22 0z" fill="#fff"/><ellipse cx="12" cy="12" rx="2" ry="4.6" fill="#b3123f"/></svg><svg class="i-meteor" viewBox="0 0 24 24"><circle cx="8" cy="16" r="5" fill="#fff"/><path d="M11 12L21 3M13 16l8-6M7 10l6-7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-ring" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9.5" ry="5.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M12 3c1 3 3 4 3 7a3 3 0 0 1-6 0c0-2 2-4 3-7z" fill="#fff"/></svg><b></b><kbd>G</kbd></button>
 <div id="touch" hidden>
-  <div id="steer"><span class="l">◀</span><span class="r">▶</span><div id="knob"></div><div id="yoke"></div></div>
+  <div id="steer"><span class="l">◀</span><span class="r">▶</span><span class="u">▲</span><span class="d">▼</span><div id="knob"></div><div id="yoke"></div></div>
   <div class="rpad">
     <button id="t-hand" type="button"><span>Drift</span><kbd>SPACE</kbd></button>
     <button id="t-gas" type="button"><span>Gas</span><kbd>W</kbd></button>
@@ -736,7 +755,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <!-- 설정 메뉴(2026-12-03 사용자 승인, 시안 2 + Game off 확인): 온도 아래 톱니(#b-set)나 P키로 연다. 여는 동안 게임이 멈춘다 -->
 <div id="paused" class="over" hidden><div class="hpLang" id="pmLang"><button id="pmLangBtn" type="button" aria-label="Language"></button><div id="pmLangList" hidden></div></div><div class="pm">
   <h2>Paused</h2>
-  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume</button><button class="pmBtn" id="pmBird" type="button">Bird view</button><button class="pmBtn" id="pmSound" type="button">Sound: On</button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small>옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off</button></div>
+  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume</button><button class="pmBtn" id="pmSound" type="button">Sound: On</button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small>옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off</button></div>
   <div class="pmB" id="pmFitP" hidden><div id="fitTabs"></div><div id="fitGrid"></div><button class="pmGo" id="fitGo" type="button">Apply</button><button class="pmBtn" id="fitBack" type="button">Back</button></div>
   <div class="pmB" id="pmAsk" hidden><p>Turn off the game?</p><button class="pmBtn off" id="pmYes" type="button">Yes, turn off</button><button class="pmGo" id="pmNo" type="button">No, keep driving</button></div>
 </div></div>
@@ -771,7 +790,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=102"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=104"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -1007,7 +1026,7 @@ if(!window.THREE){ $('#title').hidden=true; $('#nogl').hidden=false; return; }
 
 /* ---------- 유틸 ---------- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const R=mulberry32(20261129);
+let R=mulberry32(20261129);const RG=mulberry32(20261216);   // RG: 첫 화면 뒤로 미룬 도시 만들기 전용(언제 만들어도 같은 모양)
 const rr=(a,b)=>a+(b-a)*R();
 const rf=(a,b)=>a+(b-a)*Math.random();
 const pick=(arr,f=R)=>arr[Math.floor(f()*arr.length)];
@@ -1292,8 +1311,8 @@ function needUV(m){return !!(m.map||m.alphaMap||m.emissiveMap||m.lightMap||m.aoM
 function freeCPU(){this.gpuBytes=this.array.byteLength;this.array=new this.array.constructor(0)}   // 그래픽 카드로 보낸 뒤 JS 쪽 사본을 버린다
 function flatMesh(B,mat,ro){const T=new Map(),UV=needUV(mat),NOR=!mat.isMeshBasicMaterial;   // 같은 꼭짓점은 한 번만(인덱스), 법선은 8비트(전부 위쪽), 단색은 uv·선 재질은 법선 생략
   for(let i=0;i<B.p.length;i+=9){const cx=(B.p[i]+B.p[i+3]+B.p[i+6])/3,cz=(B.p[i+2]+B.p[i+5]+B.p[i+8])/3,k=Math.floor(cx/300)+':'+Math.floor(cz/300);let t=T.get(k);if(!t)T.set(k,t={p:[],u:[],idx:[],V:new Map()});
-    for(let j=0;j<3;j++){const o=i+j*3,x=B.p[o],y=B.p[o+1],z=B.p[o+2],vk=x+','+y+','+z;let v=t.V.get(vk);
-      if(v===undefined){v=t.p.length/3;t.V.set(vk,v);t.p.push(x,y,z);if(UV)t.u.push(B.u[o/3*2],B.u[o/3*2+1])}t.idx.push(v)}}
+    for(let j=0;j<3;j++){const o=i+j*3,x=B.p[o],y=B.p[o+1],z=B.p[o+2],vx=t.V.get(x)||(t.V.set(x,new Map()),t.V.get(x)),vz=vx.get(z)||(vx.set(z,new Map()),vx.get(z));let v=vz.get(y);   // 숫자 열쇠 3단(글자 열쇠보다 몇 배 빠름, 2026-12-16)
+      if(v===undefined){v=t.p.length/3;vz.set(y,v);t.p.push(x,y,z);if(UV)t.u.push(B.u[o/3*2],B.u[o/3*2+1])}t.idx.push(v)}}
   let last=null;for(const t of T.values()){const g=new THREE.BufferGeometry(),nv=t.p.length/3;g.setAttribute('position',new THREE.Float32BufferAttribute(t.p,3));if(UV)g.setAttribute('uv',new THREE.Float32BufferAttribute(t.u,2));
     if(NOR){const n=new Int8Array(t.p.length);for(let i=1;i<n.length;i+=3)n[i]=127;g.setAttribute('normal',new THREE.BufferAttribute(n,3,true))}
     g.setIndex(new THREE.BufferAttribute(nv>65535?new Uint32Array(t.idx):new Uint16Array(t.idx),1));g.computeBoundingBox();g.computeBoundingSphere();
@@ -1318,9 +1337,9 @@ const groundMat=(map,col,em,less)=>new THREE.MeshLambertMaterial({map,color:col|
 const STREAM=!!(MT.tile&&MT.tiles),SCN=scene,CX=window.CITY_X||{};   // CX: 도시 전용 코드(cities/<도시>/extras.js, ENGINE_PLAN 6단계)
 const SHM={},shared=(TC,k,f)=>{if(!TC.K)return f();let m=SHM[k];if(!m){m=SHM[k]=f();m.userData.shared=1}return m};   // 칸들이 같이 쓰는 재질(칸을 지워도 남는다)
 const runGen=g=>{for(;;){const r=g.next();if(r.done)return r.value}};
-const WHOLE={K:null,G:scene,TR:VIEW,B:BLDS,E:EDGES,N:DNODES,P:PARKP,V:[],LE:EDGES,TREE:EDGES.filter(e=>e.cls===2),PZ:PLAZAS,YN:0};
+const WHOLE={K:null,Y:!STREAM,G:STREAM?scene:new THREE.Group(),TR:VIEW,B:BLDS,E:EDGES,N:DNODES,P:PARKP,V:[],LE:EDGES,TREE:EDGES.filter(e=>e.cls===2),PZ:PLAZAS,YN:0};
 function tileCtx(K,TB,TV){const [ti,tj]=K.split(',').map(Number),E=EDGES.filter(e=>e.tk===K),DE=E.filter(e=>e.drive);
-  return {K,G:new THREE.Group(),TR:{x0:ti*TSZ,z0:tj*TSZ,x1:(ti+1)*TSZ,z1:(tj+1)*TSZ},B:TB,E,N:DNODES.filter(n=>n.tk===K),P:PARKP.filter(p=>p.tk===K),V:TV||[],LE:DE,TREE:DE.filter(e=>e.w>=(STY.palms?9:14)),
+  return {K,Y:1,G:new THREE.Group(),TR:{x0:ti*TSZ,z0:tj*TSZ,x1:(ti+1)*TSZ,z1:(tj+1)*TSZ},B:TB,E,N:DNODES.filter(n=>n.tk===K),P:PARKP.filter(p=>p.tk===K),V:TV||[],LE:DE,TREE:DE.filter(e=>e.w>=(STY.palms?9:14)),
     PZ:PLAZAS.filter(p=>TKEY(p.pts[0][0],p.pts[0][1])===K),YN:0}}
 function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
 {
@@ -1350,16 +1369,18 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
   const PP=flatBuf();for(const p of TC.P){const c=cumOf(p.pts);stripAlong(PP,p.pts,c,0,c[c.length-1],-p.w/2,p.w/2,.02,6);for(const q of [p.pts[0],p.pts[p.pts.length-1]])disc(PP,q[0],q[1],p.w/2,.02,6,8)}
   if(!TC.K||PP.p.length)flatMesh(PP,shared(TC,'path',()=>groundMat(walkTex,STY.pathColor||0xb8a8a0,0,true)),1);
   // 차도
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   const R=flatBuf();
-  for(const e of TC.E){stripAlong(R,e.pts,e.cum,0,e.len,-e.hw,e.hw,.02,12);for(const q of e.pts)disc(R,q[0],q[1],e.hw,.02,12);if(e.isl)for(const r of e.isl)flatQuad(R,[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]],.02,12)}   // e.isl: 사거리 안 섬 자리를 차도로 칠함
+  for(const e of TC.E){if(TC.Y&&++TC.YN%120===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}stripAlong(R,e.pts,e.cum,0,e.len,-e.hw,e.hw,.02,12);for(const q of e.pts)disc(R,q[0],q[1],e.hw,.02,12);if(e.isl)for(const r of e.isl)flatQuad(R,[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]],.02,12)}   // e.isl: 사거리 안 섬 자리를 차도로 칠함
   if(!TC.K||R.p.length)flatMesh(R,GROUND.road=shared(TC,'road',()=>groundMat(asphaltTex,0,0,true)),1);
   // 보행 광장 (타임스스퀘어 등): 교차하는 차도 아래에 깔린다
   const PZ=flatBuf();for(const p of TC.PZ){const c=cumOf(p.pts);stripAlong(PZ,p.pts,c,0,c[c.length-1],-p.w/2,p.w/2,.015,8);for(const q of p.pts)disc(PZ,q[0],q[1],p.w/2,.015,8,12)}
   if(!TC.K||PZ.p.length)flatMesh(PZ,shared(TC,'plaza',()=>new THREE.MeshLambertMaterial({map:plazaTex,emissive:0x2a1022,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-.5,polygonOffsetUnits:-.5,depthFunc:THREE.LessDepth})),2);
   // 차선, 중앙선, 연석선, 횡단보도
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   const Y=flatBuf(),Wt=flatBuf(),C=flatBuf(),Z=flatBuf();
   const crossHW=(n,e)=>{let m=0;for(const o of NODES[n].e)if(o!==e)m=Math.max(m,o.hw);return m};
-  for(const e of TC.E){
+  for(const e of TC.E){if(TC.Y&&++TC.YN%120===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
     if(e.inJ)continue;   // 분리 도로 사거리 안쪽 토막: 선을 그리지 않는다
     const ia=NODES[e.a].e.length>=3,ib=NODES[e.b].e.length>=3;
     const s0=ia?crossHW(e.a,e)+4.4:0,s1=ib?e.len-crossHW(e.b,e)-4.4:e.len;if(s1-s0<2)continue;
@@ -1375,6 +1396,7 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
   /* 연석(2026-12-08 사용자 승인, 시안 docs/mockups/sidewalk_curb.png 2안): 차도 끝을 따라 15cm 턱(옆면) + 폭 30cm 밝은 돌 테두리(윗면), 교차로 모서리는 반지름 3m로 둥글게.
      엔진 전체가 높이 0 전제(건물·사람·소품)라 보도 전체를 올리지 않고, 테두리 뒤로 SL(m)에 걸쳐 보도 바닥을 비스듬히 내려 예전 높이에 잇는다. 그림만 바뀌고 부딪힘은 예전과 같다.
      다른 길·광장 위에 걸치는 조각과 폭이 좁은 중앙 분리대 조각은 뺀다(나란히 겹친 넓은 도로에서 턱이 차선을 가로지르지 않게) */
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   if(FEAT.curb){const CH=.15,CW=.3,SL=1.2,CR=3,T=new Map(),SLB=flatBuf(),RF=flatBuf(),_kq={d:0,nx:0,nz:0,e:null},PI=Math.PI;
     const chunk=(x,z)=>{const k=Math.floor(x/300)+':'+Math.floor(z/300);let t=T.get(k);if(!t)T.set(k,t={p:[],n:[],i:[]});return t};
     // 한 조각: 차도 끝 a→b(각각 [x,z,nx,nz], n은 보도 쪽). 옆면·윗면은 돌, 뒤 경사(sl m)는 보도 바닥 재질
@@ -1408,7 +1430,7 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
         W.push(w)}
       return W};
     const ptOut=(L,s,side)=>edgePt(L.e,L.A?s:L.e.len-s,L.A?side:-side);
-    for(const e of TC.E){if(e.a===e.b||e.len<.5)continue;
+    for(const e of TC.E){if(TC.Y&&++TC.YN%80===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}if(e.a===e.b||e.len<.5)continue;
       const WA=wedges(e.a),WB=wedges(e.b),fa=WA.find(w=>w.a.e===e&&w.a.A),fb=WA.find(w=>w.b.e===e&&w.b.A),ga=WB.find(w=>w.a.e===e&&!w.a.A),gb=WB.find(w=>w.b.e===e&&!w.b.A);
       // 길 양쪽 턱: 진행 방향 오른쪽(+)은 a 끝에서 fa.s1, b 끝에서 gb.s2만큼 비우고, 왼쪽(-)은 fb.s2, ga.s1만큼 비운다
       for(const [sg,sA,sB] of [[1,fa?fa.s1:0,gb?gb.s2:0],[-1,fb?fb.s2:0,ga?ga.s1:0]])if(e.len-sA-sB>.3)run(edgePath(e,sg,sA,e.len-sB),SL);
@@ -1430,7 +1452,18 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
       const m=new THREE.Mesh(g,mat);CUR.add(m);const bb=g.boundingBox;addFar(m,(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2,Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2,true)}}
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genGround(WHOLE));
+/* 도시 만들기를 첫 화면 뒤로 미룬다(2026-12-16 FD2, 사용자 선택 1번): 바닥·건물·CX.afterCity·소품·합치기를 차례로 줄 세워 두고
+   장면마다 몇 ms씩 만든다(cityJob). 첫 화면·학교 안에서는 나눠 만들고, 학교 밖으로 나가면(CX.cityWait가 false) 남은 것을 한 번에 끝낸다. 칸 도시(STREAM)는 예전 그대로 */
+const CITYJOB=STREAM?null:{q:[],g:null,done:false,t0:performance.now(),ms:0};window.__cityJob=CITYJOB;
+if(CITYJOB){scene.add(WHOLE.G);CITYJOB.q.push(()=>genGround(WHOLE))}
+const bakeable=o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.renderOrder!==0||o.children.length)return false;const mats=Array.isArray(o.material)?o.material:[o.material];
+  if(mats.some(m=>m.transparent||m.depthWrite===false||m.side===THREE.BackSide||m.fog===false))return false;const g=o.geometry;return !!(g.attributes.position&&g.attributes.normal&&g.attributes.uv)};   // genRest 합치기가 가져가는 물체
+function cityJobStep(ms){const J=CITYJOB;if(!J||J.done)return;const t0=performance.now();
+  while(performance.now()-t0<ms){
+    if(!J.g){const f=J.q.shift();if(!f){J.done=true;J.ms=performance.now()-J.t0;window.__cityReadyT=performance.now();break}J.g=f()}
+    const R0=R,s0=performance.now();R=RG;let r;try{r=J.g.next()}catch(e){console.error(e);r={done:true};CUR=SCN;CURK=null}finally{R=R0}
+    const sl=performance.now()-s0;if(sl>(J.max||0)){J.max=sl;J.maxAt=r.value}if(r.done)J.g=null}
+  J.work=(J.work||0)+performance.now()-t0}
 {const GS=STREAM?9000:6000,m=new THREE.Mesh(new THREE.PlaneGeometry(GS,GS,48,48).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x1a1421}));m.position.y=CX.plateY!=null?CX.plateY:CX.groundHoles?Math.min(-.08,(STY.waterY||0)-1.5):-.08;m.renderOrder=3;scene.add(m);}   // 땅에 구멍을 내는 도시(잠실 낮은 산책로)는 받침 판이 구덩이를 덮지 않게 물보다 아래로. 판은 48×48칸으로 나눈다: 삼각형 2개짜리 통판은 원점에서 먼 곳(피지 시작점 1.3km)에서 깊이 오차가 10cm를 넘어 위의 바닥을 덮고 보랏빛으로 보였다(2026-12-06)
 
 // 미니맵 원본 (1m = MPX 픽셀)
@@ -1881,7 +1914,7 @@ let neonLeft=STY.neonCount!=null?STY.neonCount:70;   // 네온 간판 수 style.
   const bufs=new Map(),buf=m=>{let b=bufs.get(m);if(!b)bufs.set(m,b={p:[],n:[],u:[]});return b};
   const tip=new THREE.MeshBasicMaterial({color:0xff3344});
   if(CX.noShop)for(const q of CX.noShop){const b=inBuilding(q[0],q[1],0);if(b)b.noShop=true}   // 도시 전용: 이 점이 든 건물은 엔진 기본 1층 상점·차양을 안 붙임(걸어 들어가는 가게 유리를 가려서)
-  for(const b of TC.B){if(TC.K&&++TC.YN%40===0){CUR=SCN;yield 'bld';CUR=TC.G;CURK=TC.K}
+  for(const b of TC.B){if(TC.Y&&++TC.YN%40===0){CUR=SCN;yield 'bld';CUR=TC.G;CURK=TC.K}
     if(CX.building&&CX.building(b,XAPI))continue;   // 도시 전용 모양(파리 개선문 등)
     let P=b.pts,n=P.length;let A=0;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n];A+=a[0]*c[1]-c[0]*a[1]}
     const sg=A>0?1:-1,h=b.h;
@@ -1924,9 +1957,9 @@ let neonLeft=STY.neonCount!=null?STY.neonCount:70;   // 네온 간판 수 style.
   for(const [m,B] of bufs){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));scene.add(new THREE.Mesh(g,m))}
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genBld(WHOLE));
-// 주요 건물 간판: 도로를 향한 가장 긴 벽에 붙인다
-{
+if(CITYJOB)CITYJOB.q.push(()=>genBld(WHOLE));
+// 주요 건물 간판: 도로를 향한 가장 긴 벽에 붙인다(칸 없는 도시는 첫 화면 뒤 도시 만들기 줄에서, 2026-12-16)
+const lmSigns=()=>{
   const tex=(lm)=>{const st=lm.st,[c,x]=cnv(1024,st==='moma'?256:160),W=c.width,H=c.height;x.textAlign='center';x.textBaseline='middle';
     if(st==='carnegie'){x.fillStyle='#f1e6cc';x.fillRect(0,0,W,H);x.fillStyle='#8a1220';x.font='bold 92px Georgia,serif';x.fillText(lm.sign,W/2,H/2+4,W-60)}
     else if(st==='radio'){x.fillStyle='#14101c';x.fillRect(0,0,W,H);x.shadowColor='#ff2a3a';x.shadowBlur=24;x.fillStyle='#ff4050';x.font='900 84px "Arial Black",Impact,sans-serif';x.fillText(lm.sign,W/2,H/2+4,W-50)}
@@ -1951,8 +1984,11 @@ if(!STREAM)runGen(genBld(WHOLE));
         const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.1),new THREE.MeshLambertMaterial({color:fm[k+1],side:THREE.DoubleSide,emissive:fm[k+1],emissiveIntensity:.3}));fl.position.set(px+f.nx*.9,y+hgt/2+3.5,pz+f.nz*.9);fl.rotation.y=Math.atan2(f.nx,f.nz)+Math.PI/2;scene.add(fl)}}}}
     if(CX.landmark)CX.landmark(lm,b,XAPI);   // 도시 전용 명소 모양(맨해튼: 새해 공, 다코타, 성당)
   }
-}
+};
+if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);lmSigns();for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else lmSigns();
 if(CX.afterLandmarks)CX.afterLandmarks(XAPI);   // 도시 전용(맨해튼: 링컨센터 광장 분수)
+for(const f of [CX.afterCity,...(CX.cityParts||[])]){if(!f)continue;   // 도시 전용: 건물(genBld)을 다 만든 뒤 한 번(CX.afterCity, 맨해튼: 타임스스퀘어 전광판 합치기)과 명소 조각들(CX.cityParts: CX.part=f로 넣음), 조각 하나씩 한 장면에
+  if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);f(XAPI);for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else f(XAPI)}
 /* 경계: 밖으로 이어지는 길은 공사 바리케이드로 막고, 센트럴 파크는 돌담 */
 {
   // 주황·흰 사선 줄무늬 바리케이드 + ROAD CLOSED 표지판 + 고깔 + 노란 경고등. 차가 실제로 멈추는 자리에 세운다
@@ -2018,14 +2054,14 @@ const PL=TC.K?[]:palms;   // 이 칸의 나무
 /* 나무: 센트럴 파크 숲과 옆길 가로수 */
 {
   const nearPath=(x,z)=>{for(const p of PARKP)for(let i=1;i<p.pts.length;i++){const a=p.pts[i-1],b=p.pts[i],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/L2;t=t<0?0:t>1?1:t;if(Math.hypot(a[0]+dx*t-x,a[1]+dz*t-z)<p.w/2+2.5)return true}return false};
-  for(let k=0,KN=TC.K?0:4500;k<KN;k++){const x=rr(PARK.x0,PARK.x1),z=rr(PARK.z0,PARK.z1);if(!inPark(x,z)||inWater(x,z)||nearPath(x,z)||inBuilding(x,z,2))continue;PL.push({x,z,h:rr(3.6,6.5),y:0,big:1})}
-  for(const e of TC.TREE){
+  for(let k=0,KN=TC.K?0:4500;k<KN;k++){if(TC.Y&&++TC.YN%500===0){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}const x=rr(PARK.x0,PARK.x1),z=rr(PARK.z0,PARK.z1);if(!inPark(x,z)||inWater(x,z)||nearPath(x,z)||inBuilding(x,z,2))continue;PL.push({x,z,h:rr(3.6,6.5),y:0,big:1})}
+  for(const e of TC.TREE){if(TC.Y&&++TC.YN%60===0){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
     for(const sd of [-1,1])for(let s=14;s<e.len-14;s+=rr(9,13)){if(R()<1-(STY.palms?.5:.32)*(STY.treeMul??1))continue;   // style.treeMul: 옆길 가로수 배율(맨해튼 .5, 2026-12-09 사용자 요청)
       const p=edgeAt(e,s),o=sd*(e.hw+1.6),x=p.x-p.dz*o,z=p.z+p.dx*o;
       if(inBuilding(x,z,1.4)||x<VIEW.x0||x>VIEW.x1)continue;PL.push({x,z,h:STY.palms?rr(6,10):rr(2.8,4),y:0})}}
 }
 
-if(TC.K){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
 // 칸 녹지(TC.V) 안 나무: 넓이에 따라 몇 그루
 for(const f of TC.V){const P=[];let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<f.length;i+=2){const x=f[i]/10,z=f[i+1]/10;P.push([x,z]);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
   const n=Math.min(60,Math.floor((x1-x0)*(z1-z0)/260));for(let k=0;k<n;k++){const x=rr(x0,x1),z=rr(z0,z1);if(!inPoly(P,x,z)||inBuilding(x,z,1.5)||roadDepth(ROAD_Q,x,z,_road).d>-1.5)continue;PL.push({x,z,h:rr(3.2,5.5),y:0,big:1})}}
@@ -2067,7 +2103,7 @@ for(const f of TC.V){const P=[];let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<
   for(const t of T.values()){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(t.p,3));g2.setAttribute('uv',new THREE.Float32BufferAttribute(t.u,2));g2.computeBoundingBox();
     const m=new THREE.Mesh(g2,mat);m.renderOrder=5;scene.add(m);const bb=g2.boundingBox;addFar(m,(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2,Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2,true)}
 }
-if(TC.K){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
 /* 가로등 인스턴싱: 길을 따라 40m마다 양쪽 번갈아. style.lamps:false면 가로등 없음(외딴 시골길, NATURE_PLAN 7) */
 {
   const spots=[];
@@ -2093,7 +2129,7 @@ if(TC.K){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
   }
 }
 
-if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
 /* 맨해튼 거리 소품: 실제 거리 이름 표지판, 신호등, 소화전, 맨홀 증기, 지하철 입구 */
 {
   // 거리 이름 표지판: 모든 이름을 그림 한 장에 모아 재질 하나로 (그리는 횟수 줄이기)
@@ -2115,8 +2151,8 @@ if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
   const add=(g,m,x,y,z,ry)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;scene.add(o);return o};
   const sg=new THREE.PlaneGeometry(2.3,.58),bulb=new THREE.SphereGeometry(.13,8,6);
   let q=0;
-  if(CX.props){for(const v of CX.props(TC,{add,signG,signAtlas,R,rr,edgeAt,inBuilding,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d})){if(TC.K){CUR=SCN;yield v;CUR=TC.G;CURK=TC.K}}}   // 도시 전용 거리 소품(파리)
-  else for(const N0 of TC.N){if(TC.K&&++TC.YN%25===0){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}if(N0.e.length<3)continue;q++;
+  if(CX.props){for(const v of CX.props(TC,{add,signG,signAtlas,R,rr,edgeAt,inBuilding,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d})){if(TC.Y){CUR=SCN;yield v;CUR=TC.G;CURK=TC.K}}}   // 도시 전용 거리 소품(파리)
+  else for(const N0 of TC.N){if(TC.Y&&++TC.YN%25===0){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}if(N0.e.length<3)continue;q++;
     let ev=null,eh=null;for(const e of N0.e){const p=edgeAt(e,e.a===N0.id?1:e.len-1);if(Math.abs(p.dz)>Math.abs(p.dx)){if(!ev||e.hw>ev.hw)ev=e}else if(!eh||e.hw>eh.hw)eh=e}
     if(!ev||!eh)continue;
     let sx=R()<.5?1:-1,sz=R()<.5?1:-1,px,pz,ok=false;
@@ -2149,11 +2185,11 @@ if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
   }
 }
 
-if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
 /* 도시의 움직이지 않는 물체를 재질별로 한 덩어리로 합쳐 그리는 횟수를 줄인다 */
 {
   const groups=new Map(),gone=[],TILED=new Set([...(CX.tiledMats||[]),...cityMats,...brickMats,...glassMats,roofMat]),FARM=new Set([shopAtlas,palMat]);   // 건물 벽·지붕만 구역으로 나눈다
-  for(const o of [...scene.children]){if(TC.K&&++TC.YN%60===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
+  for(const o of [...scene.children]){if(TC.Y&&++TC.YN%60===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
     if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.renderOrder!==0||o.children.length)continue;
     const mats=Array.isArray(o.material)?o.material:[o.material];
     if(mats.some(m=>m.transparent||m.depthWrite===false||m.side===THREE.BackSide||m.fog===false))continue;
@@ -2161,7 +2197,7 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
     o.updateMatrix();const remap=new Map(),nm=new THREE.Matrix3().getNormalMatrix(o.matrix),idx=g.index,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,v=new THREE.Vector3();
     const parts=g.groups.length?g.groups:[{start:0,count:idx?idx.count:P.count,materialIndex:0}];
     for(const gr of parts){const m=mats[Math.min(gr.materialIndex||0,mats.length-1)];
-      for(let k=gr.start;k+2<gr.start+gr.count;k+=3){
+      for(let k=gr.start;k+2<gr.start+gr.count;k+=3){if(TC.Y&&(TC.TN=(TC.TN||0)+1)%15000===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}   // 도시 전체 벽처럼 아주 큰 물체도 중간에 쉰다
         // 건물은 삼각형마다 400m 칸으로 나눠 담아, 화면 밖 칸은 통째로 그리지 않게 한다
         v.fromBufferAttribute(P,idx?idx.getX(k):k).applyMatrix4(o.matrix);const key=TILED.has(m)?m.uuid+':'+Math.floor(v.x/220)+':'+Math.floor(v.z/220):'f'+m.uuid+':'+farTile(v.x,v.z,240);   // 나머지 소품(신호등 전구, 소화전, 간판 등)도 칸으로 나눠 먼 곳은 숨긴다
         let b=groups.get(key);if(!b){b={m,pos:[],nor:[],uv:needUV(m)?[]:null,idx:[],n:0};groups.set(key,b)}
@@ -2174,8 +2210,8 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
           b.idx.push(j)}}}
     gone.push(o);
   }
-  for(const o of gone)scene.remove(o);
-  for(const b of groups.values()){if(TC.K&&++TC.YN%12===0){CUR=SCN;yield 'bake2';CUR=TC.G;CURK=TC.K}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
+  {const GS=new Set(gone);for(const o of gone){o.parent=null;o.dispatchEvent({type:'removed'})}scene.children=scene.children.filter(o=>!GS.has(o))}   // 한꺼번에 빼기(하나씩 remove하면 3만 개에서 0.4초)
+  for(const b of groups.values()){if(TC.Y&&++TC.YN%12===0){CUR=SCN;yield 'bake2';CUR=TC.G;CURK=TC.K}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
     const nq=new Int16Array(b.nor.length);for(let i=0;i<nq.length;i++)nq[i]=Math.round(b.nor[i]*32767);g.setAttribute('normal',new THREE.BufferAttribute(nq,3,true));   // 법선은 16비트(-1~1)로: 화면은 같고 크기는 절반
     if(b.uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.setIndex(new THREE.BufferAttribute(b.n>65535?new Uint32Array(b.idx):new Uint16Array(b.idx),1));
     g.computeBoundingSphere();for(const a of [g.index,...Object.values(g.attributes)])a.onUpload(freeCPU);   // 그래픽 카드로 보낸 뒤엔 JS 쪽 사본을 버린다(그래픽이 초기화되면 어차피 새로 불러온다)
@@ -2187,7 +2223,7 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
   window.__baked=[gone.length,groups.size];
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genRest(WHOLE));
+if(CITYJOB){for(const o of [...scene.children])if(bakeable(o))WHOLE.G.add(o);CITYJOB.q.push(()=>genRest(WHOLE))}   // 지금까지 장면에 놓인 움직이지 않는 물체도 예전처럼 합치기에 넣는다
 
 /* 칸 관리 (map.js에 tile·tiles가 있는 도시만): 차 주변 1000m 안 칸 파일을 받아 두고, 560m 안 칸을 만들고, 720m 밖 칸은 지운다 */
 const TILES={data:new Map(),built:new Map(),pend:new Set(),queue:[],job:null,t:0,max:0,last:0,mmDirty:false};
@@ -4810,7 +4846,7 @@ function bessFile(){const F={dress:'hero_game.json',suit:'suit_game.json',longte
 function emberPick(){if(emberPick.v!=null)return emberPick.v;let f=QS.get('fit');if(!f)try{const c=JSON.parse(localStorage.getItem('ca-fit')||'null');if(c&&c.c==='ember')f=c.id}catch(e){}   /* 세리나 새 옷(2026-12-14 댄스게임3, 사용자 "세리나는 123 3개 적용"): 제복·코트·새 옷 3벌(chars/ember/outfits/list.json, 케이 옷을 tools/fit_other.py로 옮김) 중 하나. 새 옷은 비키니 몸(bikini_game.json) 위에 입는다 */
   return emberPick.v=f||(Math.random()<.6?'mh':'')}
 function emberFile(){const f=emberPick();if(/^mh/.test(f))return 'bikini_game.json';return (f==='officer'||(f!=='coat'&&Math.random()<.5))?'officer_game.json':'ember_game.json'}
-let NPC_CH=null;function heroChar(){if(NPC_CH)return NPC_CH;const q=QS.get('char');if(q==='jack'||q==='kay'||q==='blackred'||q==='pixie'||q==='navis'||q==='deepdark'||q==='ember'||q==='oak'||q==='bess'||q==='jamie'||q==='rachel'||q==='chris')return q;try{return STATS.char()}catch(e){return 'kay'}}
+let NPC_CH=null;function heroChar(){if(NPC_CH)return NPC_CH;const q=QS.get('char');if(q==='jack'||q==='kay'||q==='blackred'||q==='pixie'||q==='navis'||q==='deepdark'||q==='ember'||q==='oak'||q==='bess'||q==='jamie'||q==='rachel'||q==='chris'||q==='kate')return q;try{return STATS.char()}catch(e){return 'kay'}}
 /* 치마 깨짐 고침(2026-12-12 어려운 일 16, 룸1009호8이 넘김): 케이가 치마 옷을 입고 걷거나 달리면 앞 밑단이 톱니처럼 갈라지고 허벅지가 뚫고 나왔다.
    까닭: 옷 점의 골반·허벅지 무게가 이웃끼리 들쭉날쭉. 골반+양 허벅지 몫의 합은 두고 위치로만 다시 나눈다(Room1009 K.cover와 같은 식, .claude/skills/skirt-fix).
    걷기가 늘 돌아가므로 옷을 받을 때 한 번 바꿔 둔다. 건너뜀: 종아리 무게가 있는 옷(바지·긴 치마), 가랑이가 있는 조각(반바지·속살), 골반·허벅지 점 50개 이하(구두). 끄기 시험 ?skirt=0 */
@@ -4827,7 +4863,7 @@ function kaySkirt(M,O){if(QS.get('skirt')==='0')return;const bi=n=>M.bones.findI
       const Hq=Math.min(H,q),need=[pv,tl,tr],val=[q-Hq,Hq*shL,Hq*(1-shL)];free.slice(0,3).forEach((j,i)=>{AI[o4+j]=need[i];AW[o4+j]=val[i]})}
     if(cnt>50){m.si0=SI;m.sw0=SW;m.skinIndex=AI;m.skinWeight=AW}}}   // si0·sw0: 원래 무게. 운전석 케이는 원래 무게를 쓴다(앉은 자세에서는 원래 쪽이 허리 주름 없이 깨끗했음)
 function kayModel(){   // 모델·그림은 한 번만 받아 걷는 케이와 운전석 케이가 함께 쓴다(geometry·material 공유)
-  if(kayMP)return kayMP;emberPick.v=null;const ch=heroChar(),J=ch==='jack',PX=ch==='pixie'||ch==='deepdark',BS=ch==='bess',BR=ch==='blackred'||PX||ch==='navis'||ch==='ember'||ch==='oak'||ch==='odin'||ch==='jamie'||ch==='rachel'||ch==='chris'||BS,dir=J?'chars/jack/':BR?'chars/'+ch+'/':'chars/kay/';kayModel.ch=J?'jack':BR?ch:'kay';/* 요정(2026-12-11 요정12): 블랙레드처럼 한 벌 모델 chars/pixie/pixie_game.json, 옷 갈아입기 없음, 팔 자세는 케이 값 */try{kayModel.fk=localStorage.getItem('ca-fit')||''}catch(e){kayModel.fk=''}kayModel.force=0;   /* 블랙레드(2026-12-10, 새인물 데드풀 세션 모델): 옷 갈아입기 없음, 팔 자세는 잭 값 */
+  if(kayMP)return kayMP;emberPick.v=null;const ch=heroChar(),J=ch==='jack',PX=ch==='pixie'||ch==='deepdark',BS=ch==='bess',BR=ch==='blackred'||PX||ch==='navis'||ch==='ember'||ch==='oak'||ch==='odin'||ch==='jamie'||ch==='rachel'||ch==='chris'||ch==='kate'||BS,dir=J?'chars/jack/':BR?'chars/'+ch+'/':'chars/kay/';kayModel.ch=J?'jack':BR?ch:'kay';/* 요정(2026-12-11 요정12): 블랙레드처럼 한 벌 모델 chars/pixie/pixie_game.json, 옷 갈아입기 없음, 팔 자세는 케이 값 */try{kayModel.fk=localStorage.getItem('ca-fit')||''}catch(e){kayModel.fk=''}kayModel.force=0;   /* 블랙레드(2026-12-10, 새인물 데드풀 세션 모델): 옷 갈아입기 없음, 팔 자세는 잭 값 */
   return (kayMP=Promise.all([fetch(dir+(J?'outfits/base.json':BS?bessFile():ch==='ember'?emberFile():BR?ch+'_game.json':'hero_game.json')).then(r=>r.json()),(BR&&!(ch==='ember'&&/^mh/.test(emberPick())))?null:kayFit(dir)]).then(([M,F])=>new Promise((res,rej)=>{if(J)for(const m of M.meshes)m.tex='outfits/'+((F&&F.base&&F.base[m.name])||m.tex);   /* base: 몸 쪽 메시 그림 바꾸기(2026-12-10 잭의상3, 옷마다 신발·양말, 예: 테니스 {"shoes":"shoes_07.jpg"} 흰 운동화+흰 양말) */   /* 잭 옷 랜덤(2026-12-10 사용자 선택, "잭 의상" 세션): 옷 없는 몸 chars/jack/outfits/base.json + list.json에서 한 벌(흰 셔츠·하늘색 버튼다운). 예전 한 벌 모델 jack_game.json은 캐릭터 고르기 카드(chars/idle.js)만 씀 */if(F&&!J)kaySkirt(M,F.O);const T=THREE,L=new T.TextureLoader();let pend=1;M.G=[];window.__kayFit=F?F.id:'tee';M.heel=F&&F.O.heel||M.heel||null;   // heel {foot 발끝 세우는 각도(도), lift 몸 올림}: 하이힐 옷(casino/kay.js에서 옮김, 2026-12-08)
     const done=()=>{if(--pend===0)res(M)},MC={},MS=[];
     // 옷을 입으면: 티·반바지는 빼고, 옷 속에 가려질 몸 삼각형(hide: [시작,개수] 줄)도 빼서 뚫고 나오지 않게 한다. 옷 파일의 'skin'은 게임 몸에 없는 살(어깨·허벅지 위)이라 몸 그림을 그대로 쓴다
@@ -4898,7 +4934,7 @@ function kayInst(M,seat,ch){   // seat: 운전석이면 '<이름>_seat' 조각(�
 }
 /* 여러 인물 모델 함께 띄우기(2026-12-15 학교PO4): 주인공 말고 다른 인물(미션 학생 등) 모델. 주인공 kayModel()과 같은 불러오기를 인물 id마다 한 번씩(NPCM 캐시) 하고,
    그동안만 heroChar·kayModel.ch를 그 인물로 바꿨다가 되돌린다(주인공 상태는 그대로). 만들기 npcInst(M) → {root,K}, 걷기 npcWalk(K,dt,속도). 모델 파일이 있는 인물만 NPC_MODEL에 적는다 */
-const NPC_MODEL=new Set(['jamie','rachel']),NPCM2=new Map();
+const NPC_MODEL=new Set(['jamie','rachel','chris','kate']),NPCM2=new Map();
 function npcModel(id){if(NPCM2.has(id))return NPCM2.get(id);const hc=heroChar,sv={mp:kayMP,ch:kayModel.ch,fk:kayModel.fk,force:kayModel.force,ep:emberPick.v};let p;
   heroChar=()=>id;kayMP=null;try{p=kayModel()}finally{heroChar=hc;kayMP=sv.mp;kayModel.ch=sv.ch;kayModel.fk=sv.fk;kayModel.force=sv.force;emberPick.v=sv.ep}
   p=p.then(M=>{M.ch=id;if(kayMP)kayMP.then(Mh=>{kayMouth.M=Mh}).catch(()=>{});return M});NPCM2.set(id,p);return p}   // 입 움직임(kayMouth)은 주인공 것으로 되돌림
@@ -4949,29 +4985,86 @@ function stuEye(M,eye){   // 눈 그림 색조: 흰자(밝고 색 없는 곳)는
   const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mi=Math.min(r,g,b),lu=(r*.3+g*.59+b*.11)/255,sat=mx?(mx-mi)/mx:0;if(lu>.72&&sat<.18)continue;const k=Math.min(1.6,lu/.42);d[i]=Math.min(255,C[0]*k);d[i+1]=Math.min(255,C[1]*k);d[i+2]=Math.min(255,C[2]*k)}
   x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[eye]=t}
-const STU_HAIR0=[232,196,130];   // 머리색 기준(금발). students.json의 hairMul은 이 색에 곱한 값이 목표 색
-function stuHair(M,m,mul){   // 머리·눈썹 그림을 다시 칠한다: 곱하기로는 검은 머리를 금발로 밝힐 수 없어서(2026-12-15 사진 확인), 밝기 무늬는 두고 평균 밝기를 목표 색에 맞춘다
-  const k=m.tex+'|'+mul.join(',');if(M.EY[k])return M.EY[k];const t0=M.TX[m.tex],im=t0.image;if(!im)return t0;
+const STU_HAIR0=[232,196,130];   // 머리색 기준(금발). 이름이 없으면 hairMul을 이 색에 곱한 값이 목표 색
+const STU_HC={'금발':[200,164,100],'회금발':[160,140,104],'갈색':[64,42,26],'밤색':[72,40,24],'적갈색':[112,42,22],'검정':[30,27,27],'은발':[200,203,210]};   // 머리색 이름별 목표 색(2026-12-15 안어색개선: 곱하기 값으로는 이름과 다른 색이 나왔음)
+function stuHair(M,m,mul,hn){   // 머리·눈썹 그림을 다시 칠한다: 곱하기로는 검은 머리를 금발로 밝힐 수 없어서(2026-12-15 사진 확인), 밝기 무늬는 두고 평균 밝기를 목표 색에 맞춘다
+  const k=m.tex+'|'+mul.join(',')+'|'+(hn||'');if(M.EY[k])return M.EY[k];const t0=M.TX[m.tex],im=t0.image;if(!im)return t0;
   const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;let sl=0,n=0;
-  for(let i=0;i<d.length;i+=4)if(d[i+3]>100){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const av=n?sl/n:128,C=STU_HAIR0.map((c,j)=>c*mul[j]*(/brow/.test(m.name)?.55:.78));   // .78: 실내 빛·발광에서 하얗게 날아가지 않게, 눈썹은 머리보다 어둡게
-  for(let i=0;i<d.length;i+=4){const f=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av;d[i]=Math.min(255,C[0]*f);d[i+1]=Math.min(255,C[1]*f);d[i+2]=Math.min(255,C[2]*f)}
+  for(let i=0;i<d.length;i+=4)if(d[i+3]>100){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const H0=STU_HC[hn]||STU_HAIR0.map((c,j)=>c*mul[j]*.78),lt=(H0[0]+H0[1]+H0[2])/3,C=/brow/.test(m.name)?H0.map(c=>c*(lt>120?.45:.85)):H0,av=n?sl/n:128;   // 눈썹: 밝은 머리는 훨씬 어둡게(하얗게 사라지지 않게)
+  for(let i=0;i<d.length;i+=4){const f=Math.min(1.25,(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av);/* 1.25: 머리 끝 밝은 점이 하얗게 튀지 않게 */d[i]=Math.min(255,C[0]*f);d[i+1]=Math.min(255,C[1]*f);d[i+2]=Math.min(255,C[2]*f)}
   x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[k]=t}
-function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hairMul.join(','):'');
-  if(M.MC[key])return M.MC[key];const map=ey?stuEye(M,ey):hc?stuHair(M,m,v.hairMul):M.TX[m.tex];
+function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hair+v.hairMul.join(',')+'|'+m.tex:'');
+  if(M.MC[key])return M.MC[key];const map=ey?stuEye(M,ey):hc?stuHair(M,m,v.hairMul,v.hair):M.TX[m.tex];
   const mat=M.MC[key]=new T.MeshLambertMaterial({map,skinning:true,side:m.alpha?T.DoubleSide:T.FrontSide,transparent:!!m.alpha&&!hair,alphaTest:hair?.55:m.alpha?.35:0,depthWrite:!m.alpha||hair,emissive:0x343434,emissiveMap:map});
   mat.userData.mul=mul;STU.mats.push(mat);return mat}
+/* 학생 머리 조각 갈아 끼우기(2026-12-16 학생들5, docs/students.md): 변형의 hairId(예 'f_1334')가 있으면 chars/stuhair/<hairId>.json 머리를 원래 머리 대신 쓴다.
+   조각은 기준 몸(여 E·남 F)에 씌워 만든 것. 머리뼈 무게 부분은 학생 머리 크기 비율로, 목·등뼈 무게 부분은 그 뼈 위치 차이만큼 옮겨 학생 몸에 맞춘다(무게는 그대로라 고개·몸과 함께 움직임) */
+STU.HJ={};function stuHairGet(id){return STU.HJ[id]||(STU.HJ[id]=fetch('chars/stuhair/'+id+'.json').then(r=>r.json()).then(J=>new Promise((res,rej)=>{J.T=new THREE.TextureLoader().load('chars/stuhair/'+J.tex,()=>res(J),undefined,rej);J.T.anisotropy=Math.min(4,aniso)})))}
+function stuHeadBox(M){if(M.hb)return M.hb;const body=M.meshes.find(m=>m.name==='body'),HI=M.bones.findIndex(b=>b.name==='head'),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+  body.pos.forEach((q,k)=>{let w=0;for(let j=0;j<4;j++)if(body.skinIndex[4*k+j]===HI)w+=body.skinWeight[4*k+j];if(w>=.5)for(let a=0;a<3;a++){if(q[a]<lo[a])lo[a]=q[a];if(q[a]>hi[a])hi[a]=q[a]}});
+  return M.hb={c:lo.map((v,a)=>(v+hi[a])/2),s:lo.map((v,a)=>hi[a]-v)}}
+function stuHairPiece(M,id){const C=M.HP||(M.HP={});if(C[id])return C[id];const J=STU.HJ[id]&&STU.HJ[id].J;if(!J)return null;
+  const T=THREE,hb=stuHeadBox(M),BN=M.bones.map(b=>b.name),bh={};M.bones.forEach(b=>bh[b.name]=b.head);const n=J.pos.length/3,P=new Float32Array(n*3),pts=[];
+  for(let k=0;k<n;k++){const p=[J.pos[3*k],J.pos[3*k+1],J.pos[3*k+2]],o=[0,0,0];let ws=0;
+    for(let j=0;j<4;j++){const w=J.sw[4*k+j];if(!w)continue;const bn=BN[J.si[4*k+j]];ws+=w;
+      if(bn==='head')for(let a=0;a<3;a++)o[a]+=w*(hb.c[a]+hb.s[a]/J.hs[a]*(p[a]-J.hc[a]));
+      else{const b0=J.bh[bn],b1=bh[bn];for(let a=0;a<3;a++)o[a]+=w*(p[a]+(b1&&b0?b1[a]-b0[a]:0))}}
+    for(let a=0;a<3;a++)P[3*k+a]=ws?o[a]/ws:p[a];pts.push([P[3*k],P[3*k+1],P[3*k+2]])}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(J.uv,2));g.setIndex(J.idx);g.computeVertexNormals();
+  g.setAttribute('skinIndex',new T.Uint16BufferAttribute(J.si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(J.sw,4));
+  const tk='stuhair/'+id;M.TX[tk]=J.T;return C[id]={g,m:{name:'hair',tex:tk,alpha:true,order:3},pts}}
+function stuLoad(v){return stuModel(v.base).then(M=>v.hairId?stuHairGet(v.hairId).then(J=>{STU.HJ[v.hairId].J=J;return M}).catch(e=>{console.warn('stuhair',v.hairId,e);return M}):M)}   // 기본 모델 + 머리 조각
 const STU_GL={};function stuGlassMat(){return STU_GL.m||(STU_GL.m=new THREE.MeshLambertMaterial({color:0x1b1b1e,emissive:0x0a0a0c}))}
-function stuGlasses(M,K,kind){   // 안경(round 둥근 테·square 네모 테): 두 테 + 코 다리 + 귀까지 다리. 머리뼈에 붙여 고개와 함께 움직인다
-  const T=THREE,E=M.eyes,B=K.B;if(!E||!B.head)return;const hd=M.bones.find(b=>b.name==='head').head,gr=new T.Group(),mt=stuGlassMat(),r=Math.max(E[0].r,E[1].r),R=r*1.5,t=R*.13,zf=Math.max(E[0].z,E[1].z)+r*.45;
+/* 자료실 안경(2026-12-16 학교PO4, 사용자 선택 A·H·I·J·L·R → chars/glasses/g<번호>.json, 만드는 법 tools/characters/makehuman/glasses_lib/make.py): 렌즈 가운데를 두 눈 가운데에, 맨 앞을 눈알 앞 0.2(모델 단위) 앞에 두고 얼굴 폭에 맞춰 크기 조절 */
+const STU_GM={};function stuGlassModel(k){return STU_GM[k]||(STU_GM[k]=fetch('chars/glasses/'+k+'.json').then(r=>r.json()).then(J=>{const T=THREE,g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(J.pos.flat(),3));g.setAttribute('uv',new T.Float32BufferAttribute(J.uv.flat(),2));g.setIndex(J.idx);g.computeVertexNormals();
+  const t=J.tex?new T.TextureLoader().load('chars/glasses/'+J.tex):null;if(t)t.anisotropy=Math.min(4,aniso);J.g=g;J.mat=new T.MeshLambertMaterial({map:t,color:t?0xffffff:new T.Color(...J.col),side:T.DoubleSide,transparent:true,opacity:J.op,alphaTest:.02,emissive:0x343434,emissiveMap:t});return J}))}
+function stuGlassLib(M,K,kind){const T=THREE,E=M.eyes,B=K.B,hd=M.bones.find(b=>b.name==='head').head,yc=(E[0].y+E[1].y)/2,zf=Math.max(E[0].z,E[1].z)+.2;
+  if(M.hw==null){let w=0;for(const m of M.meshes)if(m.name==='body')for(const q of m.pos)if(Math.abs(q[1]-yc)<.15&&q[2]<zf&&Math.abs(q[0])>w)w=Math.abs(q[0]);M.hw=w}   // 눈 높이 머리 반폭
+  stuGlassModel(kind).then(J=>{const me=new T.Mesh(J.g,J.mat),s=Math.min(1.25,Math.max(.8,M.hw*1.04/J.bw)),gr=new T.Group(),hold=new T.Group();me.scale.setScalar(s);me.position.set(0,yc,zf);me.frustumCulled=false;gr.add(me);
+    gr.position.set(-hd[0],-hd[1],-hd[2]);hold.add(gr);B.head.add(hold);K.glasses=hold}).catch(()=>{})}
+function stuGlasses(M,K,kind){   // 안경(round 둥근 테·square 네모 테): 두 테 + 코 다리 + 귀까지 다리. 머리뼈에 붙여 고개와 함께 움직인다. g<번호>면 자료실 안경(stuGlassLib)
+  const T=THREE,E=M.eyes,B=K.B;if(!E||!B.head)return;if(/^g\d/.test(kind))return stuGlassLib(M,K,kind);const hd=M.bones.find(b=>b.name==='head').head,gr=new T.Group(),mt=stuGlassMat(),r=Math.max(E[0].r,E[1].r),R=r*1.5,t=R*.13,zf=Math.max(E[0].z,E[1].z)+r*.45;
   const add=(geo,x,y,z)=>{const me=new T.Mesh(geo,mt);me.position.set(x,y,z);me.frustumCulled=false;gr.add(me)};
   for(const e of E){if(kind==='round')add(new T.TorusGeometry(R,t,4,18),e.x,e.y,zf);else{const w=R*2.3,h=R*1.6;add(new T.BoxGeometry(w,t*1.6,t*1.4),e.x,e.y+h/2,zf);add(new T.BoxGeometry(w,t*1.6,t*1.4),e.x,e.y-h/2,zf);for(const sx of[-1,1])add(new T.BoxGeometry(t*1.6,h,t*1.4),e.x+sx*w/2,e.y,zf)}
     const sx=Math.sign(e.x),ox=e.x+sx*(kind==='round'?R:R*1.15),L=r*9;add(new T.BoxGeometry(t*1.3,t*1.3,L),ox,e.y+R*.3,zf-L/2)}
   add(new T.BoxGeometry(Math.abs(E[0].x-E[1].x)-2*R*(kind==='round'?1:1.15),t*1.4,t*1.4),(E[0].x+E[1].x)/2,(E[0].y+E[1].y)/2+R*.35,zf);
   gr.position.set(-hd[0],-hd[1],-hd[2]);const hold=new T.Group();hold.add(gr);B.head.add(hold);K.glasses=hold}
+/* 학생 소품(2026-12-16 학생들4, docs/students.md): 목도리(scarf)·헤드폰(phones)·농구공(ball)·휴대폰(phone)·느슨한 타이(tie). 변형의 prop {k:종류, c:색 등}. 모양은 머리·목·가슴·손뼈에 붙여 몸과 함께 움직인다(안경과 같은 방식) */
+function stuMeasure(M,HP){if(HP){if(HP.ms)return HP.ms}else if(M.ms)return M.ms;const bd=n=>M.bones.find(x=>x.name===n).head,hy=bd('head')[1],ny=bd('neck_01')[1],ey=M.eyes?M.eyes[0].y:hy+1,P=[];
+  for(const m of M.meshes)if(m.name==='body'||m.name==='suit')for(const q of m.pos)P.push(q);
+  let top=-1e9,ear=0,cz=0,cn=0,nr=0,nz=0,nn=0;const nm=ny+.25,fr=y=>{let z=-1e9;for(const q of P)if(Math.abs(q[0])<.45&&Math.abs(q[1]-y)<.12&&q[2]>z)z=q[2];return z};
+  for(const q of M.meshes.find(m=>m.name==='body').pos){if(q[1]>top)top=q[1];if(Math.abs(q[1]-ey)<.3&&Math.abs(q[0])>ear)ear=Math.abs(q[0]);if(Math.abs(q[1]-nm)<.1){nr=Math.max(nr,Math.abs(q[0]));nz+=q[2];nn++}}
+  for(const q of M.meshes.find(m=>m.name==='body').pos)if(Math.abs(q[1]-ey)<.3&&Math.abs(q[0])>ear*.85){cz+=q[2];cn++}
+  let htop=top,hear=ear;const H=HP?{pos:HP.pts}:M.meshes.find(m=>m.name==='hair');if(H)for(const q of H.pos){if(Math.abs(q[2]-cz/cn)<.6&&Math.abs(q[0])<.5&&q[1]>htop)htop=q[1];if(Math.abs(q[1]-ey+.15)<.25&&Math.abs(q[2]-cz/cn)<.5&&Math.abs(q[0])>hear)hear=Math.abs(q[0])}   // 머리카락 위·옆 끝(헤드폰 띠·덮개 자리)
+  const R={top,ear,ey,hz:cn?cz/cn:0,ny,nm,nr,nz:nn?nz/nn:0,fr,htop,hear:Math.min(hear,ear+.45)};return HP?(HP.ms=R):(M.ms=R)}
+function stuTex(key,draw){const C=stuTex.C||(stuTex.C={});if(C[key])return C[key];const cv=document.createElement('canvas');cv.width=cv.height=128;draw(cv.getContext('2d'),128);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;return C[key]=t}
+function stuProp(M,K,p,HP){const T=THREE,B=K.B,S=stuMeasure(M,HP),lm=(c,map,e)=>new T.MeshLambertMaterial({color:map?0xffffff:c,map:map||null,emissive:e||0x111111,side:T.DoubleSide}),gr=new T.Group(),add=(geo,mat,x,y,z)=>{const me=new T.Mesh(geo,mat);me.position.set(x,y,z);me.frustumCulled=false;gr.add(me);return me};
+  const bone=n=>M.bones.find(b=>b.name===n).head,hold=(bn,h)=>{gr.position.set(-h[0],-h[1],-h[2]);const g=new T.Group();g.add(gr);B[bn].add(g);(K.props||(K.props=[])).push(g);return g};
+  if(p.k==='phones'){   // 헤드폰: 머리 위 띠 + 귀 덮개 둘
+    const m1=lm(p.c||0x1b1b1e),m2=lm(p.c2||0x2a2a2e),R=S.hear+.14,cy=S.ey-.15,band=add(new T.TorusGeometry(R,.075,6,28,Math.PI),m1,0,cy,S.hz);band.scale.y=(S.htop+.1-cy)/R;
+    for(const sx of[-1,1]){const cup=add(new T.CylinderGeometry(.34,.34,.2,18),m1,sx*(R-.02),cy-.05,S.hz);cup.rotation.z=Math.PI/2;const pad=add(new T.CylinderGeometry(.3,.3,.08,18),m2,sx*(R-.15),cy-.05,S.hz);pad.rotation.z=Math.PI/2}
+    hold('head',bone('head'))}
+  else if(p.k==='scarf'){   // 목도리: 목 둘레 한 바퀴(두툼한 고리) + 앞으로 늘어진 두 자락. 니트 줄무늬 그림
+    const tx=stuTex('sc'+p.c+p.c2,(x,n)=>{x.fillStyle=p.c;x.fillRect(0,0,n,n);if(p.c2){x.fillStyle=p.c2;for(let i=0;i<n;i+=32)x.fillRect(0,i,n,12)}x.globalAlpha=.18;x.fillStyle='#000';for(let i=0;i<n;i+=4)x.fillRect(i,0,1,n)}),mt=lm(0,tx),r=S.nr+.2;
+    const ring=add(new T.TorusGeometry(r+.04,.27,10,28),mt,0,S.nm-.42,S.nz+.08);ring.rotation.x=Math.PI/2+.3;ring.scale.set(1,1.2,1);
+    const yb=S.nm-.6,len=p.len||2.6;for(const [sx,dl] of [[-1,0],[1,.5]]){const y=yb-(len-dl)/2,z=S.fr(y)+.14+(sx>0?.06:0),tl=add(new T.BoxGeometry(.52,len-dl,.16),mt,sx*.27,y,z);tl.rotation.z=sx*.05;tl.rotation.x=-.08}
+    hold('neck_01',bone('neck_01'))}
+  else if(p.k==='tie'){   // 느슨한 타이: 매듭을 단추 한두 개만큼 내려 살짝 비뚤게
+    const tx=stuTex('ti'+p.c+p.c2,(x,n)=>{x.fillStyle=p.c;x.fillRect(0,0,n,n);if(p.c2){x.strokeStyle=p.c2;x.lineWidth=7;for(let i=-n;i<n*2;i+=26){x.beginPath();x.moveTo(i,0);x.lineTo(i+n,n);x.stroke()}}}),mt=lm(0,tx),ky=S.ny-.55,kz=S.fr(ky)+.06;
+    const kn=add(new T.BoxGeometry(.3,.28,.16),mt,.04,ky,kz);kn.rotation.z=.12;
+    const sh=new T.Shape();sh.moveTo(-.12,0);sh.lineTo(.12,0);sh.lineTo(.22,-2.2);sh.lineTo(0,-2.45);sh.lineTo(-.22,-2.2);sh.closePath();
+    const bl=add(new T.ShapeGeometry(sh),mt,.06,ky-.12,S.fr(ky-1.2)+.07);bl.rotation.z=.07;bl.rotation.x=-.22;
+    hold('spine_03',bone('spine_03'))}
+  else if(p.k==='ball'||p.k==='phone'){   // 오른손에 쥔다(지팡이·요술봉과 같은 자리 잡기)
+    const h=n=>new T.Vector3().fromArray(bone(n)),hd=h('middle_01_r').sub(h('hand_r')).normalize(),fk=K.fk.r,palm=hd.clone().applyAxisAngle(fk,-Math.PI/2),g=new T.Group();
+    if(p.k==='ball'){const tx=stuTex('ba'+p.c,(x,n)=>{x.fillStyle=p.c;x.fillRect(0,0,n,n);x.strokeStyle='#1a1410';x.lineWidth=3;for(const v of[n/4,n/2,n*3/4]){x.beginPath();x.moveTo(v,0);x.lineTo(v,n);x.stroke()}x.beginPath();x.moveTo(0,n/2);x.lineTo(n,n/2);x.stroke();x.globalAlpha=.2;x.fillStyle='#000';for(let i=0;i<300;i++)x.fillRect(Math.random()*n,Math.random()*n,1.5,1.5)});
+      const b=new T.Mesh(new T.SphereGeometry(1.1,20,14),lm(0,tx));b.position.copy(palm.clone().multiplyScalar(1.15));g.add(b)}
+    else{const cs=new T.Mesh(new T.BoxGeometry(.68,1.4,.09),lm(p.c||0x111114)),sc=new T.Mesh(new T.PlaneGeometry(.6,1.3),new T.MeshBasicMaterial({color:0x9fc4ff}));sc.position.z=.05;cs.add(sc);cs.position.copy(palm.clone().multiplyScalar(.32).add(hd.clone().multiplyScalar(.35)));const zx=palm.clone().negate(),xx=new T.Vector3().crossVectors(hd,zx).normalize();cs.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xx,new T.Vector3().crossVectors(zx,xx),zx));g.add(cs)}
+    g.children.forEach(o=>{o.frustumCulled=false});g.position.copy(h('middle_01_r').sub(h('hand_r')).multiplyScalar(.8));B.hand_r.add(g);(K.props||(K.props=[])).push(g)}}
 function stuInst(M,v){   // 변형 한 명: 재질만 바꾼 모델 보기 → kayInst → 키·몸 굵기·안경
   if(!window.__KA[v.base])window.__KA[v.base]=window.__KA.jack;   // 팔 자세는 제이미처럼 잭 값
-  const MV=Object.assign({},M,{G:M.G.map(o=>({g:o.g,mat:stuMat(M,o,v),order:o.order,name:o.name}))}),I=kayInst(MV,0,v.base),K=I.K,h=v.height||1,w=v.width||1;
-  I.root.scale.set(w,h,1+(w-1)*.7);K.hs=h;if(v.glasses)stuGlasses(M,K,v.glasses);I.v=v;kayLit();return I}
+  const HP=v.hairId?stuHairPiece(M,v.hairId):null,MV=Object.assign({},M,{G:M.G.map(o=>HP&&o.name==='hair'?{g:HP.g,mat:stuMat(M,HP,v),order:3,name:'hair'}:{g:o.g,mat:stuMat(M,o,v),order:o.order,name:o.name})}),I=kayInst(MV,0,v.base),K=I.K,h=v.height||1,w=v.width||1;
+  I.root.scale.set(w,h,1+(w-1)*.7);K.hs=h;if(v.glasses)stuGlasses(M,K,v.glasses);if(v.prop)stuProp(M,K,v.prop,HP);I.v=v;kayLit();return I}
 function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: 허벅지 앞으로 90도, 종아리 아래로, 손은 무릎 위
   for(const s of['l','r']){const sg=s==='l'?1:-1;B['thigh_'+s].quaternion.setFromAxisAngle(_kX,-90*DEG).multiply(q.setFromAxisAngle(_kZ,-sg*4*DEG));B['calf_'+s].quaternion.setFromAxisAngle(_kX,88*DEG);B['foot_'+s].quaternion.setFromAxisAngle(_kX,-4*DEG);
     B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
@@ -4980,7 +5073,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
   for(let i=0;i<n;i++)S.push({x:0,z:0,h:0,sit:0,y0:0,sp:0,lt:0,set:0,dirty:0,dt:0,I:null,M:null});
   const apply=q=>{const I=q.I;if(!I)return;const K=I.K,R=I.root;R.position.set(q.x,(q.y0||0)+(q.sit?.47-q.M.hipY*K.hs:0),q.z);R.rotation.y=q.h;if(!R.visible&&q.pose)return;q.pose=1;if(q.sit)stuSit(K,q.M);else kayWalk(K,q.dt,q.sp)};
   const st=STU.used;STU.used+=n;
-  stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuModel(v.base).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>console.warn('student',e))}}).catch(()=>{});
+  stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuLoad(v).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>console.warn('student',e))}}).catch(()=>{});
   const C={rnd,root,S,
     put(i,x,z,h,sw,sit,y0){const q=S[i],now=performance.now()/1000;if(q.set&&!sit){const dt=Math.min(.1,now-q.lt),d=Math.hypot(x-q.x,z-q.z);if(dt>0){q.sp+=(Math.min(3,d/dt)-q.sp)*.25;q.dt=dt}}if(q.set&&q.x===x&&q.z===z&&!sit&&q.sp<.05)q.sp=0;
       q.x=x;q.z=z;q.h=h;q.sit=sit;q.y0=y0||0;q.lt=now;q.set=1;q.dirty=1},
@@ -4988,7 +5081,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
     show(v){root.visible=v;if(!v)return;const c=camera.position;for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
-window.__stu={STU,stuData,stuModel,stuInst,stuSit,kayWalk,scene,get hall(){return HALL},hallLeave:()=>hallLeave(),get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
+window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return HALL},hallLeave:()=>hallLeave(),get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)
@@ -5026,7 +5119,7 @@ const KW=window.__KW={A:.36,add:5,bob:.65,len:1.5,sp:2};   // 2026-12-06 사용�
 const KA=window.__KA={kay:{l:{r:-29,f:6,e:14,t:25},r:{r:-30,f:5,e:12,t:22},cl:0},jack:{l:{r:-21,f:-3,e:8,t:0},r:{r:-21,f:-3,e:8,t:0},cl:-7,fz:-18,rt:0,fzr:.5,clr:1,swr:1.25,run:{l:{r:-36,f:6,e:24},r:{r:-36,f:6,e:24}}}};   // run·clr·swr: 달릴 때만 팔을 몸에 붙이고 팔꿈치 더 굽힘·쇄골 케이처럼·흔들기 1.25배(2026-12-10 사용자 선택 4번, 시안 docs/mockups/jack_run_arm_cands.jpg)   // rt: 달릴 때 팔 비틀기 기준(케이 25). 잭은 0이라 케이 기준을 쓰면 -25도로 비틀려 팔이 옆으로 뻗쳤음(2026-12-09 사용자 "뛸 때 팔이 이상함"). fzr 1: 달릴수록 아래팔 안쪽 접기를 없앰   // fz: 아래팔을 안쪽으로 접는 각도(2026-12-08 사용자 선택 2번 "팔꿈치 안 벌어지게 일자로", 시안 docs/mockups/jack_elbow_cands.jpg)
 KA.pixie=Object.assign({},KA.kay,{nk:14,sb:6});
 KA.odin=Object.assign({},KA.jack,{r:{r:-14,f:40,e:62,t:-50},rsw:.25});KA.odin.run={l:KA.jack.run.l,r:KA.odin.r};   // 올드킹(2026-12-13 킹2): 왼팔은 잭 값, 오른팔은 지팡이를 쥐고 팔꿈치를 굽힘. rsw: 오른팔 흔들기 배율   // 요정: 목을 14도 세우고 어깨를 6도 뒤로(2026-12-12 사용자 선택 C·A, 거북목·어깨 말림 고침)
-KA.blackred=KA.jack;KA.oak=KA.jack;KA.jamie=KA.jack;KA.rachel=KA.jack;KA.chris=KA.jack;/* 크리스(2026-12-15 크리스1): 잭 값 *//* 레이첼(2026-12-15 캐릭터11): 잭 값(서 있는 자세 사진과 같음) *//* 제이미(2026-12-15 어려운일1): 잭 값 *//* 오크(2026-12-12): 잭 값 */KA.bess=KA.kay;   // 베스(2026-12-11 공주5) 팔 자세는 케이 값   // 블랙레드 팔 자세는 잭 값으로 시작(2026-12-10)
+KA.blackred=KA.jack;KA.oak=KA.jack;KA.jamie=KA.jack;KA.rachel=KA.jack;KA.kate=KA.jack;/* 케이트(2026-12-16 케이트3): 레이첼처럼 잭 값 */KA.chris=KA.jack;/* 크리스(2026-12-15 크리스1): 잭 값 *//* 레이첼(2026-12-15 캐릭터11): 잭 값(서 있는 자세 사진과 같음) *//* 제이미(2026-12-15 어려운일1): 잭 값 *//* 오크(2026-12-12): 잭 값 */KA.bess=KA.kay;   // 베스(2026-12-11 공주5) 팔 자세는 케이 값   // 블랙레드 팔 자세는 잭 값으로 시작(2026-12-10)
 function kayDust(K,dt){const d=K.dust,P=d.geometry.attributes.position,C=d.geometry.attributes.color;K.dt=(K.dt||0)+dt;
   d.userData.s.forEach((q,i)=>{const u=(K.dt*q.sp+q.ph)%1,f=Math.sin(u*Math.PI)*q.k*(.75+.25*Math.sin(K.dt*9+i));P.setXYZ(i,q.sg*(q.x+.5*u),q.y-6.5*u*u,q.z-.8*u);C.setXYZ(i,.92*f,.97*f,f)});P.needsUpdate=C.needsUpdate=true}
 function kayWalk(K,dt,sp){const OB=K.ch?0:walker.obk||0,KC=K.ch||kayModel.ch;/* K.ch: 학생 조연(주인공 아님) — 자기 팔 값, 지팡이 없음 */if(K.dust&&K.dust.visible)kayDust(K,dt);
@@ -5128,7 +5221,8 @@ const PUNCH=window.__PU={dur:1.12,c:{r:[[-.16,-.8,.5],[.28,.9,.3]],l:[[.16,-.8,.
   /* 복싱 자세(2026-12-13 기술1): 시간 비율 a 가드 올리기 끝·s0 뻗기 시작·s1 뻗기 끝(맞는 순간)·h 멈춤 끝·r 거두기 끝·o 가드 내리기 시작, dip 무릎 굽힘(도)·drive 칠 때 더 낮추기·hip 골반 돌리기·wind 뒤로 감기·hunch 웅크리기·chin 턱 당기기 */
   st:{a:.2,s0:.3,s1:.42,h:.5,r:.72,o:.78,dip:12,drive:5,hip:14,wind:10,hunch:8,chin:6}};   // 사용자 선택 B(0.56초, 시안 punch_ABCD)   // 누를 때마다 잽→스트레이트→훅→어퍼컷→위빙(2026-12-11·12-13 사용자 선택)
 const _uv=new THREE.Vector3(),_uv2=new THREE.Vector3(),_uq=new THREE.Quaternion(),_uq2=new THREE.Quaternion(),_uq3=new THREE.Quaternion();
-function punch(){const w=walker;if(!onFoot||!running||paused||bustedT>0||BIRD.on)return;if(heroChar()==='navis'){laser();return}if(heroChar()==='bess'){bessShake();return}if(heroChar()==='oak'){oakSkill();return}if(heroChar()==='odin'){odinBolt();return}if(w.pu!==undefined&&w.pu<.7)return;w.oakR=0;
+function punch(){if(footSkill()==='punch')return;   // 맨손 주먹 기능 제거(2026-12-16 사용자 요청). 인물 전용 기술(레이저 등)만 남김
+  const w=walker;if(!onFoot||!running||paused||bustedT>0||BIRD.on)return;if(heroChar()==='navis'){laser();return}if(heroChar()==='bess'){bessShake();return}if(heroChar()==='oak'){oakSkill();return}if(heroChar()==='odin'){odinBolt();return}if(w.pu!==undefined&&w.pu<.7)return;w.oakR=0;
   if(heroChar()==='pixie'){w.pc=WAND;w.pu=0;w.phit=false;return}   // 요정: 요술봉 위에서 내려치기(2026-12-12 사용자 선택 A)
   w.pk=((w.pk??-1)+1)%PUNCH.list.length;w.pc=PUNCH.list[w.pk];w.pu=0;w.phit=false}
 // 요술봉 내려치기: c 머리 위로 치켜든 자세 → s 앞 아래로 내려친 자세. 맞은 행인은 어질어질 쓰러지고 머리 위에 별 3개가 돈다
@@ -5230,14 +5324,13 @@ function stepPunch(dt){const w=walker;if(w.pu===undefined||w.pu>=1)return;const 
 // 어질어질 별: 쓰러진 행인 머리 위에서 노란 별 3개가 2.5초 동안 빙글 돈다
 function dizzyFx(q){const g=new THREE.Group(),ss=[];for(let i=0;i<3;i++){const s=glowSpr(0xffe27a,1);s.scale.setScalar(.32);g.add(s);ss.push(s)}scene.add(g);let t=0;
   return {tick(dt){t+=dt;const a=t*5,k=t>2?Math.max(0,1-(t-2)/.5):1;g.position.set(q.x,q.state==='down'?.55:1.95,q.z);ss.forEach((s,i)=>{const b=a+i*2.094;s.position.set(Math.cos(b)*.35,Math.sin(b*2)*.05,Math.sin(b)*.35);s.material.opacity=k});return t<2.5},done(){scene.remove(g);ss.forEach(s=>s.material.dispose())}}}
-$('#view').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&onFoot)punch()});
 /* 걷기 시선 끌기(2026-12-16 사용자 요청: 휴대폰에서 터치로 시선 좌우·위아래): 걸을 때 빈 화면을 손가락으로 끌면 고개를 돌린다(버드뷰와 같은 방향, 끄는 대로 화면이 손가락을 따라감).
    좌우는 walker.camYaw(1인칭이면 몸 방향도), 위아래는 LOOK.pit(-.6 아래 ~ .8 위). 차에 타면 위아래는 0으로. 도시 훅이 카메라를 돌리는 곳(학교 교실 문)은 끈 뒤 4초 동안 쉰다(window.__look.t) */
 const LOOK=window.__look={pit:0,t:0,P:new Map()};
 $('#view').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!onFoot||BIRD.on||(window.TALK&&TALK.on))return;try{$('#view').setPointerCapture(e.pointerId)}catch(_){};LOOK.P.set(e.pointerId,[e.clientX,e.clientY])});
 $('#view').addEventListener('pointermove',e=>{const p=LOOK.P.get(e.pointerId);if(!p)return;if(!onFoot||BIRD.on){LOOK.P.delete(e.pointerId);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
   walker.camYaw=wrapA(walker.camYaw+dx*.005);if(fpWalk())walker.h=walker.camYaw;LOOK.pit=clamp(LOOK.pit+dy*.004,-.6,.8);LOOK.t=performance.now()});
-for(const ev of ['pointerup','pointercancel'])$('#view').addEventListener(ev,e=>LOOK.P.delete(e.pointerId));   // PC 왼쪽 클릭도 공격
+for(const ev of ['pointerup','pointercancel'])$('#view').addEventListener(ev,e=>LOOK.P.delete(e.pointerId));
 function pedPunched(q,fx,fz){q.state='down';q.t=0;q.fall=0;q.vx=fx*2.2;q.vz=fz*2.2;q.h=Math.atan2(-fx,-fz);q.foe=null;sfx('punch');shake=Math.max(shake,.15);
   if(!q.punched){q.punched=true;stars=Math.min(5,stars+1);escapeT=0;toast('You punched someone','Wanted +1')}}
 /* 네이비스 손바닥 레이저(2026-12-12 사용자 선택 B: 굵은 빔·한 손, 왼손 손목 받침, 시안 docs/mockups/navis_laser_ABCD.jpg). 다른 인물은 주먹 그대로.
@@ -5494,13 +5587,11 @@ addEventListener('keydown',e=>{
   keys[e.code]=true;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
   if(BIRD.on&&!paused){if(e.code==='Escape'||e.code==='KeyB'){birdSet(false);return}if(['KeyF','KeyE','Enter','KeyR','KeyN','KeyV','KeyQ'].includes(e.code))return}   // 버드뷰: Esc·B로 돌아가기, Q/E는 오르내리기
-  if(e.code==='KeyB'&&!e.repeat&&running&&!paused)birdSet(true);
   if(e.code==='KeyP'||e.code==='Escape')togglePause();
   if(e.code==='KeyM')toggleSound();
   if(e.code==='KeyR'&&running&&!onFoot)resetPlayer();
   if((e.code==='KeyF'||e.code==='KeyE'||e.code==='Enter')&&!e.repeat)toggleFoot();
   if(e.code==='KeyG'&&!e.repeat)skillBtn();   // 인물 능력(딥다크 까마귀·세리나 불 벽)
-  if(e.code==='KeyX'&&!e.repeat)punch();   // 내린 상태 공격(PC)
   if(e.code==='KeyC'&&!e.repeat&&running)takeShot();
   if(e.code==='KeyN'&&!e.repeat&&running)toggleNav();
   if(e.code==='KeyV'&&!e.repeat&&running)toggleView();
@@ -5535,13 +5626,13 @@ function readInput(){
   inp.boost=!!((k.ShiftLeft||k.ShiftRight||tBoost||performance.now()<boostUntil)&&(boost>.02||nitro>0)&&inp.throttle>0);
 }
 const isTouch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
+let FPV=true;   // 늘 1인칭으로 시작(2026-12-16 사용자 요청), 버튼·V키로 3인칭과 번갈아
 function hold(el,on){
   el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){};el.classList.add('on');on(true)});
   const off=()=>{el.classList.remove('on');on(false)};
   el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('lostpointercapture',off);
 }
 hold($('#t-gas'),v=>{tGas=v});
-$('#t-atk').addEventListener('pointerdown',e=>{e.preventDefault();punch()});   // 걸을 때 공격(네이비스는 레이저)
 hold($('#b-boost'),v=>{tBoost=v});
 $('#t-boost').addEventListener('pointerdown',e=>{e.preventDefault();if(boost<=.02&&nitro===0)return;boostUntil=performance.now()+3000;   // 한 번 누르면 3초
   const b=$('#t-boost');b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')});
@@ -5576,7 +5667,7 @@ function gameOff(){try{saveTrip()}catch(e){}try{STATS.flush()}catch(e){}   // �
   try{if(fsOn())FSD.exitFullscreen()}catch(e){}
   try{window.close()}catch(e){}
   setTimeout(()=>{$('#offScreen').hidden=false},250)}
-$('#pmBird').addEventListener('click',()=>{togglePause();birdSet(true)});
+/* 버드뷰 메뉴·B키 제거(2026-12-16 사용자 요청: 일단 제거). 버드뷰 코드는 남김 */
 /* 버드뷰(2026-12-06 사용자 선택, docs/mockups/bird_fly.png): 일시정지 메뉴 Bird view(PC는 B키)로 켠다. 새가 되어 도시 위를 난다. 게임은 계속 가고 차·Kay는 그 자리에 선다.
    휴대폰: 왼쪽 조이스틱 날기, 화면 끌기 고개 돌리기, ▲▼ 오르내리기. PC: WASD 날기, 마우스 끌기, E·Space 위로, Q 아래로, Esc·B 돌아가기. 높을수록 빠르고 멀리 보인다(안개를 걷음) */
 {const d=document.createElement('div');d.id='bird';d.hidden=true;if(!isTouch)d.classList.add('pc');
@@ -5892,7 +5983,7 @@ const GOAL=CITY.goal;let goalDone=!!(trip&&trip.goal);
  const c=document.createElement('button');c.id='b-shot';c.type='button';c.setAttribute('aria-label','Screenshot');c.innerHTML='<i></i>';n.style.display='none';/* 네비 버튼 삭제(2026-12-15 사용자 요청): 화면에서만 뺌, 네비는 켜진 채 */r.append(n,f,c);$('.tr').prepend(r,$('#wx'));c.addEventListener('click',takeShot)}
 {const g=document.createElement('button');g.id='b-set';g.type='button';g.setAttribute('aria-label','Settings');g.innerHTML='<i></i>';
  g.style.setProperty('--gear','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>')+'")');
- const v=document.createElement('button');v.id='b-view';v.type='button';v.setAttribute('aria-label','Driver view on / off');v.textContent='1P';v.classList.toggle('on',fpv());v.addEventListener('click',toggleView);$('#wx').after(g);g.after(v);/* 1인칭 버튼은 톱니 아래(윗줄에 넣으면 좁은 휴대폰에서 돈 상자와 겹침) */g.addEventListener('click',()=>{if(!paused)togglePause()})}$('#hud').append($('#mpill'));   // 오른쪽 위: 내리기 아이콘, 날씨 / 맨 위 가운데: 미션 한 줄
+ const v=document.createElement('button');v.id='b-view';v.type='button';v.setAttribute('aria-label','Driver view on / off');v.innerHTML='<svg viewBox="0 0 48 48"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 18a15 15 0 0 1 25-6"/><path d="M38 30a15 15 0 0 1-25 6"/></g><path d="M36 6l1 8-8-1z" fill="#fff"/><path d="M12 42l-1-8 8 1z" fill="#fff"/></svg><b></b>';v.addEventListener('click',toggleView);$('#wx').after(g);if(isTouch)$('#touch').append(v);else g.after(v);viewUI();/* 1인칭 버튼은 톱니 아래(윗줄에 넣으면 좁은 휴대폰에서 돈 상자와 겹침) */g.addEventListener('click',()=>{if(!paused)togglePause()})}$('#hud').append($('#mpill'));   // 오른쪽 위: 내리기 아이콘, 날씨 / 맨 위 가운데: 미션 한 줄
 // 화면 캡처: 누르는 순간 한 번 더 그려서 바로 읽는다(버퍼 보존 옵션 없이). 안드로이드·PC는 PNG를 바로 내려받아 저장(안드로이드는 사진첩에 보임), 아이폰만 공유 창.
 function takeShot(){
   try{renderer.render(scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
@@ -5919,8 +6010,9 @@ const NAV={pts:null,t:0,txt:'',key:''};
 /* 운전자 1인칭 시점(2026-12-05 사용자 선택 A안, docs/mockups/first_person.png): 버튼 #b-view, PC는 V키. 차 안 Kay 눈 자리에서 보고 Kay 머리는 숨긴다(손은 핸들에 보임) */
 const FP_EYE=[.42,1.62,-.6],FP_WT=-.45;let fpOn=false;
 const LB={k:0};   // 뒤돌아보기(2026-12-11 사용자 선택 1안, 시안 docs/mockups/lookback/sian.png): PC Q키를 누르는 동안 카메라가 차 앞으로 가서 뒤를 본다. k 0→1, 0.15초   // FP_WT: 1인칭 때 핸들을 눈 쪽으로 세운다(손도 따라감)
-function fpv(){try{return localStorage.getItem('cx-fpv')==='1'}catch(e){return false}}
-function toggleView(){const on=!fpv();try{localStorage.setItem('cx-fpv',on?'1':'0')}catch(e){}$('#b-view').classList.toggle('on',on)}
+function fpv(){return FPV}
+function viewUI(){const b=$('#b-view b');if(b)b.textContent=FPV?'TPP':'FPP'}   // 누르면 바뀔 시점을 보여 줌(배그식)
+function toggleView(){FPV=!FPV;viewUI()}
 // 차 안(계기판·바늘 두 개·앞유리 틀·백미러)은 1인칭일 때만 보이는 단순한 상자들. 차가 바뀌면 새 차에 다시 만든다
 function fpCockpit(P){if(P.fpc)return P.fpc;const g=new THREE.Group(),dk=new THREE.MeshLambertMaterial({color:0x2a2a34,emissive:0x101016}),tr=new THREE.MeshLambertMaterial({color:0x5a5a6c,emissive:0x1c1c24}),
   face=new THREE.MeshBasicMaterial({color:0x0c0c12}),rim=new THREE.MeshBasicMaterial({color:0x9aa0b4}),nd=new THREE.MeshBasicMaterial({color:0xff4a3a}),
@@ -6160,7 +6252,7 @@ function abilityTick(dt){const k=abilityKind();if(AB.look>0)AB.look-=dt;
   if(AB.wall&&!wallTick(AB.wall,dt))wallDone(AB.wall);
   for(let i=AB.fx.length-1;i>=0;i--)if(!AB.fx[i].tick(dt)){AB.fx[i].done();AB.fx.splice(i,1)}
   if(AB.fogT>0||AB.fogEl){if(!AB.fogEl){AB.fogEl=document.createElement('div');AB.fogEl.id='ab-fog';document.body.appendChild(AB.fogEl)}if(AB.fogT>0&&(stars===0||!running))AB.fogT=0;AB.fogT=Math.max(0,AB.fogT-dt);AB.fogEl.style.opacity=AB.fogT>0?1:0}
-  let b=AB.el;if(!b){b=AB.el=document.getElementById('b-ab');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skillBtn()})}const bird=typeof BIRD!=='undefined'&&BIRD.on,show=running&&!bird&&(onFoot||(!!k&&stars>0)),bk=onFoot?footSkill():k;
+  let b=AB.el;if(!b){b=AB.el=document.getElementById('b-ab');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skillBtn()})}const bird=typeof BIRD!=='undefined'&&BIRD.on,bk=onFoot?footSkill():k,show=running&&!bird&&(onFoot?bk!=='punch':(!!k&&stars>0));   // 펀치 버튼은 아예 안 띄움(2026-12-16 사용자 요청)
   if(b.hidden===show)b.hidden=!show;if(!show)return;if(b.dataset.k!==bk){b.dataset.k=bk;b.className=bk+(onFoot?' foot':'')}if(onFoot){b.style.setProperty('--p','360deg');return}
   b.style.setProperty('--p',AB.ready/AB.READY*360+'deg');b.classList.toggle('wait',!(AB.ready>0))}   // 켜진 동안 흰 테두리가 줄어든다(남은 시간)
 /* ---------- 메인 루프 ---------- */
@@ -6389,6 +6481,7 @@ function frame(now){
   requestAnimationFrame(frame);
   let dt=Math.min(.05,(now-last)/1000);last=now;
   applyEnv(dt);
+  if(CITYJOB&&!CITYJOB.done&&(running||!document.getElementById('splash'))){const need=running&&(BIRD.on||!(CX.cityWait&&CX.cityWait()));cityJobStep(need?1e9:!$('#loading').hidden?40:running?8:14)}   // 미룬 도시 만들기: 회사 로고가 떠 있는 동안은 쉬고(로고가 빨리 걷히게), 첫 화면 14ms, 로딩 화면(가려짐) 40ms, 학교 안 8ms씩. 학교 밖·버드뷰면 한 번에 끝낸다
   if(running&&!paused){const steps=dt>.025?2:1;try{for(let s=0;s<steps;s++)update(dt/steps)}catch(err){console.error(err)}}   // 한 곳에서 오류가 나도 화면은 계속 그린다
   else if(!running){ // 타이틀 화면: 천천히 도는 카메라
     elapsed+=dt;if(NOCAR&&CX.titleCam)CX.titleCam(elapsed,camera);else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
@@ -6488,32 +6581,32 @@ const HOWTO=(()=>{
   const L={
   ko:{n:"한국어",sub:"게임하는법",tabs:["기본 사용법", "학교 생활", "학교 밖"],ok:"확인",
     goal:g=>"복도 끝 EXIT로 나가면 맨해튼 46번가예요. 걸어서 학교와 거리를 돌아다녀요.",ph:"📱 휴대폰",pc:"⌨️ PC 키보드",
-    touch:[["왼쪽 패드", "누른 채 미는 쪽으로 걸어요"], ["달리기 버튼", "누르고 있으면 달려요"], ["오른쪽 둥근 버튼", "주먹"], ["톱니", "일시정지 · 버드뷰 · 소리"], ["📷 · 1P", "사진 · 시점 바꾸기"]],
-    keys:[["W A S D · ←↑→↓", "걷기"], ["Shift", "달리기"], ["X", "주먹(마우스 왼쪽 클릭도)"], ["B", "버드뷰 (WASD 이동, E·Space 위, Q 아래, B·Esc 돌아가기)"], ["V · C", "시점 · 사진"], ["P·Esc·Tab · M", "메뉴(일시정지) · 소리"], ["↑↓ · Enter (메뉴)", "메뉴에서 고르기"], ["Z · 1 · 2 · 3", "미니맵 확대 (Z 돌려가며 / 1 300m · 2 1km · 3 전체)"], ["O", "전체 화면 켜기·끄기"], ["H · ?", "게임하는법 열기·닫기"], ["Enter (첫 화면)", "다음 · 시작"]],
+    touch:[["왼쪽 패드", "누른 채 미는 쪽으로 걸어요"], ["달리기 버튼", "누르고 있으면 달려요"], ["톱니", "일시정지 · 소리"], ["📷 · 1P", "사진 · 시점 바꾸기"]],
+    keys:[["W A S D · ←↑→↓", "걷기"], ["Shift", "달리기"], ["V · C", "시점 · 사진"], ["P·Esc·Tab · M", "메뉴(일시정지) · 소리"], ["↑↓ · Enter (메뉴)", "메뉴에서 고르기"], ["Z · 1 · 2 · 3", "미니맵 확대 (Z 돌려가며 / 1 300m · 2 1km · 3 전체)"], ["O", "전체 화면 켜기·끄기"], ["H · ?", "게임하는법 열기·닫기"], ["Enter (첫 화면)", "다음 · 시작"]],
     mIntro:"학교 안은 실제 건물처럼 걸어 들어가요.",
     ms:[["🏫", "학교 안 걷기", "로비 · 사물함 복도 · 교실 101 · 카페테리아 · 강당. 화면 위 표시창에 층·방 이름과 수업 남은 시간이 나와요"], ["🔓", "사물함 열기", "사물함 앞에 서면 나오는 \"사물함 열기\" 버튼을 눌러요"], ["🪜", "2층 가기", "계단으로 올라가면 도서관과 교실이 더 있어요"], ["🧑‍🎓", "학교 친구들", "복도를 걷는 학생들 사이를 지나가 보세요"]],
     tipH:"팁",tip:"미니맵의 학교 이름표(엘리스 하트먼 고등학교)를 보고 찾아가요.",
     f:["복도에서 거리로", "시작은 학교 복도예요. 끝의 EXIT까지 걸어가요", "EXIT를 지나면 W 46th St로 나와요", "학교에 들어가기", "46번가 남쪽의 엘리스 하트먼 고등학교 정문으로 걸어 들어가요", "거리 걷기", "차가 횡단보도에서는 서 줘요. 그래도 길을 건널 땐 주변을 잘 보세요", "⚠️ 차가 많은 길에서는 조심해서 걸어요"]},
   en:{n:"English",sub:"How to play",tabs:["Basics", "School life", "Outside"],ok:"Got it",
     goal:g=>"Walk to the EXIT at the end of the hallway and you are on W 46th St in Manhattan. Explore the school and the streets on foot.",ph:"📱 Phone",pc:"⌨️ PC keyboard",
-    touch:[["Left pad", "Hold and push to walk that way"], ["Run button", "Hold to run"], ["Round button, right", "Punch"], ["Gear icon", "Pause · Bird view · Sound"], ["📷 · 1P", "Photo · Change view"]],
-    keys:[["W A S D · ←↑→↓", "Walk"], ["Shift", "Run"], ["X", "Punch (or left click)"], ["B", "Bird view (WASD move, E·Space up, Q down, B·Esc back)"], ["V · C", "View · Photo"], ["P·Esc·Tab · M", "Open menu (pause) · Sound"], ["↑↓ · Enter (menu)", "Choose · Select in the menu"], ["Z · 1 · 2 · 3", "Minimap zoom (Z cycles / 1 300m · 2 1km · 3 ALL)"], ["O", "Fullscreen on/off"], ["H · ?", "Open/close How to play"], ["Enter (start screen)", "Next · Start"]],
+    touch:[["Left pad", "Hold and push to walk that way"], ["Run button", "Hold to run"], ["Gear icon", "Pause · Sound"], ["📷 · 1P", "Photo · Change view"]],
+    keys:[["W A S D · ←↑→↓", "Walk"], ["Shift", "Run"], ["V · C", "View · Photo"], ["P·Esc·Tab · M", "Open menu (pause) · Sound"], ["↑↓ · Enter (menu)", "Choose · Select in the menu"], ["Z · 1 · 2 · 3", "Minimap zoom (Z cycles / 1 300m · 2 1km · 3 ALL)"], ["O", "Fullscreen on/off"], ["H · ?", "Open/close How to play"], ["Enter (start screen)", "Next · Start"]],
     mIntro:"Inside the school you walk through the building like a real one.",
     ms:[["🏫", "Walk the school", "Lobby · locker hall · room 101 · cafeteria · auditorium. The panel at the top shows the floor, the room and the time left in class"], ["🔓", "Open a locker", "Stand at a locker and tap the \"Open locker\" button"], ["🪜", "Go upstairs", "Take the stairs for the library and more classrooms"], ["🧑‍🎓", "Your schoolmates", "Make your way through the students in the hall"]],
     tipH:"Tips",tip:"Find the school on the minimap by its label, Ellis Hartman High School.",
     f:["From hallway to street", "You start in the school hallway. Walk to the EXIT at the end", "Past the EXIT you come out on W 46th St", "Enter the school", "Walk in through the front doors of Ellis Hartman High School, south of 46th St", "Walking the streets", "Cars stop for you at crosswalks. Still, look around before you cross", "⚠️ Be careful on busy roads"]},
   ja:{n:"日本語",sub:"遊び方",tabs:["基本操作", "学校生活", "学校の外"],ok:"OK",
     goal:g=>"廊下の突き当たりのEXITから出ると、マンハッタンの46番街です。歩いて学校や街を探検しよう。",ph:"📱 スマホ",pc:"⌨️ PCキーボード",
-    touch:[["左のパッド", "押したまま倒した方向へ歩きます"], ["ダッシュボタン", "押し続けると走ります"], ["右の丸いボタン", "パンチ"], ["歯車", "一時停止・バードビュー・サウンド"], ["📷 · 1P", "写真 · 視点切り替え"]],
-    keys:[["W A S D · ←↑→↓", "歩く"], ["Shift", "走る"], ["X", "パンチ（左クリックでも）"], ["B", "バードビュー（WASDで移動、E·Spaceで上、Qで下、B·Escで戻る）"], ["V · C", "視点 · 写真"], ["P·Esc·Tab · M", "メニュー（一時停止）· サウンド"], ["↑↓ · Enter（メニュー）", "メニューで選ぶ"], ["Z · 1 · 2 · 3", "ミニマップの拡大（Zで切り替え / 1 300m · 2 1km · 3 全体）"], ["O", "全画面 オン/オフ"], ["H · ?", "遊び方を開く/閉じる"], ["Enter（スタート画面）", "次へ · スタート"]],
+    touch:[["左のパッド", "押したまま倒した方向へ歩きます"], ["ダッシュボタン", "押し続けると走ります"], ["歯車", "一時停止・サウンド"], ["📷 · 1P", "写真 · 視点切り替え"]],
+    keys:[["W A S D · ←↑→↓", "歩く"], ["Shift", "走る"], ["V · C", "視点 · 写真"], ["P·Esc·Tab · M", "メニュー（一時停止）· サウンド"], ["↑↓ · Enter（メニュー）", "メニューで選ぶ"], ["Z · 1 · 2 · 3", "ミニマップの拡大（Zで切り替え / 1 300m · 2 1km · 3 全体）"], ["O", "全画面 オン/オフ"], ["H · ?", "遊び方を開く/閉じる"], ["Enter（スタート画面）", "次へ · スタート"]],
     mIntro:"学校の中は本物の建物のように歩いて入れます。",
     ms:[["🏫", "学校の中を歩く", "ロビー · ロッカーの廊下 · 教室101 · カフェテリア · 講堂。画面上の表示で階・部屋の名前と授業の残り時間がわかります"], ["🔓", "ロッカーを開ける", "ロッカーの前に立つと出る「ロッカーを開ける」ボタンを押します"], ["🪜", "2階へ", "階段を上ると図書館や教室があります"], ["🧑‍🎓", "学校の友だち", "廊下を歩く生徒たちの間を進んでみましょう"]],
     tipH:"ヒント",tip:"ミニマップのラベル（エリス・ハートマン高校）で学校を探そう。",
     f:["廊下から街へ", "スタートは学校の廊下。突き当たりのEXITまで歩きます", "EXITを出るとW 46th Stに出ます", "学校に入る", "46番街の南にあるエリス・ハートマン高校の正面玄関から入ります", "街を歩く", "横断歩道では車が止まってくれます。それでも渡る前に周りを見ましょう", "⚠️ 車の多い道では気をつけて歩こう"]},
   es:{n:"Español",sub:"Cómo jugar",tabs:["Básico", "Vida escolar", "Fuera"],ok:"Entendido",
     goal:g=>"Camina hasta la salida EXIT al final del pasillo y saldrás a la calle W 46th, en Manhattan. Explora el instituto y las calles a pie.",ph:"📱 Móvil",pc:"⌨️ Teclado de PC",
-    touch:[["Pad izquierdo", "Mantén y empuja para caminar hacia allí"], ["Botón de correr", "Mantén pulsado para correr"], ["Botón redondo derecho", "Puñetazo"], ["Engranaje", "Pausa · Vista aérea · Sonido"], ["📷 · 1P", "Foto · Cambiar vista"]],
-    keys:[["W A S D · ←↑→↓", "Caminar"], ["Shift", "Correr"], ["X", "Puñetazo (o clic izquierdo)"], ["B", "Vista aérea (WASD mover, E·Space subir, Q bajar, B·Esc volver)"], ["V · C", "Vista · Foto"], ["P·Esc·Tab · M", "Menú (pausa) · Sonido"], ["↑↓ · Enter (menú)", "Elegir en el menú"], ["Z · 1 · 2 · 3", "Zoom del minimapa (Z alterna / 1 300m · 2 1km · 3 TODO)"], ["O", "Pantalla completa sí/no"], ["H · ?", "Abrir/cerrar Cómo jugar"], ["Enter (pantalla inicial)", "Siguiente · Empezar"]],
+    touch:[["Pad izquierdo", "Mantén y empuja para caminar hacia allí"], ["Botón de correr", "Mantén pulsado para correr"], ["Engranaje", "Pausa · Sonido"], ["📷 · 1P", "Foto · Cambiar vista"]],
+    keys:[["W A S D · ←↑→↓", "Caminar"], ["Shift", "Correr"], ["V · C", "Vista · Foto"], ["P·Esc·Tab · M", "Menú (pausa) · Sonido"], ["↑↓ · Enter (menú)", "Elegir en el menú"], ["Z · 1 · 2 · 3", "Zoom del minimapa (Z alterna / 1 300m · 2 1km · 3 TODO)"], ["O", "Pantalla completa sí/no"], ["H · ?", "Abrir/cerrar Cómo jugar"], ["Enter (pantalla inicial)", "Siguiente · Empezar"]],
     mIntro:"Dentro del instituto caminas por el edificio como en uno real.",
     ms:[["🏫", "Recorre el instituto", "Vestíbulo · pasillo de taquillas · aula 101 · cafetería · auditorio. El panel de arriba muestra la planta, la sala y el tiempo que queda de clase"], ["🔓", "Abrir una taquilla", "Ponte frente a una taquilla y pulsa el botón «Abrir taquilla»"], ["🪜", "Subir al piso 2", "Por las escaleras hay biblioteca y más aulas"], ["🧑‍🎓", "Tus compañeros", "Abre paso entre los estudiantes del pasillo"]],
     tipH:"Consejos",tip:"Encuentra el instituto en el minimapa por su etiqueta, Ellis Hartman High School.",
@@ -6631,7 +6724,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
       if(me&&!me.char&&!edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 예전 플레이어: 정보는 있으니 캐릭터만 받는다
       $('#idErr').textContent='';$('#idPanel').hidden=false;setTimeout(()=>{if(!isTouch)$('#idName').focus()},50)})};
   // 잭이 먼저·처음 골라진 값(2026-12-08 사용자 요청). 이미 정보를 넣은 예전 플레이어(char 없음)는 그대로 케이
-  const CHARS=[{id:'jamie',name:'JAMIE',tag:'Old money, new start'},{id:'rachel',name:'RACHEL',tag:'Sunshine with a secret'},{id:'chris',name:'CHRIS',tag:"I'm Chris Hartman."}];/* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
+  const CHARS=[{id:'jamie',name:'JAMIE',tag:'Old money, new start'},{id:'rachel',name:'RACHEL',tag:'Sunshine with a secret'},{id:'chris',name:'CHRIS',tag:"I'm Chris Hartman."},{id:'kate',name:'KATE',tag:'Born for the spotlight'}];/* 케이트(2026-12-16 케이트3): 소개 문구 사용자 확정(B), 대사·목소리는 아직 없어 케이 것을 씀 *//* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
   /* 예전 인물은 고르기에서 뺌(2026-12-15 사용자 선택, docs/WORLD.md: 선생님·교직원으로 나올 예정). 모델·대사·목소리 코드는 그대로 둠. ?char=jack 처럼 주소로는 아직 볼 수 있음 */const CHARS_OLD=[{id:'jack',name:'JACK',tag:'Knows every shortcut'},{id:'kay',name:'KAY',tag:'Loves the open road'},{id:'blackred',name:'BLACKRAY',tag:'Never shuts up'},{id:'pixie',name:'PIXIE',tag:'Small but trouble'},{id:'navis',name:'NAVIS',tag:'Half machine'},{id:'deepdark',name:'DEEPDARK',tag:'Nyx is watching'},{id:'ember',name:'EMBER',tag:'Fire in her hands'},{id:'oak',name:'OAK',tag:'Grows on you.'},{id:'bess',name:'BESS',tag:'Royalty at the wheel'}];   // 올드킹(2026-12-13 킹2, 파일 이름 odin): 10번째, 문구 사용자 선택 A   // 오크(2026-12-12 사용자 결정: 8번째 오크, 9번째 베스. 새인물가오갤나무 세션 모델)   // 베스(2026-12-11 공주5): 소개 문구 2026-12-12 사용자 선택 1번   // 세리나(2026-12-11 세리나4, 파일 이름 ember): 대사·목소리 미정이라 케이 대사에 이름만(요정과 같은 묶음), 팔 자세는 케이 값   /* 딥다크(2026-12-11 마녀5): 사용자 지정 6번째, 대사 DLINES·목소리 sfx/deepdark/ */   // 네이비스(2026-12-11 새인물 네뷸라 세션, 대사·목소리는 미정: 케이 대사에 이름만). 순서는 docs/decisions.md '인물 순서'   // 블랙레드 소개 문구는 임시(데드풀대사1 세션)
   let char='jamie',edit=false;
   // 카드 대기 동작(2026-12-08 사용자 선택: 잭 목 풀기, 케이 허리 돌리기): 고르기 창을 처음 열 때 chars/idle.js와 두 모델을 받아 카드 사진 자리에 직접 그린다. 못 받으면 사진 그대로. 움직임 줄이기 설정이면 하지 않는다
@@ -6642,10 +6735,10 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
     fetch('sfx/'+(id==='jamie'?'jack':id)+'/welcome_'+(Math.random()*(id==='blackred'?6:id==='chris'?8:10)|0)+'.mp3').then(r=>r.arrayBuffer()).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==chN||char!==id||$('#chPanel').hidden)return;
       const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=heroVol(id);s.connect(g);g.connect(master);const t0=AC.currentTime;s.start();chSrc=s;
       CharIdleTalk(box,Mouth.track(Mouth.feats(b.getChannelData(0),b.sampleRate,60),60,.8),()=>AC.currentTime-t0)}).catch(()=>{})};
-  let chPg=0,chMv=0;const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/3));$('#chPanel').classList.toggle('one',N===1);n=Math.max(0,Math.min(N-1,n));
+  const CHPP=4;let chPg=0,chMv=0;   /* 한 쪽 4명: 좁은 화면 2×2, 가로로 넓은 화면 4×1(2026-12-16 사용자 요청 반응형) */const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/CHPP));$('#chPanel').classList.toggle('one',N===1);n=Math.max(0,Math.min(N-1,n));
     if(an&&n!==chPg&&!matchMedia('(prefers-reduced-motion:reduce)').matches){if(chMv)return;chMv=1;const d=n>chPg?1:-1,w=$('#chWrap');w.classList.add('mv');cl.style.transition='transform .17s ease-in';cl.style.transform='translateX('+(-d*112)+'%)';   // 옆으로 밀려 나가고, 새 쪽이 반대편에서 들어온다
       setTimeout(()=>{chPage(n);cl.style.transition='none';cl.style.transform='translateX('+(d*112)+'%)';cl.offsetWidth;cl.style.transition='transform .22s ease-out';cl.style.transform='';setTimeout(()=>{w.classList.remove('mv');cl.style.transition='';chMv=0},230)},170);return}
-    chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/3|0)!==chPg));
+    chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/CHPP|0)!==chPg));
     $('#chPrev').disabled=$('#chPgL').disabled=chPg===0;$('#chNext').disabled=$('#chPgR').disabled=chPg===N-1;$('#chPgN').textContent=(chPg+1)+' / '+N;chLive()};
   const chLive=()=>{if(!window.CharIdle)return;for(const x of $('#chList').children){const f=x.querySelector('.chF');if(!f)continue;if(!x.classList.contains('off'))CharIdle(f,x.dataset.id);else CharIdleStop(f)}};   // 보이는 3명만 3D, 나머지는 끔(2026-12-11 사용자 선택 B)
   const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=e?'Done ✓':'Enroll ▶';for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터

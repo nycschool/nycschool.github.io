@@ -3,7 +3,7 @@ from PIL import Image, ImageFilter
 src,out,name=sys.argv[1],sys.argv[2],sys.argv[3]
 im=Image.open(src).convert("RGBA").resize((1024,1024),Image.LANCZOS); a=np.asarray(im).astype(float)
 l=a[...,:3].mean(2)/255.; m=a[...,3]>60
-lo,hi=np.percentile(l[m],3),np.percentile(l[m],97); t=np.clip((l-lo)/(hi-lo),0,1)
+lo,hi=np.percentile(l[m],3),np.percentile(l[m],97); t=np.clip((l-lo)/(hi-lo),0,1) if hi-lo>0.02 else np.full_like(l,0.5)   # 거의 한 색인 그림(2445)은 0으로 나눠 검게 나오던 것 막음
 # blonde gradient: deep honey -> golden -> pale champagne
 stops=np.array([[0.0,(150,108,58)],[0.3,(200,158,92)],[0.65,(234,200,138)],[1.0,(252,236,196)]],dtype=object)
 xs=np.array([s[0] for s in stops]); cs=np.array([s[1] for s in stops],float)

@@ -122,8 +122,10 @@
 ## 학교PO4 (2026-12-15, 브랜치 claude/school-po3)
 - 교실 들어가기(사용자 선택 1: 카지노 VIP룸 방식, 버튼 없음): `cities/manhattan/extras.js` 맨 아래 '교실 들어가기' 블록(CL 교실 5곳, 시험 훅 window.__cls). 파란 두짝 문(2.4m 안이면 열림), 문 앞 1.6m 끌어 주기, 카메라 방향은 엔진 훅 `CX.camYaw`(index.html 카메라). 101 책상 줄을 문에서 비킴
 - 대화 번역보기(사용자 요청): `school/talk.js` 대사·미션 목표 알림은 영어만, 기기 언어가 영어가 아니면 오른쪽 아래 '번역보기'(한국어=대사의 ko, 다른 언어=브라우저 Translator → 구글 번역)
-- 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 크리스·케이트·후드티는 모델이 없어 단순 모형 그대로
-- 배포 요청은 아직 안 보냄(사용자가 고르지 않음)
+- 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel·chris). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 케이트·후드티는 모델이 없어 단순 모형 그대로(케이트 얼굴·머리는 케이트2 세션, 브랜치 claude/kate)
+- 케이트 게임용 모델은 케이트 세션이 만듦(2026-12-16 사용자 지정). chars/kate가 main에 들어오면 index.html `NPC_MODEL`에 'kate'를 더하면 미션 학생도 실제 모델(kayModel의 인물 목록에 kate가 있어야 chars/kate/에서 받음)
+- 미션(다음 미션 고르기·미션 내용)은 'PL' 세션이 담당(2026-12-16 사용자 지정). 학교PO 세션은 미션을 맡지 않음
+- 배포 요청: c37a167까지 배포 세션에 보냄(교실 들어가기·번역보기·레이첼 모델·시선 끌기)
 ## ET1 → ET2 인수인계 (영어 학습 게임, 2026-12-15)
 - 사용자 원칙: 영어공부 느낌 없이 최대한 게임스럽게. 시험지·점수 숫자 노출 금지, 영어를 알아들어야 상황이 풀리는 식
 - 결정: 처음 레벨은 등교 첫날 교무실 장면(직원이 말을 걸고 영어 대답 고르기)으로 정함 / 영어 풀이는 대화 선택지(이해해야 맞는 답, 틀리면 인물 반응이 달라지고 재시도). 단어 뜻 도움(Q3)은 고르지 않음 → 하지 않음
@@ -134,3 +136,33 @@
 - ET2 한 일(2026-12-15): 시안 A(메신저형)·직원 K(사용자 선택)로 교무실 장면 적용. school/missions.js 맨 앞 'office' 미션(복도 시작 자리에서 K가 다가옴, 레고 모양 TOON.kstaff), talk.js 대답 고르기 {pick:{lv,opts}}, vocab/level.js LEVEL.place(교무실 결과→레벨, 예전 시험은 LEVEL.test). 교무실 끝나면 바로 LOCKDOWN 시작. 3D 교무실 방은 아직 없음(복도에서 대화)
 - ET2 추가: K 실제 모델(chars/idle.js CharNpc, 미션 인물 d.mh), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
 - 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard). 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
+
+## FD1 → FD2 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(origin/main 합친 위). FD1이 한 일(모두 index.html·CHANGELOG, 배포 요청은 '미고배포' 세션에 보냄): 미니맵 네비 버튼 삭제, 게임하는법 4개 언어를 걷기·학교 생활로 교체, 캐릭터 고르기 2×2(한 쪽 4명 `CHPP`, 4번째 칸 COMING SOON)·상반신 카드·학년 줄 삭제, 로딩 소리 제거(`__logoSfx` 무력화)
+- **첫 화면 로딩 속도(FD2에서 끝냄, 사용자 선택 1번 '도시 만들기 미루기')**
+  - 맨해튼처럼 칸 없는 도시: `runGen(genGround/genBld/genRest(WHOLE))`를 바로 돌리지 않고 `CITYJOB` 줄에 세워 `frame()`에서 `cityJobStep(ms)`로 나눠 만든다. 로고(#splash)가 있는 동안 쉼, 첫 화면 14ms, 로딩 화면 40ms, 학교 안 8ms. `CX.cityWait()`가 false(학교 밖)거나 버드뷰면 한 번에 끝낸다. 상태 `window.__cityJob`(done·work·max), 끝난 시각 `window.__cityReadyT`
+  - WHOLE.G는 장면 안 그룹. genRest 줄을 세우는 자리에서 그때까지 장면에 놓인 합칠 물체(`bakeable`)를 그룹으로 옮겨 예전처럼 합친다. 미룬 생성은 전용 난수 RG를 쓴다
+  - 건물(genBld) 결과가 필요한 도시 코드는 `CX.afterCity`(맨해튼: 타임스스퀘어 전광판 TSF·TKB·TSG 합치기, 예전 afterLandmarks A1)
+  - 같이 고침: flatMesh 꼭짓점 열쇠를 숫자 3단 Map으로, 합치기 뒤 3만 개 빼기를 한꺼번에(0.4초→0)
+  - 측정(이 컨테이너): 엔진 준비 4.3→1.9초, 로고 끝 6.5→3.8초. 나눠 만들 때 한 장면 최대 약 0.06~0.1초 멈칫
+  - 2차(같은 날): 엔진 '주요 건물 간판'+`CX.landmark` 묶음(`lmSigns`)도 줄로. 맨해튼 extras는 `CX.part=f`(setter, `CX.cityParts`에 쌓임)로 명소 조각 11개를 줄에 세움. 첫 화면에 필요한 학교·실내 걷기(1031·1134·1346줄)만 `CX.afterLandmarks`로 바로. 줄 순서: 바닥→건물→간판·명소→afterCity→조각들→소품·합치기
+  - 타임스스퀘어 전광판 카드(tsAds): 처음엔 바탕만, 글꼴 받은 뒤 6ms씩 나눠 그림. 합치기는 삼각형 15000개마다 쉼. jamie_game.json 소수 5자리로(gzip 308→219KB)
+  - 최종 측정(이 컨테이너): 엔진 준비 4.3→1.6~1.8초, 로고 끝 6.5→3.4~4.0초(잴 때마다 흔들림), 나눠 만들 때 한 장면 최대 약 0.05초(부하 때 0.09초)
+  - 남은 것: `chars/kate/kate_game.json` 404(main에도 있음). 다른 인물 json도 소수 줄이기 가능(다른 세션이 고치는 중이라 안 건드림)
+- 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS
+
+## 학교PO4 → 미고PO5 인수인계 (2026-12-16)
+- 브랜치 `claude/school-po3` 그대로 이어 씀(배포는 '배포' 세션 전담, main에 직접 올리지 않음)
+- 배포 요청은 f692646까지 보냄(교실 들어가기·번역보기·레이첼/크리스 모델·시선 끌기). 그 뒤 커밋(학생 안경 9dd3136 등)은 아직 배포 요청 안 함
+- 실제 주소(https://nycschool.github.io/) 확인은 아직 안 함: 교실 101 문으로 걸어 들어가기, LOCKDOWN 크리스·레이첼 실제 모델, 휴대폰 걷기 빈 화면 끌기 시선, 대화·목표 알림 번역보기, 학생 안경
+- 학생 안경: 자료실 6가지 `chars/glasses`, 도구·기록 `tools/characters/makehuman/glasses_lib/README.md`. 시안 도구(인물 머리에 안경 씌워 찍는 view.html·shoot.js)는 학교PO4 스크래치에만 있었음 — 필요하면 README대로 다시 만듦
+- 담당 나눔: 미션은 'PL' 세션, 케이트 모델은 케이트 세션. 케이트 모델이 main에 오면 index.html `NPC_MODEL`에 'kate' 추가
+- 할 일(대기): 케이트 모델 `chars/kate`가 main에 들어오면 index.html `NPC_MODEL`(4928줄 근처)에 'kate' 한 줄 추가. 2026-12-16 미고PO5 확인 때는 main·claude/kate 모두 없음
+- 시험 방법: 서버 8765 + playwright, ca-player {char:'jamie',name:'ClaudeTest'}. 미션 끄기 `__miss.M`(npcs 지우고 done 채움), 교실 훅 `window.__cls`, 시선 `window.__look`, 여러 인물 `window.__npc`, 학생 `window.__stu`
+## FD2 → FD3 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(main에 직접 올리지 말고 '미고배포' 세션에 배포 요청). FD2가 한 일은 모두 이 브랜치에 있고 배포 요청 보냄(마지막 a7ba83f). 실제 주소 확인은 아직
+  - 첫 화면 로딩: 위 'FD1 → FD2' 아래 '첫 화면 로딩 속도' 항목 참고(CITYJOB, CX.part, CX.cityWait)
+  - 펀치 기능 제거(버튼 안 띄움, X키·왼쪽 클릭 삭제, 게임하는법 줄 삭제), 인물 *_game.json 소수 5자리
+  - 시점(사용자 선택 A, 배그 모바일 14·15번 참고): `FPV`(isTouch 옆, 늘 true로 시작), `viewUI()`가 버튼 글자 TPP/FPP, 휴대폰은 `#b-view`를 `#touch` 안 패드 오른쪽 아래로, PC는 오른쪽 위·V키. 걷기 패드 CSS `#touch.foot #steer`(▲▼ span 추가)
+- 인물 파일(베스·올드킹(odin) 등 안 쓰는 인물)은 그대로 두기로 함(사용자 선택 1)
+- 다음 할 일 후보(사용자에게 물을 것): ① 배포 뒤 실제 휴대폰에서 패드·시점 버튼 써 보고 고칠 점 ② 배그 4번 둘러보기(눈) 버튼 시안

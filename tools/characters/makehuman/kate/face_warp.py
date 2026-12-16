@@ -4,7 +4,7 @@
 # 기준점(눈·입·턱)은 모델에서 재므로 다른 인물에도 쓸 수 있다. 값 0은 '안 함'.
 import sys,json,numpy as np
 p=sys.argv[1]; W=dict(eye=1.0,eye_dx=0.0,eye_dy=0.0,tilt=0.0,eye_w=1.0,mid=0.0,chin_h=0.0,chin_w=0.0,jaw=0.0,cheek=0.0,nose_w=0.0,nose_z=0.0,nose_up=0.0,
-       mouth_w=0.0,mouth_up=0.0,lip=0.0,brow_dy=0.0,fore=0.0,temple=0.0,gonial=0.0,lid=0.0,bake={},lowlip=0.0,sil=None,chin_z=0.0,under=0.0,head_w=1.0,side=0.0)
+       mouth_w=0.0,mouth_up=0.0,lip=0.0,brow_dy=0.0,fore=0.0,temple=0.0,gonial=0.0,lid=0.0,bake={},lowlip=0.0,sil=None,chin_z=0.0,under=0.0,head_w=1.0,side=0.0,head_s=1.0)
 if len(sys.argv)>2: W.update(json.load(open(sys.argv[2])).get('warp',{}))
 M=json.load(open(p)); d={m['name']:m for m in M['meshes']}
 ss=lambda t:(lambda u:u*u*(3-2*u))(np.clip(t,0,1)); g=lambda r2:np.exp(-r2)
@@ -110,4 +110,18 @@ if W['sil']:
             lim=np.interp(y,yy,tgt)*0.84; ear=ss((ez-0.55-z)/0.2)*ss((z-(ez-1.5))/0.3)*ss((y-(ey-0.55))/0.15)*(1-ss((y-(ey+0.3))/0.2))
             ax2=ax2-np.clip(ax2-lim,0,None)*ear
         P[:,0]=np.sign(x)*ax2; m['pos']=P.round(5).reshape(sh).tolist()
+# 10) 머리 전체 크기(2026-12-16 케이트3: 사용자 '머리가 너무 작다'): 목 가운데를 중심으로 머리·머리카락·눈 등을 고르게 키움, 목에서 부드럽게 이어짐
+import os
+HS=float(os.environ.get('HEAD_S',W['head_s']))
+if HS!=1:
+    piv=np.array([0.0,chin-0.45,ez-0.85])
+    for m in M['meshes']:
+        if m['name']=='shoes': continue
+        P=np.array(m['pos'],float); sh=P.shape; P=P.reshape(-1,3); w=ss((P[:,1]-(chin-0.95))/0.55)[:,None]
+        if not (w>0).any(): continue
+        m['pos']=(P+(HS-1)*(P-piv)*w).round(5).reshape(sh).tolist()
+        for k,mo in m.get('morph',{}).items():                  # 표정도 같이 크게
+            i=np.array(mo['i']); dl=np.array(mo['d'],float); s0=dl.shape; dl=dl.reshape(-1,3)
+            dl*=(1+(HS-1)*w[i]); mo['d']=dl.round(5).reshape(s0).tolist()
+    print('head_s',HS)
 json.dump(M,open(p,'w'),separators=(',',':')); print('warp ok')
