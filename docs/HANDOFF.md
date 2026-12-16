@@ -123,6 +123,7 @@
 - 교실 들어가기(사용자 선택 1: 카지노 VIP룸 방식, 버튼 없음): `cities/manhattan/extras.js` 맨 아래 '교실 들어가기' 블록(CL 교실 5곳, 시험 훅 window.__cls). 파란 두짝 문(2.4m 안이면 열림), 문 앞 1.6m 끌어 주기, 카메라 방향은 엔진 훅 `CX.camYaw`(index.html 카메라). 101 책상 줄을 문에서 비킴
 - 대화 번역보기(사용자 요청): `school/talk.js` 대사·미션 목표 알림은 영어만, 기기 언어가 영어가 아니면 오른쪽 아래 '번역보기'(한국어=대사의 ko, 다른 언어=브라우저 Translator → 구글 번역)
 - 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel·chris). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 케이트·후드티는 모델이 없어 단순 모형 그대로(케이트 얼굴·머리는 케이트2 세션, 브랜치 claude/kate)
+- 케이트 게임용 모델은 케이트 세션이 만듦(2026-12-16 사용자 지정). chars/kate가 main에 들어오면 index.html `NPC_MODEL`에 'kate'를 더하면 미션 학생도 실제 모델(kayModel의 인물 목록에 kate가 있어야 chars/kate/에서 받음)
 - 미션(다음 미션 고르기·미션 내용)은 'PL' 세션이 담당(2026-12-16 사용자 지정). 학교PO 세션은 미션을 맡지 않음
 - 배포 요청: c37a167까지 배포 세션에 보냄(교실 들어가기·번역보기·레이첼 모델·시선 끌기)
 ## ET1 → ET2 인수인계 (영어 학습 게임, 2026-12-15)
