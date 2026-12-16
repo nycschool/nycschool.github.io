@@ -17,7 +17,7 @@
     0.55
    ],
    "eye": "연갈색",
-   "glasses": "square",
+   "glasses": "g427",
    "height": 0.954,
    "width": 1.09
   },
@@ -37,7 +37,7 @@
     0.94
    ],
    "eye": "갈색",
-   "glasses": "round",
+   "glasses": "g928",
    "height": 1.054,
    "width": 0.943
   },
@@ -77,7 +77,7 @@
     0.46
    ],
    "eye": "연갈색",
-   "glasses": "square",
+   "glasses": "g153",
    "height": 0.974,
    "width": 0.966
   },
@@ -117,7 +117,7 @@
     0.55
    ],
    "eye": "연갈색",
-   "glasses": "round",
+   "glasses": "g1233",
    "height": 1.032,
    "width": 0.923
   },
@@ -137,7 +137,7 @@
     1
    ],
    "eye": "갈색",
-   "glasses": "square",
+   "glasses": "g1233",
    "height": 0.946,
    "width": 1.014
   },
@@ -157,7 +157,7 @@
     0.46
    ],
    "eye": "연갈색",
-   "glasses": "square",
+   "glasses": "g3334",
    "height": 0.989,
    "width": 1.021
   },
@@ -177,7 +177,7 @@
     0.94
    ],
    "eye": "회색",
-   "glasses": "square",
+   "glasses": "g3334",
    "height": 1.047,
    "width": 1.044
   },
@@ -217,7 +217,7 @@
     0.94
    ],
    "eye": "갈색",
-   "glasses": "round",
+   "glasses": "g928",
    "height": 1.044,
    "width": 1.126
   },
@@ -277,7 +277,7 @@
     0.8
    ],
    "eye": "연갈색",
-   "glasses": "round",
+   "glasses": "g928",
    "height": 1.054,
    "width": 0.956
   },
@@ -297,7 +297,7 @@
     0.55
    ],
    "eye": "초록",
-   "glasses": "round",
+   "glasses": "g153",
    "height": 1.052,
    "width": 1.081
   },
@@ -317,7 +317,7 @@
     1
    ],
    "eye": "회색",
-   "glasses": "square",
+   "glasses": "g1233",
    "height": 0.98,
    "width": 0.968
   },
@@ -357,7 +357,7 @@
     0.55
    ],
    "eye": "초록",
-   "glasses": "round",
+   "glasses": "g158",
    "height": 0.997,
    "width": 1.017
   },
@@ -517,7 +517,7 @@
     0.8
    ],
    "eye": "파랑",
-   "glasses": "round",
+   "glasses": "g427",
    "height": 0.996,
    "width": 1.003
   },
@@ -537,7 +537,7 @@
     0.6
    ],
    "eye": "파랑",
-   "glasses": "round",
+   "glasses": "g1233",
    "height": 1.001,
    "width": 1.0
   },
@@ -577,7 +577,7 @@
     0.8
    ],
    "eye": "회색",
-   "glasses": "square",
+   "glasses": "g3334",
    "height": 0.966,
    "width": 0.99
   },
@@ -617,7 +617,7 @@
     0.6
    ],
    "eye": "파랑",
-   "glasses": "square",
+   "glasses": "g427",
    "height": 0.953,
    "width": 0.923
   },
@@ -657,7 +657,7 @@
     0.8
    ],
    "eye": "회색",
-   "glasses": "square",
+   "glasses": "g928",
    "height": 0.985,
    "width": 0.963
   },
@@ -677,7 +677,7 @@
     0.8
    ],
    "eye": "초록",
-   "glasses": "square",
+   "glasses": "g1233",
    "height": 0.954,
    "width": 0.998
   },
@@ -717,7 +717,7 @@
     0.6
    ],
    "eye": "초록",
-   "glasses": "round",
+   "glasses": "g158",
    "height": 1.043,
    "width": 0.952
   },
@@ -737,7 +737,7 @@
     0.94
    ],
    "eye": "초록",
-   "glasses": "round",
+   "glasses": "g1233",
    "height": 0.96,
    "width": 1.137
   },
@@ -837,7 +837,7 @@
     1
    ],
    "eye": "갈색",
-   "glasses": "round",
+   "glasses": "g928",
    "height": 1.033,
    "width": 1.12
   },
@@ -857,7 +857,7 @@
     0.94
    ],
    "eye": "파랑",
-   "glasses": "square",
+   "glasses": "g3334",
    "height": 0.986,
    "width": 0.933
   },
@@ -937,7 +937,7 @@
     0.8
    ],
    "eye": "파랑",
-   "glasses": "round",
+   "glasses": "g158",
    "height": 0.985,
    "width": 0.951
   },
