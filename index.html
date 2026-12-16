@@ -781,7 +781,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=103"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=104"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -1949,8 +1949,8 @@ let neonLeft=STY.neonCount!=null?STY.neonCount:70;   // 네온 간판 수 style.
 }
 }finally{CUR=SCN;CURK=null}}
 if(CITYJOB)CITYJOB.q.push(()=>genBld(WHOLE));
-// 주요 건물 간판: 도로를 향한 가장 긴 벽에 붙인다
-{
+// 주요 건물 간판: 도로를 향한 가장 긴 벽에 붙인다(칸 없는 도시는 첫 화면 뒤 도시 만들기 줄에서, 2026-12-16)
+const lmSigns=()=>{
   const tex=(lm)=>{const st=lm.st,[c,x]=cnv(1024,st==='moma'?256:160),W=c.width,H=c.height;x.textAlign='center';x.textBaseline='middle';
     if(st==='carnegie'){x.fillStyle='#f1e6cc';x.fillRect(0,0,W,H);x.fillStyle='#8a1220';x.font='bold 92px Georgia,serif';x.fillText(lm.sign,W/2,H/2+4,W-60)}
     else if(st==='radio'){x.fillStyle='#14101c';x.fillRect(0,0,W,H);x.shadowColor='#ff2a3a';x.shadowBlur=24;x.fillStyle='#ff4050';x.font='900 84px "Arial Black",Impact,sans-serif';x.fillText(lm.sign,W/2,H/2+4,W-50)}
@@ -1975,9 +1975,11 @@ if(CITYJOB)CITYJOB.q.push(()=>genBld(WHOLE));
         const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.1),new THREE.MeshLambertMaterial({color:fm[k+1],side:THREE.DoubleSide,emissive:fm[k+1],emissiveIntensity:.3}));fl.position.set(px+f.nx*.9,y+hgt/2+3.5,pz+f.nz*.9);fl.rotation.y=Math.atan2(f.nx,f.nz)+Math.PI/2;scene.add(fl)}}}}
     if(CX.landmark)CX.landmark(lm,b,XAPI);   // 도시 전용 명소 모양(맨해튼: 새해 공, 다코타, 성당)
   }
-}
+};
+if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);lmSigns();for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else lmSigns();
 if(CX.afterLandmarks)CX.afterLandmarks(XAPI);   // 도시 전용(맨해튼: 링컨센터 광장 분수)
-if(CX.afterCity){if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);CX.afterCity(XAPI);for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else CX.afterCity(XAPI)}   // 도시 전용: 건물(genBld)을 다 만든 뒤 한 번(맨해튼: 타임스스퀘어 전광판 합치기)
+for(const f of [CX.afterCity,...(CX.cityParts||[])]){if(!f)continue;   // 도시 전용: 건물(genBld)을 다 만든 뒤 한 번(CX.afterCity, 맨해튼: 타임스스퀘어 전광판 합치기)과 명소 조각들(CX.cityParts: CX.part=f로 넣음), 조각 하나씩 한 장면에
+  if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);f(XAPI);for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else f(XAPI)}
 /* 경계: 밖으로 이어지는 길은 공사 바리케이드로 막고, 센트럴 파크는 돌담 */
 {
   // 주황·흰 사선 줄무늬 바리케이드 + ROAD CLOSED 표지판 + 고깔 + 노란 경고등. 차가 실제로 멈추는 자리에 세운다
@@ -2186,7 +2188,7 @@ if(TC.Y){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
     o.updateMatrix();const remap=new Map(),nm=new THREE.Matrix3().getNormalMatrix(o.matrix),idx=g.index,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,v=new THREE.Vector3();
     const parts=g.groups.length?g.groups:[{start:0,count:idx?idx.count:P.count,materialIndex:0}];
     for(const gr of parts){const m=mats[Math.min(gr.materialIndex||0,mats.length-1)];
-      for(let k=gr.start;k+2<gr.start+gr.count;k+=3){
+      for(let k=gr.start;k+2<gr.start+gr.count;k+=3){if(TC.Y&&(TC.TN=(TC.TN||0)+1)%15000===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}   // 도시 전체 벽처럼 아주 큰 물체도 중간에 쉰다
         // 건물은 삼각형마다 400m 칸으로 나눠 담아, 화면 밖 칸은 통째로 그리지 않게 한다
         v.fromBufferAttribute(P,idx?idx.getX(k):k).applyMatrix4(o.matrix);const key=TILED.has(m)?m.uuid+':'+Math.floor(v.x/220)+':'+Math.floor(v.z/220):'f'+m.uuid+':'+farTile(v.x,v.z,240);   // 나머지 소품(신호등 전구, 소화전, 간판 등)도 칸으로 나눠 먼 곳은 숨긴다
         let b=groups.get(key);if(!b){b={m,pos:[],nor:[],uv:needUV(m)?[]:null,idx:[],n:0};groups.set(key,b)}
