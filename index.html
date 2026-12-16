@@ -576,6 +576,8 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #busted h2{font:800 clamp(40px,11vw,52px) Georgia,serif;letter-spacing:.2em;color:#c9a64a;text-shadow:none}
 #busted .card::after{content:'';display:block;width:60px;height:2px;background:#c9a64a;margin:14px auto 0}
 #busted p{color:#f1ead6}
+/* 돈 삭제(2026-12-16 사용자 요청): 돈·여행 경비 표시를 모두 숨김(내부 계산은 그대로 두고 화면에서만 뺌) */
+.cash,#goal,.arcTop,#saved{display:none!important}
 /* ===== 게임 중 HUD 남색+금색 (PD3, 시안 A: 남색 카드·금색 테두리, 2026-12-16) ===== */
 #b-shot,#b-set,#b-view{background:rgba(13,21,51,.88)!important;border:1.5px solid #c9a64a!important;box-shadow:none}
 #b-view{color:#f1ead6}#b-view.on{background:#c9a64a;border-color:#c9a64a;color:#0d1533;box-shadow:none}
@@ -4779,7 +4781,7 @@ function startMission(){
     {const T=mT(m);toast(T.pick?T.pick[0]:'The police are onto you',T.pick?T.pick[1]||'':'Lose them until every star is gone',line('escape'))};sfx('down');
   }
 }
-function finishMission(reward,title,sub){const T=mT(mission);try{STATS.job(mission.type)}catch(e){}reward=Math.round(reward*(T.pay||1));if(T.done)title=T.done;cash+=reward;toast(title+' +'+fmt(reward),sub||'',sayOf(T.sayDone,line('done')));sfx('cash');newMission()}
+function finishMission(reward,title,sub){const T=mT(mission);try{STATS.job(mission.type)}catch(e){}reward=Math.round(reward*(T.pay||1));if(T.done)title=T.done;cash+=reward;toast(title,sub||'',sayOf(T.sayDone,line('done')));sfx('cash');newMission()}
 function updateMission(dt){
   const m=mission,md=Math.hypot(m.x-act.x,m.z-act.z);
   rideStep(dt);paxStep(dt);
@@ -6056,7 +6058,7 @@ function updateHUD(dt){
   const emp=boost<=.02&&nitro===0;if(el.emp!==emp){el.emp=emp;$('#b-boost').classList.toggle('empty',emp);$('#t-boost').classList.toggle('empty',emp)}
   if(hudT>0)return;hudT=.1;
   el.cash.textContent=fmt(cash);
-  if(!goalDone&&cash>=GOAL){goalDone=true;$('#goal').classList.add('done');toast('Trip fund complete','The school trip is on',line('goal'));sfx('cash')}
+  if(!goalDone&&cash>=GOAL){goalDone=true;$('#goal').classList.add('done');void 0}
   $('#goalI').style.width=(goalDone?100:clamp(cash/GOAL*100,0,100))+'%';
   $('#goalT').textContent=goalDone?'TRIP FUND READY':`TRIP FUND ${Math.floor(clamp(cash/GOAL*100,0,99))}%`;
   NAV.t-=.1;if(NAV.t<=0){NAV.t=.5;const r=marker.g.visible&&!$('#b-nav').classList.contains('off')?(onFoot||mission.navX===undefined?navRoute(mission.x,mission.z):navRoute(mission.navX,mission.navZ)):null;NAV.pts=r&&r.pts;const ins=r&&navInstruction(r);   // 네비 안내
@@ -6190,7 +6192,7 @@ const camPos=new THREE.Vector3(),camLook=new THREE.Vector3(),tmp=new THREE.Vecto
 function syncMesh(b,lean,dt=0){b.mesh.position.set(b.x,0,b.z);b.mesh.rotation.y=b.h;if(b.parts.wf){const sp=(lean?b.fwd:(b.v||0))*dt/.41;b.parts.wf.rotation.x+=sp;b.parts.wr.rotation.x+=sp}if(lean&&b.parts.inner)b.parts.inner.rotation.z=clamp(-b.lat*.012,-.08,.08)}
 function busted(){try{STATS.bust()}catch(e){}
   const fine=Math.round(cash*.15);cash-=fine;
-  $('#bustmsg').textContent=fine>0?`You paid a ${fmt(fine)} fine. Your cargo was seized.`:'Your cargo was seized.';
+  $('#bustmsg').textContent=fine>0?'You were caught.':'You were caught.';
   $('#busted').hidden=false;bustedT=2.6;sfx('down');
 }
 function afterBusted(){
@@ -6317,7 +6319,7 @@ function update(dt){
 
   // 드리프트 점수
   if(Math.abs(player.lat)>3.6&&Math.abs(player.fwd)>9){driftScore+=Math.abs(player.lat)*dt*28;driftIdle=0;boost=Math.min(1,boost+dt*.05)}
-  else if(driftScore>0){driftIdle+=dt;if(driftIdle>.6){if(driftScore>60){const g=Math.round(driftScore/5);cash+=g;toast('Drift +'+fmt(g));sfx('cash');kayMurmur('drift',90)}driftScore=0}}
+  else if(driftScore>0){driftIdle+=dt;if(driftIdle>.6){if(driftScore>60){const g=Math.round(driftScore/5);cash+=g;kayMurmur('drift',90)}driftScore=0}}
 
   // 수배
   const near=nearestPolice();
