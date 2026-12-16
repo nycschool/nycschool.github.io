@@ -197,6 +197,105 @@
    "width": 1.021
   },
   {
+   "id": "student_i_0",
+   "base": "student_i",
+   "sex": "f",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "연갈색",
+   "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#101838",
+    "c2": "#bdb8ae"
+   },
+   "height": 0.965,
+   "width": 1.09
+  },
+  {
+   "id": "student_j_0",
+   "base": "student_j",
+   "sex": "m",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "회색",
+   "glasses": "square",
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
+   "height": 0.989,
+   "width": 0.966
+  },
+  {
+   "id": "student_k_0",
+   "base": "student_k",
+   "sex": "f",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    1,
+    1,
+    1
+   ],
+   "eye": "연갈색",
+   "glasses": "square",
+   "prop": {
+    "k": "phone",
+    "c": "#0c0c0e"
+   },
+   "height": 0.964,
+   "width": 1.135
+  },
+  {
+   "id": "student_l_0",
+   "base": "student_l",
+   "sex": "m",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
+   "height": 1.01,
+   "width": 0.982
+  },
+  {
    "id": "student_a_1",
    "base": "student_a",
    "sex": "f",
@@ -390,6 +489,103 @@
    },
    "height": 0.98,
    "width": 0.968
+  },
+  {
+   "id": "student_i_1",
+   "base": "student_i",
+   "sex": "f",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "파랑",
+   "glasses": "round",
+   "prop": {
+    "k": "ball",
+    "c": "#7a3416"
+   },
+   "height": 1.057,
+   "width": 1.103
+  },
+  {
+   "id": "student_j_1",
+   "base": "student_j",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#7a5432"
+   },
+   "height": 0.978,
+   "width": 1.131
+  },
+  {
+   "id": "student_k_1",
+   "base": "student_k",
+   "sex": "f",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#7a1016",
+    "c2": "#0c0c0e"
+   },
+   "height": 1.041,
+   "width": 1.083
+  },
+  {
+   "id": "student_l_1",
+   "base": "student_l",
+   "sex": "m",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    1,
+    1,
+    1
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "prop": {
+    "k": "ball",
+    "c": "#7a3416"
+   },
+   "height": 1.008,
+   "width": 1.005
   },
   {
    "id": "student_a_2",
@@ -586,6 +782,103 @@
    },
    "height": 1.039,
    "width": 0.959
+  },
+  {
+   "id": "student_i_2",
+   "base": "student_i",
+   "sex": "f",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "회색",
+   "glasses": "round",
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
+   "height": 1.0,
+   "width": 1.009
+  },
+  {
+   "id": "student_j_2",
+   "base": "student_j",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    1,
+    1,
+    1
+   ],
+   "eye": "회색",
+   "glasses": "round",
+   "prop": {
+    "k": "phone",
+    "c": "#0c0c0e"
+   },
+   "height": 0.958,
+   "width": 0.956
+  },
+  {
+   "id": "student_k_2",
+   "base": "student_k",
+   "sex": "f",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "회색",
+   "glasses": "round",
+   "prop": {
+    "k": "phone",
+    "c": "#0c0c0e"
+   },
+   "height": 1.017,
+   "width": 1.135
+  },
+  {
+   "id": "student_l_2",
+   "base": "student_l",
+   "sex": "m",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "회색",
+   "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#55575c",
+    "c2": "#3e0d14"
+   },
+   "height": 1.001,
+   "width": 0.95
   },
   {
    "id": "student_a_3",
@@ -785,6 +1078,104 @@
    "width": 1.026
   },
   {
+   "id": "student_i_3",
+   "base": "student_i",
+   "sex": "f",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "갈색",
+   "glasses": "square",
+   "prop": {
+    "k": "phones",
+    "c": "#0c0c0e",
+    "c2": "#18181b"
+   },
+   "height": 1.059,
+   "width": 1.133
+  },
+  {
+   "id": "student_j_3",
+   "base": "student_j",
+   "sex": "m",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "파랑",
+   "glasses": "square",
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
+   "height": 0.983,
+   "width": 1.007
+  },
+  {
+   "id": "student_k_3",
+   "base": "student_k",
+   "sex": "f",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
+   "height": 0.949,
+   "width": 1.001
+  },
+  {
+   "id": "student_l_3",
+   "base": "student_l",
+   "sex": "m",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "회색",
+   "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
+   "height": 1.011,
+   "width": 1.084
+  },
+  {
    "id": "student_a_4",
    "base": "student_a",
    "sex": "f",
@@ -977,6 +1368,106 @@
    },
    "height": 1.008,
    "width": 0.961
+  },
+  {
+   "id": "student_i_4",
+   "base": "student_i",
+   "sex": "f",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#101838",
+    "c2": "#bdb8ae"
+   },
+   "height": 0.993,
+   "width": 0.982
+  },
+  {
+   "id": "student_j_4",
+   "base": "student_j",
+   "sex": "m",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "초록",
+   "glasses": "square",
+   "prop": {
+    "k": "phones",
+    "c": "#7a1016",
+    "c2": "#0c0c0e"
+   },
+   "height": 1.04,
+   "width": 1.093
+  },
+  {
+   "id": "student_k_4",
+   "base": "student_k",
+   "sex": "f",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
+   "height": 1.059,
+   "width": 1.136
+  },
+  {
+   "id": "student_l_4",
+   "base": "student_l",
+   "sex": "m",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "갈색",
+   "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#101838",
+    "c2": "#bdb8ae"
+   },
+   "height": 0.992,
+   "width": 0.954
   },
   {
    "id": "student_a_5",
@@ -1173,6 +1664,105 @@
    },
    "height": 1.046,
    "width": 1.028
+  },
+  {
+   "id": "student_i_5",
+   "base": "student_i",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "회색",
+   "glasses": null,
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
+   "height": 1.042,
+   "width": 0.984
+  },
+  {
+   "id": "student_j_5",
+   "base": "student_j",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "연갈색",
+   "glasses": "round",
+   "prop": {
+    "k": "phones",
+    "c": "#7a1016",
+    "c2": "#0c0c0e"
+   },
+   "height": 1.036,
+   "width": 0.945
+  },
+  {
+   "id": "student_k_5",
+   "base": "student_k",
+   "sex": "f",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "연갈색",
+   "glasses": "round",
+   "prop": {
+    "k": "phones",
+    "c": "#7a1016",
+    "c2": "#0c0c0e"
+   },
+   "height": 1.01,
+   "width": 0.971
+  },
+  {
+   "id": "student_l_5",
+   "base": "student_l",
+   "sex": "m",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
+   "height": 1.02,
+   "width": 1.097
   }
  ]
 }
