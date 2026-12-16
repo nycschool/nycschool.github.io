@@ -3,7 +3,7 @@
 - 인물: 크리스 하트먼(Chris Hartman), 엘리스 하트먼 고등학교 10학년(유급). 척 베이스 느낌(자신만만, 멋 부림, 나비넥타이)
 - docs/WORLD.md 설정 반영(2026-12-16 다시 고침): 부동산 재벌 집안(학교 건물 소유), 문제아, 인정 결핍(아빠), 제이미 절친, 레이첼·케이트를 좋아함, 록펠러 센터 광장, 삼촌 빈센트(마피아)
 - 영어 학습용이라 짧고 쉬운 문장. 게임 코드: index.html `CLINES_D`(앞에 "Chris: "가 붙음). 없는 상황은 cruise 대사로 나온다
-- 목소리는 아직 없음(만들면 sfx/chris/<상황>_<번호>.mp3, 번호는 아래 순서 0부터)
+- 목소리: Kokoro bm_lewis(2026-12-16 사용자 선택, 제이미3 후보 G) → sfx/chris/<상황>_<번호>.mp3 126개(번호는 아래 순서 0부터). 만들기 tools/voice/chris_lines.py. 대사를 고치면 그 줄만 다시 만든다
 
 ## welcome (8)
 0. I'm Chris Hartman. And this is my school.
