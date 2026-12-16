@@ -13,3 +13,10 @@
   - 변형은 새 빌드 없이 재질 색 곱하기(hairMul·skinMul)와 g2.scale(height·width)로. 눈색은 눈 그림 색조 바꾸기, 안경은 머리뼈에 붙이는 간단한 모양(round·square)을 직접 만들어야 함(재료에 없음)
   - 걷기·앉기 동작은 `kayWalk`와 `wiCrowd`의 put(sit)·걷는 학생 6명 로직을 바탕으로 함. 모바일 성능: 학생 1명 약 1.2만 삼각형이라 24명 모두 켜면 무거울 수 있음 → 학교 안에 있을 때만 그리고, 먼 학생은 숨기기
 - 데이터: `chars/students.json`(변형 24명: id, base, hair/hairMul, skinMul, eye, glasses, height, width)
+
+## 학생들2 → 학생들3 인수인계 (2026-12-16)
+- 사용자 선택(2026-12-16): 명단 12명 중 **학생 E·F·G·H**를 다음 확정 모델로 만든다. 학생 A~D 때처럼 학생마다 얼굴 후보 A·B·C·D를 그림으로 보여 주고 고르게 한다
+- E~H의 생김새(머리색·소품·장소·행동)는 저장소에 없다. '학생들' 세션(session_01CejgdAgnvhbVHrN8cPSDSt) 대화 앞부분의 명단 시안 설명에서 찾는다(list_events, kinds ["assistant"], before_id로 앞쪽 페이지). 못 찾으면 그 사실을 말하고 E~H 설명 후보를 시안으로 먼저 보여 준다
+- 만드는 법: `tools/characters/makehuman/students/gen_faces.py`의 `ST` 표에 E~H를 더해 후보 생성(여학생은 rachel/make_rachel.sh, 남학생은 theo/make_face.sh 방식). 재료는 theo/README.md '재료' 줄대로 다시 받는다
+- 확정하면: 게임용 모델 `chars/student_e`… → `variants.py`의 `BASES`에 한 줄 → `python3 tools/characters/makehuman/students/variants.py` → 엔진은 그대로 늘어남(머리색은 이름별 `STU_HC`로 칠하므로 hairMul만 맞으면 됨). 확인 사진 `node tools/tests/students_sheet.js <폴더> sheet`(서버 8802)
+- 학생들2에서 남긴 것: 앉은 학생 자세 확대 확인, B 모델 머리 틈 밝은 점, 휴대폰 성능 재기(사용자가 아직 고르지 않음)
