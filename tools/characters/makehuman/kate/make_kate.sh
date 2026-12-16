@@ -5,8 +5,10 @@ set -e; R=${1:?재료폴더}; O=${2:?출력폴더}; J=$(realpath ${3:-$(dirname 
 M=$R/mpfb/mpfb/data
 python3 rachel/tex_rachel.py $R/sys $O >/dev/null
 python3 kate/tex_kate.py $R/sys $O >/dev/null
-HAIR=2893; HD=comm/h$HAIR
-HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|normal|thumb|render|demo| " | head -1)
+HAIR=${HAIR:-2893}   # 머리 바꾸기(2026-12-16, 학생들3 업데이트 방식): 기본 재료 이름(long01·bob02…)이면 sys/hair/, 숫자면 자료실 sys/comm/h<번호>
+if [ -d "$R/sys/hair/$HAIR" ]; then HD=hair/$HAIR; else HD=comm/h$HAIR; fi
+HT=$(grep -i '^diffuseTexture' $R/sys/$HD/*.mhmat 2>/dev/null | head -1 | awk '{print $2}'); [ -n "$HT" ] && [ -f "$R/sys/$HD/$HT" ] && HT=$R/sys/$HD/$HT || HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|norm|thumb|render|demo|pic|gui|bump|spec| " | head -1)
+if [ "$HAIR" != 2893 ]; then WAVE=${WAVE:-0}; VOL=${VOL:-0}; fi   # 물결·볼륨은 지금 머리(2893)에 맞춘 값이라 다른 머리는 기본 끔
 python3 hairtex_any.py "$HT" $O h$HAIR
 python3 kate/hairbrown.py $O/hn_h$HAIR.png ${HAIRCOL:-0.34,0.23,0.17}
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.argv[2],tex='hn_h'+sys.argv[3]+'.png') for p in d['parts'] if p['name']=='hair'];json.dump(d,open(sys.argv[4],'w'))" $J $HD $HAIR $O/cfg.json

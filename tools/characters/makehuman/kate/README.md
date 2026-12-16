@@ -38,3 +38,10 @@
 - 머리 가닥 꺾임: 레이첼 브랜치의 `rachel/hairwave.py`(끝에 타우빈 다듬기 HSMOOTH 4)를 가져옴 + 정수리·옆머리도 세기 0으로 한 번 더 다듬기(TOPSMOOTH 3, TOPY 10.8)
 - 코 옆 그늘은 지금 값(face_paint shade k 0.12, cav 0.06)에서 거의 안 보여 그대로 둠
 - 남은 것: 머리 윤곽 가장자리 일부 꺾임(fhair01 조각 가장자리라 고정점), 미소 지을 때 입술 사이로 이가 흰 줄처럼 보임, 게임용 줄이기·연결
+
+## 2026-12-16 머리 모양 20가지 (케이트1 → 케이트2 인수인계)
+- 사용자: "머리모양 업데이트 받고 변경해서 20개 보여주세요". '학생들3' 세션 브랜치 claude/epic-keller-ybchx8의 makehuman 도구(rachel/·students/·theo/tex_theo.py)를 가져옴(머리를 번호로 바꿔 끼우는 방식)
+- `make_kate.sh`: `HAIR=<기본 재료 이름 | 자료실 번호>`로 머리 바꾸기. 그림은 mhmat의 diffuseTexture를 먼저 씀. 2893이 아니면 물결·볼륨(WAVE·VOL) 기본 끔
+- 20가지(이름표 A~T): A long01 긴 생머리 / B bob01 / C bob02 / D braid01 / E ponytail01 / F 2893 지금 머리 / G 1471 / H 176 굵은 곱슬 / I 182 프렌치 단발 / J 207 / K 1677 말린 단발 / L 1689 말린 단발+앞머리 / M 2445 / N 2479 / O 2477 올림머리+리본 / P 2808 풍성한 웨이브 / Q 2810 일자 앞머리 / R 3542 똥머리 / S 3694 / T 1466 곱슬 긴 머리. 자료실 머리는 assets.json nid로 받아 `<재료>/sys/comm/h<번호>/`에(모두 CC0, 1466만 CC-BY punkduck)
+- 만들기: 위 목록마다 `HAIR=<값> bash make_kate.sh <재료> <출력>/<값>` → `bash shoot.sh <출력>/<값> <출력>/<값>/p` → 한 장 `python3 kate/hair_sheet.py <저장.jpg>`(스크래치의 hs/ 폴더 기준 상대 경로라 cd 후 실행)
+- 1차 시안(kate_hair20_20261216_122941.jpg)에서 찾은 문제(케이트2에서 고칠 것): ① 얼굴이 확정 얼굴(어려운일2, warp·paint)과 달라 보임(넓고 어려 보임) — 로그엔 warp ok·paint 됨. 가져온 rachel/tex_rachel.py가 바뀐 것(SKINSRC·SKINTINT, 구두 그림 NaN 경고)이 원인인지 확인 ② I(182)·H(176)·K(1677) 정수리 두피가 드러남 ③ P(2808) 머리가 검게 나옴(그림 색) ④ G(1471)·J(207)·T(1466) 가닥이 삐죽 흩어짐 ⑤ 시안 이름표와 그림 순서가 맞는지 한 번 더 확인
