@@ -5,7 +5,7 @@ set -e; R=${1:?재료폴더}; O=${2:?출력폴더}; J=$(realpath ${3:-$(dirname 
 M=$R/mpfb/mpfb/data
 python3 rachel/tex_rachel.py $R/sys $O >/dev/null
 python3 kate/tex_kate.py $R/sys $O >/dev/null
-HAIR=${HAIR:-2893}   # 머리 바꾸기(2026-12-16, 학생들3 업데이트 방식): 기본 재료 이름(long01·bob02…)이면 sys/hair/, 숫자면 자료실 sys/comm/h<번호>
+HAIR=${HAIR:-3694}   # 기본 머리: 3694 단발(2026-12-16 사용자 확정, 예전 2893).  머리 바꾸기(2026-12-16, 학생들3 업데이트 방식): 기본 재료 이름(long01·bob02…)이면 sys/hair/, 숫자면 자료실 sys/comm/h<번호>
 if [ -d "$R/sys/hair/$HAIR" ]; then HD=hair/$HAIR; else HD=comm/h$HAIR; fi
 HT=$(grep -i '^diffuseTexture' $R/sys/$HD/*.mhmat 2>/dev/null | head -1 | awk '{print $2}' | tr -d '\r'); [ -n "$HT" ] && [ -f "$R/sys/$HD/$HT" ] && HT=$R/sys/$HD/$HT || HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|norm|thumb|render|demo|pic|gui|bump|spec| " | head -1)
 if [ "$HAIR" != 2893 ]; then WAVE=${WAVE:-0}; VOL=${VOL:-0}; TOPSMOOTH=${TOPSMOOTH:-0}; TIDY=${TIDY:-1}; fi   # 물결·볼륨·정수리 다듬기는 지금 머리(2893)에 맞춘 값이라 다른 머리는 기본 끔(다듬기를 켜면 2808 등 조각 머리가 얼룩짐), 대신 머리 정리(hairtidy)
@@ -15,6 +15,7 @@ python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.arg
 python3 -I build.py $M $R/sys $O $O/cfg.json | tail -1
 LID=${LID:-0.12} python3 -I makeup.py $M $O $O/model.json skin_mk.jpg ${MK:-1.0} | tail -1
 python3 rachel/suitfix.py $O
+python3 kate/suitplaid.py $O/model.json   # 셔츠 어깨에 걸친 체크무늬 지우기(2026-12-16)
 [ -z "$NARROW" ] && NARROW=$(python3 -c "import json,sys;n=json.load(open(sys.argv[1])).get('narrow');print(','.join(map(str,n)) if n else '')" $J)
 [ -n "$NARROW" ] && python3 rachel/narrow.py $O/model.json ${NARROW/,/ }
 [ "${VOL:-1}" = 1 ] && python3 kate/hairvol.py $O/model.json ${VTOP:-0.08} ${VSIDE:-0.18}
@@ -34,6 +35,7 @@ if python3 -c "import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if ('wa
 fi
 [ "${HB:-0}" = 1 ] && python3 kate/headband.py $O/kate.json
 python3 -c "import json,sys;M=json.load(open(sys.argv[1]));[m.update(mat={'roughness':float(sys.argv[2])}) for m in M['meshes'] if m['name']=='hair'];json.dump(M,open(sys.argv[1],'w'),separators=(',',':'))" $O/kate.json ${HAIRR:-0.72}   # 머리 광택 줄 줄이기
+[ "${TIDY:-0}" = 1 ] && python3 kate/hairunder.py $O/kate.json   # 속머리(겹 사이 틈 메우기, 다른 머리만)
 SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(16.3/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
 python3 scale.py $O/kate.json $O/kate.json $SC   # 맨발 키 163cm
 rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=kate.json"
