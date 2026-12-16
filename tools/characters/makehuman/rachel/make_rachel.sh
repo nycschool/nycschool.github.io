@@ -35,3 +35,7 @@ mkdir -p $O/game && HEADY=7.6 COVERS=suit,shoes TARGET='{"body":4200,"eyes":320,
 LIPS=0 SHARP=0 python3 -I textures_game.py $O/tmp_game.json $O/game/ | tail -1 && mv $O/game/hero_game.json $O/game/rachel_game.json && rm -f $O/tmp_game.json
 python3 rachel/gamefix.py $O/game/rachel_game.json   # 치마 윗단이 블레이저 밖으로 삐져나온 것(허리 뒤 빨간 점) 당겨 넣기
 echo "게임용: $O/game/ → 저장소 chars/rachel/에 복사"
+# 표정 개선본(2026-12-16 레이첼2, 세리나표정1·2와 같은 방법): 눈꺼풀 메움·입 안쪽 어둡게, 표정 unit 34개(자기 고해상도 모델에서), 눈 감을 때 눈알 밖으로 밀기(PUSH 0.14, BIG 0.08)
+python3 lidfill.py $O/game/body.jpg $O/rachel.json $O/game/body.jpg 4 2.5 0.97 && python3 innerdark.py $O/game/body.jpg $O/game/body.jpg 110 45 42 2
+UNITS=all BASE=$O/rachel.json PUSH=0.14 BIG=0.08 python3 -I expr_game.py $O/game/rachel_game.json | tail -1
+echo "마지막으로 저장소 뿌리에서 서버 8811을 켜고 한 번만: node tools/characters/makehuman/expr_seal.js rachel $O/game/rachel_game.json (입꼬리 틈 보정, 두 번 돌리면 두 번 더해짐)"
