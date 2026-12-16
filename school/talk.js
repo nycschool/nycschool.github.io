@@ -89,9 +89,10 @@ const MIC='<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* 마이크 확인(2026-12-16 미고PO5 사용자 요청): 마이크가 연결돼 있고 영어 듣기가 될 때만 마이크 버튼을 보인다. 없으면 버튼을 숨기고 노란 문장을 누르면 넘어감(사용자 선택 1).
    enumerateDevices로 audioinput이 하나라도 있으면 있음(허락 전이라 이름은 비어도 개수는 보임). 마이크를 꽂거나 빼면(devicechange) 다시 확인. 확인을 못 하는 브라우저는 있다고 봄 */
-let HASMIC=!!SR;
-const micCheck=()=>{if(!SR){HASMIC=false;return}const md=navigator.mediaDevices;if(!md||!md.enumerateDevices){HASMIC=true;return}
-  md.enumerateDevices().then(L=>{const was=HASMIC;HASMIC=L.some(d=>d.kind==='audioinput');if(was!==HASMIC&&cur&&cur.step&&cur.step.me)micUI(cur.step)}).catch(()=>{HASMIC=true})};
+let HASMIC=false;   // 확인이 끝나기 전에는 없다고 보고 숨김(2026-12-16 미고PO5: 버튼이 나왔다가 사라지지 않게 처음부터 안 보이게)
+const micSet=v=>{const was=HASMIC;HASMIC=v;if(was===v||!mic)return;if(cur&&cur.step&&cur.step.me)micUI(cur.step);else mic.style.display=SR&&HASMIC?'':'none'};
+const micCheck=()=>{if(!SR){HASMIC=false;return}const md=navigator.mediaDevices;if(!md||!md.enumerateDevices){micSet(true);return}
+  md.enumerateDevices().then(L=>micSet(L.some(d=>d.kind==='audioinput'))).catch(()=>micSet(true))};
 micCheck();try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',micCheck)}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const words=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean);
@@ -133,7 +134,7 @@ let el,log,mic,hintEl,stEl,wave,cur=null,rec=null,listening=false,tries=0;
 function build(){if(el)return;const st=document.createElement('style');st.textContent=css;document.head.append(st);
   el=document.createElement('div');el.id='talk';el.innerHTML=`<div class="hd"><div class="av"></div><div><b></b><small></small></div><span class="tag" hidden></span><button class="x" type="button" aria-label="Close">×</button></div><div class="log"></div>
 <div class="ft"><button class="mic" type="button" aria-label="Speak">${MIC}</button><div><div class="hint"></div><div class="hko"></div><div class="st"></div><div class="wave">${'<i></i>'.repeat(9)}</div></div><div class="chs"></div></div>`;
-  document.body.append(el);log=el.querySelector('.log');mic=el.querySelector('.mic');hintEl=el.querySelector('.hint');stEl=el.querySelector('.st');wave=el.querySelector('.wave');
+  document.body.append(el);log=el.querySelector('.log');mic=el.querySelector('.mic');mic.style.display=SR&&HASMIC?'':'none';hintEl=el.querySelector('.hint');stEl=el.querySelector('.st');wave=el.querySelector('.wave');
   for(const e of['pointerdown','touchstart','keydown','wheel'])el.addEventListener(e,ev=>ev.stopPropagation());   // 대화 창을 누를 때 게임 조작으로 넘어가지 않게
   mic.addEventListener('click',()=>listening?stopRec():startRec());
   hintEl.addEventListener('click',()=>{if(hintEl.classList.contains('tap'))answer(cur.step.me.hint,true)});
