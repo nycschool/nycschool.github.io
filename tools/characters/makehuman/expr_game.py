@@ -7,12 +7,13 @@
 # 크기 줄이기: 옮김이 0.0004보다 작은 점은 버리고 소수 넷째 자리까지 적음. 블랙레이(바이저)·오크(나무)는 하지 않음
 import sys, json, os, numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..')
+BASE = os.environ.get('BASE') or os.path.join(ROOT, 'room1009/outfits/base.json')   # 레이첼2(2026-12-16): 이 저장소에는 room1009가 없어 인물 자기 고해상도 모델(make_rachel.sh 결과 rachel.json)을 BASE로 줌
 UNITS = ['eye-left-closure', 'eye-right-closure', 'eye-left-slit', 'eye-right-slit', 'eye-left-opened-up', 'eye-right-opened-up', 'eyebrows-left-up', 'eyebrows-right-up', 'eyebrows-left-down', 'eyebrows-right-down',
          'eyebrows-left-inner-up', 'eyebrows-right-inner-up', 'mouth-corner-puller', 'mouth-elevation', 'mouth-depression', 'mouth-pursing', 'mouth-compression']
 if os.environ.get('UNITS') == 'all':   # 세리나표정1(2026-12-14): 고해상도 케이 얼굴 unit 34개 전부(입 벌림·코·입술 포함)
-    UNITS = sorted({k for m in json.load(open(os.path.join(ROOT, 'room1009/outfits/base.json')))['meshes'] for k in m.get('morph', {})} - {'knuckle', 'palmfill', 'webfill'})
+    UNITS = sorted({k for m in json.load(open(BASE))['meshes'] for k in m.get('morph', {})} - {'knuckle', 'palmfill', 'webfill'})
 THR = float(os.environ.get('THR', 4e-4)); PUSH = float(os.environ.get('PUSH', .08))
-B = {m['name']: m for m in json.load(open(os.path.join(ROOT, 'room1009/outfits/base.json')))['meshes']}
+B = {m['name']: m for m in json.load(open(BASE))['meshes']}
 J = {m['name']: m for m in json.load(open(os.path.join(ROOT, 'chars/jack/jack_game.json')))['meshes']}
 key = lambda u: (round(u[0], 4), round(u[1], 4))
 def dense(m, n):
@@ -73,7 +74,7 @@ for f in sys.argv[1:]:
             k = eye.get(u.split('-')[1], s) if u.startswith('eye-') else s
             d = dense(b, u)[ids] * k
             if n != 'brows' and u.split('-')[-1] in ('closure', 'slit'):
-                mv = np.linalg.norm(d, axis=1); big = mv > .2 * mv.max()
+                mv = np.linalg.norm(d, axis=1); big = mv > float(os.environ.get('BIG', .2)) * mv.max()   # BIG: 눈알 밖으로 밀 점 기준(레이첼2: 0.08로 안쪽 눈구석까지)
                 for c, R in balls:
                     Fp = P + d - c; r = np.linalg.norm(Fp, axis=1); hit = big & (r < R * (1 + PUSH))
                     if hit.any(): d[hit] = (c + Fp[hit] / r[hit, None] * R * (1 + PUSH)) - P[hit]; pushed[u] = int(hit.sum())
