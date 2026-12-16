@@ -820,7 +820,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=106"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=107"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -1901,7 +1901,7 @@ function wiCam(ax,az,cx,cz,y){   // 걷는 사람이 걸어 들어가는 곳 안
     return 1}
   return 1}
 window.__wiBlock=wiBlock;window.__wiT={walkIn,inBuilding,wiCam};   // 시험 도구용(tools/tests/walkin_shot.js, walkin_big.js)
-const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),npcChar:c=>npcChar(c),npcPose:(c,K,dt)=>npcSwap(c,()=>kayWalk(K,dt,0)),npcSay:(c,b)=>npcSay(c,b),hero:()=>heroChar(),litIn:v=>{if(v!==LITIN){LITIN=v;kayLit()}},get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
+const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),npcChar:c=>npcChar(c),npcPose:(c,K,dt,sp)=>npcSwap(c,()=>kayWalk(K,dt,sp||0)),npcSay:(c,b)=>npcSay(c,b),hero:()=>heroChar(),litIn:v=>{if(v!==LITIN){LITIN=v;kayLit()}},get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
 /* 망사르 지붕 도우미 (도시 전용 CX.mansard(b,h,X) → {mh:지붕 높이, ins:안쪽으로 들어가는 폭, dormer:지붕창 벽 재질, win:지붕창 유리 재질, chim:굴뚝 재질, gap:지붕창 간격} 또는 null) */
 function mansardPlan(P,sg,MS){let Q=P.slice(),ch=true;const tol=1;   // 거의 일직선인 점과 아주 짧은 변을 지워 1m 안쪽으로 다듬는다
   while(ch&&Q.length>3){ch=false;for(let i=0;i<Q.length&&Q.length>3;i++){const a=Q[(i+Q.length-1)%Q.length],b=Q[i],c=Q[(i+1)%Q.length],L=Math.hypot(c[0]-a[0],c[1]-a[1])||1;
@@ -5548,7 +5548,7 @@ function nameBadge(name){const c=document.createElement('canvas');c.width=256;c.
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.064),new THREE.MeshBasicMaterial({map:t}));m.position.set(.1,1.12,.17);return m}
 function missBadge(N){if(N.d.prop||!N.d.who)return;if(N.bd&&N.bd.parent)N.bd.parent.remove(N.bd);N.bd=nameBadge(N.d.who);N.T.root.add(N.bd)}
 function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);missBadge(N);
-  const real=!d.prop&&(d.mh||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1);setTimeout(()=>{if(N.pend){N.pend=0;missHide(N,0)}},8000)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게). 8초 안에 못 받으면 블록 그대로 보임
+  const real=!d.prop&&(d.mh||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게, 로딩되기 전엔 화면에 안 나타남). 모델을 못 받을 때만 블록이 보임
   if(d.mh)missMH(N);
   if(!d.prop&&!d.mh&&NPC_MODEL.has(d.kind))npcModel(d.kind).then(M=>{N.pend=0;if(!MISS.npcs.includes(N)){missHide(N,0);return}const I=npcInst(M),old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;
     if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)}).catch(()=>{N.pend=0;missHide(N,0)});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
@@ -6610,15 +6610,7 @@ function loadChime(){if(!AC||muted)return;try{const t0=AC.currentTime+.05,out=AC
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.025,t0+1.2);g.gain.linearRampToValueAtTime(0,t0+2.9);o.connect(g);g.connect(f);o.start(t0);o.stop(t0+3)}
   setTimeout(()=>{try{out.disconnect();fb.disconnect()}catch(e){}},4500)}catch(e){}}
 function showLoading(then){loadChime();const L=$('#loading');if(window.ldPhoto)ldPhoto(CITY.id);$('#ldCity').textContent=String(CITY.name||'').toUpperCase();$('#ldTip').textContent='Tip: '+pick(TIPS,Math.random);L.hidden=false;L.classList.remove('go');void L.offsetWidth;L.classList.add('go');
-  setTimeout(()=>{then&&then();const t0=performance.now(),wait=()=>{if(performance.now()-t0<20000&&!loadReady()){setTimeout(wait,120);return}
-    L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','go')},450)};wait()},1600)}
-/* 로딩 화면은 인물 모델을 다 받을 때까지(최대 20초) 걷지 않는다(2026-12-16 미고PO5 사용자 요청: 인물이 블록으로 나왔다가 정교한 인물로 바뀌는 문제는 로딩 때 받아 두기).
-   볼 것: 주인공, 미션 인물(N.pend), 학교 학생 조연(STU.crowds), 도시 코드가 window.LOADWAIT에 넣은 확인 함수(이름 있는 학생 등) */
-window.LOADWAIT=window.LOADWAIT||[];
-function loadReady(){try{if(onFoot&&!(walker.P&&walker.P.K))return false;
-  if(MISS.npcs.concat(MISS.keep).some(N=>N.pend))return false;
-  if(STU.crowds.some(C=>C.S.some(q=>!q.I&&!q.fail)))return false;
-  return window.LOADWAIT.every(f=>{try{return f()!==false}catch(e){return true}})}catch(e){return true}}
+  setTimeout(()=>{then&&then();L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','go')},450)},1600)}
 // 게임하는법 창(2026-12-09 사용자 승인, 시안 docs/mockups/how_to_play/sian2 + 언어 상자에 국기): 언어 4개(오른쪽 위 상자), 탭 3개(기본 사용법·미션·내리기·다른 차)
 const HOWTO=(()=>{
   const FL={ko:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M10 10a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1-10 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.6l3-2.2M4.8 5.8l3-2.2M5.6 7l3-2.2M21.4 15.2l3-2.2M22.2 16.4l3-2.2M23 17.6l3-2.2M4 15.4l3 2.2M21.4 4.8l3 2.2M23 2.4l3 2.2"/></g></svg>',
