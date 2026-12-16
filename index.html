@@ -4965,7 +4965,7 @@ addEventListener('ca-char',()=>{heroSwap();heroLines()});
 /* 학생 조연(2026-12-15 학생들2, docs/students.md): 확정 학생 모델(chars/student_a~d)을 chars/students.json의 변형(머리색·피부색·눈색·안경·키·몸 굵기)으로 여러 명 만든다.
    새로 빌드하지 않는다: 기본 모델 하나의 모양(geometry)·뼈 자료를 나눠 쓰고 kayInst(M,0,<기본 모델 이름>)로 인스턴스를 만든 뒤 재질 색 곱하기·크기·눈 그림 색조·머리뼈에 붙인 안경만 바꾼다.
    학교 안 학생(extras.js wiStu)이 X.stuCrowd로 쓴다. 휴대폰 성능: 1명 약 1.2만 삼각형이라 학교 안에 있을 때만 그리고 카메라에서 STU.far(m)보다 먼 학생은 숨긴다. 끄기 ?stu=0(예전 레고 모양) */
-STU.far=22;STU.used=0;STU.emi=0x343434;STU.eyeOld=1;   // eyeOld=0이면 눈동자만 칠함(학생들5 시안 B~D, 사용자 선택 전이라 아직 1)
+STU.far=22;STU.used=0;STU.emi=0x202020;STU.eyeOld=0;   // 2026-12-16 학생들5 사용자 선택 C: 눈동자만 칠함(흰자가 노랗던 것 고침) + 얼굴 스스로 밝기 0x343434→0x202020(덜 평평하게). eyeOld=1이면 예전 눈
 STU.G={};STU.crowds=[];
 const STU_EYE={'파랑':[60,115,200],'갈색':[105,62,32],'초록':[62,135,72],'회색':[128,138,150],'연갈색':[165,112,52]};
 function stuData(){return STU.J||(STU.J=fetch('chars/students.json').then(r=>r.json()).then(d=>d.variants))}
