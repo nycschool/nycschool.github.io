@@ -4723,7 +4723,7 @@ let kayMP=null;
 /* 케이 옷 랜덤(2026-12-06 사용자 결정, K 의상 9 → 어려운 일 7): 접속할 때마다 chars/kay/outfits/list.json에서 한 벌을 골라 걷는 케이·운전석 케이가 같은 옷을 입는다.
    모양(티+반바지·오프숄더 니트·후드 원피스·칵테일·니트+와이드)을 먼저 고르고 그 안에서 색을 고른다. 옷 파일은 고른 한 벌만 받고, 못 받으면 티+반바지 그대로. 시험: ?fit=<list.json의 id> */
 // 케이 낮 밝기(2026-12-07 사용자 선택 3번, 햇빛 75%): 낮 햇빛에 흰 옷·피부가 하얗게 날아가서, 낮일수록 바탕색을 75%까지 낮추고 스스로 빛나는 값도 줄인다. 밤은 예전 그대로(바탕 100%, 발광 .204)
-function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0;for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k)}}
+function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0,q=kayLit.in||0;for(const m of [...(kayLit.M||[]),...(kayLit.N||[])]){m.color.setScalar((1-.25*k)*(1-q)+.4*q);m.emissive.setScalar((.204-.154*k)*(1-q)+(.75-.25*k)*q)}}   // in: 실내(걸어 들어가는 방) 0~1 — 실내 형광등 밝기(2026-12-16 ET2 사용자 선택: 방은 시간과 상관없이 밝게 칠해져 있으니 인물도 밤낮과 상관없이 밝게). N: 미션 인물 실제 모델 재질
 function kayFit(dir){
   let want=QS.get('fit');if(!want)try{const f=JSON.parse(localStorage.getItem('ca-fit')||'null');if(f&&f.c===kayModel.ch)want=f.id}catch(e){}   /* 관리자가 고른 옷(ca-fit {c:캐릭터,id}, 2026-12-10) */
   return fetch(dir+'outfits/list.json').then(r=>r.json()).then(Ls=>{let it=want&&Ls.find(o=>o.id===want);Ls=Ls.filter(o=>!o.casinoOnly);/* casinoOnly: 카지노에서만 입는 옷(바니걸, 2026-12-07). 무작위로는 안 나오고 시험 주소 ?fit=<id>로만 입는다 */
@@ -5304,12 +5304,15 @@ function missProp(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMate
   b(1.4,.9,.7,0,.45,0,M(0x2a2a30));b(1.4,.08,.8,0,.95,.05,M(0x3a3a44));b(.6,.32,.04,0,1.18,-.25,M(0x0a2a1a,0x1aa860));for(let i=0;i<8;i++)b(.05,.04,.22,-.5+i*.14,1.01,.12,M(i%3?0x8a8a90:0xff4d6a,i%3?0:0x601020));return {root:g,prop:true}}
 function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);if(d.mh)missMH(N);return N}
 /* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
-function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{});
+function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);H.root.traverse(o=>{if(o.material&&o.material.emissive){const L=kayLit.N||(kayLit.N=[]);if(!L.includes(o.material))L.push(o.material)}});kayLit();const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{});
   if(window.CharNpc){go();return}const sc=document.createElement('script');sc.src='chars/idle.js?v=374';sc.onload=go;document.head.appendChild(sc)}
 function missClear(){for(const N of MISS.npcs){if(N.d.stay&&N.st!=='gone'){N.st='keep';N.cool=1;MISS.keep.push(N)}else N.T.root.parent&&N.T.root.parent.remove(N.T.root)}MISS.npcs=[];MISS.talkN=null}
 /* 미션이 끝나도 남는 인물(d.stay, 2026-12-15 ET2: 교무실 K는 카운터에 계속 서 있음). 미션을 이미 했거나 건너뛰는 접속에서는 처음부터 그 자리에 세운다.
    가까이 가면 d.again 대화(짧은 인사)를 한 번 하고, 멀어졌다가 다시 오면 또 한다 */
-function keepStep(dt){const w=walker;
+/* 실내 밝기: 걷는 사람이 걸어 들어가는 방 안이면 1로 천천히 바뀜 → 주인공·미션 인물 실제 모델(kayLit)과 레고 인물(빛 세기)을 실내 형광등처럼 밝힘 */
+function litStep(dt){const w=walker,inn=onFoot&&running&&wiBlock(w.x,w.z,w.y||0)===false?1:0,q0=kayLit.in||0,q=q0+(inn-q0)*Math.min(1,dt*4);if(q!==q0){kayLit.in=Math.abs(q-inn)<.01?inn:q;kayLit()}
+  for(const N of [...MISS.npcs,...MISS.keep])if(!N.mh&&!N.T.prop)N.T.root.traverse(o=>{const m=o.material;if(m&&m.emissiveIntensity!=null){if(m.userData.ei0==null)m.userData.ei0=m.emissiveIntensity;m.emissiveIntensity=m.userData.ei0+.45*kayLit.in}})}
+function keepStep(dt){const w=walker;litStep(dt);
   if(!MISS.kinit&&running){MISS.kinit=1;for(const M of SCHOOL_MISSIONS)if(MISS.done[M.id]||(M.skip&&M.skip()))for(const S of M.steps)if(S.npc&&S.npc.stay){const N=missNpc(S.npc,MISS.keep);N.st='keep'}}
   for(const N of MISS.keep){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;
     if(d<12&&N!==MISS.talkN)N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*3));
