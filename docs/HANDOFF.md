@@ -150,3 +150,11 @@
   - 최종 측정(이 컨테이너): 엔진 준비 4.3→1.6~1.8초, 로고 끝 6.5→3.4~4.0초(잴 때마다 흔들림), 나눠 만들 때 한 장면 최대 약 0.05초(부하 때 0.09초)
   - 남은 것: `chars/kate/kate_game.json` 404(main에도 있음). 다른 인물 json도 소수 줄이기 가능(다른 세션이 고치는 중이라 안 건드림)
 - 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS
+
+## 학교PO4 → 미고PO5 인수인계 (2026-12-16)
+- 브랜치 `claude/school-po3` 그대로 이어 씀(배포는 '배포' 세션 전담, main에 직접 올리지 않음)
+- 배포 요청은 f692646까지 보냄(교실 들어가기·번역보기·레이첼/크리스 모델·시선 끌기). 그 뒤 커밋(학생 안경 9dd3136 등)은 아직 배포 요청 안 함
+- 실제 주소(https://nycschool.github.io/) 확인은 아직 안 함: 교실 101 문으로 걸어 들어가기, LOCKDOWN 크리스·레이첼 실제 모델, 휴대폰 걷기 빈 화면 끌기 시선, 대화·목표 알림 번역보기, 학생 안경
+- 학생 안경: 자료실 6가지 `chars/glasses`, 도구·기록 `tools/characters/makehuman/glasses_lib/README.md`. 시안 도구(인물 머리에 안경 씌워 찍는 view.html·shoot.js)는 학교PO4 스크래치에만 있었음 — 필요하면 README대로 다시 만듦
+- 담당 나눔: 미션은 'PL' 세션, 케이트 모델은 케이트 세션. 케이트 모델이 main에 오면 index.html `NPC_MODEL`에 'kate' 추가
+- 시험 방법: 서버 8765 + playwright, ca-player {char:'jamie',name:'ClaudeTest'}. 미션 끄기 `__miss.M`(npcs 지우고 done 채움), 교실 훅 `window.__cls`, 시선 `window.__look`, 여러 인물 `window.__npc`, 학생 `window.__stu`
