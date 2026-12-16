@@ -161,7 +161,7 @@ const MF={cur:null,f:null,pn:null,
 #mfold{position:absolute;z-index:56;top:calc(env(safe-area-inset-top,0px) + 12px);left:calc(env(safe-area-inset-left,0px) + 12px);width:46px;height:46px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
 #mfold.bump{animation:mfBump .45s}@keyframes mfBump{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95)}}
 #mfold i{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:#ff3b30;border:2px solid #fff;display:none}#mfold.red i{display:block}
-#tgoal{border:1px solid #c9a64a;padding-right:40px;top:calc(env(safe-area-inset-top,0px) + 14px)}#tgoal.docked{display:none}
+#tgoal{border:1px solid #c9a64a;padding-right:40px;top:calc(env(safe-area-inset-top,0px) + 12px)!important}#tgoal.docked{display:none}
 #tgoal .mfb{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #c9a64a;background:rgba(201,166,74,.18);pointer-events:auto;cursor:pointer}
 #mfpn{position:fixed;z-index:57;top:calc(env(safe-area-inset-top,0px) + 66px);left:calc(env(safe-area-inset-left,0px) + 12px);width:min(300px,calc(100% - 24px));background:rgba(13,21,51,.96);border:1px solid #c9a64a;border-radius:12px;padding:10px 12px;color:#fff;font:600 13px/1.35 Montserrat,system-ui,sans-serif}
 #mfpn[hidden]{display:none}#mfpn h4{margin:0 0 6px;font:700 11px Georgia,serif;letter-spacing:.2em;color:#c9a64a}

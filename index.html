@@ -304,6 +304,10 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 #chPanel #chList b{font:900 28px Georgia,serif;letter-spacing:.04em;text-align:left;padding:0 18px;margin-top:6px;color:#1a2547}#chPanel #chList b.long{font-size:20px}
 #chPanel #chList i{font:italic 15px Georgia,serif;color:#1C2A5E;text-align:left;padding:0 18px}
 #chPanel #chList button::before{content:'GRADE 11 · NEW STUDENT · NYC';order:9;margin:10px 18px 0;padding-top:8px;border-top:2px solid #c9a64a;font-size:10px;letter-spacing:.15em;color:#667;text-align:left}
+/* 카드가 2장 이상이면 이름이 잘리지 않게 글씨를 줄임(2026-12-16 PD2, 3장 모양 확인) */
+#chPanel #chList:has(>button:nth-of-type(2)) b{font-size:17px;padding:0 8px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip}
+#chPanel #chList:has(>button:nth-of-type(2)) i{font-size:12px;padding:0 8px}
+#chPanel #chList:has(>button:nth-of-type(2)) button::before{content:'GRADE 11 · NYC';margin:8px 8px 0;font-size:9px;letter-spacing:.08em}
 #chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
 @media (orientation:landscape) and (max-height:500px){
