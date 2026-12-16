@@ -1568,3 +1568,4 @@
 - 2026-12-16 PD3: 시작할 때 학생이 다 같이 나오던 것을 한 명씩(0.25초 간격+살짝 커지며) 나오게, 로딩 화면이 걷힌 뒤부터(index.html stuCrowd show)
 - 2026-12-16 FD3: 픽시 WELCOME은 다가와서(약 1.9m) 말 걸기(missions.js v6 come:true). 대화 창 반응형: 높이를 내용만큼(최대 470px·62vh), PC는 폭 560px·아래 띄움·둥근 모서리(talk.js v15)
 - 2026-12-16 sharp-franklin: 교무실 대화 뒤 레벨이 저장 안 되던 고장 고침(합치다 빠진 D.talk.after 줄 되살림). 레벨 칩·창에 플레이어 이름 표시(level_ui.js v2)
+- 2026-12-16 0.474 배포: PD3 학생 한 명씩 등장(로딩 뒤), FD3 픽시 다가와 말 걸기·대화 창 반응형(talk.js v15·missions.js v6), sharp-franklin 레벨 칩에 플레이어 이름(level_ui.js v3, 교무실 레벨 저장은 talk.js가 처리), 학생들6 얼굴 후보 도구·문서(배포 세션)
