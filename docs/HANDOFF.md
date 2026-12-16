@@ -4,7 +4,7 @@
 
 ## 제이미2 → 제이미3 인수인계 (2026-12-16)
 - 사용자 요청 "목소리 선택": 학생 목소리 정하기(HANDOFF '미고6' 보기 1번). 학생(제이미·크리스·레이첼·케이트)마다 후보 A·B·C·D를 짧은 대사 한 줄씩 한 파일에 A→D 순서로 이어 들려주고(소리 파일, CLAUDE.md 목소리 후보 규칙) 번호로 고르게 한다. 고르면 `tools/voice/school_hi.py`의 VO를 바꿔 sfx/<id>/hi_n.mp3를 다시 만든다
-- 지금 임시 목소리: 제이미 am_liam, 크리스 am_puck, 레이첼 af_heart, 케이트 af_bella(Kokoro-82M). 준비: `tools/voice/jack_lines.py` 머리 줄(venv + kokoro-onnx, 모델은 github thewh1teagle/kokoro-onnx model-files-v1.0)
+- **목소리 확정(2026-12-16 제이미3, 사용자가 후보 A~H 중 고름)**: 제이미 am_adam, 크리스 bm_lewis, 레이첼 af_aoede, 케이트 bf_lily(Kokoro-82M, 모두 lang en-us). 인사 hi_n.mp3 26개 다시 만듦(브랜치 claude/jamie3-voice). 예전 임시: 제이미 am_liam, 크리스 am_puck, 레이첼 af_heart, 케이트 af_bella. 준비: `tools/voice/jack_lines.py` 머리 줄(venv + kokoro-onnx, 모델은 github thewh1teagle/kokoro-onnx model-files-v1.0)
 - 크리스1 세션도 크리스 대사를 손보는 중이라 크리스 목소리는 그 세션과 겹치지 않게 확인
 - 테오 얼굴 기록(이름은 제이미로 바뀜): `tools/characters/makehuman/theo/README.md`
 
