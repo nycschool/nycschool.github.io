@@ -1184,8 +1184,13 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       pl(new THREE.CircleGeometry(.22,24).translate(-9.6,2.55,-.07),0xffffff,0x9a9a9a);pl(new THREE.RingGeometry(.22,.26,24).translate(-9.6,2.55,-.065),0x222222);   // 시계
       for(const u of [-15.4,-14.8,-14.2])bx(u,.43,5.4,.5,.06,.46,0x13306b,0x0a1430,1),bx(u,.7,5.62,.5,.5,.05,0x13306b,0x0a1430),bx(u,.2,5.4,.05,.4,.05,0x666666);   // 대기 의자
       /* --- 2 교실 101 --- */
-      mesh(new THREE.PlaneGeometry(5,1.3).translate(12,1.65,-21.95),new THREE.MeshLambertMaterial({emissive:0x3a3a3a,map:wiTex(512,132,(x,W,H)=>{x.fillStyle='#fbfbf8';x.fillRect(0,0,W,H);x.strokeStyle='#9a9a9a';x.lineWidth=6;x.strokeRect(0,0,W,H);
-        x.fillStyle='#1b4fa0';x.font='bold 22px "Comic Sans MS",Arial';x.fillText('Welcome to U.S. History!',20,34);x.fillStyle='#c0282e';x.font='18px "Comic Sans MS",Arial';x.fillText('Unit 1: The Thirteen Colonies',20,64);x.fillStyle='#333';x.fillText('HW: read p.12-20',20,92);x.fillText('Quiz on Friday!',300,92)})}));
+      {const bd=(x,W,H,b)=>{x.fillStyle='#fbfbf8';x.fillRect(0,0,W,H);x.strokeStyle='#9a9a9a';x.lineWidth=12;x.strokeRect(0,0,W,H);const F='"Comic Sans MS",Arial';   // 칠판 글: 수업마다 school/missions.js의 board(제목·부제·낱말)로 바꿔 그림(2026-12-16 ET3, 시안 A)
+          if(!b){x.fillStyle='#1b4fa0';x.font='bold 44px '+F;x.fillText('Welcome to U.S. History!',40,68);x.fillStyle='#c0282e';x.font='36px '+F;x.fillText('Unit 1: The Thirteen Colonies',40,128);x.fillStyle='#333';x.fillText('HW: read p.12-20',40,184);x.fillText('Quiz on Friday!',600,184);return}
+          const X=944,MW=150;x.textAlign='right';   // 선생님(칠판 오른쪽 끝 앞) 바로 왼쪽에 짧은 줄로(세로 화면에서 함께 보이게)
+          b.forEach((t,k)=>{let f=k?34:42;do{x.font=(k<1?'bold ':'')+f+'px '+F;f-=2}while(x.measureText(t).width>MW&&f>16);x.fillStyle=k?'#333':'#1b4fa0';x.fillText(t,X,38+k*37)});
+          x.strokeStyle='#c0282e';x.lineWidth=3;x.beginPath();x.moveTo(X-MW,50);x.lineTo(X,50);x.stroke();x.textAlign='left'};
+        const tex=wiTex(1024,266,(x,W,H)=>bd(x,W,H,null));mesh(new THREE.PlaneGeometry(5,1.3).translate(12,1.65,-21.95),new THREE.MeshLambertMaterial({emissive:0x3a3a3a,map:tex}));
+        window.setBoard101=b=>{const c=tex.image;bd(c.getContext('2d'),c.width,c.height,b);tex.needsUpdate=true}}
       bx(12,.92,21.9,5.1,.05,.12,0x9a9a9a);bx(12,.4,19.8,1.7,.8,.8,0x6a4a2a,0x22160a,1);bx(12,.82,19.8,1.76,.04,.86,0x3a2a1a);bx(12.5,.9,19.8,.4,.12,.3,0x222222);   // 교사 책상
       pl(new THREE.CircleGeometry(.26,24).translate(12,2.75,-21.96),0xffffff,0x9a9a9a);pl(new THREE.RingGeometry(.26,.3,24).translate(12,2.75,-21.955),0x222222);bx(12,2.78,21.94,.02,.18,.01,0x111111);bx(12.06,2.75,21.94,.13,.02,.01,0x111111);   // 시계
       mesh(new THREE.PlaneGeometry(1.1,.6).translate(16.3,2.55,-21.95),new THREE.MeshLambertMaterial({emissive:0x606060,map:wiTex(190,100,(x,W,H)=>{for(let k=0;k<13;k++){x.fillStyle=k%2?'#f2f2f2':'#b22234';x.fillRect(0,k*H/13,W,H/13+1)}x.fillStyle='#3c3b6e';x.fillRect(0,0,W*.4,H*7/13)})}));bx(15.72,2.5,21.93,.03,.9,.03,GOLD);   // 성조기

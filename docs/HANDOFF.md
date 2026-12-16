@@ -185,3 +185,14 @@
   - 시점(사용자 선택 A, 배그 모바일 14·15번 참고): `FPV`(isTouch 옆, 늘 true로 시작), `viewUI()`가 버튼 글자 TPP/FPP, 휴대폰은 `#b-view`를 `#touch` 안 패드 오른쪽 아래로, PC는 오른쪽 위·V키. 걷기 패드 CSS `#touch.foot #steer`(▲▼ span 추가)
 - 인물 파일(베스·올드킹(odin) 등 안 쓰는 인물)은 그대로 두기로 함(사용자 선택 1)
 - 다음 할 일 후보(사용자에게 물을 것): ① 배포 뒤 실제 휴대폰에서 패드·시점 버튼 써 보고 고칠 점 ② 배그 4번 둘러보기(눈) 버튼 시안
+- ET2 추가: K 실제 모델(index.html charModel·kayInst, 미션 인물 d.mh, 말할 때 입 missMouth. 예전 카드용 CharNpc는 안 씀), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
+- 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard).
+- 수업 3과목(2026-12-16 사용자 선택: 화면 시안 A, 선생님마다 방식 다르게, 영어 엠버·세계사 오크·한국어 네이비스): missions.js english·history·korean, 교실 101. LOCKDOWN 뒤 차례로(교실을 나갔다 들어오면 다음 수업). 칠판 글은 아직 '미국사' 그대로 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
+
+## ET2 → ET3 인수인계 (영어 학습 게임, 2026-12-16)
+- 작업 브랜치: `claude/zealous-einstein-pv388v` (ET1·ET2와 같음, main 배포는 배포 세션)
+- ET2에서 한 것: 교무실 장면(시안 A, 직원 K, 1층 교무실 방 시안 B), 대답 고르기로 처음 레벨, 영어 경험치·레벨업, 레벨대별 대사(easy/hard), K 카운터에 남음, 학교 안 인물 실내 밝기, 플레이어용 모델 코드로 미션 인물(charModel·kayInst, 말할 때 입 missMouth), 수업 3과목(교실 101: 영어 엠버·세계사 오크·한국어 네이비스, 선생님마다 방식 다름)
+- 플레이어 실습 과목: 영어·세계사·외국어(한국어) 3개(docs/WORLD.md)
+- 첫 할 일(2026-12-16 사용자 선택 1·2): ① 칠판 글을 과목마다 바꾸고 선생님이 더 크게 보이게(지금 칠판은 extras.js 교실 101의 'Welcome to U.S. History!' 고정, 선생님은 칠판 앞 u 14.2 s 20.4라 대화 카메라에서 작게 보임) ② 과목마다 2·3번째 수업 늘리기(school/missions.js english·history·korean 뒤에, req·fresh·call 방식 그대로, 선생님별 방식 유지: 엠버=마법 주문 고치기 고르기, 오크=옛이야기 듣고 말로 다시 말하기, 네이비스=기계에게 한국어 낱말을 영어로 설명)
+- 대사를 쓸 때는 world 스킬(docs/WORLD.md) 먼저. 칠판 등 디자인 변경은 시안 A~D 먼저
+- 시험: node tools/tests/school_classes.js · school_office.js · school_levels.js (서버 python3 -m http.server 8802 --bind 127.0.0.1, 끝나면 끔)
