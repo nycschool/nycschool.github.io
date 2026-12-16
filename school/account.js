@@ -83,7 +83,8 @@
 
   /* ---------- 첫 화면 링크·일시정지 메뉴 ---------- */
   function paint(){if(!URL_)return;var t=document.getElementById('tapStart');
-    if(t&&!document.getElementById('acLogin')){var a=document.createElement('button');a.id='acLogin';a.type='button';a.onclick=function(ev){ev.stopPropagation();ACCOUNT.open('login')};t.insertAdjacentElement('afterend',a)}
+    /* 첫 화면 '이미 계정이 있어요 → 로그인' 링크는 넣지 않는다(2026-12-16 FD3 사용자 선택 1: 로그인은 픽시 대화에서만 묻는다) */
+    if(false&&t&&!document.getElementById('acLogin')){var a=document.createElement('button');a.id='acLogin';a.type='button';a.onclick=function(ev){ev.stopPropagation();ACCOUNT.open('login')};t.insertAdjacentElement('afterend',a)}
     var a2=document.getElementById('acLogin');if(a2){a2.hidden=!!auth;a2.textContent=T('이미 계정이 있어요')+' → '+T('로그인')}
     var m=document.getElementById('pmMain'),off=document.getElementById('pmOff');
     if(m&&off&&!document.getElementById('pmAcct')){var b=document.createElement('button');b.className='pmBtn';b.id='pmAcct';b.type='button';b.onclick=function(){if(auth){if(confirm(T('로그아웃할까요?')+'\n'+auth.email))ACCOUNT.logout()}else ACCOUNT.open('save')};m.insertBefore(b,off)}
