@@ -1603,3 +1603,4 @@
 - 2026-12-16 0.484 배포: FD3 진행 관련 말만 자국어(픽시 첫 대화·케이 계정 묻기·길 안내), 레벨 테스트는 영어(talk.js v19·missions.js v12)(배포 세션)
 - 2026-12-16 FD3: 자국어 안내 말 중에는 마이크 버튼 숨김(talk.js)
 - 2026-12-16 FD3: 로그인 창이 키보드에 가리던 것: visualViewport 높이에 맞춰 키보드 위로, 창 안 스크롤, 입력칸 누르면 보이게 스크롤(account.js), viewport interactive-widget=resizes-content
+- 2026-12-16 0.485 배포: FD3 로그인 창 키보드 위로(account.js v6, viewport interactive-widget), 자국어 안내 중 마이크 숨김(talk.js v20)(배포 세션)
