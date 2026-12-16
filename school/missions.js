@@ -8,7 +8,7 @@ window.SCHOOL_MISSIONS=[
  steps:[
   {goal:'Check in with K at the front office',ko:'교무실 직원 K에게 등록하세요',
    npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:{steps:[{npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},
-    talk:{after:r=>window.LEVEL&&LEVEL.place(r),steps:[
+    talk:{after:r=>{window.LEVEL&&LEVEL.place(r);window.LOGIN&&setTimeout(()=>LOGIN.offer(),600)},steps:[   /* 레벨 테스트 뒤 비로그인자에게 로그인 권하기(2026-12-16 FD3) */
      {npc:"Good morning! You look a little lost. Are you the new student?",ko:"좋은 아침! 좀 헤매는 것 같네. 새로 온 학생이니?"},
      {pick:{lv:1,opts:[{t:"Yes, I am.",ok:true},{t:"Good night!",re:"Good night? It's eight in the morning!",ko:"잘 자라고? 지금 아침 8시야!"},{t:"I am a teacher.",re:"Oh? You look a little young for that!",ko:"어머? 선생님이라기엔 좀 어려 보이는데!"}]}},
      {npc:"Welcome! I'm K from the front office. Do you have your transfer papers?",ko:"환영해! 난 교무실의 K야. 전학 서류 가져왔니?"},
