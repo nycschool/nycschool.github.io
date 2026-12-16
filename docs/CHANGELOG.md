@@ -1400,3 +1400,4 @@
 - 2026-12-15 학교PO4: 여러 인물 모델 함께 띄우기(npcModel·npcInst·npcWalk), 미션 학생 레이첼을 실제 모델로
 - 2026-12-15 미션진행: 대화 X로 닫으면 그 학생과 접촉 피함(멀리 갔다 와야 다시 말 걸음, index.html missStep N.av)
 - 2026-12-16 미션진행: 미션 학생 이름을 머리 위가 아니라 가슴 명찰(HELLO MY NAME IS)로 붙임(index.html nameBadge·missBadge)
+- 2026-12-16 PL2: 학교 게임(NOCAR)에서 시티 아케이드 돌발 이벤트 끔 — 폭주차 'Street racers!', 길거리 싸움 'Street fight!', 케이 혼잣말. 소방차·푸드트럭은 거리 풍경으로 남김
