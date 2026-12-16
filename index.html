@@ -4866,10 +4866,27 @@ function stuHair(M,m,mul,hn){   // 머리·눈썹 그림을 다시 칠한다: �
   for(let i=0;i<d.length;i+=4)if(d[i+3]>100){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const H0=STU_HC[hn]||STU_HAIR0.map((c,j)=>c*mul[j]*.78),lt=(H0[0]+H0[1]+H0[2])/3,C=/brow/.test(m.name)?H0.map(c=>c*(lt>120?.45:.85)):H0,av=n?sl/n:128;   // 눈썹: 밝은 머리는 훨씬 어둡게(하얗게 사라지지 않게)
   for(let i=0;i<d.length;i+=4){const f=Math.min(1.25,(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av);/* 1.25: 머리 끝 밝은 점이 하얗게 튀지 않게 */d[i]=Math.min(255,C[0]*f);d[i+1]=Math.min(255,C[1]*f);d[i+2]=Math.min(255,C[2]*f)}
   x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[k]=t}
-function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hair+v.hairMul.join(','):'');
+function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hair+v.hairMul.join(',')+'|'+m.tex:'');
   if(M.MC[key])return M.MC[key];const map=ey?stuEye(M,ey):hc?stuHair(M,m,v.hairMul,v.hair):M.TX[m.tex];
   const mat=M.MC[key]=new T.MeshLambertMaterial({map,skinning:true,side:m.alpha?T.DoubleSide:T.FrontSide,transparent:!!m.alpha&&!hair,alphaTest:hair?.55:m.alpha?.35:0,depthWrite:!m.alpha||hair,emissive:0x343434,emissiveMap:map});
   mat.userData.mul=mul;STU.mats.push(mat);return mat}
+/* 학생 머리 조각 갈아 끼우기(2026-12-16 학생들5, docs/students.md): 변형의 hairId(예 'f_1334')가 있으면 chars/stuhair/<hairId>.json 머리를 원래 머리 대신 쓴다.
+   조각은 기준 몸(여 E·남 F)에 씌워 만든 것. 머리뼈 무게 부분은 학생 머리 크기 비율로, 목·등뼈 무게 부분은 그 뼈 위치 차이만큼 옮겨 학생 몸에 맞춘다(무게는 그대로라 고개·몸과 함께 움직임) */
+STU.HJ={};function stuHairGet(id){return STU.HJ[id]||(STU.HJ[id]=fetch('chars/stuhair/'+id+'.json').then(r=>r.json()).then(J=>new Promise((res,rej)=>{J.T=new THREE.TextureLoader().load('chars/stuhair/'+J.tex,()=>res(J),undefined,rej);J.T.anisotropy=Math.min(4,aniso)})))}
+function stuHeadBox(M){if(M.hb)return M.hb;const body=M.meshes.find(m=>m.name==='body'),HI=M.bones.findIndex(b=>b.name==='head'),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+  body.pos.forEach((q,k)=>{let w=0;for(let j=0;j<4;j++)if(body.skinIndex[4*k+j]===HI)w+=body.skinWeight[4*k+j];if(w>=.5)for(let a=0;a<3;a++){if(q[a]<lo[a])lo[a]=q[a];if(q[a]>hi[a])hi[a]=q[a]}});
+  return M.hb={c:lo.map((v,a)=>(v+hi[a])/2),s:lo.map((v,a)=>hi[a]-v)}}
+function stuHairPiece(M,id){const C=M.HP||(M.HP={});if(C[id])return C[id];const J=STU.HJ[id]&&STU.HJ[id].J;if(!J)return null;
+  const T=THREE,hb=stuHeadBox(M),BN=M.bones.map(b=>b.name),bh={};M.bones.forEach(b=>bh[b.name]=b.head);const n=J.pos.length/3,P=new Float32Array(n*3),pts=[];
+  for(let k=0;k<n;k++){const p=[J.pos[3*k],J.pos[3*k+1],J.pos[3*k+2]],o=[0,0,0];let ws=0;
+    for(let j=0;j<4;j++){const w=J.sw[4*k+j];if(!w)continue;const bn=BN[J.si[4*k+j]];ws+=w;
+      if(bn==='head')for(let a=0;a<3;a++)o[a]+=w*(hb.c[a]+hb.s[a]/J.hs[a]*(p[a]-J.hc[a]));
+      else{const b0=J.bh[bn],b1=bh[bn];for(let a=0;a<3;a++)o[a]+=w*(p[a]+(b1&&b0?b1[a]-b0[a]:0))}}
+    for(let a=0;a<3;a++)P[3*k+a]=ws?o[a]/ws:p[a];pts.push([P[3*k],P[3*k+1],P[3*k+2]])}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(J.uv,2));g.setIndex(J.idx);g.computeVertexNormals();
+  g.setAttribute('skinIndex',new T.Uint16BufferAttribute(J.si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(J.sw,4));
+  const tk='stuhair/'+id;M.TX[tk]=J.T;return C[id]={g,m:{name:'hair',tex:tk,alpha:true,order:3},pts}}
+function stuLoad(v){return stuModel(v.base).then(M=>v.hairId?stuHairGet(v.hairId).then(J=>{STU.HJ[v.hairId].J=J;return M}).catch(e=>{console.warn('stuhair',v.hairId,e);return M}):M)}   // 기본 모델 + 머리 조각
 const STU_GL={};function stuGlassMat(){return STU_GL.m||(STU_GL.m=new THREE.MeshLambertMaterial({color:0x1b1b1e,emissive:0x0a0a0c}))}
 function stuGlasses(M,K,kind){   // 안경(round 둥근 테·square 네모 테): 두 테 + 코 다리 + 귀까지 다리. 머리뼈에 붙여 고개와 함께 움직인다
   const T=THREE,E=M.eyes,B=K.B;if(!E||!B.head)return;const hd=M.bones.find(b=>b.name==='head').head,gr=new T.Group(),mt=stuGlassMat(),r=Math.max(E[0].r,E[1].r),R=r*1.5,t=R*.13,zf=Math.max(E[0].z,E[1].z)+r*.45;
@@ -4879,15 +4896,15 @@ function stuGlasses(M,K,kind){   // 안경(round 둥근 테·square 네모 테):
   add(new T.BoxGeometry(Math.abs(E[0].x-E[1].x)-2*R*(kind==='round'?1:1.15),t*1.4,t*1.4),(E[0].x+E[1].x)/2,(E[0].y+E[1].y)/2+R*.35,zf);
   gr.position.set(-hd[0],-hd[1],-hd[2]);const hold=new T.Group();hold.add(gr);B.head.add(hold);K.glasses=hold}
 /* 학생 소품(2026-12-16 학생들4, docs/students.md): 목도리(scarf)·헤드폰(phones)·농구공(ball)·휴대폰(phone)·느슨한 타이(tie). 변형의 prop {k:종류, c:색 등}. 모양은 머리·목·가슴·손뼈에 붙여 몸과 함께 움직인다(안경과 같은 방식) */
-function stuMeasure(M){if(M.ms)return M.ms;const bd=n=>M.bones.find(x=>x.name===n).head,hy=bd('head')[1],ny=bd('neck_01')[1],ey=M.eyes?M.eyes[0].y:hy+1,P=[];
+function stuMeasure(M,HP){if(HP){if(HP.ms)return HP.ms}else if(M.ms)return M.ms;const bd=n=>M.bones.find(x=>x.name===n).head,hy=bd('head')[1],ny=bd('neck_01')[1],ey=M.eyes?M.eyes[0].y:hy+1,P=[];
   for(const m of M.meshes)if(m.name==='body'||m.name==='suit')for(const q of m.pos)P.push(q);
   let top=-1e9,ear=0,cz=0,cn=0,nr=0,nz=0,nn=0;const nm=ny+.25,fr=y=>{let z=-1e9;for(const q of P)if(Math.abs(q[0])<.45&&Math.abs(q[1]-y)<.12&&q[2]>z)z=q[2];return z};
   for(const q of M.meshes.find(m=>m.name==='body').pos){if(q[1]>top)top=q[1];if(Math.abs(q[1]-ey)<.3&&Math.abs(q[0])>ear)ear=Math.abs(q[0]);if(Math.abs(q[1]-nm)<.1){nr=Math.max(nr,Math.abs(q[0]));nz+=q[2];nn++}}
   for(const q of M.meshes.find(m=>m.name==='body').pos)if(Math.abs(q[1]-ey)<.3&&Math.abs(q[0])>ear*.85){cz+=q[2];cn++}
-  let htop=top,hear=ear;const H=M.meshes.find(m=>m.name==='hair');if(H)for(const q of H.pos){if(Math.abs(q[2]-cz/cn)<.6&&Math.abs(q[0])<.5&&q[1]>htop)htop=q[1];if(Math.abs(q[1]-ey+.15)<.25&&Math.abs(q[2]-cz/cn)<.5&&Math.abs(q[0])>hear)hear=Math.abs(q[0])}   // 머리카락 위·옆 끝(헤드폰 띠·덮개 자리)
-  return M.ms={top,ear,ey,hz:cn?cz/cn:0,ny,nm,nr,nz:nn?nz/nn:0,fr,htop,hear:Math.min(hear,ear+.45)}}
+  let htop=top,hear=ear;const H=HP?{pos:HP.pts}:M.meshes.find(m=>m.name==='hair');if(H)for(const q of H.pos){if(Math.abs(q[2]-cz/cn)<.6&&Math.abs(q[0])<.5&&q[1]>htop)htop=q[1];if(Math.abs(q[1]-ey+.15)<.25&&Math.abs(q[2]-cz/cn)<.5&&Math.abs(q[0])>hear)hear=Math.abs(q[0])}   // 머리카락 위·옆 끝(헤드폰 띠·덮개 자리)
+  const R={top,ear,ey,hz:cn?cz/cn:0,ny,nm,nr,nz:nn?nz/nn:0,fr,htop,hear:Math.min(hear,ear+.45)};return HP?(HP.ms=R):(M.ms=R)}
 function stuTex(key,draw){const C=stuTex.C||(stuTex.C={});if(C[key])return C[key];const cv=document.createElement('canvas');cv.width=cv.height=128;draw(cv.getContext('2d'),128);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;return C[key]=t}
-function stuProp(M,K,p){const T=THREE,B=K.B,S=stuMeasure(M),lm=(c,map,e)=>new T.MeshLambertMaterial({color:map?0xffffff:c,map:map||null,emissive:e||0x111111,side:T.DoubleSide}),gr=new T.Group(),add=(geo,mat,x,y,z)=>{const me=new T.Mesh(geo,mat);me.position.set(x,y,z);me.frustumCulled=false;gr.add(me);return me};
+function stuProp(M,K,p,HP){const T=THREE,B=K.B,S=stuMeasure(M,HP),lm=(c,map,e)=>new T.MeshLambertMaterial({color:map?0xffffff:c,map:map||null,emissive:e||0x111111,side:T.DoubleSide}),gr=new T.Group(),add=(geo,mat,x,y,z)=>{const me=new T.Mesh(geo,mat);me.position.set(x,y,z);me.frustumCulled=false;gr.add(me);return me};
   const bone=n=>M.bones.find(b=>b.name===n).head,hold=(bn,h)=>{gr.position.set(-h[0],-h[1],-h[2]);const g=new T.Group();g.add(gr);B[bn].add(g);(K.props||(K.props=[])).push(g);return g};
   if(p.k==='phones'){   // 헤드폰: 머리 위 띠 + 귀 덮개 둘
     const m1=lm(p.c||0x1b1b1e),m2=lm(p.c2||0x2a2a2e),R=S.hear+.14,cy=S.ey-.15,band=add(new T.TorusGeometry(R,.075,6,28,Math.PI),m1,0,cy,S.hz);band.scale.y=(S.htop+.1-cy)/R;
@@ -4912,8 +4929,8 @@ function stuProp(M,K,p){const T=THREE,B=K.B,S=stuMeasure(M),lm=(c,map,e)=>new T.
     g.children.forEach(o=>{o.frustumCulled=false});g.position.copy(h('middle_01_r').sub(h('hand_r')).multiplyScalar(.8));B.hand_r.add(g);(K.props||(K.props=[])).push(g)}}
 function stuInst(M,v){   // 변형 한 명: 재질만 바꾼 모델 보기 → kayInst → 키·몸 굵기·안경
   if(!window.__KA[v.base])window.__KA[v.base]=window.__KA.jack;   // 팔 자세는 제이미처럼 잭 값
-  const MV=Object.assign({},M,{G:M.G.map(o=>({g:o.g,mat:stuMat(M,o,v),order:o.order,name:o.name}))}),I=kayInst(MV,0,v.base),K=I.K,h=v.height||1,w=v.width||1;
-  I.root.scale.set(w,h,1+(w-1)*.7);K.hs=h;if(v.glasses)stuGlasses(M,K,v.glasses);if(v.prop)stuProp(M,K,v.prop);I.v=v;kayLit();return I}
+  const HP=v.hairId?stuHairPiece(M,v.hairId):null,MV=Object.assign({},M,{G:M.G.map(o=>HP&&o.name==='hair'?{g:HP.g,mat:stuMat(M,HP,v),order:3,name:'hair'}:{g:o.g,mat:stuMat(M,o,v),order:o.order,name:o.name})}),I=kayInst(MV,0,v.base),K=I.K,h=v.height||1,w=v.width||1;
+  I.root.scale.set(w,h,1+(w-1)*.7);K.hs=h;if(v.glasses)stuGlasses(M,K,v.glasses);if(v.prop)stuProp(M,K,v.prop,HP);I.v=v;kayLit();return I}
 function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: 허벅지 앞으로 90도, 종아리 아래로, 손은 무릎 위
   for(const s of['l','r']){const sg=s==='l'?1:-1;B['thigh_'+s].quaternion.setFromAxisAngle(_kX,-90*DEG).multiply(q.setFromAxisAngle(_kZ,-sg*4*DEG));B['calf_'+s].quaternion.setFromAxisAngle(_kX,88*DEG);B['foot_'+s].quaternion.setFromAxisAngle(_kX,-4*DEG);
     B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
@@ -4922,7 +4939,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
   for(let i=0;i<n;i++)S.push({x:0,z:0,h:0,sit:0,y0:0,sp:0,lt:0,set:0,dirty:0,dt:0,I:null,M:null});
   const apply=q=>{const I=q.I;if(!I)return;const K=I.K,R=I.root;R.position.set(q.x,(q.y0||0)+(q.sit?.47-q.M.hipY*K.hs:0),q.z);R.rotation.y=q.h;if(!R.visible&&q.pose)return;q.pose=1;if(q.sit)stuSit(K,q.M);else kayWalk(K,q.dt,q.sp)};
   const st=STU.used;STU.used+=n;
-  stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuModel(v.base).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>console.warn('student',e))}}).catch(()=>{});
+  stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuLoad(v).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>console.warn('student',e))}}).catch(()=>{});
   const C={rnd,root,S,
     put(i,x,z,h,sw,sit,y0){const q=S[i],now=performance.now()/1000;if(q.set&&!sit){const dt=Math.min(.1,now-q.lt),d=Math.hypot(x-q.x,z-q.z);if(dt>0){q.sp+=(Math.min(3,d/dt)-q.sp)*.25;q.dt=dt}}if(q.set&&q.x===x&&q.z===z&&!sit&&q.sp<.05)q.sp=0;
       q.x=x;q.z=z;q.h=h;q.sit=sit;q.y0=y0||0;q.lt=now;q.set=1;q.dirty=1},
@@ -4930,7 +4947,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
     show(v){root.visible=v;if(!v)return;const c=camera.position;for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
-window.__stu={STU,stuData,stuModel,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return HALL},hallLeave:()=>hallLeave(),get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
+window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return HALL},hallLeave:()=>hallLeave(),get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)

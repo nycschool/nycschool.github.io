@@ -17,6 +17,6 @@ const {chromium}=require('playwright');const fs=require('fs');const OUT=process.
  else{
  const C=JSON.parse(process.env.CANDS);const D=+(process.env.D||2.2),RT=+(process.env.RT||.35),CL=JSON.parse(process.env.CLIP||'{"x":70,"y":120,"width":250,"height":420}');
  await p.evaluate(async()=>{const {stuData,stuModel}=__stu;window.__V=await stuData();__stu.STU.crowds.forEach(c=>{c.root.visible=false;c.show=()=>{}})});
- for(const [k,c] of C.entries()){await p.evaluate(async([c,D,RT])=>{const {stuModel,stuInst,kayWalk,scene}=__stu,w=__walker;if(window.__CI)scene.remove(__CI.root);w.P.root.visible=false;const v=Object.assign({},__V[c.i],{prop:c.prop||null},c.v||{});const I=window.__CI=stuInst(await stuModel(v.base),v);scene.add(I.root);I.root.position.set(w.x+Math.sin(w.h)*D,0,w.z+Math.cos(w.h)*D);I.root.rotation.y=w.h+Math.PI+RT;kayWalk(I.K,0,0)},[c,D,RT]);
+ for(const [k,c] of C.entries()){await p.evaluate(async([c,D,RT])=>{const {stuModel,stuInst,kayWalk,scene}=__stu,w=__walker;if(window.__CI)scene.remove(__CI.root);w.P.root.visible=false;const v=Object.assign({},__V[c.i],{prop:c.prop||null},c.v||{});const I=window.__CI=stuInst(__stu.stuLoad?await __stu.stuLoad(v):await stuModel(v.base),v);scene.add(I.root);I.root.position.set(w.x+Math.sin(w.h)*D,0,w.z+Math.cos(w.h)*D);I.root.rotation.y=w.h+Math.PI+RT;kayWalk(I.K,0,0)},[c,D,RT]);
    await p.waitForTimeout(700);await p.screenshot({path:`${OUT}/c${k}.png`,clip:CL})}}
  console.log(JSON.stringify(errs.slice(0,8)));await b.close()})();
