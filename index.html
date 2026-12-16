@@ -639,7 +639,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
  try{var A=new (window.AudioContext||window.webkitAudioContext)();
   var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.05,.05,t1+.05)};
   A.state==='running'?go():Promise.race([A.resume(),new Promise(function(r){setTimeout(r,150)})]).then(go,go)}catch(e){}
- window.__logoSfx=function(){if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
+ window.__logoSfx=function(){return;/* 로딩 소리 제거(2026-12-16 사용자 요청) */if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
  var t0=performance.now(),frames=-1,done=false;
  function tick(now){if(done)return;var ready=window.__cityReady;if(ready)frames++;
   var el=(now-t0)/1000;
