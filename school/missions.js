@@ -52,7 +52,7 @@ window.SCHOOL_MISSIONS=[
      {me:{hint:"Thanks, Kate! You're the best.",ko:"고마워, Kate! 최고야.",ok:["Thanks, Kate! You're the best","Thank you Kate","Thanks Kate","Thank you so much","You're the best"]},easy:{me:{hint:"Thank you, Kate!",ko:"고마워, Kate!",ok:["Thank you, Kate!"]}},hard:{me:{hint:"Thanks, Kate. I owe you one.",ko:"고마워, Kate. 신세 졌다.",ok:["Thanks Kate I owe you one", "I owe you one", "Thanks I owe you"]}}},
      {npc:"I know. Now go, before he gets away.",ko:"알아. 이제 가, 걔가 도망가기 전에.",easy:{npc:"I know. Now go! Go fast!",ko:"알아. 이제 가! 빨리!"},hard:{npc:"I know. Now hurry, before he gives you the slip.",ko:"알아. 이제 서둘러, 걔가 빠져나가기 전에."}}]}}},
   {goal:'Go into the auditorium',ko:'강당으로 들어가세요',
-   npc:{kind:'hood',who:'???',sub:'검은 후드티',face:'#111114',hair:'#111114',u:4.6,s:27.5,h:Math.PI,r:7,flee:[17.8,30.3],
+   npc:{kind:'hood',stu:'student_f_0',hoodie:'#141416',who:'???',sub:'검은 후드티',face:'#111114',hair:'#111114',u:4.6,s:27.5,h:Math.PI,r:7,flee:[17.8,30.3],
     talk:{steps:[
      {npc:"Stop right there. You shouldn't be here.",ko:"거기 멈춰. 넌 여기 있으면 안 돼.",easy:{npc:"Stop! You can't be here.",ko:"멈춰! 넌 여기 있으면 안 돼."},hard:{npc:"Not another step. You've got no business being in here.",ko:"한 발짝도 움직이지 마. 넌 여기 올 일이 없잖아."}},
      {me:{hint:"Who are you? Why did you lock the school?",ko:"너 누구야? 왜 학교를 잠갔어?",ok:["Who are you? Why did you lock the school?","Who are you?","Why did you lock the school?","Why did you do this?"]},easy:{me:{hint:"Who are you?",ko:"너 누구야?",ok:["Who are you?"]}},hard:{me:{hint:"Who are you, and why would you lock down the whole school?",ko:"너 누구야, 그리고 왜 학교 전체를 봉쇄한 거야?",ok:["Who are you and why would you lock down the whole school?", "Why would you lock down the school?", "Who are you?"]}}},

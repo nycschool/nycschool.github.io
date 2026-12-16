@@ -5096,6 +5096,21 @@ function stuInst(M,v){   // 변형 한 명: 재질만 바꾼 모델 보기 → k
   if(!window.__KA[v.base])window.__KA[v.base]=window.__KA.jack;   // 팔 자세는 제이미처럼 잭 값
   const HP=v.hairId?stuHairPiece(M,v.hairId):null,MV=Object.assign({},M,{G:M.G.map(o=>HP&&o.name==='hair'?{g:HP.g,mat:stuMat(M,HP,v),order:3,name:'hair'}:{g:o.g,mat:stuMat(M,o,v),order:o.order,name:o.name})}),I=kayInst(MV,0,v.base),K=I.K,h=v.height||1,w=v.width||1;
   I.root.scale.set(w,h,1+(w-1)*.7);K.hs=h;if(v.glasses)stuGlasses(M,K,v.glasses);if(v.prop)stuProp(M,K,v.prop,HP);I.v=v;kayLit();return I}
+/* 검은 후드티(2026-12-16 PL2 사용자 선택 1: 있는 학생 모델에 입힘): 이 인스턴스만 옷 그림을 검게 다시 칠하고(같은 기본 모델 학생들과 재질을 나누지 않게 복제), 머리뼈에 후드 껍데기, 목에 후드 밑자락, 가슴에 끈 두 줄 */
+function stuHoodie(M,I,col){const T=THREE,K=I.K,B=K.B,S=stuMeasure(M,null),C=new T.Color(col||'#1a1a1e'),cr=[C.r*255,C.g*255,C.b*255];
+  I.root.traverse(o=>{if(!o.isMesh||!o.material||!o.material.map)return;const nm=o.name||(o.userData&&o.userData.name)||'';const mt=o.material,im=mt.map.image;if(!im||!/suit/.test(mt.map.image.src||nm))return;
+    const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;let sl=0,n=0;
+    for(let i=0;i<d.length;i+=4){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const av=sl/n||128;
+    for(let i=0;i<d.length;i+=4){const f=Math.min(1.6,(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av)*.5+.5;d[i]=cr[0]*f;d[i+1]=cr[1]*f;d[i+2]=cr[2]*f}
+    x.putImageData(D,0,0);const t=new T.CanvasTexture(cv);t.flipY=mt.map.flipY;const m2=mt.clone();m2.map=t;m2.emissiveMap=t;o.material=m2});
+  I.root.traverse(o=>{if(o.isMesh&&o.material&&o.material.map&&/hair\.png|stuhair/.test(o.material.map.image&&o.material.map.image.src||''))o.visible=false});   // 머리카락은 후드 밖으로 삐져나와 숨김
+  const mat=new T.MeshLambertMaterial({color:C.clone().multiplyScalar(1.35),emissive:0x0c0c0e,side:T.DoubleSide}),gr=new T.Group(),hd=M.bones.find(b=>b.name==='head').head;
+  const cy=S.ey-.1,rx=S.hear+.26,ry=S.htop+.3-cy,rz=rx*1.18,sh=new T.Mesh(new T.SphereGeometry(1,28,18,Math.PI/2+.78,Math.PI*2-1.56,0,2.2),mat);   // 앞(+z)만 얼굴 자리로 비운 껍데기
+  sh.scale.set(rx,ry,rz);sh.position.set(0,cy,S.hz-.02);sh.rotation.x=.12;sh.frustumCulled=false;gr.add(sh);const cap=new T.Mesh(new T.SphereGeometry(1,28,8,0,Math.PI*2,0,.75),mat);cap.scale.copy(sh.scale);cap.position.copy(sh.position);cap.rotation.copy(sh.rotation);cap.frustumCulled=false;gr.add(cap);   // 정수리 틈 막기
+  gr.position.set(-hd[0],-hd[1],-hd[2]);const g=new T.Group();g.add(gr);B.head.add(g);(K.props||(K.props=[])).push(g);
+  const nk=new T.Group(),col2=new T.Mesh(new T.CylinderGeometry(S.nr+.34,S.nr+.62,.9,24,1,true),mat);col2.position.set(0,S.nm-.45,S.nz-.05);col2.scale.z=1.15;col2.frustumCulled=false;nk.add(col2);   // 목 둘레에 접힌 후드 밑자락
+  const wh=new T.MeshLambertMaterial({color:0xd8d8d2,emissive:0x222222});for(const sx of[-1,1]){const y=S.nm-1.25,st=new T.Mesh(new T.CylinderGeometry(.035,.035,1.1,6),wh);st.position.set(sx*.3,y,S.fr(y)+.14);st.frustumCulled=false;nk.add(st)}   // 가슴 끈 두 줄
+  const bn=B.spine_03?'spine_03':'neck_01',bh=M.bones.find(b=>b.name===bn).head;nk.position.set(-bh[0],-bh[1],-bh[2]);const g2=new T.Group();g2.add(nk);B[bn].add(g2);K.props.push(g2);return I}
 function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: 허벅지 앞으로 90도, 종아리 아래로, 손은 무릎 위
   for(const s of['l','r']){const sg=s==='l'?1:-1;B['thigh_'+s].quaternion.setFromAxisAngle(_kX,-90*DEG).multiply(q.setFromAxisAngle(_kZ,-sg*4*DEG));B['calf_'+s].quaternion.setFromAxisAngle(_kX,88*DEG);B['foot_'+s].quaternion.setFromAxisAngle(_kX,-4*DEG);
     B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
@@ -5548,8 +5563,10 @@ function nameBadge(name){const c=document.createElement('canvas');c.width=256;c.
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.064),new THREE.MeshBasicMaterial({map:t}));m.position.set(.1,1.12,.17);return m}
 function missBadge(N){if(N.d.prop||!N.d.who)return;if(N.bd&&N.bd.parent)N.bd.parent.remove(N.bd);N.bd=nameBadge(N.d.who);N.T.root.add(N.bd)}
 function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);missBadge(N);
-  const real=!d.prop&&(d.mh||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게, 로딩되기 전엔 화면에 안 나타남). 모델을 못 받을 때만 블록이 보임
+  const real=!d.prop&&(d.mh||d.stu||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게, 로딩되기 전엔 화면에 안 나타남). 모델을 못 받을 때만 블록이 보임
   if(d.mh)missMH(N);
+  if(d.stu)stuData().then(vs=>{const v0=vs.find(v=>v.id===d.stu)||vs.find(v=>v.sex==='m'),v=Object.assign({},v0,{prop:null,glasses:null});return stuLoad(v).then(M=>{N.pend=0;if(!MISS.npcs.includes(N)){missHide(N,0);return}const I=stuInst(M,v);if(d.hoodie)stuHoodie(M,I,d.hoodie);   // 학생 모델로 나오는 미션 인물(d.stu: 변형 id, d.hoodie: 후드티 색, 2026-12-16 PL2)
+    const old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)})}).catch(e=>{console.warn('miss stu',e);N.pend=0;missHide(N,0)});
   if(!d.prop&&!d.mh&&NPC_MODEL.has(d.kind))npcModel(d.kind).then(M=>{N.pend=0;if(!MISS.npcs.includes(N)){missHide(N,0);return}const I=npcInst(M),old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;
     if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)}).catch(()=>{N.pend=0;missHide(N,0)});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
   return N}
