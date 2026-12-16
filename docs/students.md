@@ -39,5 +39,7 @@
 - 사용자 선택: ① 머리 모양 섞기 ② 학생 I~L ④ 소품 ⑤ E 셔츠 깃 (③ 성능 재기는 안 함)
 - ⑤ 끝: E는 블레이저 V 틈 끝에 살이 보였음 → 게임 모델 셔츠를 늘림(`students/shirtpatch.py <game.json>`). 새로 만드는 여학생은 `rachel/shirt.py`가 고쳐져 깃 위·아래 톱니 없음·V 틈 끝까지 셔츠
 - ② I~L 얼굴 후보: `gen_faces.py` ST에 I~L(후보마다 머리 모양 다르게, 고른 목록 안에서). 'IB'처럼 후보 하나만 만들 수 있음. 시안은 스크래치에만(사용자 고르기 기다림)
-- ④ 소품: 엔진 `stuProp`(index.html, grep) — 변형의 prop {k:'scarf'|'phones'|'ball'|'phone'|'tie', c, c2}. 머리·목·가슴·손뼈에 붙임. 치수는 `stuMeasure`(몸·머리카락 끝에서 잼). 아직 students.json에 prop을 넣지 않음(사용자 색 고르기 기다림). 남학생은 이미 줄무늬 타이를 매고 있어 '느슨한 타이'는 후보에서 뺌. 사진 `tools/tests/students_prop.js`
+- ② 사용자 "얼굴 기존과 완전 다르게" → I~L 후보는 `gen_faces.py`의 `FACE2`(동아시아·계란형 / 남아시아·중동·마름모형 / 동남아·태평양 혼혈·세모형). J 머리 A 2809·B 2892·C short02, L 머리 A 220·B 936·C short03(afro01·short04·short01은 남학생 머리에서 떠 보였음)
+  - 고친 도구: `rachel/shirt.py` 깃 높이를 몸 키에 맞춤(동아시아 비율 몸은 깃이 얼굴을 덮었음), `theo/hairfix.py` 높이 값을 제이미 정수리(10.063) 기준으로 옮김(머리가 낮은 몸에서 머리카락이 위로 끌려 이마가 비었음. 예전 값 그대로는 HF_ABS=1)
+- ④ 소품: 엔진 `stuProp`(index.html, grep) — 변형의 prop {k:'scarf'|'phones'|'ball'|'phone'|'tie', c, c2}. 머리·목·가슴·손뼈에 붙임. 치수는 `stuMeasure`(몸·머리카락 끝에서 잼). 사용자 "악세서리는 전부 다 다양하게 랜덤으로" → `variants.py` PROPS(후보 13가지)에서 변형마다 하나씩 무작위(48명 모두). 남학생은 이미 줄무늬 타이를 매고 있어 '느슨한 타이'는 후보에서 뺌. 사진 `tools/tests/students_prop.js`
 - 재료: 후보 머리 220·936·1335·1336·2809는 자료 목록은 CC0인데 파일 머리글에 AGPL3 문구가 있음(제이미 머리 2809도 같음)

@@ -7,6 +7,8 @@ O=sys.argv[1]; ms=json.load(open(O+"/model.json")); ms=[m for m in ms if m["name
 b=[m for m in ms if m["name"]=="body"][0]
 B=np.array(b["pos"]); I=np.array(b["idx"]).reshape(-1,3); UV=b["uv"]; SRC=b["src"]
 Y_LO,Y_HI,XW,C_LO,C_HI=6.4,8.45,1.5,8.2,8.62   # Y_LO 6.9→6.4(2026-12-16 학생들4: 가슴 큰 몸은 V 틈 끝에 살이 보였음)
+_lo,_hi=B[:,1].min(),B[:,1].max(); _f=(_hi-_lo)/17.25   # 2026-12-16 학생들4: 키가 다른 몸(동아시아 비율 등)은 깃 높이가 얼굴에 걸렸음 → 기준 몸(-6.11~11.14)에 맞춰 높이를 늘이고 줄임
+Y_LO,Y_HI,C_LO,C_HI=[_lo+(t+6.11)*_f for t in (Y_LO,Y_HI,C_LO,C_HI)]
 N=np.zeros_like(B); fn=np.cross(B[I[:,1]]-B[I[:,0]],B[I[:,2]]-B[I[:,0]])
 for j in range(3): np.add.at(N,I[:,j],fn)
 N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
