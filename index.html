@@ -5023,7 +5023,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
     show(v){root.visible=v;if(!v)return;const c=camera.position;for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
-window.__stu={STU,stuData,stuModel,stuInst,stuSit,kayWalk,scene,get hall(){return HALL},hallLeave:()=>hallLeave(),get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
+window.__stu={STU,stuData,stuModel,stuInst,stuSit,kayWalk,scene,get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)
