@@ -10,7 +10,7 @@ const BASE=(process.argv[2]||'http://127.0.0.1:8802/').replace(/\/?$/,'/'),SHOT=
   const go=(u,s)=>p.evaluate(([u,s])=>{const w=window.__walker;w.x=21.25-u;w.z=372.03+s;w.px=w.x;w.pz=w.z;w.y=0},[u,s]);
   const OK=await p.evaluate(()=>SCHOOL_MISSIONS.flatMap(m=>m.steps.flatMap(s=>s.npc&&s.npc.talk?s.npc.talk.steps.filter(t=>t.pick).flatMap(t=>t.pick.opts.filter(o=>o.ok).map(o=>o.t)):[])));
   const out=[];
-  for(const id of ['english','history','korean']){
+  for(const id of ['english','history','korean','english2','history2','korean2','english3','history3','korean3']){
     await go(12,7.5);await p.waitForTimeout(600);
     const call=await p.evaluate(()=>{const g=document.getElementById('tgoal');return g&&!g.hidden?g.innerText.replace(/\n/g,' '):''});
     await go(12,14);
