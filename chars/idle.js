@@ -164,7 +164,7 @@ window.CharIdle=function(box,id,opt){opt=opt||{};const W=WHO[id],img=box.querySe
     const WIDE=1.9,TALL=1.55,y1=K.top+.25+(W.tp||0),y0=K.hipY-(K.hipY-K.kneeY)*W.cut,h=y1-y0,cam=new T.PerspectiveCamera(13,1,1,400),dist=h/2/Math.tan(6.5*D);
     const cy=(y0+y1)/2+h*(TALL-1)/2;cam.position.set(0,cy,dist);cam.lookAt(0,cy,0);cam.fov=2*Math.atan(Math.tan(6.5*D)*TALL)/D;
     cv.style.cssText='position:absolute;bottom:0;left:50%;height:'+TALL*100+'%;transform:translateX(-50%);pointer-events:none';box.style.position='relative';
-    const fit=()=>{const H=box.clientHeight;if(!H)return false;const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.min(box.clientWidth||1e9,H*W.asp*WIDE);r.setPixelRatio(dpr);r.setSize(w,H*TALL,false);cv.style.width=w+'px';cam.aspect=w/(H*TALL);
+    const fit=()=>{const H=box.clientHeight;if(!H)return false;const Z=parseFloat(getComputedStyle(box).getPropertyValue('--chz'))||1,dpr=Math.min(4,Math.min(Z>1?3:2,window.devicePixelRatio||1)*Z),w=Math.min(box.clientWidth||1e9,H*W.asp*WIDE);r.setPixelRatio(dpr);r.setSize(w,H*TALL,false);cv.style.width=w+'px';cam.aspect=w/(H*TALL);
       const k=Math.min(1,w/(H*W.asp*1.06));cam.zoom=k;cam.position.y=cy+(h*TALL/k-h*TALL)/2;cam.updateProjectionMatrix();return true};   // 카드가 좁으면(작은 휴대폰) 몸이 좌우로 잘리지 않게 줄이고 아래를 맞춘다. 1.06: 동작 중 몸이 사진 폭보다 넓어지는 최대치(잰 값 1.04)
     const ph=id==='kay'?1.9:0;let t0=0,last=0,act=null,at=0,next=2.5+Math.random()*3+(id==='kay'?3.5:0),prev='',shown=false,size=0;
     const tick=ms=>{if(!H.on)return;requestAnimationFrame(tick);if(!box.isConnected||!box.offsetParent)return;if(ms-last<30)return;const dt=Math.min(.1,(ms-last)/1000);last=ms;

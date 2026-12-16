@@ -1606,3 +1606,4 @@
 - 2026-12-16 0.485 배포: FD3 로그인 창 키보드 위로(account.js v6, viewport interactive-widget), 자국어 안내 중 마이크 숨김(talk.js v20)(배포 세션)
 - 2026-12-16 FD3: 시험용 처음 상태 주소 ?fresh=1(이 기기 localStorage·sessionStorage 모두 지우고 시작, index.html 맨 앞)
 - 2026-12-16 0.486 배포: FD3 시험용 처음 상태 주소 ?fresh=1(index.html), HANDOFF FD3→FD4(배포 세션)
+- 캐릭터 고르기 카드 3D 그림 선명하게: 상반신 1.7배 확대만큼 그리는 해상도도 올림(--chz, idle.js ?v=376)

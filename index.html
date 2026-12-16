@@ -324,7 +324,7 @@ html[lang=es] #title h1,html[lang=es] #loading .ldname{font-size:clamp(26px,7.6v
 #chPanel #chList i{font-size:13px;padding:0 12px;line-height:1.2}
 #chPanel #chList button::before{content:none!important;display:none}   /* 맨 아래 GRADE 11 · NEW STUDENT · NYC 줄 삭제(2026-12-16 사용자 요청) */
 #chPanel #chList .chF{overflow:hidden;position:relative;margin-bottom:10px}
-#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
+#chPanel #chList .chF{--chz:1.7}#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
 #chPanel #chList:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))::after{content:'NEW STUDENT\A COMING SOON';white-space:pre;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(201,166,74,.55);border-radius:16px;color:#c9a64a;font:600 11px Georgia,serif;letter-spacing:.2em;min-height:120px}   /* 학생 4명 중 아직 없는 자리 */
 @media (min-aspect-ratio:1/1){#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr))}#chPanel #chList .chF{max-height:44vh}}
 #chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
@@ -6834,7 +6834,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
   /* 예전 인물은 고르기에서 뺌(2026-12-15 사용자 선택, docs/WORLD.md: 선생님·교직원으로 나올 예정). 모델·대사·목소리 코드는 그대로 둠. ?char=jack 처럼 주소로는 아직 볼 수 있음 */const CHARS_OLD=[{id:'jack',name:'JACK',tag:'Knows every shortcut'},{id:'kay',name:'KAY',tag:'Loves the open road'},{id:'blackred',name:'BLACKRAY',tag:'Never shuts up'},{id:'pixie',name:'PIXIE',tag:'Small but trouble'},{id:'navis',name:'NAVIS',tag:'Half machine'},{id:'deepdark',name:'DEEPDARK',tag:'Nyx is watching'},{id:'ember',name:'EMBER',tag:'Fire in her hands'},{id:'oak',name:'OAK',tag:'Grows on you.'},{id:'bess',name:'BESS',tag:'Royalty at the wheel'}];   // 올드킹(2026-12-13 킹2, 파일 이름 odin): 10번째, 문구 사용자 선택 A   // 오크(2026-12-12 사용자 결정: 8번째 오크, 9번째 베스. 새인물가오갤나무 세션 모델)   // 베스(2026-12-11 공주5): 소개 문구 2026-12-12 사용자 선택 1번   // 세리나(2026-12-11 세리나4, 파일 이름 ember): 대사·목소리 미정이라 케이 대사에 이름만(요정과 같은 묶음), 팔 자세는 케이 값   /* 딥다크(2026-12-11 마녀5): 사용자 지정 6번째, 대사 DLINES·목소리 sfx/deepdark/ */   // 네이비스(2026-12-11 새인물 네뷸라 세션, 대사·목소리는 미정: 케이 대사에 이름만). 순서는 docs/decisions.md '인물 순서'   // 블랙레드 소개 문구는 임시(데드풀대사1 세션)
   let char='jamie',edit=false;
   // 카드 대기 동작(2026-12-08 사용자 선택: 잭 목 풀기, 케이 허리 돌리기): 고르기 창을 처음 열 때 chars/idle.js와 두 모델을 받아 카드 사진 자리에 직접 그린다. 못 받으면 사진 그대로. 움직임 줄이기 설정이면 하지 않는다
-  let idleOn=0;const chIdle=()=>{if(idleOn||matchMedia('(prefers-reduced-motion:reduce)').matches)return;idleOn=1;const sc=document.createElement('script');sc.src='chars/idle.js?v=375';
+  let idleOn=0;const chIdle=()=>{if(idleOn||matchMedia('(prefers-reduced-motion:reduce)').matches)return;idleOn=1;const sc=document.createElement('script');sc.src='chars/idle.js?v=376';
     sc.onload=chLive;document.head.appendChild(sc)};
   /* 카드를 누르면 그 인물이 인사 한 줄(sfx/<id>/welcome_n.mp3)을 말하고 카드 속 입이 소리에 맞춰 움직인다(2026-12-12 입벌림개선1 사용자 선택). 소리를 꺼 두면 하지 않는다 */
   let chSrc=null,chN=0;const chSay=(id,box)=>{if(muted||!window.Mouth||!window.CharIdleTalk||!box)return;if(!AC)initAudio();else if(AC.state==='suspended')AC.resume();if(!AC)return;try{if(chSrc)chSrc.stop()}catch(e){}chSrc=null;const k=++chN;
