@@ -1,0 +1,171 @@
+# 크리스 대사 (2026-12-16 "크리스1" 세션)
+
+- 인물: 크리스 하트먼(Chris Hartman), 엘리스 하트먼 고등학교 학생. 척 베이스 느낌(자신만만, 멋 부림, 나비넥타이)
+- 영어 학습용이라 짧고 쉬운 문장. 게임 코드: index.html `CLINES_D`(앞에 "Chris: "가 붙음). 없는 상황(다른 도시 등)은 cruise 대사로 나온다
+- 목소리는 아직 없음(만들면 sfx/chris/<상황>_<번호>.mp3, 번호는 아래 순서 0부터)
+
+## welcome (8)
+0. I'm Chris Hartman. And this is my school.
+1. New day. Same me. Lucky school.
+2. Smile, everyone. I'm here.
+3. Good morning, Ellis Hartman. Did you miss me?
+4. Bow tie on. Let's begin.
+5. Rule one: never be boring.
+6. I don't walk into a room. I arrive.
+7. Let's make today interesting.
+
+## cargo (8)
+0. A package for me? Of course it is.
+1. I don't carry things. But I'll make an exception.
+2. Careful. This is worth more than your car.
+3. Don't worry. I never drop anything important.
+4. Special delivery. Very special.
+5. I'll take it. Hartmans finish what they start.
+6. Is it a gift? It's always a gift.
+7. Light as a feather. Heavy as a secret.
+
+## door (2)
+0. Wait here. I won't be long.
+1. Knock, knock. It's me.
+
+## race (8)
+0. The bell is ringing. Fine. I'll run. Elegantly.
+1. Late? Hartmans are never late.
+2. Watch me. This is how you win.
+3. First place is the only place.
+4. Let's go. I hate waiting.
+5. Ready, set... too slow. I already left.
+6. Run fast. Look good. Repeat.
+7. Nobody beats me in my own hallway.
+
+## escape (8)
+0. A hall monitor? How cute.
+1. Catch me if you can.
+2. I have a pass. Somewhere.
+3. Not today, Mr. Monitor.
+4. Skip class? I call it a study break.
+5. Walk fast. Don't look back.
+6. They can chase. They can't catch.
+7. Rules are more like suggestions.
+
+## done (8)
+0. Done. Was there ever a doubt?
+1. Perfect. As usual.
+2. Mission complete. You're welcome.
+3. Easy. Next, please.
+4. That's how a Hartman does it.
+5. Another win. I'm not even tired.
+6. Too easy. Give me something harder.
+7. Nailed it. Again.
+
+## late (8)
+0. Late? I prefer 'fashionably late'.
+1. Okay. That one got away.
+2. Even I can't be perfect. Almost.
+3. Next time, I start earlier. Maybe.
+4. The clock was against me. Rude.
+5. Fine. Nobody saw that.
+6. A small mistake. A big lesson.
+7. Note to self: walk faster.
+
+## lost (8)
+0. Well. That was not my best day.
+1. It's gone. Let's not talk about it.
+2. Every king loses a battle sometimes.
+3. Bad luck. Not bad style.
+4. I'll get it back. I always do.
+5. Okay. Deep breath. Try again.
+6. That's life. Next one is mine.
+7. Lost one. Not the war.
+
+## goal (8)
+0. The trip fund is full. Pack your bags.
+1. We did it. I mean, I did it.
+2. Field trip, here we come.
+3. Money talks. Ours says 'let's go'.
+4. Goal reached. Time to celebrate.
+5. Book the best hotel. Trust me.
+6. Everyone's coming. Thanks to me.
+7. That's what I call a school project.
+
+## rain (5)
+0. Rain? My shoes are Italian.
+1. Umbrella, please. Anyone?
+2. Wet hair. Still perfect.
+3. I don't like rain. Rain likes me.
+4. Careful. The floor is wet.
+
+## snow (5)
+0. Snow. Time for my good scarf.
+1. It's cold. Walk faster.
+2. Snowball fight? Not in this jacket.
+3. White streets. Very elegant.
+4. Winter suits me.
+
+## night (5)
+0. The city looks better at night.
+1. Night is my favorite time.
+2. Everyone's asleep. More fun for me.
+3. The lights are on. So am I.
+4. Late night. Big ideas.
+
+## crash (5)
+0. Ow. That was not elegant.
+1. Who put that there?
+2. My jacket! Is it okay?
+3. Fine. I meant to do that.
+4. Ouch. Don't tell anyone.
+
+## drift (3)
+0. Smooth. Like me.
+1. Style points. Lots of them.
+2. Did you see that? Of course you did.
+
+## boost (3)
+0. Watch this.
+1. Full speed. Hold my bow tie.
+2. Faster. Always faster.
+
+## dodge (5)
+0. Excuse me. Coming through.
+1. Sorry! My fault. Kind of.
+2. Make way, please.
+3. Oops. Nice shoes, by the way.
+4. Pardon me.
+
+## fight (5)
+0. Not my problem. Not my fight.
+1. Calm down, gentlemen.
+2. Use your words, not your hands.
+3. I'll just walk around this.
+4. Drama. I love drama. From far away.
+
+## siren (4)
+0. Sirens. Not for me, I hope.
+1. Let them pass. Stay calm.
+2. Someone's in trouble. Not me. Today.
+3. Step aside. Big city things.
+
+## cruise (15)
+0. Nice day for a walk.
+1. Look at this school. Not bad.
+2. Hello. Yes, it's me.
+3. Smile. Someone is always watching.
+4. I know everyone here. Everyone knows me.
+5. Good hair day. Every day.
+6. What's next on my list?
+7. Be nice. It's free.
+8. I like this hallway. It likes me.
+9. Who wants to hear a secret? Not you.
+10. Take your time. Life is short. Shoes are expensive.
+11. Keep walking. Look important.
+12. Big plans today.
+13. Every hallway is a runway.
+14. Stay classy, Manhattan.
+
+## city_manhattan (5)
+0. Manhattan. My home. My city.
+1. New York. The only place to be.
+2. Yellow cabs. Tall towers. Me.
+3. This city never sleeps. Neither do I.
+4. Forty-sixth Street. My street.
