@@ -33,17 +33,41 @@ if os.environ.get('SCALP','1')!='0':
         if nb:
             dd=hn[nb]-rn[i]; cov[i]=1.0 if np.any((dd>-0.03)&(dd<0.7)) else 0.0
     # 정수리 면이 없는 머리(182 프렌치 단발 등)도 있어서, 보통 사람 머리선 위는 머리카락이 없어도 칠한다
-    # 머리선 높이(눈 높이 기준): 앞 0.58 → 관자놀이 0.38 → 귀 위 0.28 → 귀 뒤 0.12 → 뒤통수 아래 -0.45 → 목덜미 -0.85 (단위 dm)
-    phi=np.arctan2(np.abs(B[:,0]),B[:,2]-c[2]); hl=np.interp(phi,[0,0.9,1.4,1.85,2.4,np.pi],[0.58,0.38,0.28,0.12,-0.45,-0.85])
-    nat=np.clip((B[:,1]-ey-hl)/0.06+0.5,0,1)*(rn<2.2)*(B[:,1]>ey-1.0)
-    cov=np.maximum(cov,nat)
-    im=Image.open(D+'/'+bd['tex']).convert('RGB'); W,H=im.size; mk=Image.new('L',(W,H),0); dr=ImageDraw.Draw(mk)
-    px=np.stack([U[:,0]*W,(1-U[:,1])*H],1)
-    for t in I[cov[I].mean(1)>0.5]: dr.polygon([tuple(px[j]) for j in t],fill=255)
-    mk=mk.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(W/300))
+    # 머리선 높이(눈 높이 기준): 앞 HL(0.60) → 관자놀이 0.38 → 귀 위 0.28 → 귀 뒤 0.12 → 뒤통수 아래 -0.45 → 목덜미 -0.85 (단위 dm)
+    # 2026-12-16 안어색개선: 점 단위로 칠하면 이마까지 얼룩이 번져서, 그림 칸마다 3D 자리를 펴서 칠한다.
+    #  머리선 아래(이마)는 칠하지 않고, 머리선은 가는 결이 위로 자라는 모양 + 머리선 아래로 듬성한 잔머리(WISP)
+    HLF=float(os.environ.get('HL','0.60')); WISP=float(os.environ.get('WISP','0.5'))
+    im=Image.open(D+'/'+bd['tex']).convert('RGB'); W,H=im.size; sk=np.asarray(im).astype(float)
+    px=np.stack([U[:,0]*W-0.5,(1-U[:,1])*H-0.5],1)
+    T=I[np.any((B[I][:,:,1]>ey-1.0)&(rn[I]<2.2),axis=1)]
+    TY=np.full((H,W),np.nan); TP=np.zeros((H,W)); TC=np.zeros((H,W))
+    for t in T:
+        a_,b_,c_=px[t]; x0=int(max(0,np.floor(min(a_[0],b_[0],c_[0])))); x1=int(min(W-1,np.ceil(max(a_[0],b_[0],c_[0])))); y0=int(max(0,np.floor(min(a_[1],b_[1],c_[1])))); y1=int(min(H-1,np.ceil(max(a_[1],b_[1],c_[1]))))
+        if x1<x0 or y1<y0: continue
+        yy,xx=np.mgrid[y0:y1+1,x0:x1+1]; v0=b_-a_; v1=c_-a_; dn=v0[0]*v1[1]-v1[0]*v0[1]
+        if abs(dn)<1e-12: continue
+        qx=xx-a_[0]; qy=yy-a_[1]; l1=(qx*v1[1]-v1[0]*qy)/dn; l2=(v0[0]*qy-qx*v0[1])/dn; l0=1-l1-l2
+        ins=(l0>=-0.02)&(l1>=-0.02)&(l2>=-0.02)
+        if not ins.any(): continue
+        P3=l0[...,None]*B[t[0]]+l1[...,None]*B[t[1]]+l2[...,None]*B[t[2]]
+        TY[yy[ins],xx[ins]]=P3[ins][:,1]; TP[yy[ins],xx[ins]]=np.arctan2(P3[ins][:,0],P3[ins][:,2]-c[2])
+        TC[yy[ins],xx[ins]]=(l0*cov[t[0]]+l1*cov[t[1]]+l2*cov[t[2]])[ins]
+    ok=~np.isnan(TY); TYv=np.where(ok,TY,-99)
+    hl=np.interp(np.abs(TP),[0,0.9,1.4,1.85,2.4,np.pi],[HLF,0.38,0.28,0.12,-0.45,-0.85]); s=TYv-ey-hl
+    rng=np.random.default_rng(7); arc=TP*1.05                                  # 머리 둘레 길이(dm)
+    def n1(step,seed):
+        g=np.random.default_rng(seed).random(int(8/step)+3); x=(arc+4)/step; i=np.floor(x).astype(int); f=x-i; f=f*f*(3-2*f)
+        return g[np.clip(i,0,len(g)-2)]*(1-f)+g[np.clip(i+1,0,len(g)-1)]*f
+    nz=0.55*n1(0.012,1)+0.45*n1(0.005,2)                                          # 가는 머리 결(머리선을 따라 촘촘히 바뀜)
+    ss=lambda e0,e1,x:np.clip((x-e0)/(e1-e0),0,1)**2*(3-2*np.clip((x-e0)/(e1-e0),0,1))
+    ne=n1(0.035,4); base=ss(-0.035+0.04*(ne-0.5),0.05,s)                                         # 머리선: 결 따라 들쭉날쭉, 8mm쯤 부드럽게(안쪽은 꽉 칠함: 반투명이면 살색이 비쳐 회색 조각이 됨)
+    ws=n1(0.009,3); wisp=WISP*np.clip((ws-0.62)/0.2,0,1)*ss(-0.08-0.04*ws,0.0,s)*(1-ss(0.0,0.05,s))   # 잔머리: 듬성한 가는 선, 머리선에서 아래로 갈수록 옅어짐(점처럼 보이지 않게 길이 방향으로 이어짐)   # 머리선 아래 듬성한 잔머리
+    a=np.maximum(base,np.clip(TC,0,1)*ss(-0.04,0.02,s)); a=np.maximum(a,wisp)*ok*0.95
     ht=np.asarray(Image.open(D+'/'+h['tex']).convert('RGBA')).astype(float); m=ht[...,3]>120
-    col=np.median(ht[m][:,:3],axis=0)*0.75                    # 머리 그림 중간색보다 조금 짙게(뿌리 그늘)
-    a=np.asarray(mk).astype(float)[...,None]/255.*0.95; sk=np.asarray(im).astype(float)
-    Image.fromarray((sk*(1-a)+col*a).clip(0,255).astype(np.uint8)).save(D+'/'+bd['tex'],quality=92)
-    print('scalp painted',int(cov.sum()),'verts col',col.round())
+    col=np.median(ht[m][:,:3],axis=0)*0.62                    # 머리 그림 중간색보다 짙게(뿌리 그늘, 피부 반사광에 회색으로 뜨지 않게)
+    colw=col*1.25                                            # 잔머리는 가늘어서 조금 밝게
+    cc=np.where((wisp>base)[...,None],colw,col*(0.82+0.36*nz)[...,None])   # 결은 밝기로
+    a=np.asarray(Image.fromarray((a*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5))).astype(float)[...,None]/255.
+    Image.fromarray((sk*(1-a)+cc*a).clip(0,255).astype(np.uint8)).save(D+'/'+bd['tex'],quality=92)
+    print('scalp painted texels',int((a[...,0]>0.5).sum()),'col',col.round())
 json.dump(ms,open(p,'w'))
