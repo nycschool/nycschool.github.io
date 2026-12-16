@@ -1593,3 +1593,4 @@
 - 2026-12-16 0.480 배포: dev2 미션·레벨을 통계 빈 칸에 넣어 Apps Script 그대로 쓰기, 케이트 고유 동작 4가지·케이트/제이미 대사 초안, 미고PO5 인수인계(배포 세션)
 - 2026-12-16 미고PO5: 픽시가 1인칭에서 눈앞 1.15m까지 왔다가 대화 카메라가 뒤로 물러나던 것 고침(near 1.35·view b 0, 다 와 갈수록 천천히 멈춤 index.html missStep). missions.js v=9
 - 2026-12-16 0.481 배포: 미고PO5 픽시가 튀어나왔다 물러나던 것 고침(다가오며 천천히 멈춤, missions.js v9)(배포 세션)
+- 2026-12-16 케이트·제이미 대사 각 187줄(docs/KATE_LINES.md·JAMIE_LINES.md, index.html KTLINES·JMLINES)·목소리 각 187개(Kokoro bf_lily·am_adam → sfx/kate·sfx/jamie, tools/voice/kate_lines.py·jamie_lines.py) 연결, 제이미 임시 잭 대사·목소리 끔, 크리스 heroLines의 없는 CLINES() → CLINES_D로 고침
