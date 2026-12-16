@@ -200,12 +200,13 @@ function render(){const P=D.players.filter(p=>p.name),S=D.sessions;
   list();
   $('#sub').textContent='구글 시트 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 새로고침'}
 
-// 학교 진행(2026-12-16 dev2, 시안 B): 판 기록의 missions(끝낸 미션 id, 쉼표)·level(레벨 단계)로 사람마다 모아 센다
+// 학교 진행(2026-12-16 dev2, 시안 B): 서버 칸을 늘리지 않고 학교 게임에서 안 쓰는 칸을 씀. jobsRace=끝낸 미션(MS 순서 비트), jobsEscape=레벨 단계+1(1 이상이면 기록 시작 뒤 판)
 const MS=[['welcome','WELCOME'],['office','FIRST DAY'],['lockdown','LOCKDOWN'],['english','ENGLISH'],['history','WORLD HISTORY'],['korean','KOREAN']];
-const rec_=s=>s.level!==''&&s.level!=null;   // 기록 시작 뒤 판
+const rec_=s=>+s.jobsEscape>=1;   // 기록 시작 뒤 판
+const smiss=s=>MS.filter((x,i)=>(+s.jobsRace||0)&(1<<i)).map(x=>x[0]),slv=s=>Math.max(0,(+s.jobsEscape||0)-1);
 const lvName=st=>{st=+st||0;if(!st)return '테스트 전';if(st>=29)return 'S'+(st-28);return TN[Math.ceil(st/4)-1]};
 function byPid(S){const m={};S.filter(rec_).forEach(s=>{const o=m[s.pid]||(m[s.pid]={done:new Set(),lv:0,lt:0});
-  String(s.missions||'').split(',').filter(Boolean).forEach(x=>o.done.add(x));const t=+new Date(s.updatedAt)||0;if(+s.level&&t>=o.lt){o.lv=+s.level;o.lt=t}});return m}
+  smiss(s).forEach(x=>o.done.add(x));const t=+new Date(s.updatedAt)||0;if(slv(s)&&t>=o.lt){o.lv=slv(s);o.lt=t}});return m}
 function school(S){const R=byPid(S),ppl=Object.values(R);
   const cnt=MS.map(([id])=>ppl.filter(o=>o.done.has(id)).length),cm=Math.max(1,...cnt);
   $('#cMiss').innerHTML=ppl.length?MS.map(([id,nm],i)=>{const v=cnt[i],pv=i?cnt[i-1]:0,pc=i?(pv?Math.round(v/pv*100)+'%':'-'):'';
@@ -245,7 +246,7 @@ function openPlayer(pid,push){const p=D.players.find(x=>String(x.pid)===String(p
   // 접속 기록
   const logs=S.map(s=>{const c=CITIES[s.city]||[s.city,'',0];return `<div class="log"><div class="t">${flag(c[1])} ${esc(c[0])}<span>${dt(s.startedAt)}</span></div>
     <div class="m"><span>플레이 <b>${dur(s.playSec)}</b></span>
-    ${rec_(s)?`<span>레벨 <b>${esc(tier(s.level))}</b></span><span>끝낸 미션 <b>${esc(String(s.missions||'').split(',').filter(Boolean).map(x=>(MS.find(m=>m[0]===x)||[x,x])[1]).join(', ')||'없음')}</b></span>`:''}<span>걸은 거리 <b>${(+s.distKm||0).toFixed(1)}km</b></span>${s.localHour!==''&&s.localHour!=null?`<span>현지 <b>${s.localHour}시</b> 시작</span>`:''}<span>화면 <b>${({portrait:'세로',landscape:'가로'})[s.orient]||'-'}</b></span>
+    ${rec_(s)?`<span>레벨 <b>${esc(tier(slv(s)))}</b></span><span>끝낸 미션 <b>${esc(smiss(s).map(x=>(MS.find(m=>m[0]===x)||[x,x])[1]).join(', ')||'없음')}</b></span>`:''}<span>걸은 거리 <b>${(+s.distKm||0).toFixed(1)}km</b></span>${s.localHour!==''&&s.localHour!=null?`<span>현지 <b>${s.localHour}시</b> 시작</span>`:''}<span>화면 <b>${({portrait:'세로',landscape:'가로'})[s.orient]||'-'}</b></span>
     <span>마지막 기록 <b>${dt(s.updatedAt)}</b></span><span>버전 <b>${esc(s.version)}</b></span><span>기기 <b>${esc(dev(s.device))}</b></span>${s.browser?`<span>브라우저 <b>${esc(s.browser)}</b></span>`:''}</div></div>`}).join('');
   $('#pBody').innerHTML=`
   <div class="sec" style="margin-top:10px"><div class="prof"><span class="fl">${flag(p.country)||'🏳️'}</span><div><h2>${esc(p.name)}</h2><small>${esc(cn(p.country))} · ${esc(AGE[p.age]||'연령대 미입력')}</small></div></div>

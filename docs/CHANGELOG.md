@@ -1586,3 +1586,4 @@
 - 2026-12-16 미고PO5: 마이크 버튼은 확인 끝나기 전엔 처음부터 숨김(나왔다 사라지던 것 고침, talk.js v=17). 픽시는 6m쯤 떨어져 서 있다가 걸어서(1.5m/초) 1.25m까지 다가와 말 걸기(missions.js near·csp, v=7), 모델 받기 전(N.pend)에는 말 걸지 않음(index.html missStep)
 - 2026-12-16 FD3: 픽시 WELCOME 대화 거리·카메라 시안 C(near 1.15, view 어깨 위). 대화 상대 표정 입히기 npcFace(d.expr, 대화 끝나면 원래대로)
 - 2026-12-16 0.478 배포: FD3 픽시 대화 시안 C(어깨 위)·대화 상대 표정 자리(npcFace, missions.js v7), PL3 인수인계 문서(배포 세션)
+- 2026-12-16 dev2: 미션·레벨을 서버 새 칸 대신 학교 게임에서 안 쓰는 칸에 넣음(jobsRace=끝낸 미션 비트, jobsEscape=레벨+1). Code.gs는 배포된 버전 2 그대로(Apps Script 다시 안 건드림)
