@@ -4965,7 +4965,8 @@ addEventListener('ca-char',()=>{heroSwap();heroLines()});
 /* 학생 조연(2026-12-15 학생들2, docs/students.md): 확정 학생 모델(chars/student_a~d)을 chars/students.json의 변형(머리색·피부색·눈색·안경·키·몸 굵기)으로 여러 명 만든다.
    새로 빌드하지 않는다: 기본 모델 하나의 모양(geometry)·뼈 자료를 나눠 쓰고 kayInst(M,0,<기본 모델 이름>)로 인스턴스를 만든 뒤 재질 색 곱하기·크기·눈 그림 색조·머리뼈에 붙인 안경만 바꾼다.
    학교 안 학생(extras.js wiStu)이 X.stuCrowd로 쓴다. 휴대폰 성능: 1명 약 1.2만 삼각형이라 학교 안에 있을 때만 그리고 카메라에서 STU.far(m)보다 먼 학생은 숨긴다. 끄기 ?stu=0(예전 레고 모양) */
-STU.far=22;STU.used=0;STU.G={};STU.crowds=[];
+STU.far=22;STU.used=0;STU.emi=0x343434;STU.eyeOld=1;   // eyeOld=0이면 눈동자만 칠함(학생들5 시안 B~D, 사용자 선택 전이라 아직 1)
+STU.G={};STU.crowds=[];
 const STU_EYE={'파랑':[60,115,200],'갈색':[105,62,32],'초록':[62,135,72],'회색':[128,138,150],'연갈색':[165,112,52]};
 function stuData(){return STU.J||(STU.J=fetch('chars/students.json').then(r=>r.json()).then(d=>d.variants))}
 function stuModel(base){   // 기본 모델(chars/<base>/<base>_game.json) 한 번만 받아 모양·그림을 변형끼리 나눠 쓴다
@@ -4983,7 +4984,7 @@ function stuModel(base){   // 기본 모델(chars/<base>/<base>_game.json) 한 �
 function stuEye(M,eye){   // 눈 그림 색조: 흰자(밝고 색 없는 곳)는 두고 눈동자 부분만 밝기를 지킨 채 고른 색으로 바꾼다
   if(M.EY[eye])return M.EY[eye];const t0=M.TX[M.meshes.find(m=>m.name==='eyes').tex],im=t0.image,C=STU_EYE[eye];if(!im||!C)return t0;
   const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;
-  for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mi=Math.min(r,g,b),lu=(r*.3+g*.59+b*.11)/255,sat=mx?(mx-mi)/mx:0;if(lu>.72&&sat<.18)continue;const k=Math.min(1.6,lu/.42);d[i]=Math.min(255,C[0]*k);d[i+1]=Math.min(255,C[1]*k);d[i+2]=Math.min(255,C[2]*k)}
+  for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mi=Math.min(r,g,b),lu=(r*.3+g*.59+b*.11)/255,sat=mx?(mx-mi)/mx:0;if(STU.eyeOld?lu>.72&&sat<.18:sat<.2&&lu>.3)continue;const k=STU.eyeOld?Math.min(1.6,lu/.42):Math.min(1.25,lu/.45);/* 2026-12-16 학생들5: 흰자까지 눈동자 색으로 칠해 눈이 노랗게 보였음 → 채도로 눈동자만. eyeOld는 비교 사진용 */d[i]=Math.min(255,C[0]*k);d[i+1]=Math.min(255,C[1]*k);d[i+2]=Math.min(255,C[2]*k)}
   x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[eye]=t}
 const STU_HAIR0=[232,196,130];   // 머리색 기준(금발). 이름이 없으면 hairMul을 이 색에 곱한 값이 목표 색
 const STU_HC={'금발':[200,164,100],'회금발':[160,140,104],'갈색':[64,42,26],'밤색':[72,40,24],'적갈색':[112,42,22],'검정':[30,27,27],'은발':[200,203,210]};   // 머리색 이름별 목표 색(2026-12-15 안어색개선: 곱하기 값으로는 이름과 다른 색이 나왔음)
@@ -4995,7 +4996,7 @@ function stuHair(M,m,mul,hn){   // 머리·눈썹 그림을 다시 칠한다: �
   x.putImageData(D,0,0);const t=new THREE.CanvasTexture(cv);t.flipY=t0.flipY;t.anisotropy=t0.anisotropy;return M.EY[k]=t}
 function stuMat(M,o,v){const m=o.m,T=THREE,nm=m.name,hc=nm==='hair'||nm==='brows',hair=nm==='hair',mul=nm==='body'?v.skinMul:[1,1,1],ey=nm==='eyes'&&v.eye?v.eye:'',key=nm+'|'+mul.join(',')+'|'+ey+'|'+(hc?v.hair+v.hairMul.join(',')+'|'+m.tex:'');
   if(M.MC[key])return M.MC[key];const map=ey?stuEye(M,ey):hc?stuHair(M,m,v.hairMul,v.hair):M.TX[m.tex];
-  const mat=M.MC[key]=new T.MeshLambertMaterial({map,skinning:true,side:m.alpha?T.DoubleSide:T.FrontSide,transparent:!!m.alpha&&!hair,alphaTest:hair?.55:m.alpha?.35:0,depthWrite:!m.alpha||hair,emissive:0x343434,emissiveMap:map});
+  const mat=M.MC[key]=new T.MeshLambertMaterial({map,skinning:true,side:m.alpha?T.DoubleSide:T.FrontSide,transparent:!!m.alpha&&!hair,alphaTest:hair?.55:m.alpha?.35:0,depthWrite:!m.alpha||hair,emissive:STU.emi,emissiveMap:map});
   mat.userData.mul=mul;STU.mats.push(mat);return mat}
 /* 학생 머리 조각 갈아 끼우기(2026-12-16 학생들5, docs/students.md): 변형의 hairId(예 'f_1334')가 있으면 chars/stuhair/<hairId>.json 머리를 원래 머리 대신 쓴다.
    조각은 기준 몸(여 E·남 F)에 씌워 만든 것. 머리뼈 무게 부분은 학생 머리 크기 비율로, 목·등뼈 무게 부분은 그 뼈 위치 차이만큼 옮겨 학생 몸에 맞춘다(무게는 그대로라 고개·몸과 함께 움직임) */
@@ -5081,7 +5082,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
     show(v){root.visible=v;if(!v)return;const c=camera.position;for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
-window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return HALL},hallLeave:()=>hallLeave(),get renderer(){return renderer}};   // 시험 도구용(tools/tests/students_sheet.js)
+window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera}};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)
