@@ -34,7 +34,7 @@
 
   /* ---------- 창 ---------- */
   var css='#acPanel{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,10,28,.45);font-family:var(--f-body,sans-serif)}#acPanel[hidden]{display:none}'
-   +'#acPanel .ac{width:100%;max-width:520px;box-sizing:border-box;background:#0f1a40;border-top:2px solid #c9a64a;border-radius:24px 24px 0 0;padding:14px 22px calc(env(safe-area-inset-bottom,0px) + 26px);color:#fff;text-align:left;box-shadow:0 -10px 34px rgba(0,0,0,.45);animation:acUp .28s ease-out}@keyframes acUp{from{transform:translateY(100%)}}#acPanel .grab{width:44px;height:5px;border-radius:3px;background:#3a4a86;margin:0 auto 16px}#acPanel .lk{display:block;margin:10px auto 0;text-align:center}#acPanel .code{margin:4px 0}'
+   +'#acPanel .ac{width:100%;max-width:520px;max-height:100%;overflow-y:auto;box-sizing:border-box;background:#0f1a40;border-top:2px solid #c9a64a;border-radius:24px 24px 0 0;padding:14px 22px calc(env(safe-area-inset-bottom,0px) + 26px);color:#fff;text-align:left;box-shadow:0 -10px 34px rgba(0,0,0,.45);animation:acUp .28s ease-out}@keyframes acUp{from{transform:translateY(100%)}}#acPanel .grab{width:44px;height:5px;border-radius:3px;background:#3a4a86;margin:0 auto 16px}#acPanel .lk{display:block;margin:10px auto 0;text-align:center}#acPanel .code{margin:4px 0}'
    +'#acPanel h3{margin:0 0 6px;font:800 22px system-ui,"Noto Sans KR",sans-serif;color:#fff}#acPanel .s{margin:0 0 18px;font-size:14px;color:#c9cfe6;line-height:1.45}'
    +'#acPanel input{width:100%;box-sizing:border-box;height:50px;border-radius:12px;border:1.5px solid #3a4a86;background:#0a1130;color:#fff;font-size:17px;padding:0 14px;outline:none}#acPanel input:focus{border-color:#c9a64a}'
    +'#acPanel .code{display:flex;gap:10px;justify-content:center}#acPanel .code input{width:58px;height:66px;padding:0;text-align:center;font:700 30px var(--f-num,monospace)}'
@@ -43,7 +43,11 @@
    +'#acLogin{display:block;margin:10px auto 0;background:none;border:0;color:#c9cfe6;font-size:14px;text-decoration:underline;opacity:.9}#acLogin[hidden]{display:none}';
   var P,mode='save',email='',then=null,wait=0,timer=0;
   function el(){if(P)return P;var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-    P=document.createElement('div');P.id='acPanel';P.hidden=true;document.body.appendChild(P);return P}
+    P=document.createElement('div');P.id='acPanel';P.hidden=true;document.body.appendChild(P);
+    /* 키보드가 올라오면 창을 키보드 위로(2026-12-16 FD3 사용자: 입력창이 안 보여서 넣을 수가 없음). 전체 화면에서는 화면 크기가 안 줄어 visualViewport 높이에 맞춘다 */
+    var vv=window.visualViewport;if(vv){var fit=function(){if(P.hidden)return;P.style.top=vv.offsetTop+'px';P.style.bottom='auto';P.style.height=vv.height+'px'};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);new MutationObserver(fit).observe(P,{attributes:true,attributeFilter:['hidden']})}
+    P.addEventListener('focusin',function(ev){var t=ev.target;if(t&&t.tagName==='INPUT')[150,400,800].forEach(function(ms){setTimeout(function(){try{t.scrollIntoView({block:'center'})}catch(e){}},ms)})});   // 입력칸을 누르면 그 칸이 보이게
+    return P}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function close(res){if(P)P.hidden=true;clearInterval(timer);var f=then;then=null;if(f)f(res)}
   function stepMail(){var p=el(),sv=mode==='save';   // 레벨은 여기서 알려 주지 않음 — 로그인 뒤 왼쪽 위 칩에서 확인(2026-12-16 사용자)
