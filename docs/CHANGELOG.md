@@ -1408,3 +1408,4 @@
 - 2026-12-16 ET2: 플레이어용 모델 코드로 여러 인물: charModel(이름[,옷])·charLoad(주인공과 따로 받음, 재질은 kayLit.N), kayInst·kayWalk가 K.ch를 씀. 교무실 K를 이 방식으로(걷기 자세·밝기 보정). 말할 때 입: TALK.speaking(기기 음성 시작~끝, 소리 없으면 글자 수 어림) 동안 missMouth가 음절처럼 열고 닫음(최대 .6)
 - 2026-12-16 ET2: 수업 3과목(교실 101, 시안 A 대화 창). 영어 엠버(마법 주문 고치기·낱말 뜻 고르기), 세계사 오크(옛이야기 듣고 말로 다시 말하기), 한국어 네이비스(기계에게 한국어 낱말을 영어로 설명). 미션 req·fresh·call(위 안내), 미션 인물 엠버는 코트·장교복 반반. 시험 tools/tests/school_classes.js
 - 2026-12-16 ET3: 수업 2·3번째 6개 추가(english2·history2·korean2·english3·history3·korean3, school/missions.js, 칠판 글 board 필드 미리 적음), 시험 school_classes.js 9과목
+- 2026-12-16 ET3: 수업 칠판·카메라 시안 A 적용(칠판 글 수업마다 board 줄로 바꿈 setBoard101, 선생님 칠판 오른쪽 끝 u14.45 s20.4, 고정 카메라 CLASSCAM으로 선생님 상반신+칠판 글)

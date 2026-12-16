@@ -3,6 +3,7 @@
    좌표 u·s: 학교 좌표(cities/manhattan/extras.js 학교 블록). 복도 s≈8, 카페테리아 u≈-13.8 s 10~28, 옆 통로 u≈3.5 s 10~22, 강당 u 1.5~18.5 s 22~36(무대 s 31~, 의자 s 22.6~29.4, 왼쪽 통로 u<5.4·가운데 통로 u≈11.5)
    인물: 주인공은 제이미(docs/WORLD.md). 크리스(제이미 절친·문제아)·레이첼·케이트. 넷 다 10학년이고 서로 반말 */
 /* 레벨별 대사(2026-12-15 ET2): 단계에 easy:{…}(레벨 1~3)·hard:{…}(레벨 8~10)를 붙이면 그 레벨대에서 바꿔 씀(4~7은 원래 문장). me의 ok는 원래 ok에 더해짐. school/talk.js band() */
+const CLASSCAM={p:[14.1,18.4,1.25],l:[14.1,22,1.25]};   // 수업 대화 카메라(학교 좌표 u,s,높이): 선생님 상반신은 오른쪽, 칠판 글은 그 왼쪽(2026-12-16 ET3, 시안 A)
 window.SCHOOL_MISSIONS=[
 {id:'office',tag:'FIRST DAY',start:{u:-10,s:8,r:7},skip:()=>!!(window.LEVEL&&LEVEL.has()),   // 등교 첫날 교무실(2026-12-15 ET2, 사용자 선택: 시안 A·직원 K). 대답 고르기로 처음 영어 레벨을 정한다(lv 낮은 질문→높은 질문). 레벨이 이미 있으면 건너뜀
  steps:[
@@ -71,9 +72,10 @@ window.SCHOOL_MISSIONS=[
    req: 앞에 끝나야 하는 미션, fresh: 앞 수업이 끝난 뒤 교실을 한 번 나갔다 와야 시작, call: 시작 전 위 안내 글
    방식: 엠버 = 마법 주문 고치기(낱말 뜻 고르기, 마법이 자꾸 실패함), 오크 = 300살 나무의 옛이야기를 듣고 말로 다시 말하기, 네이비스 = 감정을 배우는 기계에게 한국어 낱말을 영어로 설명해 주기 */
 {id:'english',tag:'ENGLISH',start:{u:12,s:14,r:4.2},req:['lockdown'],fresh:true,call:{t:'English class · Room 101',ko:'영어 수업 · 101호 교실로 가세요'},
+ board:['English','shine','exhausted','I like ___'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Good morning, class! I'm Ms. Ember. Today we learn new words... with magic. Watch!",ko:"좋은 아침, 여러분! 난 엠버 선생님이야. 오늘은 새 낱말을… 마법으로 배울 거야. 잘 봐!",
       easy:{npc:"Hi, class! I'm Ms. Ember. Let's learn words with magic!",ko:"안녕, 여러분! 난 엠버 선생님이야. 마법으로 낱말을 배우자!"},
@@ -89,9 +91,10 @@ window.SCHOOL_MISSIONS=[
      {npc:"Lovely! Me? I like bagels. Every single day. Class dismissed!",ko:"멋지다! 나? 난 베이글이 좋아. 매일매일. 수업 끝!"}]}}}],
  end:{title:'English class done',sub:'Ms. Ember · 영어 수업 끝'}},
 {id:'history',tag:'WORLD HISTORY',start:{u:12,s:14,r:4.2},req:['english'],fresh:true,call:{t:'World History · Room 101',ko:'세계사 수업 · 101호 교실로 가세요'},
+ board:['History','1773','Boston','Tea Party'],
  steps:[
   {goal:'Listen to Mr. Oak',ko:'오크 선생님 이야기를 들어요',
-   npc:{kind:'kstaff',mh:'oak',who:'Mr. Oak',sub:'세계사 선생님',face:'#573a22',hair:'#83804c',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'oak',who:'Mr. Oak',sub:'세계사 선생님',face:'#573a22',hair:'#83804c',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Hello, students. I am Mr. Oak. I am three hundred years old. So history... I remember some of it.",ko:"안녕, 학생들. 나는 오크 선생님이다. 나는 300살이야. 그래서 역사는… 좀 기억이 나지.",
       easy:{npc:"Hello, students. I am Mr. Oak. I am 300 years old. I remember old times.",ko:"안녕, 학생들. 나는 오크 선생님이다. 300살이야. 옛날 일을 기억하지."}},
@@ -110,9 +113,10 @@ window.SCHOOL_MISSIONS=[
      {npc:"...To teach you. I will think about that in the sun. Class dismissed.",ko:"…너희를 가르치려고. 햇볕 아래서 생각해 보마. 수업 끝."}]}}}],
  end:{title:'World History done',sub:'Mr. Oak · 세계사 수업 끝'}},
 {id:'korean',tag:'KOREAN',start:{u:12,s:14,r:4.2},req:['history'],fresh:true,call:{t:'Korean class · Room 101',ko:'한국어 수업 · 101호 교실로 가세요'},
+ board:['Korean','배고파','고마워','설레'],
  steps:[
   {goal:'Help Navis learn',ko:'네이비스 선생님을 도와요',
-   npc:{kind:'kstaff',mh:'navis',who:'Navis',sub:'한국어 선생님',face:'#212837',hair:'#358f9d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'navis',who:'Navis',sub:'한국어 선생님',face:'#212837',hair:'#358f9d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Greetings. I am Navis. I teach Korean. I am also... learning humans. Today, you will help me.",ko:"반갑다. 나는 네이비스. 한국어를 가르친다. 그리고… 인간을 배우는 중이다. 오늘은 네가 나를 도와라.",
       easy:{npc:"Hello. I am Navis. I teach Korean. Today, please help me.",ko:"안녕. 나는 네이비스. 한국어를 가르친다. 오늘은 나를 도와줘."}},
@@ -130,10 +134,10 @@ window.SCHOOL_MISSIONS=[
 /* ---- 수업 2·3번째(2026-12-16 ET3, 사용자 선택: 과목마다 늘리기. 순서 영어1→세계사1→한국어1→영어2→세계사2→한국어2→영어3→세계사3→한국어3) ----
    board: 그 수업 칠판 글(제목·부제·낱말). 칠판 디자인은 시안 고른 뒤 붙임 */
 {id:'english2',tag:'ENGLISH',start:{u:12,s:14,r:4.2},req:['korean'],fresh:true,call:{t:'English class 2 · Room 101',ko:'영어 수업 2 · 101호 교실로 가세요'},
- board:{t:'English · Ms. Ember',sub:"Today's Magic Words",w:'delicious · remember · Do you like ___?'},
+ board:['English','delicious','remember','Do you like?'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Welcome back, class! Today's spell is a big one. I will make a bagel appear. But I need the right words.",ko:"다시 왔구나, 여러분! 오늘 주문은 큰 거야. 베이글이 나타나게 할 거야. 그런데 알맞은 낱말이 필요해.",
       easy:{npc:"Hi again! Today I make a bagel with magic. I need words.",ko:"또 만났네! 오늘은 마법으로 베이글을 만들 거야. 낱말이 필요해."},
@@ -149,10 +153,10 @@ window.SCHOOL_MISSIONS=[
      {npc:"Do I? I LOVE them. That's the best question all day. Class dismissed!",ko:"내가? 엄청 좋아하지. 오늘 들은 질문 중에 최고야. 수업 끝!"}]}}}],
  end:{title:'English class 2 done',sub:'Ms. Ember · 영어 수업 2 끝'}},
 {id:'history2',tag:'WORLD HISTORY',start:{u:12,s:14,r:4.2},req:['english2'],fresh:true,call:{t:'World History 2 · Room 101',ko:'세계사 수업 2 · 101호 교실로 가세요'},
- board:{t:'World History · Mr. Oak',sub:'July 4, 1776 · Independence Day',w:'"All men are created equal"'},
+ board:['History','July 4, 1776','Independence','Day'],
  steps:[
   {goal:'Listen to Mr. Oak',ko:'오크 선생님 이야기를 들어요',
-   npc:{kind:'kstaff',mh:'oak',who:'Mr. Oak',sub:'세계사 선생님',face:'#573a22',hair:'#83804c',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'oak',who:'Mr. Oak',sub:'세계사 선생님',face:'#573a22',hair:'#83804c',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Sit down, students. Today's story is about a birthday. A very big birthday.",ko:"앉아라, 학생들. 오늘 이야기는 생일 이야기다. 아주 큰 생일."},
      {npc:"In 1776, I was still a tree in Norway. A seagull flew over the sea and told me the news.",ko:"1776년에 나는 아직 노르웨이의 나무였다. 갈매기 한 마리가 바다를 건너와 소식을 전해 줬지."},
@@ -170,10 +174,10 @@ window.SCHOOL_MISSIONS=[
      {npc:"...Trees too. Thank you. I will stand a little taller today. Class dismissed.",ko:"…나무도. 고맙다. 오늘은 좀 더 꼿꼿이 서 있겠다. 수업 끝."}]}}}],
  end:{title:'World History 2 done',sub:'Mr. Oak · 세계사 수업 2 끝'}},
 {id:'korean2',tag:'KOREAN',start:{u:12,s:14,r:4.2},req:['history2'],fresh:true,call:{t:'Korean class 2 · Room 101',ko:'한국어 수업 2 · 101호 교실로 가세요'},
- board:{t:'Korean 한국어 · Navis',sub:"오늘의 낱말 Today's Words",w:'괜찮아 · 비 · 보고 싶어'},
+ board:['Korean','괜찮아','비','보고 싶어'],
  steps:[
   {goal:'Help Navis learn',ko:'네이비스 선생님을 도와요',
-   npc:{kind:'kstaff',mh:'navis',who:'Navis',sub:'한국어 선생님',face:'#212837',hair:'#358f9d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'navis',who:'Navis',sub:'한국어 선생님',face:'#212837',hair:'#358f9d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Greetings again. Last class, you helped me. My data grew by four percent. Today, three more words.",ko:"또 반갑다. 지난 수업에 네가 도와줬다. 내 자료가 4퍼센트 늘었다. 오늘은 낱말 셋 더.",
       easy:{npc:"Hello again. You helped me last time. Today, three more words.",ko:"또 안녕. 지난번에 도와줬지. 오늘은 낱말 셋 더."}},
@@ -189,10 +193,10 @@ window.SCHOOL_MISSIONS=[
      {npc:"Recorded. I feel... curious. Is that a feeling? I will check. Class dismissed.",ko:"녹음 완료. 나는… 궁금하다. 이것도 감정인가? 확인해 보겠다. 수업 끝."}]}}}],
  end:{title:'Korean class 2 done',sub:'Navis · 한국어 수업 2 끝'}},
 {id:'english3',tag:'ENGLISH',start:{u:12,s:14,r:4.2},req:['korean2'],fresh:true,call:{t:'English class 3 · Room 101',ko:'영어 수업 3 · 101호 교실로 가세요'},
- board:{t:'English · Ms. Ember',sub:'Past Tense Spells',w:'go → went · see → saw · Yesterday I ___'},
+ board:['English','go → went','see → saw','Yesterday I...'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Good morning! Bad news: yesterday my spell turned the janitor's cat blue. Good news: today we learn the past tense!",ko:"좋은 아침! 나쁜 소식: 어제 내 주문 때문에 관리인 아저씨 고양이가 파래졌어. 좋은 소식: 오늘은 과거형을 배워!",
       easy:{npc:"Good morning! Yesterday my spell made a cat blue. Oops! Today we learn the past.",ko:"좋은 아침! 어제 내 주문이 고양이를 파랗게 만들었어. 앗! 오늘은 과거형을 배우자."}},
@@ -207,10 +211,10 @@ window.SCHOOL_MISSIONS=[
      {npc:"Wonderful! Yesterday I turned a cat blue. Today I turned it back. Class dismissed!",ko:"멋져! 어제 난 고양이를 파랗게 만들었고, 오늘은 되돌렸어. 수업 끝!"}]}}}],
  end:{title:'English class 3 done',sub:'Ms. Ember · 영어 수업 3 끝'}},
 {id:'history3',tag:'WORLD HISTORY',start:{u:12,s:14,r:4.2},req:['english3'],fresh:true,call:{t:'World History 3 · Room 101',ko:'세계사 수업 3 · 101호 교실로 가세요'},
- board:{t:'World History · Mr. Oak',sub:'1892 · Ellis Island',w:'Statue of Liberty · immigrants · a new life'},
+ board:['History','1892','Ellis Island','Lady Liberty'],
  steps:[
   {goal:'Listen to Mr. Oak',ko:'오크 선생님 이야기를 들어요',
-   npc:{kind:'kstaff',mh:'oak',who:'Mr. Oak',sub:'세계사 선생님',face:'#573a22',hair:'#83804c',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'oak',who:'Mr. Oak',sub:'세계사 선생님',face:'#573a22',hair:'#83804c',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Students. Today's story is about coming to New York. I know this story. A little too well.",ko:"학생들. 오늘 이야기는 뉴욕에 오는 이야기다. 나는 이 이야기를 안다. 좀 지나치게 잘."},
      {npc:"Long ago, millions of people came to New York by ship. First, they saw the Statue of Liberty. Then they stopped at Ellis Island.",ko:"오래전, 수백만 명이 배를 타고 뉴욕에 왔다. 먼저 자유의 여신상을 봤지. 그다음 엘리스섬에 들렀다.",
@@ -227,10 +231,10 @@ window.SCHOOL_MISSIONS=[
       hard:{npc:"From far away, just like me. Perhaps that's why I woke up: to make the journey, to arrive somewhere new. ...I'll ponder that on my bench. Class dismissed.",ko:"나처럼 먼 데서 왔구나. 어쩌면 그래서 내가 깨어났는지도 모른다. 먼 길을 떠나 새로운 곳에 닿으려고. …벤치에서 곰곰이 생각해 보마. 수업 끝."}}]}}}],
  end:{title:'World History 3 done',sub:'Mr. Oak · 세계사 수업 3 끝'}},
 {id:'korean3',tag:'KOREAN',start:{u:12,s:14,r:4.2},req:['history3'],fresh:true,call:{t:'Korean class 3 · Room 101',ko:'한국어 수업 3 · 101호 교실로 가세요'},
- board:{t:'Korean 한국어 · Navis',sub:"오늘의 낱말 Today's Words",w:'안녕하세요 · 맛있어 · 좋아해'},
+ board:['Korean','안녕하세요','맛있어','좋아해'],
  steps:[
   {goal:'Help Navis learn',ko:'네이비스 선생님을 도와요',
-   npc:{kind:'kstaff',mh:'navis',who:'Navis',sub:'한국어 선생님',face:'#212837',hair:'#358f9d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'navis',who:'Navis',sub:'한국어 선생님',face:'#212837',hair:'#358f9d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Greetings. Today's problem: Korean has two hellos. 안녕하세요 and 안녕. This is not efficient. Why two?",ko:"반갑다. 오늘의 문제: 한국어에는 인사가 둘이다. 안녕하세요와 안녕. 효율적이지 않다. 왜 둘인가?",
       easy:{npc:"Hello. Korean has two hellos: 안녕하세요 and 안녕. Why two?",ko:"안녕. 한국어에는 인사가 둘이다. 안녕하세요와 안녕. 왜 둘인가?"}},
