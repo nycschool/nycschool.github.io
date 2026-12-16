@@ -5,11 +5,12 @@ import sys,os,numpy as np
 from PIL import Image,ImageFilter
 O,H=sys.argv[1],sys.argv[2]
 if os.environ.get('FILL','1')!='0':
-    for f,k in [('hn_h%s.png'%H,1.8),('hin_hn_h%s.png'%H,2.0)]:
+    K=float(os.environ.get('FILLK','2.6')); R=int(os.environ.get('FILLR','17'))   # 세기·넓이(2026-12-16 케이트5: 오른쪽 옆머리 끝 흰 점)
+    for f,k in [('hn_h%s.png'%H,K),('hin_hn_h%s.png'%H,K+0.2)]:
         p=os.path.join(O,f)
         if not os.path.exists(p): continue
         a=np.asarray(Image.open(p).convert('RGBA')).astype(float)
-        mx=np.asarray(Image.fromarray(a[...,3].astype(np.uint8)).filter(ImageFilter.MaxFilter(13))).astype(float)
+        mx=np.asarray(Image.fromarray(a[...,3].astype(np.uint8)).filter(ImageFilter.MaxFilter(R))).astype(float)
         a[...,3]=np.clip(np.maximum(a[...,3]*k,mx),0,255); Image.fromarray(a.astype(np.uint8)).save(p); print('머리 틈 메움',f)
 t=float(os.environ.get('TEETH','0.55')); p=os.path.join(O,'teeth.jpg')
 if t<1 and os.path.exists(p):
