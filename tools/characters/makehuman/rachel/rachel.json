@@ -24,7 +24,7 @@
   "macrodetails/height/female-young-averagemuscle-averageweight-maxheight": 0.45,
   "neck/neck-scale-vert-incr": 0.25,
   "head/head-oval": 0.55,
-  "head/head-scale-horiz-decr": 0.12,
+  "head/head-scale-horiz-decr": 0.47,
   "head/head-fat-decr": 0.2,
   "chin/chin-width-decr": 0.3,
   "chin/chin-prominent-incr": 0.35,
@@ -50,8 +50,9 @@
   "eyebrows/eyebrows-trans-down": 0.05,
   "forehead/forehead-scale-vert-decr": 0.6,
   "eyebrows/eyebrows-angle-up": 0.1,
-  "head/head-scale-vert-decr": 0.15,
-  "mouth/mouth-scale-horiz-decr": 0.6
+  "head/head-scale-vert-decr": 0.5,
+  "mouth/mouth-scale-horiz-decr": 0.6,
+  "head/head-scale-depth-decr": 0.35
  },
  "parts": [
   {
