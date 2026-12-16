@@ -166,3 +166,11 @@
   - 시점(사용자 선택 A, 배그 모바일 14·15번 참고): `FPV`(isTouch 옆, 늘 true로 시작), `viewUI()`가 버튼 글자 TPP/FPP, 휴대폰은 `#b-view`를 `#touch` 안 패드 오른쪽 아래로, PC는 오른쪽 위·V키. 걷기 패드 CSS `#touch.foot #steer`(▲▼ span 추가)
 - 인물 파일(베스·올드킹(odin) 등 안 쓰는 인물)은 그대로 두기로 함(사용자 선택 1)
 - 다음 할 일 후보(사용자에게 물을 것): ① 배포 뒤 실제 휴대폰에서 패드·시점 버튼 써 보고 고칠 점 ② 배그 4번 둘러보기(눈) 버튼 시안
+
+## TR1 → TR2 인수인계 (2026-12-16, 화면 글 여러 언어)
+- 작업 브랜치 `claude/trusting-faraday-85homt`(커밋 6b57661까지). main 배포는 '미고배포' 세션에 요청함(2cc113b까지 요청, 그 뒤 334fe0c·6b57661은 아직 요청 안 함)
+- 제목: 한국어 그대로, 영어 Suddenly, I'm a New York High Schooler, 일본어 突然、ニューヨークの高校生になった, 스페인어 De repente, estudiante de secundaria en Nueva York(`docs/decisions.md`)
+- `lang.js`: 화면 글 사전 `TX('한국어 원문')`, HTML은 `data-tx`. 언어 = 게임하는법에서 고른 것(cx-howlang) → 기기 언어 → ko·en·ja·es 밖은 영어. 바뀌면 `ns-lang` 이벤트
+- 사용자 규칙: 학생 이름(Jamie·Chris·Rachel·Kate)은 모든 언어에서 영어(한국어 번역 대사 속 이름도). 대사·미션 목표는 영어 + 번역보기(영어 공부용) 그대로
+- 일본어 기기로 플레이해 본 할 일(사용자가 아직 번호를 안 고름): 1 일시정지 화면(Paused·Resume·Sound·Game off, 게임하는법 밑 작은 글 겹침) 2 인물 고르기(STEP·Student ID·Enroll·소개 문구) 3 플레이어 정보 화면 4 첫 화면 위 Credit $0·Goal $20,000 남아 있음 5 게임 화면 위 표시창·FIRST DAY 상자·번역 보기·시계가 몰려 겹침 6 실제 뉴욕 시각이라 새벽에 학교 7 처음 알림(School hallway)이 인물과 겹침 8 목표 상자의 번역 보기 글자가 겹침 9 복도 EXIT까지 키보드로 14초 걸어도 못 감(확인 필요)
+- 시험: `python3 -m http.server 8765`, playwright locale:'ja-JP' 등, #tapStart → #chGo → #idName 'ClaudeTest' → #idGo. 끝나면 서버 끄기
