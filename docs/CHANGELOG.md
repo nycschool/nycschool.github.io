@@ -1554,3 +1554,4 @@
 - 2026-12-16 dev1: 서버 주소 연결(stats-config.js STATS_URL·ACCOUNT_URL, Apps Script 버전 1). 브라우저에서 응답 받기 확인
 - 2026-12-16 dev1: main 합침(talk.js v13·missions.js v5로 올림)
 - 2026-12-16 dev1: account.js 글꼴 줄 따옴표 오류 고침(v4, 로그인 기능이 멈춰 있었음)
+- 2026-12-16 dev1: 재발 방지 — 문법 검사 tools/tests/syntax.js, 커밋 때 저절로 도는 훅(.claude/settings.json → tools/tests/commit_guard.js), CLAUDE.md '커밋 전 문법 검사' 규칙
