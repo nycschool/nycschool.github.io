@@ -101,7 +101,8 @@ function build(){if(el)return;const st=document.createElement('style');st.textCo
   mic.addEventListener('click',()=>listening?stopRec():startRec());
   hintEl.addEventListener('click',()=>{if(hintEl.classList.contains('tap'))answer(cur.step.me.hint,true)});
   el.querySelector('.x').addEventListener('click',()=>close(false))}
-function speak(t){try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=[.8,.95,1.05][band()];
+let spkId=0;   // 말하는 중(TALK.speaking): 인물 입 움직임용. 음성이 시작되면 끝날 때까지, 음성이 없으면 글자 수로 어림
+function speak(t){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).length*65;try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);let st=0;const L=String(t).length,est=()=>(st||performance.now())+300+L*65;u.onstart=()=>{if(id===spkId){st=performance.now();TALK.spkEnd=1e15}};u.onend=()=>{if(id===spkId)TALK.spkEnd=performance.now()-st<L*25?est():0};u.onerror=()=>{if(id===spkId)TALK.spkEnd=est()};   // 음성이 소리 없이 바로 끝나거나 실패하면 글자 수 어림으로 입을 움직임u.lang='en-US';u.rate=[.8,.95,1.05][band()];
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d}
 function status(t){stEl.textContent=t}
@@ -145,10 +146,10 @@ function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=t
   el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=D.sub||'';
   const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag||'';
   requestAnimationFrame(()=>el.classList.add('on'));setTimeout(next,450)}
-function close(fin){if(!cur)return;stopRec();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+function close(fin){if(!cur)return;stopRec();TALK.spkEnd=0;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
   const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(c.done)c.done(!!fin)}
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
 let gEl=null;function goal(tag,t,ko){build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
   if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.innerHTML=`<b>${esc(tag)}</b><br>${esc(t||'')}${ko?`<small>${esc(ko)}</small>`:''}`}
-const TALK=window.TALK={on:false,picks:[],open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
+const TALK=window.TALK={on:false,picks:[],spkEnd:0,get speaking(){return performance.now()<this.spkEnd},open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
 })();
