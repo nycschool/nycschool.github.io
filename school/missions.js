@@ -8,7 +8,7 @@ window.SCHOOL_MISSIONS=[
 {id:'welcome',tag:'WELCOME',start:{u:-10,s:8,r:7},skip:()=>!(window.ACCOUNT&&ACCOUNT.askFirst),   // 첫 접속(2026-12-16 dev1, 사용자 요청): 담당 선생님 픽시가 "전에 온 적 있어요?" → 예면 로그인(이메일 + 메일 숫자 4개, school/account.js)
  steps:[
   {goal:'Pixie wants to talk to you',ko:'픽시 선생님이 말을 걸어요',
-   npc:{kind:'pixie',mh:'pixie',who:'Pixie',sub:'담당 선생님',face:'#f0d2c0',hair:'#81a792',u:-7.6,s:8.4,h:Math.PI/2,come:true,r:4,near:1.15,view:{b:.2,s:.1,h:1.55,l:1.25},   /* 시안 C(2026-12-16 FD3): 어깨 위가 보이게 */   /* 4m 안에 들어오면 다가와서 말 걸기(2026-12-16 FD3 사용자: 너무 멀리서 물어봄) */
+   npc:{kind:'pixie',mh:'pixie',who:'Pixie',sub:'담당 선생님',face:'#f0d2c0',hair:'#81a792',u:-7.6,s:8.4,h:Math.PI/2,come:true,r:4,near:1.15,view:{b:.2,s:.1,h:1.55,l:1.25},expr:{'eye-left-slit':.45,'eye-right-slit':.45,'mouth-corner-puller':1,'eyebrows-left-inner-up':.5,'eyebrows-right-inner-up':.5,'eyebrows-left-down':.3,'eyebrows-right-down':.3},   /* 얼굴 시안 C(2026-12-16 FD3): 눈꺼풀 조금 내림·눈썹 일자·입꼬리 살짝 */   /* 시안 C(2026-12-16 FD3): 어깨 위가 보이게 */   /* 4m 안에 들어오면 다가와서 말 걸기(2026-12-16 FD3 사용자: 너무 멀리서 물어봄) */
     talk:{after:()=>window.ACCOUNT&&ACCOUNT.seen(),steps:[
      {npc:"Hi there! I'm Pixie, your homeroom teacher. I help new students find their way.",ko:"안녕! 난 픽시, 너의 담당 선생님이야. 새로 온 학생들 길 안내를 맡고 있어."},
      {npc:"Have you been to this school before?",ko:"전에 이 학교에 와 본 적 있니?"},

@@ -802,7 +802,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="school/talk.js?v=16"></script>
-<script src="school/missions.js?v=7"></script>
+<script src="school/missions.js?v=8"></script>
 <script src="school/level_ui.js?v=2"></script>
 <script src="school/account.js?v=5"></script>
 <!--CITY-LOAD-->
@@ -5590,7 +5590,7 @@ function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,
   return N}
 /* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
 function missHide(N,h){if(N.T&&N.T.root)N.T.root.children.forEach(o=>{if(o.userData.mhG)return;if(h){if(o.visible){o.userData.pv=1;o.visible=false}}else if(o.userData.pv){o.visible=true;o.userData.pv=0}})}   // 블록 모양 잠깐 숨기기·되돌리기
-function missMH(N){npcModel(N.d.mh,N.d.fit).then(M=>{N.pend=0;if(!N.T.root.parent||N.K)return;const I=npcInst(M);N.T.root.children.forEach(o=>o.visible=false);I.root.userData.mhG=1;N.T.root.add(I.root);N.K=I.K;N.M=M;npcWalk(I.K,0,0);kayLit();
+function missMH(N){npcModel(N.d.mh,N.d.fit).then(M=>{N.pend=0;if(!N.T.root.parent||N.K)return;const I=npcInst(M);N.T.root.children.forEach(o=>o.visible=false);I.root.userData.mhG=1;N.T.root.add(I.root);N.K=I.K;N.M=M;if(N.d.expr)npcFace(N,N.d.expr);npcWalk(I.K,0,0);kayLit();
     const go=()=>{try{const b=M.G.find(o=>o.name==='body');if(window.Mouth&&b){N.mo=Mouth.setup(M,b.g,null,{id:M.ch});N.mo.attach(I.K.B.head)}}catch(e){N.mo=null}};window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)}).catch(()=>{N.pend=0;missHide(N,0)})}
 /* 미션 인물 말할 때 입(2026-12-16 ET2): 대사는 기기 음성(speechSynthesis)이라 소리 파일이 없어, 말하는 동안(TALK.speaking) 음절처럼 열고 닫는 값을 만든다. 크게 벌리지 않음(최대 .6) */
 function missMouth(N,dt){if(!N.mo)return;const on=N===MISS.talkN&&TALK.speaking,t=elapsed;let o=0,r=0;if(on){o=.16+.44*Math.max(0,Math.sin(t*13.5))*(.65+.35*Math.sin(t*3.3+1));r=.25*Math.sin(t*4.7)}
@@ -5617,8 +5617,8 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
     if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
     if(N.st==='come'){if(d>(window.__near||D.near||1.9)){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
-    if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);npcFace(N,window.__expr||D.expr);
-      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;npcFace(N,null);if(!fin){N.st='wait';return}
+    if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);if(window.__expr)npcFace(N,window.__expr);
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
@@ -5626,7 +5626,7 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
   // 다음에 말할 학생 머리 위 노란 마름모
   if(!MISS.gem){MISS.gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshBasicMaterial({color:0xffd23a}));scene.add(MISS.gem)}
   const G=S&&S.N&&S.N.st==='wait'?S.N:null;MISS.gem.visible=!!G;if(G){MISS.gem.position.set(G.x,2.15+Math.sin(elapsed*3)*.08,G.z);MISS.gem.rotation.y=elapsed*2}}
-/* 대화 상대 표정(2026-12-16 FD3 사용자: "왜 표정이 썩어있음"): 미션 인물 d.expr(chars/face_expr.js 표정 번호)을 대화하는 동안 입힌다. 입 벌림은 빼고 입꼬리·눈썹·눈만. 대화가 끝나면 원래 얼굴 */
+/* 미션 인물 얼굴 다듬기(2026-12-16 FD3 사용자: "왜 표정이 썩어있음"·눈 치켜뜸·눈썹): d.expr(face_expr.js 표정 번호 또는 {단위:값})을 모델을 받자마자 입힌다. 입 벌림은 빼고 입꼬리·눈썹·눈만 */
 function npcFace(N,c){const M=N&&N.M;if(!M||!M.G||!M.mo||!window.FACE_EXPR)return;const w=c&&typeof c==='object'?c:c&&FACE_EXPR.W[c];const o0=M.mo.o0;
   for(const o of M.G){if(!o.mo)continue;const A=o.g.attributes.position,a=A.array,body=A===M.mo.A;
     if(!o.fU){const U=new Set();for(const k in o.mo)for(const i of o.mo[k].i)U.add(i);o.fU=[...U];o.fB=Float32Array.from(body?o0:a)}
