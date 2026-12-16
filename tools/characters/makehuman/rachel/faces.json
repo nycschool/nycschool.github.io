@@ -29,9 +29,9 @@
   "nose-right-dilatation": 0.3
  },
  "cheer": {
-  "mouth-corner-puller": 0.85,
-  "mouth-elevation": 0.3,
-  "mouth-open": 0.25,
+  "mouth-corner-puller": 0.95,
+  "mouth-elevation": 0.35,
+  "mouth-open": 0.12,
   "mouth-upward-retraction": 0.1,
   "eyebrows-left-up": 0.5,
   "eyebrows-right-up": 0.5,
