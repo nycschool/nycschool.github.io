@@ -199,6 +199,7 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 /* 첫 화면 새 디자인 A 남색+금색(2026-12-15 사용자 선택, 시안 A): 복도 위에 남색을 덮고 금색 선·글씨 */
 #title{background:linear-gradient(180deg,rgba(13,21,51,.9),rgba(24,36,82,.62) 50%,rgba(13,21,51,.93))}
 #title h1{font:900 clamp(34px,10.8vw,46px)/1.2 var(--f-body);text-shadow:0 3px 14px rgba(0,0,0,.8);text-transform:none}
+html[lang=es] #title h1,html[lang=es] #loading .ldname{font-size:clamp(26px,7.6vw,34px)!important}   /* 스페인어 제목이 길어 세 줄에 맞춤(2026-12-16 TR1) */
 #title h1::before{content:'ST. HALDEN ACADEMY';display:block;margin-bottom:26px;font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;text-shadow:none}
 #title h1::after{content:'';display:block;width:84px;margin:26px auto 0;border-top:2px solid #c9a64a}
 #title .tap{font:800 18px var(--f-body);letter-spacing:.2em;color:#c9a64a}
@@ -613,7 +614,7 @@ html.go1 #title{display:none!important}
 /* 같은 페이지에서 도시 바꾸기(2026-12-08 사용자 요청, docs/decisions.md "도시 바꾸기"): 전체 화면은 맨 위 문서에 걸려 있어서 주소를 새로 열면 풀린다.
    그래서 전체 화면인 채 도시를 바꾸거나 다시 불러올 때는 맨 위 문서가 엔진을 치우고 껍데기(shell)가 되어, 게임을 틀(iframe, 주소 끝 embed=1) 안에서 연다(엔진 navTo·toShell).
    EMBED: 내가 그 틀 안인가. __rec: 껍데기가 될 때 떼어 낼 창·문서 이벤트 목록(엔진이 통째로 메모리에 남지 않게) */
-window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title='갑자기 미국고등학생이 되었다';f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
+window.__mkShell=function(src,ld){var B=document.body,f=document.createElement('iframe');f.id='shellF';f.title=(window.TX?TX('갑자기 미국고등학생이 되었다'):'갑자기 미국고등학생이 되었다');f.setAttribute('allow','fullscreen; autoplay; gamepad; accelerometer; gyroscope; screen-wake-lock');f.setAttribute('allowfullscreen','');
   f.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#000;z-index:1';
   var foc=function(){try{f.contentWindow.focus()}catch(e){}},off=function(){if(ld){ld.remove();ld=null}};
   window.__shell={ready:function(){requestAnimationFrame(function(){requestAnimationFrame(off)})}};   // 틀 안 페이지가 로딩 화면을 그릴 준비가 되면 덮개를 걷는다
@@ -703,7 +704,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 
 <div id="loading" hidden>
   <div class="ldsky"></div><div class="ldph" id="ldPh"></div><div class="ldfade"></div><div class="ldcity"></div>
-  <div class="ldbox"><div class="ldname">갑자기<br>미국고등학생이<br>되었다</div><div class="ldsub" id="ldCity">MANHATTAN</div>
+  <div class="ldbox"><div class="ldname" data-tx="갑자기<br>미국고등학생이<br>되었다">갑자기<br>미국고등학생이<br>되었다</div><div class="ldsub" id="ldCity">MANHATTAN</div>
     <div class="ldroad"><div class="ldbar"></div><div class="ldcar"></div></div><div class="ldtip" id="ldTip"></div></div>
 </div>
 <script>window.ldPhoto=function(id){var L=document.getElementById('loading'),P=document.getElementById('ldPh');if(!L||!P||!id)return;L.classList.remove('ph');var w=innerWidth>innerHeight*1.1,im=new Image(),tall='img/cities/'+id+'_ld.jpg?v=2';im.onload=function(){P.style.backgroundImage='url('+im.src+')';L.classList.add('ph')};im.onerror=function(){if(w&&im.src.indexOf('_ldw')>0){w=false;im.src=tall}};im.src=w?'img/cities/'+id+'_ldw.jpg?v=1':tall};   // 로딩 배경 사진(없으면 예전 노을 그림 그대로). PC·가로 화면은 가로 사진 _ldw(2026-12-09, 세로 사진을 늘리면 너무 당겨 보임), 없으면 세로 사진
@@ -712,7 +713,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="title" class="over">
   <div class="arcTop"><span id="arcCredit">Credit $0</span><span>Goal <span id="goalTop">$20,000</span></span></div>
   <div class="card">
-    <h1>갑자기<br>미국고등학생이<br>되었다</h1>
+    <h1 data-tx="갑자기<br>미국고등학생이<br>되었다">갑자기<br>미국고등학생이<br>되었다</h1>
     <div class="eyebrow" id="eyebrow" hidden>Manhattan stage</div>
     <div id="cityIntro" hidden></div>
     <button class="go tap" id="tapStart" type="button">Tap to start</button>
@@ -755,7 +756,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <!-- 설정 메뉴(2026-12-03 사용자 승인, 시안 2 + Game off 확인): 온도 아래 톱니(#b-set)나 P키로 연다. 여는 동안 게임이 멈춘다 -->
 <div id="paused" class="over" hidden><div class="hpLang" id="pmLang"><button id="pmLangBtn" type="button" aria-label="Language"></button><div id="pmLangList" hidden></div></div><div class="pm">
   <h2>Paused</h2>
-  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume</button><button class="pmBtn" id="pmSound" type="button">Sound: On</button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small>옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off</button></div>
+  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume</button><button class="pmBtn" id="pmSound" type="button">Sound: On</button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small data-tx="옷 변경하기 (관리자)">옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off</button></div>
   <div class="pmB" id="pmFitP" hidden><div id="fitTabs"></div><div id="fitGrid"></div><button class="pmGo" id="fitGo" type="button">Apply</button><button class="pmBtn" id="fitBack" type="button">Back</button></div>
   <div class="pmB" id="pmAsk" hidden><p>Turn off the game?</p><button class="pmBtn off" id="pmYes" type="button">Yes, turn off</button><button class="pmGo" id="pmNo" type="button">No, keep driving</button></div>
 </div></div>
@@ -763,6 +764,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="busted" class="over" hidden><div class="card"><h2>BUSTED</h2><p id="bustmsg">You paid a fine.</p></div></div>
 <div id="nogl" class="over" hidden><div class="card"><h2 style="font:32px var(--f-display)">3D graphics are unavailable</h2><p class="tag">WebGL is turned off in this browser. Please open the game in a recent version of Chrome or Safari.</p></div></div>
 
+<script src="lang.js?v=1"></script>
 <script src="stats-config.js?v=1"></script>
 <script src="vocab/words.js?v=1"></script>
 <script src="vocab/level.js?v=1"></script>
@@ -770,7 +772,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=6"></script>
+<script src="school/talk.js?v=7"></script>
 <script src="school/missions.js?v=1"></script>
 <!--CITY-LOAD-->
 <script>
@@ -790,7 +792,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=104"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=105"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -1035,7 +1037,7 @@ const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*M
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
 const VERSION='0.461';
-document.title='갑자기 미국고등학생이 되었다: '+CITY.name;
+document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
 $('#ver').textContent=CITY.label+' · PROTOTYPE '+VERSION;$('#eyebrow').textContent=CITY.name+' stage';$('#goalTxt').textContent=$('#goalTop').textContent=fmt(CITY.goal);$('#blurb').textContent=CITY.blurb;$('#credit').textContent=CITY.credit;
@@ -5530,7 +5532,7 @@ function keepStep(dt){const w=walker;
     N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.h;if(N.mh)N.mh.tick(elapsed)}}
 function missStart(M){MISS.on=M;MISS.step=-1;missNext()}
 function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
-  if(!S){missClear();MISS.done[M.id]=1;TALK.goal(null);if(M.end)toast(M.end.title,M.end.sub||'');MISS.on=null;return}
+  if(!S){missClear();MISS.done[M.id]=1;TALK.goal(null);if(M.end)toast(M.end.title,TX(M.end.sub||''));MISS.on=null;return}
   if(S.goal)TALK.goal(M.tag,S.goal,S.ko);if(S.npc)S.N=missNpc(S.npc);if(S.toast)toast(S.toast[0],S.toast[1]||'')}
 function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;keepStep(dt);
   if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id]||(M.skip&&M.skip()))continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
@@ -5552,7 +5554,7 @@ function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,M
   const dx=N.x-w.x,dz=N.z-w.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,k=MISS.tc;
   const cx=w.x-ux*1.3+uz*.45,cz=w.z-uz*1.3-ux*.45,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(1.7-c.y)*k,c.z+(cz-c.z)*k);
   camera.lookAt(N.x,.55,N.z)}
-window.addEventListener('ns-levelup',()=>{try{toast('LEVEL UP!','영어가 한 단계 더 잘 들려요')}catch(e){}});   // 영어 레벨업 알림(숫자는 안 보임, 2026-12-15 ET2)
+window.addEventListener('ns-levelup',()=>{try{toast('LEVEL UP!',TX('영어가 한 단계 더 잘 들려요'))}catch(e){}});   // 영어 레벨업 알림(숫자는 안 보임, 2026-12-15 ET2)
 window.__miss={M:MISS,start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
 
 function toggleFoot(){
@@ -5708,7 +5710,7 @@ $('#pmHow').addEventListener('click',()=>{const h=$('#howPanel');if(h.parentNode
     for(let i=FC.length;i%3;i++){const b=document.createElement('button');b.type='button';b.textContent='?';b.className='q';b.disabled=true;T.appendChild(b)}
     const L=LS[fc];if(!L){G.textContent='Loading…';fetch('chars/'+fc+'/outfits/list.json').then(r=>r.json()).catch(()=>[]).then(x=>{LS[fc]=x;drawFit()});return}
     const mk=(id,name,img)=>{const b=document.createElement('button');b.type='button';b.className=id===fid?'on':'';if(img){const i=new Image();i.src=img;i.alt='';i.onerror=()=>i.remove();b.appendChild(i)}const s=document.createElement('span');s.textContent=name;b.appendChild(s);b.onclick=()=>{fid=id;drawFit()};G.appendChild(b)};
-    mk('','Random / 무작위');L.forEach(o=>mk(o.id,o.name,'img/outfits/'+fc+'_'+o.id+'.webp?v=1'));
+    mk('',TX('Random / 무작위'));L.forEach(o=>mk(o.id,o.name,'img/outfits/'+fc+'_'+o.id+'.webp?v=1'));
     if(!L.length)G.textContent='No outfits yet'};
   $('#pmFit').addEventListener('click',()=>{try{const C=STATS.chars();FC=C.map(c=>c[0]);C.forEach(c=>FN[c[0]]=c[1])}catch(e){}fc=STATS.char();if(!FC.includes(fc))fc='kay';try{const f=JSON.parse(localStorage.getItem('ca-fit')||'null');fid=f&&f.c===fc?f.id:''}catch(e){fid=''}$('#pmMain').hidden=true;$('#pmFitP').hidden=false;drawFit()});
   $('#fitBack').addEventListener('click',()=>{$('#pmFitP').hidden=true;$('#pmMain').hidden=false});
@@ -5989,7 +5991,7 @@ function takeShot(){
   try{renderer.render(scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(v,0,0);
    const k=Math.min(W,H)/390,p=Math.round(14*k);g.font=`700 ${Math.round(13*k)}px Bungee, sans-serif`;g.textBaseline='bottom';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=6*k;g.fillStyle='#fff';
-   g.fillText('갑자기 미국고등학생이 되었다 · '+String(CITY.name).toUpperCase(),p,H-p);
+   g.fillText(TX('갑자기 미국고등학생이 되었다')+' · '+String(CITY.name).toUpperCase(),p,H-p);
    const url=c.toDataURL('image/png'),bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
    const name='city-arcade-'+CITY.id+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'')+'.png';
    let fl=$('#shotFlash');if(!fl){fl=document.createElement('div');fl.id='shotFlash';document.body.append(fl)}fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
@@ -6629,10 +6631,10 @@ const HOWTO=(()=>{
     else{const f=T.f,st=(n,s)=>`<div class="hpStep"><i>${n}</i><span>${esc(s)}</span></div>`;h=`<div class="hpSec">${esc(f[0])}</div>`+st(1,f[1])+st(2,f[2])+`<div class="hpSec">${esc(f[3])}</div>`+st(3,f[4])+`<div class="hpSec">${esc(f[5])}</div>`+st(4,f[6])+`<div class="hpGoal hpWarn">${esc(f[7])}</div>`}
     $('#hpBody').innerHTML=h;P.scrollTop=0}
   $('#hpLangBtn').addEventListener('click',e=>{e.stopPropagation();$('#hpLangList').hidden=!$('#hpLangList').hidden});
-  $('#hpLangList').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('cx-howlang',lang)}catch(_){}$('#hpLangList').hidden=true;render()});
+  $('#hpLangList').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('cx-howlang',lang)}catch(_){}window.UIL&&UIL.set(lang);$('#hpLangList').hidden=true;render()});
   // 메뉴 언어 상자: 게임하는법 창과 같은 언어를 쓴다
   $('#pmLangBtn').addEventListener('click',e=>{e.stopPropagation();$('#pmLangList').hidden=!$('#pmLangList').hidden});
-  $('#pmLangList').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('cx-howlang',lang)}catch(_){}$('#pmLangList').hidden=true;sub()});
+  $('#pmLangList').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('cx-howlang',lang)}catch(_){}window.UIL&&UIL.set(lang);$('#pmLangList').hidden=true;sub()});
   $('#paused').addEventListener('click',e=>{if(!e.target.closest('#pmLang'))$('#pmLangList').hidden=true});
   $('#hpTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=+b.dataset.t;render()});
   $('#howPanel').addEventListener('click',e=>{if(!e.target.closest('.hpLang'))$('#hpLangList').hidden=true});
