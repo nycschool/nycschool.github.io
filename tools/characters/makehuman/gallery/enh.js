@@ -12,7 +12,7 @@ window.enhance=()=>{const {r,sc,g2,T,k,M}=__S;if(window.__enh)return;window.__en
    for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4;const w=fine?((x%4<2)^(y%4<2)?1:-1)*0.5:0;const v=(Math.random()-0.5)*amp+w*amp;id.data[i]=128+v;id.data[i+1]=128+((Math.random()-0.5)*amp-w*amp);id.data[i+2]=255;id.data[i+3]=255}
    c.putImageData(id,0,0);const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;return t};
  g2.traverse(o=>{if(!o.isSkinnedMesh)return;const m=o.material;o.castShadow=!['hair','lashes','brows','cap','eyes','teeth','tongue'].includes(o.name);o.receiveShadow=o.name!='eyes';
-  if(o.name=='body'){m.roughness=0.52;m.emissive=new T.Color(0x120503);m.emissiveMap=m.map;m.envMapIntensity=0.3}
+  if(o.name=='body'){m.roughness=m.roughnessMap?1:0.52;m.emissive=new T.Color(0x120503);m.emissiveMap=m.map;m.envMapIntensity=0.3}
   if(o.name=='tee'){m.emissive.setHex(0x262626);m.roughness=0.95;m.normalMap=noiseTex(256,60,false);m.normalMap.repeat.set(24,24);m.normalScale.set(0.1,0.1)}
   if(o.name=='shorts'){m.roughness=0.82;m.normalMap=noiseTex(256,50,false);m.normalMap.repeat.set(30,30);m.normalScale.set(0.08,0.08)}
   if(o.name.startsWith('armor')||o.name.startsWith('gear')){m.metalness=0.55;m.roughness=0.38;m.emissive=new T.Color(0x08090c)}   // 베가 장갑판(2026-12-11)

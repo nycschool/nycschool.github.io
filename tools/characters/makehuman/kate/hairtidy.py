@@ -36,11 +36,11 @@ if os.environ.get('SCALP','1')!='0':
     # 머리선 높이(눈 높이 기준): 앞 HL(0.60) → 관자놀이 0.38 → 귀 위 0.28 → 귀 뒤 0.12 → 뒤통수 아래 -0.45 → 목덜미 -0.85 (단위 dm)
     # 2026-12-16 안어색개선: 점 단위로 칠하면 이마까지 얼룩이 번져서, 그림 칸마다 3D 자리를 펴서 칠한다.
     #  머리선 아래(이마)는 칠하지 않고, 머리선은 가는 결이 위로 자라는 모양 + 머리선 아래로 듬성한 잔머리(WISP)
-    HLF=float(os.environ.get('HL','0.60')); WISP=float(os.environ.get('WISP','0.5'))
+    HLF=float(os.environ.get('HL','0.60')); WISP=float(os.environ.get('WISP','0'))   # 2026-12-16 사용자: 잔머리 A(없음) 확정
     im=Image.open(D+'/'+bd['tex']).convert('RGB'); W,H=im.size; sk=np.asarray(im).astype(float)
     px=np.stack([U[:,0]*W-0.5,(1-U[:,1])*H-0.5],1)
     T=I[np.any((B[I][:,:,1]>ey-1.0)&(rn[I]<2.2),axis=1)]
-    TY=np.full((H,W),np.nan); TP=np.zeros((H,W)); TC=np.zeros((H,W))
+    TY=np.full((H,W),np.nan); TP=np.zeros((H,W)); TC=np.zeros((H,W)); TX=np.zeros((H,W))
     for t in T:
         a_,b_,c_=px[t]; x0=int(max(0,np.floor(min(a_[0],b_[0],c_[0])))); x1=int(min(W-1,np.ceil(max(a_[0],b_[0],c_[0])))); y0=int(max(0,np.floor(min(a_[1],b_[1],c_[1])))); y1=int(min(H-1,np.ceil(max(a_[1],b_[1],c_[1]))))
         if x1<x0 or y1<y0: continue
@@ -50,7 +50,7 @@ if os.environ.get('SCALP','1')!='0':
         ins=(l0>=-0.02)&(l1>=-0.02)&(l2>=-0.02)
         if not ins.any(): continue
         P3=l0[...,None]*B[t[0]]+l1[...,None]*B[t[1]]+l2[...,None]*B[t[2]]
-        TY[yy[ins],xx[ins]]=P3[ins][:,1]; TP[yy[ins],xx[ins]]=np.arctan2(P3[ins][:,0],P3[ins][:,2]-c[2])
+        TY[yy[ins],xx[ins]]=P3[ins][:,1]; TX[yy[ins],xx[ins]]=P3[ins][:,0]; TP[yy[ins],xx[ins]]=np.arctan2(P3[ins][:,0],P3[ins][:,2]-c[2])
         TC[yy[ins],xx[ins]]=(l0*cov[t[0]]+l1*cov[t[1]]+l2*cov[t[2]])[ins]
     ok=~np.isnan(TY); TYv=np.where(ok,TY,-99)
     hl=np.interp(np.abs(TP),[0,0.9,1.4,1.85,2.4,np.pi],[HLF,0.38,0.28,0.12,-0.45,-0.85]); s=TYv-ey-hl
@@ -62,12 +62,18 @@ if os.environ.get('SCALP','1')!='0':
     ss=lambda e0,e1,x:np.clip((x-e0)/(e1-e0),0,1)**2*(3-2*np.clip((x-e0)/(e1-e0),0,1))
     ne=n1(0.035,4); base=ss(-0.035+0.04*(ne-0.5),0.05,s)                                         # 머리선: 결 따라 들쭉날쭉, 8mm쯤 부드럽게(안쪽은 꽉 칠함: 반투명이면 살색이 비쳐 회색 조각이 됨)
     ws=n1(0.009,3); wisp=WISP*np.clip((ws-0.62)/0.2,0,1)*ss(-0.08-0.04*ws,0.0,s)*(1-ss(0.0,0.05,s))   # 잔머리: 듬성한 가는 선, 머리선에서 아래로 갈수록 옅어짐(점처럼 보이지 않게 길이 방향으로 이어짐)   # 머리선 아래 듬성한 잔머리
-    a=np.maximum(base,np.clip(TC,0,1)*ss(-0.04,0.02,s)); a=np.maximum(a,wisp)*ok*0.95
+    a=np.maximum(base,np.clip(TC,0,1)*ss(-0.04,0.02,s))
+    yy_,xx_=np.mgrid[0:H,0:W]; uu=(xx_+0.5)/W; vv=1-(yy_+0.5)/H
+    ee=np.minimum(((uu-0.852)/0.036)**2+((vv-0.636)/0.027)**2,((uu-0.852)/0.036)**2+((vv-0.342)/0.027)**2)
+    ear=np.clip((1.35-ee)/0.35,0,1)                                            # 귀(MakeHuman 피부 그림의 귀 자리, 모든 인물 같음)는 칠하지 않음(묶은 머리에서 귀가 갈색이 되던 것)
+    a=np.maximum(a,wisp)*ok*0.95*(1-ear)
     ht=np.asarray(Image.open(D+'/'+h['tex']).convert('RGBA')).astype(float); m=ht[...,3]>120
     col=np.median(ht[m][:,:3],axis=0)*0.62                    # 머리 그림 중간색보다 짙게(뿌리 그늘, 피부 반사광에 회색으로 뜨지 않게)
     colw=col*1.25                                            # 잔머리는 가늘어서 조금 밝게
     cc=np.where((wisp>base)[...,None],colw,col*(0.82+0.36*nz)[...,None])   # 결은 밝기로
     a=np.asarray(Image.fromarray((a*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5))).astype(float)[...,None]/255.
     Image.fromarray((sk*(1-a)+cc*a).clip(0,255).astype(np.uint8)).save(D+'/'+bd['tex'],quality=92)
+    # 칠한 두피는 피부처럼 반들거리지 않게: 거칠기 그림(초록 채널 × roughness 1). 피부 0.75, 머리 칠한 곳 1.0 (gallery.js가 body.rough를 읽음)
+    rg=(0.52+0.48*np.clip(a[...,0]/0.6,0,1))*255   # 피부 0.52(enh.js 피부 값), 칠한 곳 1.0; Image.fromarray(rg.astype(np.uint8)).convert('RGB').save(D+'/skin_rough.png'); bd['rough']='skin_rough.png'
     print('scalp painted texels',int((a[...,0]>0.5).sum()),'col',col.round())
 json.dump(ms,open(p,'w'))
