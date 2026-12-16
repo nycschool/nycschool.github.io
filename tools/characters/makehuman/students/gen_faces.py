@@ -14,10 +14,10 @@ ST={ # 학생: 몸 기준, 머리, 머리색, 피부색
  'C':dict(g='f',hair='ponytail01',hc='0.17,0.15,0.14',sk='0.95,0.88,0.8',base={'macrodetails/universal-female-young-averagemuscle-averageweight':1.0,'macrodetails/universal-female-young-averagemuscle-minweight':0,'head/head-fat-incr':.3,'head/head-scale-horiz-incr':.2,'nose/nose-scale-horiz-incr':.3,'mouth/mouth-scale-horiz-incr':.3,'forehead/forehead-scale-vert-incr':.15}),   # 통통·부드러움
  'B':dict(g='m',hc='110,76,48',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.4,'macrodetails/universal-male-young-averagemuscle-minweight':.6,'head/head-scale-horiz-decr':.2,'nose/nose-scale-vert-incr':.2},paint={'brow':{'thick':.05,'col':[70,50,34]}}),   # 마른·갸름, 짙은 갈색 눈썹
  'D':dict(g='m',hc='178,86,48',base={'macrodetails/universal-male-young-averagemuscle-averageweight':1.0,'macrodetails/universal-male-young-averagemuscle-minweight':0,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':0,'head/head-fat-incr':.5,'head/head-scale-horiz-incr':.3,'nose/nose-scale-horiz-incr':.4,'nose/nose-scale-depth-incr':.3,'forehead/forehead-scale-vert-incr':.2,'chin/chin-width-incr':.3,'mouth/mouth-scale-horiz-incr':.3},paint={'brow':{'thick':.13,'flat':.1,'col':[150,80,45]}}),   # 건장·둥글넓적, 굵은 붉은 눈썹
- 'E':dict(g='f',hair='2893',hc='0.5,0.36,0.25',sk='1.0,0.93,0.86',wave='0.32',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.75,'macrodetails/universal-female-young-averagemuscle-minweight':.25,'eyes/r-eye-scale-incr':.25,'eyes/l-eye-scale-incr':.25,'nose/nose-scale-horiz-decr':.2,'mouth/mouth-scale-horiz-decr':.15}),   # 갈색 웨이브, 큰 눈·작은 코
- 'G':dict(g='f',hair='bob02',hc='0.98,1.0,1.06',gray=1,sk='1.05,0.99,0.96',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.3,'macrodetails/universal-female-young-averagemuscle-minweight':.7,'head/head-scale-vert-incr':.15,'chin/chin-width-decr':.25,'nose/nose-scale-vert-decr':.15}),   # 은발 단발, 마르고 창백
- 'F':dict(g='m',hc='38,32,30',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.45,'macrodetails/universal-male-young-maxmuscle-averageweight':.55,'neck/neck-scale-horiz-incr':.3,'chin/chin-width-incr':.25,'head/head-square':.2},paint={'brow':{'thick':.12,'flat':.15,'col':[28,24,22]}}),   # 검은 짧은머리, 운동부 체격, 굵은 검은 눈썹
- 'H':dict(g='m',hc='222,190,120',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.5,'macrodetails/universal-male-young-averagemuscle-minweight':.5,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':.4,'head/head-scale-vert-incr':.15,'nose/nose-scale-vert-incr':.2},paint={'brow':{'thick':.04,'col':[150,120,70]}})}   # 금발 짧은머리, 키 크고 길쭉, 옅은 눈썹
+ 'E':dict(g='f',hairs={'A':'2808','B':'2893','C':'176'},hair='2893',hc='0.5,0.36,0.25',sk='1.0,0.93,0.86',wave='0.32',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.75,'macrodetails/universal-female-young-averagemuscle-minweight':.25,'eyes/r-eye-scale-incr':.25,'eyes/l-eye-scale-incr':.25,'nose/nose-scale-horiz-decr':.2,'mouth/mouth-scale-horiz-decr':.15}),   # 갈색 웨이브, 큰 눈·작은 코
+ 'G':dict(g='f',hairs={'A':'1677','B':'3694','C':'1681'},hair='bob02',hc='0.98,1.0,1.06',gray=1,sk='1.05,0.99,0.96',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.3,'macrodetails/universal-female-young-averagemuscle-minweight':.7,'head/head-scale-vert-incr':.15,'chin/chin-width-decr':.25,'nose/nose-scale-vert-decr':.15}),   # 은발 단발, 마르고 창백
+ 'F':dict(g='m',hairs={'A':'afro01','B':'short02','C':'2809'},hc='38,32,30',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.45,'macrodetails/universal-male-young-maxmuscle-averageweight':.55,'neck/neck-scale-horiz-incr':.3,'chin/chin-width-incr':.25,'head/head-square':.2},paint={'brow':{'thick':.12,'flat':.15,'col':[28,24,22]}}),   # 검은 짧은머리, 운동부 체격, 굵은 검은 눈썹
+ 'H':dict(g='m',hairs={'A':'short04','B':'2892','C':'2809'},hc='222,190,120',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.5,'macrodetails/universal-male-young-averagemuscle-minweight':.5,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':.4,'head/head-scale-vert-incr':.15,'nose/nose-scale-vert-incr':.2},paint={'brow':{'thick':.04,'col':[150,120,70]}})}   # 금발 짧은머리, 키 크고 길쭉, 옅은 눈썹
 for s in sys.argv[3:]:
     for f,(desc,race,skin,stint,tg,brow) in FACE.items():
         out=f'{O}/{s}{f}'; os.makedirs(out,exist_ok=True)
@@ -32,10 +32,14 @@ for s in sys.argv[3:]:
         jp=f'{out}.json'; json.dump(base,open(jp,'w'))
         e=dict(os.environ); e.update(SKINSRC=SKIN[(skin,ST[s]['g'])])
         if ST[s]['g']=='f':
-            e.update(HAIR=ST[s]['hair'],HAIRTINT=ST[s]['hc'],SKINTINT=','.join(str(round(float(x)*float(y),3)) for x,y in zip(ST[s]['sk'].split(','),stint.split(','))),WAVE=ST[s].get('wave','0.12'),HAIRGRAY='1' if ST[s].get('gray') else '')
+            hr=ST[s].get('hairs',{}).get(f,ST[s].get('hair')); e.update(HAIR=hr,HAIRTINT=ST[s]['hc'],SKINTINT=','.join(str(round(float(x)*float(y),3)) for x,y in zip(ST[s]['sk'].split(','),stint.split(','))),WAVE=ST[s].get('wave','0.12') if hr=='2893' else '0',HAIRGRAY='1' if ST[s].get('gray') else '')
             subprocess.run(['bash',f'{MH}/rachel/make_rachel.sh',R,out,jp],env=e,check=True,stdout=subprocess.DEVNULL); model='rachel.json'
         else:
             e.update(HAIRRGB=ST[s]['hc'],SKINTINT=stint)
+            mh=ST[s].get('hairs',{}).get(f)
+            if mh and mh!='2809':   # 다른 머리: 그림 만들기·부품 바꾸기, 앞머리 정리(2809용)는 끔
+                e.update(MHAIR=mh,FR_K='0',SD_K='0'); hd=('hair/'+mh) if os.path.isdir(f'{R}/sys/hair/{mh}') else 'comm/h'+mh
+                [p.update(dir=hd,tex=f'hair_h{mh}.png') for p in base['parts'] if p['name']=='hair']; json.dump(base,open(jp,'w'))
             subprocess.run(['bash',f'{MH}/theo/make_face.sh',R,jp,out],env=e,check=True,stdout=subprocess.DEVNULL); model='theo_p.json'
         e.update(VW='540',VH='675',MHDIR=out,MODEL=model)
         subprocess.run(['python3',f'{MH}/gallery/run.py',f'{MH}/theo/face_shots.json',f'{out}/f'],env=e,check=True,stdout=subprocess.DEVNULL)

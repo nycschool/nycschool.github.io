@@ -29,6 +29,13 @@ save(out,"suit.jpg")
 b=L("comm/h2809/short_messy_diff.png","RGBA"); l=b[...,:3].mean(2)/255.; m=b[...,3]>40
 lo,hi=np.percentile(l[m],5),np.percentile(l[m],95); l=np.clip((l-lo)/(hi-lo),0,1)
 b[...,:3]=(0.62+0.5*l)[...,None]*np.array([float(x) for x in __import__("os").environ.get("HAIRRGB","200,160,92").split(",")]); save(b,"hair_h2809.png","RGBA")   # 금발(꿀빛)
+MH=os.environ.get("MHAIR","")   # 학생 조연: 다른 머리(기본 재료 hair/<이름> 또는 comm/h<번호>)를 같은 방식으로 칠함 → hair_h<MHAIR>.png
+if MH and MH!="2809":
+    hd="hair/"+MH if os.path.isdir(S+"/hair/"+MH) else "comm/h"+MH
+    src=[f for f in sorted(os.listdir(S+"/"+hd)) if f.endswith(".png") and not any(w in f.lower() for w in ("nrm","normal","thumb","render","demo","spec"," "))][0]
+    b=L(hd+"/"+src,"RGBA"); l=b[...,:3].mean(2)/255.; m=b[...,3]>40
+    lo,hi=np.percentile(l[m],5),np.percentile(l[m],95); l=np.clip((l-lo)/(hi-lo+1e-6),0,1)
+    b[...,:3]=(0.62+0.5*l)[...,None]*np.array([float(x) for x in os.environ.get("HAIRRGB","200,160,92").split(",")]); save(b,"hair_h"+MH+".png","RGBA")
 for src,dst in [("eyes/materials/blue_eye.png" if os.path.exists(S+"/eyes/materials/blue_eye.png") else "eyes/materials/brown_eye.png","eye.png"),("eyebrows/eyebrow001/eyebrow001.png","brow.png"),("eyelashes/eyelashes01/eyelashes01.png","lash.png")]:
     Image.open(S+"/"+src).save(OUT+"/"+dst)
 for src,dst in [("teeth/teeth_base","teeth.jpg"),("tongue/tongue01","tongue.jpg")]:
