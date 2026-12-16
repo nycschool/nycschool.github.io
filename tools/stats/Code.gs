@@ -23,7 +23,7 @@ const COLS = {
              'browser','screen','tz','ref','test','char','admin'],
   sessions: ['sid','pid','city','device','version','startedAt','updatedAt','playSec','cashStart','cashEnd','earned',
              'browser','screen','orient','tz','localHour','ref','jobs','jobsDelivery','jobsWalk','jobsRace','jobsEscape','jobsOther',
-             'busted','maxStars','distKm','goal','test','char','missions','level'],   // missions·level: 학교 진행(2026-12-16 dev2)
+             'busted','maxStars','distKm','goal','test','char'],
   visits:   ['visId','vid','pid','city','version','at','updatedAt','stage','staySec','device','browser','screen','orient','tz','lang','ref','test'],
 };
 const STAGES = ['title','signup','started'];
@@ -102,7 +102,6 @@ function doPost(e) {
       s.orient = d.orient === 'landscape' ? 'landscape' : 'portrait'; s.localHour = num_(d.localHour, 23);
       ['jobs','jobsDelivery','jobsWalk','jobsRace','jobsEscape','jobsOther','busted'].forEach(k => s[k] = num_(d[k], 9999));
       s.maxStars = num_(d.maxStars, 5); s.distKm = Math.max(0, Math.min(99999, Number(d.distKm) || 0)); s.goal = d.goal ? 1 : 0; s.char = CHAR_OK(d.char) ? d.char : '';
-      s.missions = String(d.missions || '').split(',').filter(x => /^[a-z_]{2,20}$/.test(x)).slice(0, 30).join(','); s.level = num_(d.level, 31);   // 레벨 단계 1~31(vocab/level.js)
       s.updatedAt = now; s.playSec = Math.max(before, play);
       s.cashEnd = num_(d.cash, 1e9); s.earned = Math.max(0, s.cashEnd - (Number(s.cashStart) || 0));
       write_(S, 'sessions', sr, s);
