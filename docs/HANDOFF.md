@@ -2,6 +2,14 @@
 
 새 대화에서 먼저 읽는 문서입니다. 작업 규칙은 `CLAUDE.md`에 있습니다.
 
+## dev1 → dev2 인수인계 (2026-12-16, 회원 로그인)
+- 브랜치 `claude/dreamy-franklin-i66x94`(dev2도 이 브랜치에서 이어 감, main 배포는 배포 세션). 자세한 것 `tools/account/README.md`
+- 끝낸 것: 이메일 + 메일로 받은 숫자 4개 로그인(school/account.js), 로그아웃 전까지 유지(ns-auth). 첫 접속 때 담당 선생님 픽시가 "전에 온 적 있어요?"(missions.js welcome, TOON.pixie), 테스트 전 교무실 K가 한 번 더, 레벨 정해진 뒤 저장 권유(나중에 가능, 미션 하나 끝나면 한 번 더), 첫 화면 '이미 계정이 있어요 → 로그인', 일시정지 메뉴 로그인·로그아웃. 로그인 창은 시안 B(아래 시트). 레벨은 로그인 뒤 왼쪽 위 칩에만, 기본 BRONZE I(level.js DEF, has()는 그대로 false). 대화 창 갈림길(talk.js pick 보기의 then·wait, 단계 if)
+- 서버: `tools/stats/Code.gs` 하나로 합침(통계 + 회원 + 관리자). 관리자 페이지 /admin/에 비밀번호 칸·회원 탭. 사용자에게 비밀번호 넣은 Code.gs를 파일로 보냄(공개 저장소엔 비밀번호 없음)
+- **dev2가 할 일**: 사용자가 Apps Script 배포 주소(…/exec)를 주면 `stats-config.js`의 STATS_URL·ACCOUNT_URL 둘 다에 넣고 `?v=` 올림(index.html·admin/index.html 둘 다) → 실제 메일 받기·로그인·관리자 페이지를 확인(시험 이메일은 사용자에게 번호 보기로 물음) → 확인 뒤 배포 요청(사용자 권장 보기 1)
+- 시험: 가짜 서버로 page.route를 쓰는 방식(스크래치 acc_test.js·talk_test.js는 사라질 수 있음. stats-config.js를 route로 바꿔 ACCOUNT_URL을 넣고, 그 주소 POST를 Code.gs와 같은 약속으로 답함)
+- 사실: 미션 진행(MISS.done)은 기기에도 저장되지 않아 기기끼리 맞추지 않음
+
 ## 제이미2 → 제이미3 인수인계 (2026-12-16)
 - 사용자 요청 "목소리 선택": 학생 목소리 정하기(HANDOFF '미고6' 보기 1번). 학생(제이미·크리스·레이첼·케이트)마다 후보 A·B·C·D를 짧은 대사 한 줄씩 한 파일에 A→D 순서로 이어 들려주고(소리 파일, CLAUDE.md 목소리 후보 규칙) 번호로 고르게 한다. 고르면 `tools/voice/school_hi.py`의 VO를 바꿔 sfx/<id>/hi_n.mp3를 다시 만든다
 - **목소리 확정(2026-12-16 제이미3, 사용자가 후보 A~H 중 고름)**: 제이미 am_adam, 크리스 bm_lewis, 레이첼 af_aoede, 케이트 bf_lily(Kokoro-82M, 모두 lang en-us). 인사 hi_n.mp3 26개 다시 만듦(브랜치 claude/jamie3-voice). 예전 임시: 제이미 am_liam, 크리스 am_puck, 레이첼 af_heart, 케이트 af_bella. 준비: `tools/voice/jack_lines.py` 머리 줄(venv + kokoro-onnx, 모델은 github thewh1teagle/kokoro-onnx model-files-v1.0)

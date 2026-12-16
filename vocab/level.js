@@ -11,7 +11,8 @@
      저장 {step, xp(0~100), promo(승급전 대기), n}. 예전 {level 1~10} 저장은 step으로 바꾼다. 단어 레벨(1~10)은 step에서 계산(wordLv) */
   var TN=['IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND'],TC=['#8a8f98','#c07a3e','#c9d0da','#e0b94a','#4fd1c5','#34c77b','#6fa8ff'],SC=['#a46bff','#ee4fa0','#ff6a3c'],RM=['IV','III','II','I'];
   function wordLv(st){return st>=28?10:Math.max(1,Math.min(10,Math.ceil(st*10/28)))}
-  function info(st){st=st||(me?me.step:0);if(!st)return null;
+  var DEF=8;   // 기본 레벨 BRONZE I(2026-12-16 dev1 사용자 선택): 아직 레벨이 정해지지 않았을 때 보여 주는 값. has()는 그대로 false(교무실 테스트는 그대로 함)
+  function info(st){st=st||(me?me.step:DEF);if(!st)return null;
     if(st>=29)return{step:st,name:'S'+(st-28),div:'',color:SC[st-29],S:true,wl:10,tier:7+st-28,promo:false};
     var t=Math.ceil(st/4)-1;return{step:st,name:TN[t],div:RM[(st-1)%4],color:TC[t],S:false,wl:wordLv(st),tier:t,promo:!!(me&&me.step===st&&me.promo)}}
   if(me&&!me.step&&me.level>=1&&me.level<=10)me={step:Math.min(17,1+Math.round((me.level-1)*2.8)),xp:me.xp||0,n:me.n};

@@ -5,11 +5,30 @@
 /* 레벨별 대사(2026-12-15 ET2): 단계에 easy:{…}(레벨 1~3)·hard:{…}(레벨 8~10)를 붙이면 그 레벨대에서 바꿔 씀(4~7은 원래 문장). me의 ok는 원래 ok에 더해짐. school/talk.js band() */
 const CLASSCAM={p:[14.1,18.4,1.25],l:[14.1,22,1.25]};   // 수업 대화 카메라(학교 좌표 u,s,높이): 선생님 상반신은 오른쪽, 칠판 글은 그 왼쪽(2026-12-16 ET3, 시안 A)
 window.SCHOOL_MISSIONS=[
+{id:'welcome',tag:'WELCOME',start:{u:-10,s:8,r:7},skip:()=>!(window.ACCOUNT&&ACCOUNT.askFirst),   // 첫 접속(2026-12-16 dev1, 사용자 요청): 담당 선생님 픽시가 "전에 온 적 있어요?" → 예면 로그인(이메일 + 메일 숫자 4개, school/account.js)
+ steps:[
+  {goal:'Pixie wants to talk to you',ko:'픽시 선생님이 말을 걸어요',
+   npc:{kind:'pixie',mh:'pixie',who:'Pixie',sub:'담당 선생님',face:'#f0d2c0',hair:'#81a792',u:-7.6,s:8.4,h:Math.PI/2,come:false,r:4,
+    talk:{after:()=>window.ACCOUNT&&ACCOUNT.seen(),steps:[
+     {npc:"Hi there! I'm Pixie, your homeroom teacher. I help new students find their way.",ko:"안녕! 난 픽시, 너의 담당 선생님이야. 새로 온 학생들 길 안내를 맡고 있어."},
+     {npc:"Have you been to this school before?",ko:"전에 이 학교에 와 본 적 있니?"},
+     {pick:{free:1,opts:[
+       {t:"Yes, I have an account.",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.ask(go):go('no'),
+        in:[{npc:"You're logged in! Your progress will be saved. Now go see K at the front office.",ko:"로그인됐어! 이제 진행이 저장돼. 교무실의 K에게 가 봐."}],   // 저장 내용이 있는 계정이면 이 줄 전에 받은 내용으로 새로 시작
+        no:[{npc:"No problem. You can log in later from the pause menu. First, go see K at the front office!",ko:"괜찮아. 나중에 일시정지 메뉴에서 로그인할 수 있어. 먼저 교무실의 K에게 가 봐!"}]},
+       {t:"No, this is my first time.",ok:true,then:[{npc:"Welcome! Go to the front office. K will register you.",ko:"환영해! 교무실로 가 봐. K가 등록해 줄 거야."}]}]}}]}}}],
+ end:{title:'Welcome',sub:'담당 선생님 픽시'}},
 {id:'office',tag:'FIRST DAY',start:{u:-10,s:8,r:7},skip:()=>!!(window.LEVEL&&LEVEL.has()),   // 등교 첫날 교무실(2026-12-15 ET2, 사용자 선택: 시안 A·직원 K). 대답 고르기로 처음 영어 레벨을 정한다(lv 낮은 질문→높은 질문). 레벨이 이미 있으면 건너뜀
  steps:[
   {goal:'Check in with K at the front office',ko:'교무실 직원 K에게 등록하세요',
    npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:{steps:[{npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},
     talk:{after:r=>window.LEVEL&&LEVEL.place(r),steps:[
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),npc:"Hi! Before we start, have you registered at this school before?",ko:"안녕! 시작하기 전에, 전에 이 학교에 등록한 적 있니?"},   // 테스트 전 케이가 묻기(2026-12-16 dev1, 사용자 요청). 로그인 안 했을 때만
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),pick:{free:1,opts:[
+       {t:"Yes, I have an account.",ok:true,wait:go=>ACCOUNT.ask(go),
+        in:[{npc:"Hmm, I can't find your records yet. Let's set up your file now.",ko:"음, 아직 기록이 없네. 지금 서류를 만들자."}],
+        no:[{npc:"That's okay. You can log in later. Let's register you for now.",ko:"괜찮아. 로그인은 나중에 해도 돼. 일단 등록하자."}]},
+       {t:"No, I'm new here.",ok:true}]}},
      {npc:"Good morning! You look a little lost. Are you the new student?",ko:"좋은 아침! 좀 헤매는 것 같네. 새로 온 학생이니?"},
      {pick:{lv:1,opts:[{t:"Yes, I am.",ok:true},{t:"Good night!",re:"Good night? It's eight in the morning!",ko:"잘 자라고? 지금 아침 8시야!"},{t:"I am a teacher.",re:"Oh? You look a little young for that!",ko:"어머? 선생님이라기엔 좀 어려 보이는데!"}]}},
      {npc:"Welcome! I'm K from the front office. Do you have your transfer papers?",ko:"환영해! 난 교무실의 K야. 전학 서류 가져왔니?"},
