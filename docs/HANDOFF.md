@@ -47,7 +47,7 @@
 ## 학교 작업 (미고5 → 미고6, 2026-12-15)
 - 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담). 아래 '미고5' 줄이 한 일
 - 미고6에서 사용자에게 물을 다음 할 일(번호 보기): 1 학생 목소리 정하기(학생마다 후보 A·B·C·D 짧게 이어 한 파일, tools/voice/school_hi.py의 VO 바꿔 다시 만듦, Kokoro 모델은 jack_lines.py 준비 줄대로 스크래치에 받기) 2 레이첼·크리스 말하는 장면 찍어 확인 3 과학실·미술실에도 학생 가게(SC_ALT·SC_PAIR) 4 전부 다 하기
-- 미고6: 3번(과학실·미술실에도 학생 가게) 끝냄 — SC_ALT2(fl 2), __school.stuMove(짝,2). 남은 보기: 1 목소리 정하기 2 레이첼·크리스 말하는 장면 확인
+- 미고6: 3번(과학실·미술실에도 학생 가게) 끝냄 — SC_ALT2(fl 2), __school.stuMove(짝,2). 목소리는 제이미3 확정본 가져옴. 남은 보기: 레이첼·크리스 말하는 장면 확인
 - 시험: 서버 8765, ?char=chris, ClaudeTest, 첫 화면 클릭(195,520) 후 #start.click(), window.__walker 옮기기, __school.stuMove(짝,층)·__school.mul(조명 배율). 행인 몸 밝기는 index.html kayLit(PED_GLOW)
 
 ## 학교 작업 (미고5, 2026-12-15)
