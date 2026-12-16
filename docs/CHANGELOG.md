@@ -1391,3 +1391,10 @@
 - 2026-12-15 어려운일1: 인물 고르기에서 예전 10명을 뺌(제이미만, 목록은 CHARS_OLD로 남김). 예전에 다른 인물을 고른 사람은 제이미로 시작
 - 2026-12-15 어려운일2: 케이트 얼굴 직접 다듬기 도구(kate/face_warp.py·face_paint.py), 후보 faces/paintA~D, 머리띠 밑 머리카락 눌러 넣기(claude/kate, 게임에는 아직 안 넣음)
 - 2026-12-16 케이트2: 머리 20가지 시안 문제 고침(시안 비율, 두피 칠하기·가닥 정리 hairtidy.py, 2445 검은 머리)
+- 2026-12-15 캐릭터11: 레이첼(세리나 닮게) 게임용 모델 chars/rachel, 인물 고르기 제이미 다음에 연결(대사·목소리는 케이 것 임시). 브랜치 claude/rachel, main 배포는 아직
+- 2026-12-15 레이첼2: 게임용 블레이저 허리 뒤 빨간 점(치마 윗단이 삐져나옴) 고침(rachel/gamefix.py), 대사 초안 docs/RACHEL_LINES.md, 목소리 스크립트 tools/voice/rachel_lines.py
+- 2026-12-15 레이첼2: 대사 187줄·목소리(af_aoede) sfx/rachel 연결, 게임 머리 12% 어둡게, 소개 문구 확정
+- 2026-12-15 학생들1: 학생 조연 12명 중 1묶음(A~D) 얼굴 확정(A=B후보,B=B,C=D,D=D), 게임용 모델 chars/student_a~d(게임에는 아직 연결 안 함). 만드는 법 tools/characters/makehuman/students/gen_faces.py
+- 2026-12-15 학생들2: 학교 안 학생 21명을 학생 조연 모델 변형(chars/students.json)으로 바꿈(index.html stuCrowd, extras.js wiStu). 브랜치 claude/epic-keller-ybchx8
+- 2026-12-15 학생들2 안어색개선: 머리색 이름별 목표 색(STU_HC)·머리 끝 흰 점 줄임·어두운 피부 붉은 기 줄임(students.json·variants.py SKIN)
+- 2026-12-16 학생들3: 학생 조연 E~H 확정(아프리칸·히스패닉·북유럽 후보 중 E=B,F=B,G=C,H=B), chars/student_e~h, 변형 48명(A~H 번갈아), 은발 색
