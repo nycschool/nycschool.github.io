@@ -1871,7 +1871,7 @@ function wiCam(ax,az,cx,cz,y){   // 걷는 사람이 걸어 들어가는 곳 안
     return 1}
   return 1}
 window.__wiBlock=wiBlock;window.__wiT={walkIn,inBuilding,wiCam};   // 시험 도구용(tools/tests/walkin_shot.js, walkin_big.js)
-const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),npcChar:c=>npcChar(c),npcPose:(c,K,dt)=>npcSwap(c,()=>kayWalk(K,dt,0)),npcSay:(c,b)=>npcSay(c,b),hero:()=>heroChar(),litIn:v=>{if(v!==LITIN){LITIN=v;kayLit()}},get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
+const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),npcChar:c=>npcChar(c),npcPose:(c,K,dt,sp)=>npcSwap(c,()=>kayWalk(K,dt,sp||0)),stuYield:(q,x,z,y,dt)=>stuYield(q,x,z,y,dt),npcSay:(c,b)=>npcSay(c,b),hero:()=>heroChar(),litIn:v=>{if(v!==LITIN){LITIN=v;kayLit()}},get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
 /* 망사르 지붕 도우미 (도시 전용 CX.mansard(b,h,X) → {mh:지붕 높이, ins:안쪽으로 들어가는 폭, dormer:지붕창 벽 재질, win:지붕창 유리 재질, chim:굴뚝 재질, gap:지붕창 간격} 또는 null) */
 function mansardPlan(P,sg,MS){let Q=P.slice(),ch=true;const tol=1;   // 거의 일직선인 점과 아주 짧은 변을 지워 1m 안쪽으로 다듬는다
   while(ch&&Q.length>3){ch=false;for(let i=0;i<Q.length&&Q.length>3;i++){const a=Q[(i+Q.length-1)%Q.length],b=Q[i],c=Q[(i+1)%Q.length],L=Math.hypot(c[0]-a[0],c[1]-a[1])||1;
@@ -5069,17 +5069,26 @@ function stuInst(M,v){   // 변형 한 명: 재질만 바꾼 모델 보기 → k
 function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: 허벅지 앞으로 90도, 종아리 아래로, 손은 무릎 위
   for(const s of['l','r']){const sg=s==='l'?1:-1;B['thigh_'+s].quaternion.setFromAxisAngle(_kX,-90*DEG).multiply(q.setFromAxisAngle(_kZ,-sg*4*DEG));B['calf_'+s].quaternion.setFromAxisAngle(_kX,88*DEG);B['foot_'+s].quaternion.setFromAxisAngle(_kX,-4*DEG);
     B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
+/* 학생 비키기(2026-12-16 학생들5 사용자: "다가간다고 서있지말고 옆으로 비키도록"): 플레이어가 걸어오는 길 앞(1.7m 안, 옆으로 1m 안)에 서 있으면
+   플레이어 진행 방향의 옆으로(지금 있는 쪽으로) 최대 1.1m 걸어서 비키고, 플레이어가 지나가면 1.5초 뒤 천천히 제자리로. q에 ox·oz(비킨 거리)·yv(비키는 속도)·yh(걷는 방향)를 둔다 */
+function stuYield(q,x,z,y,dt){const w=walker;let tx=0,tz=0;q.ox=q.ox||0;q.oz=q.oz||0;
+  if(w&&Math.abs((w.y||0)-(y||0))<.6){const mv=Math.hypot((w.x-(q.wx??w.x)),(w.z-(q.wz??w.z)))>.002;q.wx=w.x;q.wz=w.z;if(mv)q.wm=.6;else q.wm=Math.max(0,(q.wm||0)-dt);
+    const fx=Math.sin(w.h),fz=Math.cos(w.h),dx=x-w.x,dz=z-w.z,ah=dx*fx+dz*fz,sd=dx*fz-dz*fx;   // ah: 플레이어 앞쪽 거리, sd: 옆 거리(+면 오른쪽)
+    if(q.wm>0&&ah>-.4&&ah<1.7&&Math.abs(sd)<1){const k=Math.min(1.1,1.15-Math.abs(sd)),g=sd>=0?1:-1;tx=fz*g*k;tz=-fx*g*k;q.yk=1.5}}
+  if(!tx&&!tz&&(q.yk=Math.max(0,(q.yk||0)-dt))>0){tx=q.ox;tz=q.oz}   // 지나가도 잠깐 그 자리에
+  const r=Math.min(1,dt*((tx||tz)?5:1.2)),nx=q.ox+(tx-q.ox)*r,nz=q.oz+(tz-q.oz)*r,vx=nx-q.ox,vz=nz-q.oz,v=dt>0?Math.hypot(vx,vz)/dt:0;
+  q.yv=v;if(v>.05)q.yh=Math.atan2(vx,vz);q.ox=nx;q.oz=nz;return v>.002||Math.abs(nx)+Math.abs(nz)>.002}
 function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 같은 쓰임(put·flush·show·rnd). 모델을 다 받기 전에는 안 보인다
   if(!KAYMH||QS.get('stu')==='0')return null;let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,T=THREE,root=new T.Group(),S=[];root.visible=false;scene.add(root);
   for(let i=0;i<n;i++)S.push({x:0,z:0,h:0,sit:0,y0:0,sp:0,lt:0,set:0,dirty:0,dt:0,I:null,M:null});
-  const apply=q=>{const I=q.I;if(!I)return;const K=I.K,R=I.root;R.position.set(q.x,(q.y0||0)+(q.sit?.47-q.M.hipY*K.hs:0),q.z);R.rotation.y=q.h;if(!R.visible&&q.pose)return;q.pose=1;if(q.sit)stuSit(K,q.M);else kayWalk(K,q.dt,q.sp)};
+  const apply=q=>{const I=q.I;if(!I)return;const K=I.K,R=I.root,yw=!q.sit&&q.yv>.3;R.position.set(q.x+(q.sit?0:q.ox||0),(q.y0||0)+(q.sit?.47-q.M.hipY*K.hs:0),q.z+(q.sit?0:q.oz||0));R.rotation.y=yw?q.yh:q.h;if(!R.visible&&q.pose)return;q.pose=1;if(q.sit)stuSit(K,q.M);else kayWalk(K,q.dt||.016,Math.max(q.sp,yw?Math.min(2,q.yv*1.4):0))};   // 비키는 중이면 그 방향을 보고 걷는다
   const st=STU.used;STU.used+=n;
   stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuLoad(v).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>console.warn('student',e))}}).catch(()=>{});
   const C={rnd,root,S,
     put(i,x,z,h,sw,sit,y0){const q=S[i],now=performance.now()/1000;if(q.set&&!sit){const dt=Math.min(.1,now-q.lt),d=Math.hypot(x-q.x,z-q.z);if(dt>0){q.sp+=(Math.min(3,d/dt)-q.sp)*.25;q.dt=dt}}if(q.set&&q.x===x&&q.z===z&&!sit&&q.sp<.05)q.sp=0;
       q.x=x;q.z=z;q.h=h;q.sit=sit;q.y0=y0||0;q.lt=now;q.set=1;q.dirty=1},
     flush(){for(const q of S)if(q.dirty&&q.I){q.dirty=0;apply(q)}},
-    show(v){root.visible=v;if(!v)return;const c=camera.position;for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
+    show(v){root.visible=v;if(!v)return;const c=camera.position,now=performance.now()/1000,dt=Math.min(.1,now-(C.lt||now));C.lt=now;for(const q of S)if(q.I&&!q.sit&&q.I.root.visible&&stuYield(q,q.x,q.z,q.y0,dt)&&!q.dirty){const d0=q.dt;q.dt=dt;apply(q);q.dt=d0}for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
 window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera}};   // 시험 도구용(tools/tests/students_sheet.js)

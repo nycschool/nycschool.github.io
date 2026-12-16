@@ -1401,7 +1401,8 @@ const scSpot=(q,fl)=>fl===2?SC_ALT2[q.id]:fl?SC_ALT[q.id]:[q.u,q.s,q.f];
     WIN.scStu.forEach((q,i)=>{if(q.me)return;if(q.x===undefined||(q.root&&!q.rp&&(q.rp=1)))place(q);   // 모델이 늦게 도착하면 지금 층 자리로 다시
       const x=q.x,z=q.z;q.cd=Math.max(0,(q.cd||0)-dt);const d=w&&Math.abs((w.y||0)-q.y)<.5?Math.hypot(w.x-x,w.z-z):99;if(d<nd){nd=d;near=q}
       const look=d<3.5?Math.atan2(w.x-x,w.z-z):q.h0;   // 가까이 오면 몸을 플레이어 쪽으로
-      if(q.root){let dh=look-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*3);X.npcPose(q.id,q.K,dt)}
+      if(q.root){const yd=X.stuYield&&X.stuYield(q,x,z,q.y,dt),yw=q.yv>.3;if(yd||q.ox){q.root.position.set(x+q.ox,q.y,z+q.oz);if(q.tag)q.tag.position.set(x+q.ox,q.y+2.05+(q.i%2)*.27,z+q.oz)}   /* 학생들5: 플레이어 앞길이면 옆으로 비킴(index.html stuYield) */
+        let dh=(yw?q.yh:look)-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*(yw?8:3));X.npcPose(q.id,q.K,dt,yw?Math.min(2,q.yv*1.4):0)}
       else{const h0=q.hh??q.h0;q.hh=h0+Math.atan2(Math.sin(look-h0),Math.cos(look-h0))*Math.min(1,dt*3);P.put(i,x,z,q.hh,Math.sin(tt*1.3+i)*.035,0,q.y)}});   // 모델 없는 학생: 팔 살짝 흔들며 숨쉬기
     P.flush();if(near&&!near.cd&&boxT<=0){say(near,me);near.cd=9}}}
 
