@@ -85,3 +85,4 @@
 - 2026-12-16 게임용 모델 `chars/kate/kate_game.json` + 그림 6장(make_kate.sh 끝에서 만듦, 레이첼과 같은 방식, 삼각형 12,183). 지금 확정 얼굴(머리 1.10, 턱·눈은 고르기 전 값)로 만듦. 속머리(hairin)·두피 거칠기 그림은 게임용에서 뺌. 게임 연결(NPC_MODEL 등)은 다른 세션 몫. 턱·눈을 고르면 다시 만들어 덮어쓸 것
 - 2026-12-16 사용자: 턱·눈은 '지금과 A 사이' → kate.json warp chin_h 0.075, eye 0.787 확정, chars/kate 다시 만듦
 - 2026-12-16 게임 연결(케이트3, 레이첼과 같은 방식): index.html `heroChar`·`kayModel` BR 목록·`KA.kate`(잭 값)·`NPC_MODEL`·`CHARS` 크리스 다음(소개 문구 'Born for the spotlight' 임시), `chars/idle.js` `WHO.kate`(레이첼 값 복사, 고유 동작도 레이첼 것 임시), `chars/face_expr.js` MAP(레이첼 값), 카드 사진 `img/chars/kate.webp`(card_photo.js). 대사·목소리는 없어서 케이 것을 씀. 로컬에서 고르기→정보(ClaudeTest)→복도 걷기 확인
+- 2026-12-16 사용자: 소개 문구 B 'Born for the spotlight' 확정(시안 kate_tag_20261216_145815.jpg)
