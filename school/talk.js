@@ -59,6 +59,29 @@ const css=`
 #tgoal .tr{display:block;text-align:right;margin-top:2px;font:500 10px 'Noto Sans KR',system-ui,sans-serif;color:#aab3cc;text-decoration:underline;cursor:pointer;pointer-events:auto}
 #tgoal b{display:inline-block;font:800 11px Montserrat,system-ui,sans-serif;letter-spacing:.08em;background:#ff3b55;border-radius:6px;padding:2px 6px;margin-bottom:3px}
 #tgoal small{display:none;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#c8cde0;margin-top:2px}
+/* 남색+금색 (PD3, 시안 A, 2026-12-16 사용자 선택) */
+#talk{background:linear-gradient(#17224a,#0d1533);border-top:2px solid #c9a64a;color:#f1ead6}
+#talk .hd{border-bottom:1px solid rgba(201,166,74,.35)}
+#talk .av{border-color:#c9a64a}
+#talk .hd b{color:#f1ead6}#talk .hd small{color:rgba(241,234,214,.7)}
+#talk .tag,#tgoal b{background:#c9a64a;color:#0d1533}
+#talk .x{color:rgba(241,234,214,.6)}
+#talk .l{background:#f4eedc;color:#0d1533;border:0}
+#talk .l .ko{color:#4a5270}
+#talk .r{background:#c9a64a;color:#0d1533}#talk .r.bad{background:#7d8398;color:#fff}
+#talk .tr{color:rgba(241,234,214,.65)}#talk .l .tr{color:#6a7190}
+#talk .ft{background:transparent;border-top:1px solid rgba(201,166,74,.35)}
+#talk .mic{background:#c9a64a;box-shadow:0 0 0 7px rgba(201,166,74,.22),0 5px 14px rgba(0,0,0,.35)}
+#talk .mic svg rect{fill:#0d1533}#talk .mic svg path{stroke:#0d1533}
+#talk .mic:disabled{background:#6b7088}
+@keyframes tkp{50%{box-shadow:0 0 0 14px rgba(201,166,74,.14),0 5px 14px rgba(0,0,0,.35)}}
+#talk .hint{color:#c9a64a}#talk .st{color:rgba(241,234,214,.7)}
+#talk .wave i{background:#c9a64a}
+#talk .ch{background:rgba(255,255,255,.08);border:1.5px solid rgba(201,166,74,.6);color:#f1ead6}
+#talk .ch:active{border-color:#c9a64a;background:rgba(201,166,74,.25)}
+#talk .ch.bad{background:rgba(122,31,51,.3);border-color:#7a1f33;color:#f1ead6}
+#talk .ok{color:#8fe0b0}#talk .ok.no{color:#ff8a98}
+#tgoal{background:rgba(13,21,51,.9);border:1px solid #c9a64a;color:#f1ead6}
 `;
 const MIC='<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;

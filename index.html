@@ -571,6 +571,11 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #loading.ph .ldfade{opacity:1}#loading.ph .ldcity{display:none}
 #loading.ph{align-items:flex-end}#loading.ph .ldbox{padding-bottom:calc(var(--sb) + 64px)}#loading.ph .ldname{font-size:clamp(34px,9vw,64px)}
 @media (prefers-reduced-motion:reduce){#stars.flash span.on{animation:none}#toast{transition:none}}
+/* BUSTED 남색+금색 (PD3, 시안 A, 2026-12-16) */
+#busted{background:rgba(8,12,30,.86)}
+#busted h2{font:800 clamp(40px,11vw,52px) Georgia,serif;letter-spacing:.2em;color:#c9a64a;text-shadow:none}
+#busted .card::after{content:'';display:block;width:60px;height:2px;background:#c9a64a;margin:14px auto 0}
+#busted p{color:#f1ead6}
 /* ===== 게임 중 HUD 남색+금색 (PD3, 시안 A: 남색 카드·금색 테두리, 2026-12-16) ===== */
 #b-shot,#b-set,#b-view{background:rgba(13,21,51,.88)!important;border:1.5px solid #c9a64a!important;box-shadow:none}
 #b-view{color:#f1ead6}#b-view.on{background:#c9a64a;border-color:#c9a64a;color:#0d1533;box-shadow:none}
