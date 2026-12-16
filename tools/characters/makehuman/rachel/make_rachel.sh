@@ -5,7 +5,7 @@ set -e; R=${1:?재료폴더}; O=${2:?출력폴더}; J=$(realpath ${3:-$(dirname 
 M=$R/mpfb/mpfb/data
 python3 rachel/tex_rachel.py $R/sys $O >/dev/null
 HAIR=${HAIR:-2893}   # 머리 자료 번호(comm/h<번호>), long01 이면 기본 재료 hair/long01
-if [ "$HAIR" = long01 ]; then HD=hair/long01; else HD=comm/h$HAIR; fi
+if [ -d "$R/sys/hair/$HAIR" ]; then HD=hair/$HAIR; else HD=comm/h$HAIR; fi
 HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|normal|thumb|render|demo| " | head -1)
 python3 hairtex_any.py "$HT" $O h$HAIR
 python3 rachel/hairgold.py $O/hn_h$HAIR.png
@@ -13,9 +13,23 @@ python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.arg
 python3 -I build.py $M $R/sys $O $O/cfg.json | tail -1
 LID=${LID:-0.3} python3 -I makeup.py $M $O $O/model.json skin_mk.jpg ${MK:-0.9} | tail -1
 python3 rachel/suitfix.py $O
+python3 rachel/shirt.py $O
+[ -z "$NARROW" ] && NARROW=$(python3 -c "import json,sys;n=json.load(open(sys.argv[1])).get('narrow');print(','.join(map(str,n)) if n else '')" $J)   # 몸값 json의 narrow 값(눈높이, 턱)
+[ -n "$NARROW" ] && python3 rachel/narrow.py $O/model.json ${NARROW/,/ }
+[ -z "$EYESIDE" ] && EYESIDE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('eyeside') or '')" $J)   # 눈 양옆 넣기 세기(eyeside.py)
+[ -n "$EYESIDE" ] && python3 rachel/eyeside.py $O/model.json $EYESIDE
+[ -z "$CHEEK" ] && CHEEK=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('cheekfill') or '')" $J)   # 볼살 채우기 양(cheekfill.py)
+[ -n "$CHEEK" ] && python3 rachel/cheekfill.py $O/model.json $CHEEK
+[ -z "$CBONE" ] && CBONE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('cheekbone') or '')" $J)   # 광대뼈 넣기 양(cheekbone.py)
+[ -n "$CBONE" ] && python3 rachel/cheekbone.py $O/model.json $CBONE
 [ "${WAVE:-0.12}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.12} ${WAVEL:-2.0}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
 SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(17.6/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
 python3 scale.py $O/rachel.json $O/rachel.json $SC   # 맨발 키 176cm
 rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=rachel.json"
+# 게임용(삼각형 약 1.4만, 블레이저는 줄이면 등 자국이 생겨(제이미 기록) 그대로, 모델 1.1MB + 그림 0.3MB): 머리카락은 줄이면 두피가 비쳐서 그대로 둔다
+mkdir -p $O/game && HEADY=7.6 COVERS=suit,shoes TARGET='{"body":4200,"eyes":320,"lashes":160,"shoes":400,"suit":4200,"shirt":600,"hair":99999}' python3 decimate.py $O/rachel.json $O/tmp_game.json | tail -1
+LIPS=0 SHARP=0 python3 -I textures_game.py $O/tmp_game.json $O/game/ | tail -1 && mv $O/game/hero_game.json $O/game/rachel_game.json && rm -f $O/tmp_game.json
+python3 rachel/gamefix.py $O/game/rachel_game.json   # 치마 윗단이 블레이저 밖으로 삐져나온 것(허리 뒤 빨간 점) 당겨 넣기
+echo "게임용: $O/game/ → 저장소 chars/rachel/에 복사"

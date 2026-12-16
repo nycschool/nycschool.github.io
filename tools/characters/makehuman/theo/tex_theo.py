@@ -28,7 +28,7 @@ out[tie]=tone(tie,[122,30,44],0.6)[tie]             # 버건디 넥타이
 save(out,"suit.jpg")
 b=L("comm/h2809/short_messy_diff.png","RGBA"); l=b[...,:3].mean(2)/255.; m=b[...,3]>40
 lo,hi=np.percentile(l[m],5),np.percentile(l[m],95); l=np.clip((l-lo)/(hi-lo),0,1)
-b[...,:3]=(0.62+0.5*l)[...,None]*np.array([200,160,92]); save(b,"hair_h2809.png","RGBA")   # 금발(꿀빛)
+b[...,:3]=(0.62+0.5*l)[...,None]*np.array([float(x) for x in __import__("os").environ.get("HAIRRGB","200,160,92").split(",")]); save(b,"hair_h2809.png","RGBA")   # 금발(꿀빛)
 for src,dst in [("eyes/materials/blue_eye.png" if os.path.exists(S+"/eyes/materials/blue_eye.png") else "eyes/materials/brown_eye.png","eye.png"),("eyebrows/eyebrow001/eyebrow001.png","brow.png"),("eyelashes/eyelashes01/eyelashes01.png","lash.png")]:
     Image.open(S+"/"+src).save(OUT+"/"+dst)
 for src,dst in [("teeth/teeth_base","teeth.jpg"),("tongue/tongue01","tongue.jpg")]:
