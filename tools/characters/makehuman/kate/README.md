@@ -91,3 +91,10 @@
 - 2026-12-16 사용자 '아랫입술 좀더 얇게' → 후보(lowerlip-volume-incr 0, warp lowlip) A 0.02 / B 0.05 / C 0.08 / D 0.11, 시안 kate_lowlip_20261216_151416.jpg. 고르기 기다림
 - 2026-12-16 사용자: 아랫입술 A(lowerlip-volume-incr 0, lowlip 0.02) 확정 → kate.json 반영, chars/kate 다시 만듦. '턱 조금 더 짧게' → 후보 chin_h A 0.09 / B 0.105 / C 0.12 / D 0.135, 시안 kate_chin2_20261216_153814.jpg. 고르기 기다림
 - 2026-12-16 사용자: 턱 A(chin_h 0.09) 확정 → kate.json 반영, chars/kate 다시 만듦
+
+## 2026-12-16 케이트3 → 케이트4 인수인계
+- 확정된 것(모두 kate.json·make_kate.sh 기본값에 들어감): 머리 3694 단발, 잔머리 없음(A), 머리 10% 크게(head_s 1.10), 턱 chin_h 0.09, 눈 eye 0.787, 아랫입술 얇게(lowerlip-volume-incr 0), 셔츠 어깨 체크무늬 지움, 재킷 안 진분홍 드레스셔츠(collar.py 깃 + blouse.py 일자 목선, 226,104,150)
+- 게임: `chars/kate/`(make_kate.sh 끝에서 `<출력>/game/`에 만들어짐 → 복사). index.html·chars/idle.js·face_expr.js·img/chars/kate.webp 연결 끝, 소개 문구 'Born for the spotlight' 확정. 대사·목소리는 케이 것, 서 있기·고유 동작은 레이첼 것(임시). claude/kate 브랜치에만 있음(main 반영은 배포 세션)
+- 남은 일(사용자가 고르기 전): 케이트 대사·목소리, 케이트 고유 서 있기 동작, 코 조금 더 길게(사용자가 중간에 멈춤), 머리 바깥 테두리 흰 줄, 입술 사이 흰 줄
+- 재료 다시 받기: 위 '재료 받기 참고' 줄(MPFB2·기본 재료 zip, assets.json nid 3694의 4파일, pip scipy). 한국어 글꼴: apt-get install fonts-wqy-zenhei(없으면)
+- 시험 사진 도구: 각도 `kate/angles.sh` + `angle_sheet.py`, 전신 10각도 `kate/body_shots.json`, 이마 가까이 `forehead_shots.json`
