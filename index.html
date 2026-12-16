@@ -743,9 +743,9 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     <h1 data-tx="갑자기<br>미국고등학생이<br>되었다">갑자기<br>미국고등학생이<br>되었다</h1>
     <div class="eyebrow" id="eyebrow" hidden>Manhattan stage</div>
     <div id="cityIntro" hidden></div>
-    <button class="go tap" id="tapStart" type="button">Tap to start</button>
+    <button class="go tap" id="tapStart" type="button" data-tx="눌러서 시작">Tap to start</button>
     <p class="note" id="saved" hidden><span id="savedT"></span><button id="newtrip" type="button">New trip</button></p>
-    <button class="how" id="howBtn" type="button">How to play</button>
+    <button class="how" id="howBtn" type="button" data-tx="게임하는법">How to play</button>
   </div>
   <p class="arcFoot"><span id="credit"></span> · <span id="ver"></span></p>
   <div id="cityPanel" hidden><div class="cpIn">
@@ -791,7 +791,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="busted" class="over" hidden><div class="card"><h2>BUSTED</h2><p id="bustmsg">You paid a fine.</p></div></div>
 <div id="nogl" class="over" hidden><div class="card"><h2 style="font:32px var(--f-display)">3D graphics are unavailable</h2><p class="tag">WebGL is turned off in this browser. Please open the game in a recent version of Chrome or Safari.</p></div></div>
 
-<script src="lang.js?v=1"></script>
+<script src="lang.js?v=3"></script>
 <script src="stats-config.js?v=1"></script>
 <script src="vocab/words.js?v=1"></script>
 <script src="vocab/level.js?v=2"></script>
@@ -799,7 +799,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=8"></script>
+<script src="school/talk.js?v=9"></script>
 <script src="school/missions.js?v=2"></script>
 <script src="school/level_ui.js?v=1"></script>
 <!--CITY-LOAD-->
@@ -820,7 +820,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=107"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=108"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->

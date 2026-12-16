@@ -196,3 +196,11 @@
 - 첫 할 일(2026-12-16 사용자 선택 1·2): ① 칠판 글을 과목마다 바꾸고 선생님이 더 크게 보이게(지금 칠판은 extras.js 교실 101의 'Welcome to U.S. History!' 고정, 선생님은 칠판 앞 u 14.2 s 20.4라 대화 카메라에서 작게 보임) ② 과목마다 2·3번째 수업 늘리기(school/missions.js english·history·korean 뒤에, req·fresh·call 방식 그대로, 선생님별 방식 유지: 엠버=마법 주문 고치기 고르기, 오크=옛이야기 듣고 말로 다시 말하기, 네이비스=기계에게 한국어 낱말을 영어로 설명)
 - 대사를 쓸 때는 world 스킬(docs/WORLD.md) 먼저. 칠판 등 디자인 변경은 시안 A~D 먼저
 - 시험: node tools/tests/school_classes.js · school_office.js · school_levels.js (서버 python3 -m http.server 8802 --bind 127.0.0.1, 끝나면 끔)
+
+## TR1 → TR2 인수인계 (2026-12-16, 화면 글 여러 언어)
+- 작업 브랜치 `claude/trusting-faraday-85homt`(커밋 6b57661까지). main 배포는 '미고배포' 세션에 요청함(2cc113b까지 요청, 그 뒤 334fe0c·6b57661은 아직 요청 안 함)
+- 제목: 한국어 그대로, 영어 Suddenly, I'm a New York High Schooler, 일본어 突然、ニューヨークの高校生になった, 스페인어 De repente, estudiante de secundaria en Nueva York(`docs/decisions.md`)
+- `lang.js`: 화면 글 사전 `TX('한국어 원문')`, HTML은 `data-tx`. 언어 = 게임하는법에서 고른 것(cx-howlang) → 기기 언어 → ko·en·ja·es 밖은 영어. 바뀌면 `ns-lang` 이벤트
+- 사용자 규칙: 학생 이름(Jamie·Chris·Rachel·Kate)은 모든 언어에서 영어(한국어 번역 대사 속 이름도). 대사·미션 목표는 영어 + 번역보기(영어 공부용) 그대로
+- 일본어 기기로 플레이해 본 할 일(사용자가 아직 번호를 안 고름): 1 일시정지 화면(Paused·Resume·Sound·Game off, 게임하는법 밑 작은 글 겹침) 2 인물 고르기(STEP·Student ID·Enroll·소개 문구) 3 플레이어 정보 화면 4 첫 화면 위 Credit $0·Goal $20,000 남아 있음 5 게임 화면 위 표시창·FIRST DAY 상자·번역 보기·시계가 몰려 겹침 6 실제 뉴욕 시각이라 새벽에 학교 7 처음 알림(School hallway)이 인물과 겹침 8 목표 상자의 번역 보기 글자가 겹침 9 복도 EXIT까지 키보드로 14초 걸어도 못 감(확인 필요)
+- 시험: `python3 -m http.server 8765`, playwright locale:'ja-JP' 등, #tapStart → #chGo → #idName 'ClaudeTest' → #idGo. 끝나면 서버 끄기

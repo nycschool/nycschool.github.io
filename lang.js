@@ -11,6 +11,9 @@
     // 제목(2026-12-16 사용자 선택, docs/decisions.md)
     '갑자기 미국고등학생이 되었다':["Suddenly, I'm a New York High Schooler",'突然、ニューヨークの高校生になった','De repente, estudiante de secundaria en Nueva York'],
     '갑자기<br>미국고등학생이<br>되었다':["Suddenly,<br>I'm a New York<br>High Schooler",'突然、<br>ニューヨークの<br>高校生になった','De repente,<br>estudiante de secundaria<br>en Nueva York'],
+    // 첫 화면 버튼
+    '눌러서 시작':['Tap to start','タップしてスタート','Toca para empezar'],
+    '게임하는법':['How to play','遊び方','Cómo jugar'],
     // 일시정지 메뉴·관리자
     '옷 변경하기 (관리자)':['(admin)','着替え(管理者)','Cambiar ropa (admin)'],
     'Random / 무작위':['Random','Random / ランダム','Random / Aleatorio'],
@@ -53,15 +56,10 @@
     '{0}교시 시작까지 {1}':['Period {0} starts in {1}','{0}時間目まで {1}','El periodo {0} empieza en {1}'],
     '{0}교시 수업 중 · 끝까지 {1}':['Period {0} · ends in {1}','{0}時間目 授業中 · 残り {1}','Periodo {0} · termina en {1}'],
     '방과 후 · 내일 1교시는 08:00':['After school · Period 1 tomorrow at 08:00','放課後 · 明日の1時間目は08:00','Después de clases · Mañana el periodo 1 es a las 08:00'],
-    // 학생 이름
-    '제이미':['Jamie','ジェイミー','Jamie'],
-    '크리스':['Chris','クリス','Chris'],
-    '레이첼':['Rachel','レイチェル','Rachel'],
-    '케이트':['Kate','ケイト','Kate'],
     // 미션 대화 창 이름 밑 글·끝 알림(school/missions.js)
     '교무실 직원':['Front office staff','職員室のスタッフ','Personal de la oficina'],
     '10학년':['10th grade','10年生','10.º grado'],
-    '10학년 · 제이미 절친':["10th grade · Jamie's best friend",'10年生 · ジェイミーの親友','10.º grado · mejor amigo de Jamie'],
+    '10학년 · Jamie 절친':["10th grade · Jamie's best friend",'10年生 · ジェイミーの親友','10.º grado · mejor amigo de Jamie'],
     '10학년 · 인스타 셀럽':['10th grade · Insta celeb','10年生 · インスタの人気者','10.º grado · celebridad de Insta'],
     '검은 후드티':['Black hoodie','黒いパーカー','Sudadera negra'],
     '강당 음향 콘솔 · 음성 인식':['Auditorium sound console · Voice control','講堂の音響卓 · 音声認識','Consola de sonido del auditorio · Control por voz'],
