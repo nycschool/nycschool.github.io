@@ -4898,7 +4898,7 @@ function kayInst(M,seat,ch){   // seat: 운전석이면 '<이름>_seat' 조각(�
 }
 /* 여러 인물 모델 함께 띄우기(2026-12-15 학교PO4): 주인공 말고 다른 인물(미션 학생 등) 모델. 주인공 kayModel()과 같은 불러오기를 인물 id마다 한 번씩(NPCM 캐시) 하고,
    그동안만 heroChar·kayModel.ch를 그 인물로 바꿨다가 되돌린다(주인공 상태는 그대로). 만들기 npcInst(M) → {root,K}, 걷기 npcWalk(K,dt,속도). 모델 파일이 있는 인물만 NPC_MODEL에 적는다 */
-const NPC_MODEL=new Set(['jamie','rachel']),NPCM2=new Map();
+const NPC_MODEL=new Set(['jamie','rachel','chris']),NPCM2=new Map();
 function npcModel(id){if(NPCM2.has(id))return NPCM2.get(id);const hc=heroChar,sv={mp:kayMP,ch:kayModel.ch,fk:kayModel.fk,force:kayModel.force,ep:emberPick.v};let p;
   heroChar=()=>id;kayMP=null;try{p=kayModel()}finally{heroChar=hc;kayMP=sv.mp;kayModel.ch=sv.ch;kayModel.fk=sv.fk;kayModel.force=sv.force;emberPick.v=sv.ep}
   p=p.then(M=>{M.ch=id;if(kayMP)kayMP.then(Mh=>{kayMouth.M=Mh}).catch(()=>{});return M});NPCM2.set(id,p);return p}   // 입 움직임(kayMouth)은 주인공 것으로 되돌림
