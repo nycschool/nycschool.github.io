@@ -38,4 +38,8 @@ python3 -c "import json,sys;M=json.load(open(sys.argv[1]));[m.update(mat={'rough
 [ "${TIDY:-0}" = 1 ] && python3 kate/hairunder.py $O/kate.json   # 속머리(겹 사이 틈 메우기, 다른 머리만)
 SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(16.3/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
 python3 scale.py $O/kate.json $O/kate.json $SC   # 맨발 키 163cm
+# 게임용 모델(2026-12-16 케이트3, 레이첼과 같은 방식): 속머리(hairin)·이·혀는 뺌 → 저장소 chars/kate/에 복사
+mkdir -p $O/game && DROP=teeth,tongue,hairin HEADY=7.6 COVERS=suit,shoes TARGET='{"body":4200,"eyes":320,"lashes":160,"shoes":400,"suit":4200,"shirt":600,"hair":99999}' python3 decimate.py $O/kate.json $O/tmp_game.json | tail -1
+LIPS=0 SHARP=0 python3 -I textures_game.py $O/tmp_game.json $O/game/ | tail -1 && mv $O/game/hero_game.json $O/game/kate_game.json && rm -f $O/tmp_game.json
+python3 rachel/gamefix.py $O/game/kate_game.json
 rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=kate.json"
