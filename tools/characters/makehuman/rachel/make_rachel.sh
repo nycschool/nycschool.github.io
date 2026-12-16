@@ -27,8 +27,8 @@ python3 rachel/shirt.py $O
 [ "${WAVE:-0.12}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.12} ${WAVEL:-2.0}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
-SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(17.6/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
-python3 scale.py $O/rachel.json $O/rachel.json $SC   # 맨발 키 176cm
+SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(17.4/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
+python3 scale.py $O/rachel.json $O/rachel.json $SC   # 맨발 키 174cm(2026-12-16 사용자 설정, 전 176)
 # 이 사이 어두운 곳 옅게(2026-12-16 레이첼2, 케이 자산2와 같은 값: 회색 232 + 그림자 절반)
 python3 -I expressions/teeth_gray.py $O/rachel.json $O/teeth.jpg $O/teeth.jpg 232 >/dev/null && python3 -I expressions/teeth_soften.py $O/teeth.jpg $O/teeth.jpg 0.5 >/dev/null
 rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=rachel.json"

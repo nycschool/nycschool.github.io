@@ -34,6 +34,6 @@ if python3 -c "import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if ('wa
 fi
 [ "${HB:-0}" = 1 ] && python3 kate/headband.py $O/kate.json
 python3 -c "import json,sys;M=json.load(open(sys.argv[1]));[m.update(mat={'roughness':float(sys.argv[2])}) for m in M['meshes'] if m['name']=='hair'];json.dump(M,open(sys.argv[1],'w'),separators=(',',':'))" $O/kate.json ${HAIRR:-0.72}   # 머리 광택 줄 줄이기
-SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(16.3/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
-python3 scale.py $O/kate.json $O/kate.json $SC   # 맨발 키 163cm
+SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(16.4/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
+python3 scale.py $O/kate.json $O/kate.json $SC   # 맨발 키 164cm(2026-12-16 사용자 설정, 전 163)
 rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=kate.json"
