@@ -1563,3 +1563,4 @@
 - 2026-12-16 dev1: 재발 방지 — 문법 검사 tools/tests/syntax.js, 커밋 때 저절로 도는 훅(.claude/settings.json → tools/tests/commit_guard.js), CLAUDE.md '커밋 전 문법 검사' 규칙
 - 2026-12-16 0.472 배포: 미고PO5 복도 사람 수 랜덤(없음~많음, 교실 문 드나듦)·학생 조연 20명, dev1 커밋 전 문법 검사 훅(syntax.js). 합칠 때 extras.js v111로 올림(110이 겹침)(배포 세션)
 - 2026-12-16 dev2: 서버 메일 주소 첫 글자 영문·숫자만(=·+로 시작하면 시트가 수식으로 읽음, tools/stats/Code.gs). 가짜 Apps Script로 서버 34항목 + 게임 화면 두 기기 로그인·관리자 페이지(0900) 모두 통과
+- 2026-12-16 dev2: 관리자 페이지를 학교 게임에 맞춤(시안 B, 사용자 선택): 도시별·돈·경찰·수배 빼고 미션 진행(앞 미션 대비 %)·레벨 분포·가장 많이 멈춘 미션·걸은 거리, 플레이어 자세히에 레벨·끝낸 미션. 게임 판 기록에 missions·level 보냄, Code.gs sessions 열 뒤에 missions·level 추가(Apps Script 새 버전 필요)

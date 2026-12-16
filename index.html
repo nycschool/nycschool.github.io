@@ -6763,7 +6763,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
   const ping=b=>{if(!sid)return;lastSent=play;const J=k=>jobs[k]||0,jt=Object.values(jobs).reduce((a,v)=>a+v,0);
     send(Object.assign({type:'session',sid,city:CITY.id,version:VERSION,playSec:Math.round(play),cashStart:cash0,cash:Math.round(cash),
       orient:orient(),localHour:hour0,jobs:jt,jobsDelivery:J('delivery'),jobsWalk:J('walk'),jobsRace:J('race'),jobsEscape:J('escape'),jobsOther:jt-J('delivery')-J('walk')-J('race')-J('escape'),
-      busted:bust,maxStars,distKm:Math.round(dist/100)/10,goal:goalDone?1:0,char:me.char||''},env),b)};
+      busted:bust,maxStars,distKm:Math.round(dist/100)/10,goal:goalDone?1:0,char:me.char||'',missions:(()=>{try{return Object.keys(MISS.done).join(',')}catch(e){return ''}})(),level:(()=>{try{return LEVEL.step()||0}catch(e){return 0}})()},env),b)};   // 미션·레벨: 관리자 페이지 학교 진행(2026-12-16 dev2)
   setInterval(()=>{if(!sid||!running||paused||document.hidden)return;play++;maxStars=Math.max(maxStars,stars||0);
     const a=(onFoot&&act)?act:player;if(a&&isFinite(a.x)){if(lx!==null){const d=Math.hypot(a.x-lx,a.z-lz);if(d<120)dist+=d}lx=a.x;lz=a.z}   // 1초에 120m 넘게 옮기면 순간이동으로 보고 빼기
     if(play-lastSent>=120)ping()},1000);
