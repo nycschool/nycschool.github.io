@@ -11,6 +11,9 @@
     // 제목(2026-12-16 사용자 선택, docs/decisions.md)
     '갑자기 미국고등학생이 되었다':["Suddenly, I'm a New York High Schooler",'突然、ニューヨークの高校生になった','De repente, estudiante de secundaria en Nueva York'],
     '갑자기<br>미국고등학생이<br>되었다':["Suddenly,<br>I'm a New York<br>High Schooler",'突然、<br>ニューヨークの<br>高校生になった','De repente,<br>estudiante de secundaria<br>en Nueva York'],
+    // 첫 화면 버튼
+    '눌러서 시작':['Tap to start','タップしてスタート','Toca para empezar'],
+    '게임하는법':['How to play','遊び方','Cómo jugar'],
     // 일시정지 메뉴·관리자
     '옷 변경하기 (관리자)':['(admin)','着替え(管理者)','Cambiar ropa (admin)'],
     'Random / 무작위':['Random','Random / ランダム','Random / Aleatorio'],
