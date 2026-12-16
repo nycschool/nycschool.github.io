@@ -324,10 +324,10 @@ html[lang=es] #title h1,html[lang=es] #loading .ldname{font-size:clamp(26px,7.6v
 #chPanel #chList i{font-size:13px;padding:0 12px;line-height:1.2}
 #chPanel #chList button::before{content:none!important;display:none}   /* 맨 아래 GRADE 11 · NEW STUDENT · NYC 줄 삭제(2026-12-16 사용자 요청) */
 #chPanel #chList .chF{overflow:hidden;position:relative;margin-bottom:10px}
-#chPanel #chList .chF{--chz:1.7}#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
+#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
 #chPanel #chList:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))::after{content:'NEW STUDENT\A COMING SOON';white-space:pre;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(201,166,74,.55);border-radius:16px;color:#c9a64a;font:600 11px Georgia,serif;letter-spacing:.2em;min-height:120px}   /* 학생 4명 중 아직 없는 자리 */
 /* 가로로 넓은 화면(2026-12-16 FD4 사용자 선택 B·반응형): 휴대폰 폭(460px) 상자에 4명을 넣어 작게 나오던 것 → 상자를 화면 폭까지 넓히고 사진을 화면 높이에 맞춰 크게, 허리 아래까지 */
-@media (min-aspect-ratio:1/1){#chPanel .cpIn{max-width:min(1280px,100%)}#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);padding:0 44px}#chPanel #chGo{margin-top:16px}#chPanel #chList .chF{height:auto!important;aspect-ratio:27/43;max-height:calc(100dvh - var(--chUi,330px))!important;--chz:1.2}#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(14%) scale(1.2)!important}#chPanel .idSub{display:none}#chPanel #chPg{display:none}#chPanel .cpIn{min-height:0;margin:auto}#chPanel #chWrap{margin:12px 0 0}#chPanel .cpIn>.idHd{margin-top:0}#chPanel #chGo{max-width:420px;width:100%;margin-left:auto;margin-right:auto}#chPanel #chList b{font-size:clamp(18px,2.2vw,28px)}#chPanel #chList b.long{font-size:clamp(15px,1.7vw,22px)}#chPanel #chList i{font-size:clamp(11px,1.2vw,15px)}}
+@media (min-aspect-ratio:1/1){#chPanel .cpIn{max-width:min(1280px,100%)}#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);padding:0 44px}#chPanel #chGo{margin-top:16px}#chPanel #chList .chF{height:auto!important;aspect-ratio:27/43;max-height:calc(100dvh - var(--chUi,330px))!important}#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(14%) scale(1.2)!important}#chPanel .idSub{display:none}#chPanel #chPg{display:none}#chPanel .cpIn{min-height:0;margin:auto}#chPanel #chWrap{margin:12px 0 0}#chPanel .cpIn>.idHd{margin-top:0}#chPanel #chGo{max-width:420px;width:100%;margin-left:auto;margin-right:auto}#chPanel #chList b{font-size:clamp(18px,2.2vw,28px)}#chPanel #chList b.long{font-size:clamp(15px,1.7vw,22px)}#chPanel #chList i{font-size:clamp(11px,1.2vw,15px)}}
 @media (min-aspect-ratio:1/1) and (max-height:500px){#chPanel{--chUi:205px}#chPanel #chList b{margin-top:2px;line-height:1.1}#chPanel #chList i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#chPanel #chList .chF{margin-bottom:4px}}
 #chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
@@ -1071,7 +1071,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.486';
+const VERSION='0.488';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -5128,14 +5128,15 @@ function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: �
     B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
 /* 학생 비키기(2026-12-16 학생들5 사용자: "다가간다고 서있지말고 옆으로 비키도록"): 플레이어가 걸어오는 길 앞(1.7m 안, 옆으로 1m 안)에 서 있으면
    플레이어 진행 방향의 옆으로(지금 있는 쪽으로) 최대 1.1m 걸어서 비키고, 플레이어가 지나가면 1.5초 뒤 천천히 제자리로. q에 ox·oz(비킨 거리)·yv(비키는 속도)·yh(걷는 방향)를 둔다 */
-function stuYield(q,x,z,y,dt){const w=walker;let tx=0,tz=0;q.ox=q.ox||0;q.oz=q.oz||0;
+const STUB=new Set();   // 학생 몸 막기(2026-12-16 학생들6 사용자: "나도 학생들에 막혀서 못 지나가게"): stuYield를 부른 학생의 지금 자리 q.bp=[x,z,y,시각]. 걷기에서 플레이어를 밀어냄
+function stuYield(q,x,z,y,dt){const w=walker;let tx=0,tz=0;q.ox=q.ox||0;q.oz=q.oz||0;if(q.yp==null)q.yp=.35+Math.random()*.35;   // yp: 학생마다 비키는 최대 거리(0.35~0.7m, "적당히" — 예전 1.1m)
   if(w&&Math.abs((w.y||0)-(y||0))<.6){const mv=Math.hypot((w.x-(q.wx??w.x)),(w.z-(q.wz??w.z)))>.002;q.wx=w.x;q.wz=w.z;if(mv)q.wm=.6;else q.wm=Math.max(0,(q.wm||0)-dt);
     const fx=Math.sin(w.h),fz=Math.cos(w.h),dx=x-w.x,dz=z-w.z,ah=dx*fx+dz*fz,sd=dx*fz-dz*fx;   // ah: 플레이어 앞쪽 거리, sd: 옆 거리(+면 오른쪽)
-    if(q.wm>0&&ah>-.4&&ah<1.7&&Math.abs(sd)<1){const k=Math.min(1.1,1.15-Math.abs(sd)),g0=sd>=0?1:-1,fr=(g,m)=>[.5,1].every(t=>wiBlock(x+fz*g*m*t,z-fx*g*m*t,y)!==true);   // 벽·사물함·책상(wiBlock)에 닿지 않는 쪽·거리로
-      for(const [g,m] of [[g0,k],[-g0,k+Math.abs(sd)*2],[g0,k*.5],[-g0,(k+Math.abs(sd)*2)*.5]])if(m<=1.6&&fr(g,m)){tx=fz*g*m;tz=-fx*g*m;break}q.yk=1.5}}
+    if(q.wm>0&&ah>-.4&&ah<1.7&&Math.abs(sd)<1){const k=Math.min(q.yp,1.15-Math.abs(sd)),g0=sd>=0?1:-1,fr=(g,m)=>[.5,1].every(t=>wiBlock(x+fz*g*m*t,z-fx*g*m*t,y)!==true);   // 벽·사물함·책상(wiBlock)에 닿지 않는 쪽·거리로
+      for(const [g,m] of [[g0,k],[-g0,Math.min(q.yp,k+Math.abs(sd)*2)],[g0,k*.5],[-g0,Math.min(q.yp,k+Math.abs(sd)*2)*.5]])if(m<=1.6&&fr(g,m)){tx=fz*g*m;tz=-fx*g*m;break}q.yk=1.5}}
   if(!tx&&!tz&&(q.yk=Math.max(0,(q.yk||0)-dt))>0){tx=q.ox;tz=q.oz}   // 지나가도 잠깐 그 자리에
   const r=Math.min(1,dt*((tx||tz)?5:1.2)),nx=q.ox+(tx-q.ox)*r,nz=q.oz+(tz-q.oz)*r,vx=nx-q.ox,vz=nz-q.oz,v=dt>0?Math.hypot(vx,vz)/dt:0;
-  q.yv=v;if(v>.05)q.yh=Math.atan2(vx,vz);q.ox=nx;q.oz=nz;return v>.002||Math.abs(nx)+Math.abs(nz)>.002}
+  q.yv=v;if(v>.05)q.yh=Math.atan2(vx,vz);q.ox=nx;q.oz=nz;q.bp=[x+nx,z+nz,y||0,performance.now()];STUB.add(q);return v>.002||Math.abs(nx)+Math.abs(nz)>.002}
 function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 같은 쓰임(put·flush·show·rnd). 모델을 다 받기 전에는 안 보인다
   if(!KAYMH||QS.get('stu')==='0')return null;let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,T=THREE,root=new T.Group(),S=[];root.visible=false;scene.add(root);
   for(let i=0;i<n;i++)S.push({x:0,z:0,h:0,sit:0,y0:0,sp:0,lt:0,set:0,dirty:0,dt:0,I:null,M:null});
@@ -5153,7 +5154,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
         if(q.pop!=null){const t=(now-q.pop)/.35;if(t>=1){R.scale.copy(q.bs);q.pop=null}else{const e=1-Math.pow(1-t,3);R.scale.set(q.bs.x*(.55+.45*e),q.bs.y*(.55+.45*e),q.bs.z*(.55+.45*e))}}}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
-window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera},wiBlock};   // 시험 도구용(tools/tests/students_sheet.js)
+window.__stu={STUB,STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera},wiBlock};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)
@@ -5273,6 +5274,8 @@ function stepWalker(dt){
   const cars=[player].concat(traffic,police,parked);
   for(const c of cars){const dx=w.x-c.x,dz=w.z-c.z,d=Math.hypot(dx,dz);if(d<1.5&&d>.001&&Math.abs(w.y)<1.5){   // 낮은 산책로(굴다리 밑)를 걸을 때는 위 차도의 차에 밀리지 않는다(2026-12-07 잠실)
    w.x=c.x+dx/d*1.5;w.z=c.z+dz/d*1.5}}
+  {const now=performance.now();for(const q of STUB){const p=q.bp;if(!p||now-p[3]>400){if(p&&now-p[3]>3000)STUB.delete(q);continue}if(Math.abs((w.y||0)-p[2])>.6)continue;const dx=w.x-p[0],dz=w.z-p[1],d=Math.hypot(dx,dz),m=.62;   // 학생 몸에 막힘(m: 플레이어+학생 반지름)
+    if(d<m){if(d>1e-4){w.x=p[0]+dx/d*m;w.z=p[1]+dz/d*m}else{w.x=w.px??w.x;w.z=w.pz??w.z}}}}
   w.x=clamp(w.x,WALK.x0,(CX.walkX1&&CX.walkX1(w.z))||WALK.x1);w.z=clamp(w.z,WALK.z0,WALK.z1);   // 도시 훅 CX.walkX1(z): 그 z에서 걸을 수 있는 동쪽 끝(맨해튼 강변 데크, 2026-12-09)
   {let wb=WALKIN.length?wiBlock(w.x,w.z,w.y):undefined;if(wb===undefined&&CX.walkBlock)wb=CX.walkBlock(w.x,w.z,w.y);if(wb===true||(wb!==false&&inWater(w.x,w.z))){w.x=w.px??w.x;w.z=w.pz??w.z}}   // 연못에는 못 들어간다. 도시 훅 CX.walkBlock(x,z,y): true 막음, false 물 위라도 걸음(다리), undefined 기본(2026-12-05 잠실 섬 다리)
   for(const s of PARKWALL){const dx=s[2]-s[0],dz=s[3]-s[1],L2=dx*dx+dz*dz||1;let t=((w.x-s[0])*dx+(w.z-s[1])*dz)/L2;if(t<0||t>1)continue;const cx=s[0]+dx*t,cz=s[1]+dz*t,d=Math.hypot(w.x-cx,w.z-cz);
