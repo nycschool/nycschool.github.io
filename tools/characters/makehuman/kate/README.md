@@ -99,3 +99,4 @@
 - 재료 다시 받기: 위 '재료 받기 참고' 줄(MPFB2·기본 재료 zip, assets.json nid 3694의 4파일, pip scipy). 한국어 글꼴: apt-get install fonts-wqy-zenhei(없으면)
 - 시험 사진 도구: 각도 `kate/angles.sh` + `angle_sheet.py`, 전신 10각도 `kate/body_shots.json`, 이마 가까이 `forehead_shots.json`
 - 2026-12-16 케이트4: 코 길이 C 확정(nose-scale-vert-decr 0.4→0.1). 입 크기 후보 A~D(mouth-scale-horiz-decr·vert-decr: A 0.5·0.35 / B 0.65·0.4 / C 0.8·0.45 / D 1.0·0.5) 고르기 기다림
+- 2026-12-16 케이트4: 입 크기·입꼬리 후보는 사용자가 고르지 않음(그대로). 흰 줄 다듬기 `edgefix.py`(머리·속머리 그림 투명도 넓혀 틈 메움, 이 그림 0.55배 어둡게) + 머리 광택 roughness 1.0 → make_kate.sh에 넣음. 오른쪽 옆머리 바깥 가장자리 작은 흰 점은 조금 남음(머리 조각 사이 틈). 코 C 넣은 게임 모델 chars/kate 다시 만듦. 얼굴 후보 사진은 웃지 않는 얼굴(angle_shots.json 앞 3장에서 face 뺀 것)로 찍을 것
