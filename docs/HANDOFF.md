@@ -227,3 +227,15 @@
 - 미션은 11개(FIRST DAY, LOCKDOWN, ENGLISH·WORLD HISTORY·KOREAN 1~3). 이야기 미션은 2개
 - 사용자에게 물어둔 것(아직 안 고름): 1 후속 이야기 미션(A Missing Exam·B Blackout Night·C Election Scandal·D Met Gala) 2 LOCKDOWN 길게 3 후드 깊게 눌러쓰기 4 전부
 - 시험: 서버 8765, localStorage ca-player {char:'jamie',name:'ClaudeTest'}, #start를 코드로 click(), `window.__miss.start('lockdown')`. 특정 단계부터 보려면 SCHOOL_MISSIONS에 steps를 잘라 넣은 미션을 push해서 start. 인물 앞에 서려면 window.__walker x·z·h·camYaw를 바꿈(좌표 x=21.25-u, z=372.03+s)
+
+## FD3 → FD4 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(main에 직접 올리지 말고 '미고배포' 세션에 배포 요청). 작업 전에 늘 `git fetch origin main` 후 합치기(다른 세션이 같은 곳을 자주 고침: 회원 로그인은 dev1·dev2, 픽시 WELCOME 자리·거리는 미고PO5)
+- FD3가 한 일(모두 배포 요청함, 마지막 f837dab — 로그인 창 키보드 고침은 고장 수정으로 바로 요청)
+  - 버드뷰 메뉴·B키 제거(코드는 남김), 미션 이름표 자국어(talk.js TAGL), 목표 알림 번역 자동 펼침
+  - 대화가 끝나면 after(picks) 부르기(talk.js close): 예전엔 안 불려 교무실 레벨·ACCOUNT.seen이 안 됨
+  - 대화 창 반응형(내용만큼 높이, PC 560px 가운데), 대화 중 #toast 숨김, 자국어 안내 중 마이크 숨김
+  - 미션 인물 값: `near`(다가와 서는 거리), `view:{b,s,h,l}`(대화 카메라), `expr`(얼굴 값, npcFace가 모델 받자마자 입힘). 픽시 얼굴 시안 C(눈꺼풀 조금 내림·눈썹 일자·입꼬리 살짝)
+  - 자국어: 대화 `native:true`(픽시 첫 대화, 보기까지), 단계·보기 `nat:1`(케이 계정 묻기·'3층이야'). 레벨 테스트는 영어 그대로(사용자: 진행 관련 말만 자국어). 한국어는 ko, 다른 말은 번역
+  - 첫 화면 '이미 계정이 있어요' 링크 제거(사용자 선택: 로그인은 픽시 대화에서만)
+  - 로그인 창(account.js)이 휴대폰 키보드에 가리던 것: visualViewport 높이로 키보드 위, 창 안 스크롤, 입력칸 보이게, viewport interactive-widget=resizes-content. 실제 휴대폰 키보드 확인은 아직
+- 남은 일(사용자에게 물을 것): ① 배포 뒤 휴대폰에서 로그인 창(키보드)·픽시 대화 확인 ② 픽시에게 '처음이에요'라 해도 케이가 계정을 또 묻는 중복 ③ tools/tests/school_office.js는 첫 미션이 WELCOME으로 바뀌어 예전 순서라 실패
