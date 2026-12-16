@@ -22,6 +22,8 @@ python3 rachel/shirt.py $O
 [ -n "$CHEEK" ] && python3 rachel/cheekfill.py $O/model.json $CHEEK
 [ -z "$CBONE" ] && CBONE=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('cheekbone') or '')" $J)   # 광대뼈 넣기 양(cheekbone.py)
 [ -n "$CBONE" ] && python3 rachel/cheekbone.py $O/model.json $CBONE
+[ -z "$TEETH" ] && TEETH=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('teeth') or '')" $J)   # 이·혀 폭 배율(teeth.py)
+[ -n "$TEETH" ] && python3 rachel/teeth.py $O/model.json $TEETH
 [ "${WAVE:-0.12}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.12} ${WAVEL:-2.0}
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
