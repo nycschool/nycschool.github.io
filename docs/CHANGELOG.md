@@ -1444,3 +1444,4 @@
 - 2026-12-15 학생들2: 학교 안 학생 21명을 학생 조연 모델 변형(chars/students.json)으로 바꿈(index.html stuCrowd, extras.js wiStu). 브랜치 claude/epic-keller-ybchx8
 - 2026-12-15 게임하는법(HOW TO PLAY) 4개 언어를 걷기·학교 생활 내용으로 바꿈(차 운전·미션·부스터·내비 설명 뺌)
 - 2026-12-15 ET2: 교무실 K가 미션 뒤에도 카운터에 남음(미션 인물 d.stay, MISS.keep·keepStep). 교무실을 건너뛰는 접속에서도 처음부터 서 있고, 다가가면 짧은 인사(d.again, 레벨대별 문장)
+- 2026-12-16 미션 폴더(왼쪽 위, 할 미션 있으면 빨간 점) + 미션 카드 폴더 버튼(누르면 폴더로 쏙 들어감), 시안 C(PD2, school/talk.js)
