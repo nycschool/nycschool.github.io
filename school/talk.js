@@ -61,6 +61,7 @@ const css=`
 #tgoal small{display:none;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#c8cde0;margin-top:2px}
 /* 남색+금색 (PD3, 시안 A, 2026-12-16 사용자 선택) */
 #talk{background:linear-gradient(#17224a,#0d1533);border-top:2px solid #c9a64a;color:#f1ead6}
+@media (min-width:700px){#talk{max-width:520px;margin:0 auto;border-left:2px solid #c9a64a;border-right:2px solid #c9a64a}}   /* PC·넓은 화면: 대화 창을 가로 전체가 아니라 가운데 적당한 폭으로(2026-12-16 미고PO5 사용자 요청) */
 #talk .hd{border-bottom:1px solid rgba(201,166,74,.35)}
 #talk .av{border-color:#c9a64a}
 #talk .hd b{color:#f1ead6}#talk .hd small{color:rgba(241,234,214,.7)}
@@ -85,6 +86,12 @@ const css=`
 `;
 const MIC='<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* 마이크 확인(2026-12-16 미고PO5 사용자 요청): 마이크가 연결돼 있고 영어 듣기가 될 때만 마이크 버튼을 보인다. 없으면 버튼을 숨기고 노란 문장을 누르면 넘어감(사용자 선택 1).
+   enumerateDevices로 audioinput이 하나라도 있으면 있음(허락 전이라 이름은 비어도 개수는 보임). 마이크를 꽂거나 빼면(devicechange) 다시 확인. 확인을 못 하는 브라우저는 있다고 봄 */
+let HASMIC=!!SR;
+const micCheck=()=>{if(!SR){HASMIC=false;return}const md=navigator.mediaDevices;if(!md||!md.enumerateDevices){HASMIC=true;return}
+  md.enumerateDevices().then(L=>{const was=HASMIC;HASMIC=L.some(d=>d.kind==='audioinput');if(was!==HASMIC&&cur&&cur.step&&cur.step.me)micUI(cur.step)}).catch(()=>{HASMIC=true})};
+micCheck();try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',micCheck)}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const words=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean);
 const SMALL=new Set(['a','an','the','i','im','you','to','is','it','its','me','my','oh','so','well','um','uh','yeah']);
@@ -131,14 +138,15 @@ function speak(t){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).l
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d}
 function status(t){stEl.textContent=t}
-function next(){const c=cur;if(!c)return;const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
+function next(){const c=cur;if(!c)return;mic.style.display=SR&&HASMIC?'':'none';const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
   if(s&&s.pick){pick(s.pick);return}
   if(!s){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');hintEl.classList.remove('tap');status('');setTimeout(()=>close(true),1400);return}
   if(s.npc){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
     d.querySelector('.sp').addEventListener('click',()=>speak(s.npc));speak(s.npc);setTimeout(next,Math.min(4200,900+s.npc.length*38));return}
-  tries=0;mic.disabled=false;
-  if(band()===2&&SR){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
-  if(!SR){hintEl.classList.add('tap');status('이 브라우저는 영어 듣기가 안 돼요. 문장을 소리 내 읽고 눌러 주세요')}
+  tries=0;mic.disabled=false;micUI(s)}
+function micUI(s){const on=SR&&HASMIC;mic.style.display=on?'':'none';
+  if(band()===2&&on&&!tries){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
+  if(!on){hintEl.classList.add('tap');status('노란 문장을 소리 내 읽고 눌러 주세요')}
   else{hintEl.classList.remove('tap');status('마이크를 누르고 영어로 대답하세요')}}
 /* 대답 고르기(2026-12-15 ET2, 시안 A): {pick:{lv:레벨, opts:[{t:'맞는 대답',ok:true},{t:'틀린 대답',re:'인물 반응',ko:'반응 번역'}]}}
    틀리면 그 보기는 흐려지고 인물이 다르게 반응한 뒤 다시 고른다. 처음에 맞혔는지는 TALK.picks에 {level,ok}로 쌓인다 */
