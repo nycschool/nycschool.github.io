@@ -413,7 +413,8 @@ const otsBase=X=>{const b=OTSB;if(!b)return;const [x0,z0,x1,z1]=b.bb,cx=(x0+x1)/
   window.__otsBase=[bx,bz,w,d]};
 const tsPlane=(X,col,o,add)=>{const m=new THREE.MeshBasicMaterial({map:X.texGlow,color:col,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});NIGHT.op.push([m,o]);return m};
 let _fade=null;const fadeTex=X=>_fade||(_fade=(()=>{const [c,x]=X.cnv(16,128),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,16,128);return new THREE.CanvasTexture(c)})());
-{const A1=CX.afterLandmarks;CX.afterLandmarks=X=>{A1&&A1(X);const T=X.TSQ;if(T.none)return;const pick=X.pick,rr=X.rr;
+{const A1=CX.afterCity;CX.afterCity=X=>{A1&&A1(X);const T=X.TSQ;   // afterCity: 엔진이 건물(genBld, CX.tsqFace가 TSF를 채움)을 다 만든 뒤 부름(2026-12-16 도시 만들기 미루기)
+ if(T.none)return;const pick=X.pick,rr=X.rr;
   const ground=(m,w,l,x,z,ry,y)=>{const g=new THREE.PlaneGeometry(w,l).rotateX(-Math.PI/2);tsAdd(m,g,M4(x,y||.19,z,ry))};
   // ① 밤 바닥 빛
   const pink=tsPlane(X,0xff4fb0,.55),blue=tsPlane(X,0x36c8ff,.55),white=tsPlane(X,0xfff0d8,.4),str=TSC.map(c=>{const m=new THREE.MeshBasicMaterial({map:fadeTex(X),color:new THREE.Color(c[0]),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});NIGHT.op.push([m,.16]);return m});
@@ -1269,6 +1270,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
 {const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
   {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(.8-u)/7.3));return SCH.fl===2?4.6:g}}
   /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
+  CX.cityWait=()=>{const w=window.__walker;if(!w)return false;const u=21.25-w.x,s=w.z-372.03;return u>-19&&u<19&&s>2.5&&s<36};   // 학교 안 깊숙이(정문 2.5m 안쪽)면 도시를 아직 다 안 만들어도 된다(2026-12-16)
   CX.footStart=w=>{if(!WIN.sc1)return false;w.x=21.25+10;w.z=372.03+8;w.y=0;w.h=w.camYaw=-Math.PI/2;SCH.fl=1;return true};
   CX.titleCam=(t,cam)=>{const u=-14+(1-Math.cos(t*.07))*14,x=21.25-u,z=372.03+8+Math.sin(t*.23)*.35;cam.position.set(x,1.75,z);cam.lookAt(x-10,1.5+Math.sin(t*.31)*.1,z+Math.sin(t*.17)*1.2)};
   let wasIn=false;

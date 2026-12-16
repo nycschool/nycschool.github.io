@@ -134,3 +134,14 @@
 - ET2 한 일(2026-12-15): 시안 A(메신저형)·직원 K(사용자 선택)로 교무실 장면 적용. school/missions.js 맨 앞 'office' 미션(복도 시작 자리에서 K가 다가옴, 레고 모양 TOON.kstaff), talk.js 대답 고르기 {pick:{lv,opts}}, vocab/level.js LEVEL.place(교무실 결과→레벨, 예전 시험은 LEVEL.test). 교무실 끝나면 바로 LOCKDOWN 시작. 3D 교무실 방은 아직 없음(복도에서 대화)
 - ET2 추가: K 실제 모델(chars/idle.js CharNpc, 미션 인물 d.mh), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
 - 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard). 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
+
+## FD1 → FD2 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(origin/main 합친 위). FD1이 한 일(모두 index.html·CHANGELOG, 배포 요청은 '미고배포' 세션에 보냄): 미니맵 네비 버튼 삭제, 게임하는법 4개 언어를 걷기·학교 생활로 교체, 캐릭터 고르기 2×2(한 쪽 4명 `CHPP`, 4번째 칸 COMING SOON)·상반신 카드·학년 줄 삭제, 로딩 소리 제거(`__logoSfx` 무력화)
+- **첫 화면 로딩 속도(FD2에서 끝냄, 사용자 선택 1번 '도시 만들기 미루기')**
+  - 맨해튼처럼 칸 없는 도시: `runGen(genGround/genBld/genRest(WHOLE))`를 바로 돌리지 않고 `CITYJOB` 줄에 세워 `frame()`에서 `cityJobStep(ms)`로 나눠 만든다. 로고(#splash)가 있는 동안 쉼, 첫 화면 14ms, 로딩 화면 40ms, 학교 안 8ms. `CX.cityWait()`가 false(학교 밖)거나 버드뷰면 한 번에 끝낸다. 상태 `window.__cityJob`(done·work·max), 끝난 시각 `window.__cityReadyT`
+  - WHOLE.G는 장면 안 그룹. genRest 줄을 세우는 자리에서 그때까지 장면에 놓인 합칠 물체(`bakeable`)를 그룹으로 옮겨 예전처럼 합친다. 미룬 생성은 전용 난수 RG를 쓴다
+  - 건물(genBld) 결과가 필요한 도시 코드는 `CX.afterCity`(맨해튼: 타임스스퀘어 전광판 TSF·TKB·TSG 합치기, 예전 afterLandmarks A1)
+  - 같이 고침: flatMesh 꼭짓점 열쇠를 숫자 3단 Map으로, 합치기 뒤 3만 개 빼기를 한꺼번에(0.4초→0)
+  - 측정(이 컨테이너): 엔진 준비 4.3→1.9초, 로고 끝 6.5→3.8초. 나눠 만들 때 한 장면 최대 약 0.06~0.1초 멈칫
+  - 남은 싼 방법(안 함): jamie_game.json 1MB 압축, afterLandmarks(명소·학교 0.8초쯤) 나누기, `chars/kate/kate_game.json` 404(main에도 있음)
+- 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS
