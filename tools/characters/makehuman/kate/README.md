@@ -72,3 +72,9 @@
 - ③ 잔머리 후보 A~D(WISP 세기·HL 높이 차이, 예: A 없음 0 / B 옅게 0.3 / C 지금 0.5 / D 진하게 0.8)를 이마 가까이 사진(`forehead_shots.json`)으로 한 장에 보여 주고 고르게 하기 — 아직 안 함
 - 확인 사진: `bash kate/angles.sh <출력> <출력>/a` → `python3 kate/angle_sheet.py <출력> a <제목> <저장.jpg>`, 이마 가까이 `VW=900 VH=700 MHDIR=<출력> MODEL=kate.json python3 gallery/run.py kate/forehead_shots.json <출력>/fh`
 - 재료는 이 파일 위 '머리 모양 20가지' 줄대로 다시 받기(자료실 429 주의, 머리 3694 포함)
+
+## 2026-12-16 케이트3
+- ④ 셔츠 어깨 체크무늬 고침: `suitplaid.py`가 셔츠 조각을 '그림 자리 가운데가 체크무늬 칸 밖'으로 골라서, 가운데가 칸 안에 들어간 어깨 뒤 조각 14개가 치마로 빠졌던 것이 원인 → 몸 높이(허리 위, SPLIT 1.5)로 고르고 치마 조각이 쓰는 그림 자리는 빼고 칠함(3163칸). 뒤·옆 사진에서 사라짐, 치마 체크는 그대로
+- ③ 잔머리 후보 시안 kate_wisp_20261216_135701.jpg(A 없음 0 / B 옅게 0.3 / C 지금 0.5 / D 진하게 0.8, `WISP=<값> bash make_kate.sh`). 사용자 고르기 기다림
+- 여러 각도 시안 kate_hairY_angles_20261216_135704.jpg
+- 재료 받기 참고: 머리 3694는 assets.json nid 3694의 obj·mhmat·mhclo·diffuse(bob02_diffuse_brown.png) 네 파일만 받으면 됨. scipy는 pip로 설치
