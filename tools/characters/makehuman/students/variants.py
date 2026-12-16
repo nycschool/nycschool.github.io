@@ -2,7 +2,8 @@
 # 확정한 학생 기본 모델(chars/student_a~d, 새로 확정하면 BASES에 추가)마다 머리색·피부색·눈색·안경·키·몸 굵기(근육)를 달리한 변형 N명.
 # 실행 중에 새 모델을 빌드하지 않는다. 엔진이 기본 모델 하나를 불러와 재질 색(곱하기)과 크기만 바꿔 복제한다(가볍게).
 import json,random,os
-BASES={'student_a':'f','student_b':'m','student_c':'f','student_d':'m'}   # 확정할 때마다 여기에 추가 → 변형이 자동으로 늘어난다
+BASES={'student_a':'f','student_b':'m','student_c':'f','student_d':'m','student_e':'f','student_f':'m','student_g':'f','student_h':'m'}   # 확정할 때마다 여기에 추가 → 변형이 자동으로 늘어난다
+ORIG={'student_e':('갈색',[.62,.5,.42]),'student_f':('검정',[.3,.28,.28]),'student_g':('은발',[.9,.92,.96]),'student_h':('금발',[1,1,1])}   # 학생 E~H(2026-12-16) 명단 머리색
 PER=6   # 기본 모델 하나당 변형 수
 HAIR=[('금발',[1,1,1]),('갈색',[.62,.5,.42]),('검정',[.3,.28,.28]),('적갈색',[.95,.55,.4]),('밤색',[.55,.38,.32]),('회금발',[.85,.82,.78])]   # 원래 그림 색에 곱하는 값(기본 머리색 기준이라 모델마다 결과가 다르니 사진으로 확인)
 SKIN=[[1,1,1],[.93,.86,.8],[.8,.69,.6],[.58,.5,.46],[1.03,.97,.94],[.68,.6,.55]]   # 2026-12-15 안어색개선: 어두운 피부가 주황빛이라 붉은 기를 줄임
@@ -13,7 +14,9 @@ out=[]
 for b,g in BASES.items():
     for i in range(PER):
         hn,hc=random.choice(HAIR)
+        if i==0 and b in ORIG: hn,hc=ORIG[b]   # 첫 변형은 명단 설명의 머리색(뒤 변형의 무작위 순서는 그대로)
         out.append(dict(id=f'{b}_{i}',base=b,sex=g,hair=hn,hairMul=hc,skinMul=random.choice(SKIN),eye=random.choice(EYE),
             glasses=random.choice(GLASS),height=round(random.uniform(.94,1.06),3),width=round(random.uniform(.92,1.14),3)))   # width: 몸 가로 크기(마름~근육), height: 키
+out=[out[b*PER+i] for i in range(PER) for b in range(len(BASES))]   # 학교는 앞에서부터 뽑으므로 학생 A~H가 번갈아 오게(2026-12-16)
 json.dump(dict(note='학생 조연 변형(2026-12-15). 엔진 연결은 docs/students.md',variants=out),open(os.path.join(os.path.dirname(__file__),'../../../../chars/students.json'),'w'),ensure_ascii=False,indent=1)
 print(len(out),'명')
