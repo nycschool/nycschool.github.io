@@ -1,4 +1,4 @@
-# 학생 조연 얼굴 후보 만들기(2026-12-15): python3 students/gen_faces.py <재료> <출력> <학생글자 A~H ...>
+# 학생 조연 얼굴 후보 만들기(2026-12-15): python3 students/gen_faces.py <재료> <출력> <학생글자 A~L ...>
 # 여학생(A,C,E,G)은 rachel/make_rachel.sh, 남학생(B,D,F,H)은 theo/make_face.sh 방식. 후보 A~D는 얼굴 조절값만 다르다.
 import json,os,re,subprocess,sys
 R,O=sys.argv[1],sys.argv[2]; D=os.path.dirname(os.path.abspath(__file__)); MH=os.path.dirname(D)
@@ -17,9 +17,15 @@ ST={ # 학생: 몸 기준, 머리, 머리색, 피부색
  'E':dict(g='f',hairs={'A':'2808','B':'2893','C':'176'},hair='2893',hc='0.5,0.36,0.25',sk='1.0,0.93,0.86',wave='0.32',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.75,'macrodetails/universal-female-young-averagemuscle-minweight':.25,'eyes/r-eye-scale-incr':.25,'eyes/l-eye-scale-incr':.25,'nose/nose-scale-horiz-decr':.2,'mouth/mouth-scale-horiz-decr':.15}),   # 갈색 웨이브, 큰 눈·작은 코
  'G':dict(g='f',hairs={'A':'1677','B':'3694','C':'1681'},hair='bob02',hc='0.98,1.0,1.06',gray=1,sk='1.05,0.99,0.96',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.3,'macrodetails/universal-female-young-averagemuscle-minweight':.7,'head/head-scale-vert-incr':.15,'chin/chin-width-decr':.25,'nose/nose-scale-vert-decr':.15}),   # 은발 단발, 마르고 창백
  'F':dict(g='m',hairs={'A':'afro01','B':'short02','C':'2809'},hc='38,32,30',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.45,'macrodetails/universal-male-young-maxmuscle-averageweight':.55,'neck/neck-scale-horiz-incr':.3,'chin/chin-width-incr':.25,'head/head-square':.2},paint={'brow':{'thick':.12,'flat':.15,'col':[28,24,22]}}),   # 검은 짧은머리, 운동부 체격, 굵은 검은 눈썹
- 'H':dict(g='m',hairs={'A':'short04','B':'2892','C':'2809'},hc='222,190,120',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.5,'macrodetails/universal-male-young-averagemuscle-minweight':.5,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':.4,'head/head-scale-vert-incr':.15,'nose/nose-scale-vert-incr':.2},paint={'brow':{'thick':.04,'col':[150,120,70]}})}   # 금발 짧은머리, 키 크고 길쭉, 옅은 눈썹
-for s in sys.argv[3:]:
+ 'H':dict(g='m',hairs={'A':'short04','B':'2892','C':'2809'},hc='222,190,120',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.5,'macrodetails/universal-male-young-averagemuscle-minweight':.5,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':.4,'head/head-scale-vert-incr':.15,'nose/nose-scale-vert-incr':.2},paint={'brow':{'thick':.04,'col':[150,120,70]}}),   # 금발 짧은머리, 키 크고 길쭉, 옅은 눈썹
+ 'I':dict(g='f',hairs={'A':'short02','B':'220','C':'1685'},hair='short02',hc='0.17,0.15,0.14',sk='1.0,0.94,0.88',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.4,'macrodetails/universal-female-young-averagemuscle-minweight':.6,'eyes/r-eye-scale-incr':.15,'eyes/l-eye-scale-incr':.15,'chin/chin-width-decr':.2,'mouth/mouth-scale-horiz-decr':.1}),   # 흑발 숏컷, 마른 미술부
+ 'J':dict(g='m',hairs={'A':'afro01','B':'2809','C':'short04'},hc='120,84,56',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.6,'macrodetails/universal-male-young-averagemuscle-minweight':.4,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':0,'head/head-round':.2,'nose/nose-scale-horiz-incr':.15,'eyes/r-eye-scale-incr':.2,'eyes/l-eye-scale-incr':.2},paint={'brow':{'thick':.08,'col':[90,62,40]}}),   # 갈색 곱슬, 작은 키·둥근 얼굴 과학부
+ 'K':dict(g='f',hairs={'A':'braid01','B':'1335','C':'1336'},hair='braid01',hc='0.42,0.26,0.2',sk='1.02,0.95,0.88',base={'macrodetails/universal-female-young-averagemuscle-averageweight':.5,'macrodetails/universal-female-young-maxmuscle-averageweight':.5,'head/head-oval':.3,'mouth/mouth-scale-horiz-incr':.15,'cheek/l-cheek-bones-incr':.2,'cheek/r-cheek-bones-incr':.2}),   # 밤색 땋은머리, 탄탄한 치어리더
+ 'L':dict(g='m',hairs={'A':'short01','B':'220','C':'936'},hc='30,28,28',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.7,'macrodetails/universal-male-young-averagemuscle-minweight':.3,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':.2,'head/head-scale-horiz-decr':.1,'nose/nose-scale-vert-incr':.1,'chin/chin-prominent-incr':.2},paint={'brow':{'thick':.09,'flat':.3,'col':[30,26,24]}})}   # 검은 머리, 보통 체격 사진부
+for s in sys.argv[3:]:   # 'I'는 후보 A~C 모두, 'IB'처럼 쓰면 그 후보 하나만
+    s,only=s[0],s[1:]
     for f,(desc,race,skin,stint,tg,brow) in FACE.items():
+        if only and f not in only: continue
         out=f'{O}/{s}{f}'; os.makedirs(out,exist_ok=True)
         base=json.load(open(f'{MH}/rachel/rachel.json' if ST[s]['g']=='f' else f'{MH}/theo/theo.json'))
         for k,v in ST[s].get('base',{}).items(): base['targets'][k]=v if k.startswith('macro') else base['targets'].get(k,0)+v
