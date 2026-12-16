@@ -5616,7 +5616,7 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
     if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
-    if(N.st==='come'){if(d>1.9){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
+    if(N.st==='come'){if(d>(window.__near||D.near||1.9)){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
     if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
       TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
@@ -5631,8 +5631,8 @@ function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,M
   const dx=N.x-w.x,dz=N.z-w.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,k=MISS.tc;
   if(N.d.cam){const q=N.d.cam,[px,pz]=mU(q.p[0],q.p[1]),[lx,lz]=mU(q.l[0],q.l[1]),c=camera.position;   // 수업 선생님: 교실에 고정한 카메라 자리에서 선생님 상반신과 칠판 글이 함께 보이게(2026-12-16 ET3, 시안 A)
     c.set(c.x+(px-c.x)*k,c.y+(q.p[2]-c.y)*k,c.z+(pz-c.z)*k);camera.lookAt(lx,q.l[2],lz);return}
-  const cx=w.x-ux*1.3+uz*.45,cz=w.z-uz*1.3-ux*.45,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(1.7-c.y)*k,c.z+(cz-c.z)*k);
-  camera.lookAt(N.x,.55,N.z)}
+  const V=window.__mc||N.d.view||{b:1.3,s:.45,h:1.7,l:.55},cx=w.x-ux*V.b+uz*V.s,cz=w.z-uz*V.b-ux*V.s,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(V.h-c.y)*k,c.z+(cz-c.z)*k);
+  camera.lookAt(N.x,V.l,N.z)}   // view:{b 뒤로,s 옆으로,h 높이,l 겨누는 높이}
 window.addEventListener('ns-levelup',()=>{try{toast('LEVEL UP!',LEVEL.name())}catch(e){}});window.addEventListener('ns-promo',()=>{try{toast('PROMOTION MATCH',TX('왼쪽 위 레벨 칩에서 승급전에 도전하세요'))}catch(e){}});window.addEventListener('ns-promofail',()=>{try{toast('Not yet',TX('다시 도전할 수 있어요'))}catch(e){}});   // 영어 레벨업 알림(숫자는 안 보임, 2026-12-15 ET2)
 window.__miss={M:MISS,get cam(){return camera},start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
 
