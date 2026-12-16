@@ -5512,9 +5512,14 @@ const MISS={on:null,step:0,npcs:[],keep:[],talkN:null,tc:0,done:{},gem:null};
 const mU=(u,s)=>[21.25-u,372.03+s];
 function missProp(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0}),b=(w,h,dd,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);g.add(o)};   // 음향 콘솔: 받침 + 판 + 초록 화면 + 버튼
   b(1.4,.9,.7,0,.45,0,M(0x2a2a30));b(1.4,.08,.8,0,.95,.05,M(0x3a3a44));b(.6,.32,.04,0,1.18,-.25,M(0x0a2a1a,0x1aa860));for(let i=0;i<8;i++)b(.05,.04,.22,-.5+i*.14,1.01,.12,M(i%3?0x8a8a90:0xff4d6a,i%3?0:0x601020));return {root:g,prop:true}}
-function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);if(d.mh)missMH(N);
+/* 명찰(2026-12-16 미션진행): 이름을 머리 위에 띄우지 않고 가슴(몸 왼쪽 앞)에 작은 흰 명찰로 붙인다. 학생 root의 앞(+z)을 향한다 */
+function nameBadge(name){const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');x.fillStyle='#f4f1e8';x.fillRect(0,0,256,96);x.fillStyle='#1C2A5E';x.fillRect(0,0,256,22);
+  x.fillStyle='#fff';x.font='bold 15px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('HELLO MY NAME IS',128,11);x.fillStyle='#111';let f=46;x.font='bold '+f+'px Arial,sans-serif';while(x.measureText(name).width>228&&f>16){f-=2;x.font='bold '+f+'px Arial,sans-serif'}x.fillText(name,128,60);
+  const t=new THREE.CanvasTexture(c);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.064),new THREE.MeshBasicMaterial({map:t}));m.position.set(.1,1.12,.17);return m}
+function missBadge(N){if(N.d.prop||!N.d.who)return;if(N.bd&&N.bd.parent)N.bd.parent.remove(N.bd);N.bd=nameBadge(N.d.who);N.T.root.add(N.bd)}
+function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);missBadge(N);if(d.mh)missMH(N);
   if(!d.prop&&NPC_MODEL.has(d.kind))npcModel(d.kind).then(M=>{if(!MISS.npcs.includes(N))return;const I=npcInst(M),old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;
-    if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};npcWalk(I.K,0,0)}).catch(()=>{});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
+    if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)}).catch(()=>{});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
   return N}
 /* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
 function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{});
