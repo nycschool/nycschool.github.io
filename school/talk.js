@@ -9,7 +9,7 @@
 (function(){
 'use strict';
 const css=`
-#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
+#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;min-height:min(300px,50vh);max-height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
 #talk.on{transform:none}
 #talk .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #dde}
 #talk .av{width:38px;height:38px;border-radius:50%;border:3px solid #3a2516;flex:none}
@@ -61,7 +61,7 @@ const css=`
 #tgoal small{display:none;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#c8cde0;margin-top:2px}
 /* 남색+금색 (PD3, 시안 A, 2026-12-16 사용자 선택) */
 #talk{background:linear-gradient(#17224a,#0d1533);border-top:2px solid #c9a64a;color:#f1ead6}
-@media (min-width:700px){#talk{max-width:520px;margin:0 auto;border-left:2px solid #c9a64a;border-right:2px solid #c9a64a}}   /* PC·넓은 화면: 대화 창을 가로 전체가 아니라 가운데 적당한 폭으로(2026-12-16 미고PO5 사용자 요청) */
+@media (min-width:700px){#talk{max-width:560px;margin:0 auto 16px;border-radius:22px;border-bottom:2px solid #c9a64a;max-height:min(520px,70vh);border-left:2px solid #c9a64a;border-right:2px solid #c9a64a}}   /* PC·넓은 화면: 대화 창을 가로 전체가 아니라 가운데 적당한 폭으로(2026-12-16 미고PO5 사용자 요청) */
 #talk .hd{border-bottom:1px solid rgba(201,166,74,.35)}
 #talk .av{border-color:#c9a64a}
 #talk .hd b{color:#f1ead6}#talk .hd small{color:rgba(241,234,214,.7)}
@@ -188,7 +188,7 @@ function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=t
   const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag?tagL(D.tag):'';
   requestAnimationFrame(()=>el.classList.add('on'));setTimeout(next,450)}
 function close(fin){if(!cur)return;stopRec();TALK.spkEnd=0;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
-  const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(c.done)c.done(!!fin)}
+  const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(fin&&c.D.after)try{c.D.after(TALK.picks)}catch(e){console.warn(e)}if(c.done)c.done(!!fin)}   // 대화를 끝까지 마치면 after(picks)(2026-12-16 FD3: 불리지 않아 교무실 레벨·ACCOUNT.seen이 안 되던 것)
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
 let gEl=null;function goal(tag,t,ko){build();MF.build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
   if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tagL(tag))}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)

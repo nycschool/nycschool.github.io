@@ -1560,8 +1560,10 @@
 - 2026-12-16 학생들5: 학교 학생(조연·주요 4명)이 플레이어가 걸어오는 길 앞에 있으면 옆으로 최대 1.1m 걸어서 비키고, 지나가면 1.5초 뒤 제자리로(index.html stuYield)
 - 2026-12-16 학생들5: 학생 비키기가 벽·사물함·책상(wiBlock) 쪽이면 반대쪽이나 절반만 비킴, 둘 다 막히면 제자리
 - 2026-12-16 0.471 배포: 학생들5 학교 학생이 플레이어 앞길이면 옆으로 비키기(stuYield), 벽 쪽이면 반대쪽. 합칠 때 extras.js v110으로 올림(배포 세션)
+- 2026-12-16 FD3: 내 픽시 로그인(76e685f)은 dev 세션 회원 로그인과 겹쳐 되돌리고 main 합침. 대화 창이 끝나면 after(picks)를 부르게 고침(school/talk.js v14: 교무실 LEVEL.place·픽시 ACCOUNT.seen이 안 불리던 것). tools/tests/school_office.js는 첫 미션이 WELCOME으로 바뀌어 예전 순서라 실패함
 - 2026-12-16 dev1: 재발 방지 — 문법 검사 tools/tests/syntax.js, 커밋 때 저절로 도는 훅(.claude/settings.json → tools/tests/commit_guard.js), CLAUDE.md '커밋 전 문법 검사' 규칙
 - 2026-12-16 0.472 배포: 미고PO5 복도 사람 수 랜덤(없음~많음, 교실 문 드나듦)·학생 조연 20명, dev1 커밋 전 문법 검사 훅(syntax.js). 합칠 때 extras.js v111로 올림(110이 겹침)(배포 세션)
 - 2026-12-16 dev2: 서버 메일 주소 첫 글자 영문·숫자만(=·+로 시작하면 시트가 수식으로 읽음, tools/stats/Code.gs). 가짜 Apps Script로 서버 34항목 + 게임 화면 두 기기 로그인·관리자 페이지(0900) 모두 통과
 - 2026-12-16 0.473 배포: dev2 서버 메일 주소 첫 글자 검사(tools/stats/Code.gs, 게임 파일 변경 없음)(배포 세션)
 - 2026-12-16 PD3: 시작할 때 학생이 다 같이 나오던 것을 한 명씩(0.25초 간격+살짝 커지며) 나오게, 로딩 화면이 걷힌 뒤부터(index.html stuCrowd show)
+- 2026-12-16 FD3: 픽시 WELCOME은 다가와서(약 1.9m) 말 걸기(missions.js v6 come:true). 대화 창 반응형: 높이를 내용만큼(최대 470px·62vh), PC는 폭 560px·아래 띄움·둥근 모서리(talk.js v15)
