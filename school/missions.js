@@ -75,7 +75,7 @@ window.SCHOOL_MISSIONS=[
  board:['English','shine','exhausted','I like ___'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',fit:'mh2762',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Good morning, class! I'm Ms. Ember. Today we learn new words... with magic. Watch!",ko:"좋은 아침, 여러분! 난 엠버 선생님이야. 오늘은 새 낱말을… 마법으로 배울 거야. 잘 봐!",
       easy:{npc:"Hi, class! I'm Ms. Ember. Let's learn words with magic!",ko:"안녕, 여러분! 난 엠버 선생님이야. 마법으로 낱말을 배우자!"},
@@ -137,7 +137,7 @@ window.SCHOOL_MISSIONS=[
  board:['English','delicious','remember','Do you like?'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',fit:'mh2762',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Welcome back, class! Today's spell is a big one. I will make a bagel appear. But I need the right words.",ko:"다시 왔구나, 여러분! 오늘 주문은 큰 거야. 베이글이 나타나게 할 거야. 그런데 알맞은 낱말이 필요해.",
       easy:{npc:"Hi again! Today I make a bagel with magic. I need words.",ko:"또 만났네! 오늘은 마법으로 베이글을 만들 거야. 낱말이 필요해."},
@@ -196,7 +196,7 @@ window.SCHOOL_MISSIONS=[
  board:['English','go → went','see → saw','Yesterday I...'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',fit:'mh2762',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Good morning! Bad news: yesterday my spell turned the janitor's cat blue. Good news: today we learn the past tense!",ko:"좋은 아침! 나쁜 소식: 어제 내 주문 때문에 관리인 아저씨 고양이가 파래졌어. 좋은 소식: 오늘은 과거형을 배워!",
       easy:{npc:"Good morning! Yesterday my spell made a cat blue. Oops! Today we learn the past.",ko:"좋은 아침! 어제 내 주문이 고양이를 파랗게 만들었어. 앗! 오늘은 과거형을 배우자."}},
