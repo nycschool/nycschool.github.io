@@ -24,7 +24,7 @@
   "macrodetails/height/female-young-averagemuscle-averageweight-maxheight": 0.45,
   "neck/neck-scale-vert-incr": 0.25,
   "head/head-oval": 0.55,
-  "head/head-scale-horiz-decr": 0.12,
+  "head/head-scale-horiz-decr": 0.47,
   "head/head-fat-decr": 0.2,
   "chin/chin-width-decr": 0.3,
   "chin/chin-prominent-incr": 0.35,
@@ -41,19 +41,18 @@
   "mouth/mouth-lowerlip-volume-incr": 0.5,
   "mouth/mouth-angles-up": 0.15,
   "mouth/mouth-cupidsbow-incr": 0.3,
-  "eyes/l-eye-eyefold-down": 0.8,
-  "eyes/r-eye-eyefold-down": 0.8,
-  "eyes/l-eye-height2-decr": 0.4,
-  "eyes/r-eye-height2-decr": 0.4,
+  "eyes/l-eye-eyefold-down": 0.45,
+  "eyes/r-eye-eyefold-down": 0.45,
+  "eyes/l-eye-height2-decr": 0.15,
+  "eyes/r-eye-height2-decr": 0.15,
   "eyes/l-eye-corner2-down": 0.2,
   "eyes/r-eye-corner2-down": 0.2,
   "eyebrows/eyebrows-trans-down": 0.05,
   "forehead/forehead-scale-vert-decr": 0.6,
   "eyebrows/eyebrows-angle-up": 0.1,
-  "eyes/l-eye-scale-decr": 0.2,
-  "eyes/r-eye-scale-decr": 0.2,
-  "head/head-scale-vert-decr": 0.15,
-  "mouth/mouth-scale-horiz-decr": 0.6
+  "head/head-scale-vert-decr": 0.5,
+  "mouth/mouth-scale-horiz-decr": 0.6,
+  "head/head-scale-depth-decr": 0.35
  },
  "parts": [
   {
@@ -113,5 +112,6 @@
  ],
  "eyeside": 0.3,
  "cheekfill": 0.05,
- "cheekbone": 0.015
+ "cheekbone": 0.015,
+ "teeth": 0.78
 }

@@ -1184,8 +1184,13 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       pl(new THREE.CircleGeometry(.22,24).translate(-9.6,2.55,-.07),0xffffff,0x9a9a9a);pl(new THREE.RingGeometry(.22,.26,24).translate(-9.6,2.55,-.065),0x222222);   // 시계
       for(const u of [-15.4,-14.8,-14.2])bx(u,.43,5.4,.5,.06,.46,0x13306b,0x0a1430,1),bx(u,.7,5.62,.5,.5,.05,0x13306b,0x0a1430),bx(u,.2,5.4,.05,.4,.05,0x666666);   // 대기 의자
       /* --- 2 교실 101 --- */
-      mesh(new THREE.PlaneGeometry(5,1.3).translate(12,1.65,-21.95),new THREE.MeshLambertMaterial({emissive:0x3a3a3a,map:wiTex(512,132,(x,W,H)=>{x.fillStyle='#fbfbf8';x.fillRect(0,0,W,H);x.strokeStyle='#9a9a9a';x.lineWidth=6;x.strokeRect(0,0,W,H);
-        x.fillStyle='#1b4fa0';x.font='bold 22px "Comic Sans MS",Arial';x.fillText('Welcome to U.S. History!',20,34);x.fillStyle='#c0282e';x.font='18px "Comic Sans MS",Arial';x.fillText('Unit 1: The Thirteen Colonies',20,64);x.fillStyle='#333';x.fillText('HW: read p.12-20',20,92);x.fillText('Quiz on Friday!',300,92)})}));
+      {const bd=(x,W,H,b)=>{x.fillStyle='#fbfbf8';x.fillRect(0,0,W,H);x.strokeStyle='#9a9a9a';x.lineWidth=12;x.strokeRect(0,0,W,H);const F='"Comic Sans MS",Arial';   // 칠판 글: 수업마다 school/missions.js의 board(제목·부제·낱말)로 바꿔 그림(2026-12-16 ET3, 시안 A)
+          if(!b){x.fillStyle='#1b4fa0';x.font='bold 44px '+F;x.fillText('Welcome to U.S. History!',40,68);x.fillStyle='#c0282e';x.font='36px '+F;x.fillText('Unit 1: The Thirteen Colonies',40,128);x.fillStyle='#333';x.fillText('HW: read p.12-20',40,184);x.fillText('Quiz on Friday!',600,184);return}
+          const X=944,MW=150;x.textAlign='right';   // 선생님(칠판 오른쪽 끝 앞) 바로 왼쪽에 짧은 줄로(세로 화면에서 함께 보이게)
+          b.forEach((t,k)=>{let f=k?34:42;do{x.font=(k<1?'bold ':'')+f+'px '+F;f-=2}while(x.measureText(t).width>MW&&f>16);x.fillStyle=k?'#333':'#1b4fa0';x.fillText(t,X,38+k*37)});
+          x.strokeStyle='#c0282e';x.lineWidth=3;x.beginPath();x.moveTo(X-MW,50);x.lineTo(X,50);x.stroke();x.textAlign='left'};
+        const tex=wiTex(1024,266,(x,W,H)=>bd(x,W,H,null));mesh(new THREE.PlaneGeometry(5,1.3).translate(12,1.65,-21.95),new THREE.MeshLambertMaterial({emissive:0x3a3a3a,map:tex}));
+        window.setBoard101=b=>{const c=tex.image;bd(c.getContext('2d'),c.width,c.height,b);tex.needsUpdate=true}}
       bx(12,.92,21.9,5.1,.05,.12,0x9a9a9a);bx(12,.4,19.8,1.7,.8,.8,0x6a4a2a,0x22160a,1);bx(12,.82,19.8,1.76,.04,.86,0x3a2a1a);bx(12.5,.9,19.8,.4,.12,.3,0x222222);   // 교사 책상
       pl(new THREE.CircleGeometry(.26,24).translate(12,2.75,-21.96),0xffffff,0x9a9a9a);pl(new THREE.RingGeometry(.26,.3,24).translate(12,2.75,-21.955),0x222222);bx(12,2.78,21.94,.02,.18,.01,0x111111);bx(12.06,2.75,21.94,.13,.02,.01,0x111111);   // 시계
       mesh(new THREE.PlaneGeometry(1.1,.6).translate(16.3,2.55,-21.95),new THREE.MeshLambertMaterial({emissive:0x606060,map:wiTex(190,100,(x,W,H)=>{for(let k=0;k<13;k++){x.fillStyle=k%2?'#f2f2f2':'#b22234';x.fillRect(0,k*H/13,W,H/13+1)}x.fillStyle='#3c3b6e';x.fillRect(0,0,W*.4,H*7/13)})}));bx(15.72,2.5,21.93,.03,.9,.03,GOLD);   // 성조기
@@ -1260,15 +1265,15 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
   for(const me of SG2.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi)me.material=wiSchMat(me.material)
   WIN.sc1=window.__wi.find(q=>q.name==='school');WIN.sc2=window.__wi.find(q=>q.name==='school2');
   WIN.scMk=()=>{const P=wiStu(X,16,31);if(!P)return;WIN.scP=P;const H=(du,ds)=>wiLH(e,du,ds);
-    for(const [i,u,s,h,sit] of [[0,3.4,3.2,H(-1,0),0],[1,-8,6.95,H(0,-1),0],[2,-7.3,7.4,H(-1,0),0],[3,13,9.1,H(0,1),0],[4,-16.55,14.3,H(1,0),1],[5,-15.25,15.6,H(-1,0),1],[6,-11.05,21.2,H(-1,0),1],[7,10.4,14.35,H(0,1),1],[8,14,12.75,H(0,1),1],[9,12.2,16.0,H(0,1),1]]){const [x,z]=wiLW(e,u,s);P.put(i,x,z,h,0,sit)}P.flush();
-    WIN.scW=[];for(let i=10;i<16;i++)WIN.scW.push({i,u:-15+P.rnd()*30,s:i%2?7.95:8.5,t:-16+P.rnd()*32,sp:.9+P.rnd()*.5,ph:P.rnd()*6,wait:0,h:0});   // 복도를 걷는 학생 6
+    WIN.scStand=[];for(const [i,u,s,h,sit] of [[0,3.4,3.2,H(-1,0),0],[1,-8,6.95,H(0,-1),0],[2,-7.3,7.4,H(-1,0),0],[3,13,9.1,H(0,1),0],[4,-16.55,14.3,H(1,0),1],[5,-15.25,15.6,H(-1,0),1],[6,-11.05,21.2,H(-1,0),1],[7,10.4,14.35,H(0,1),1],[8,14,12.75,H(0,1),1],[9,12.2,16.0,H(0,1),1]]){const [x,z]=wiLW(e,u,s);P.put(i,x,z,h,0,sit);if(i>=1&&i<=3&&P.S)WIN.scStand.push({i,u,s,h,st:0})}P.flush();   // 복도에 서 있는 1~3번은 모델을 받으면 교실 문에서 걸어 나와 자리에 섬(아래 걷는 학생 tick)
+    WIN.scW=[];for(let i=10;i<16;i++){const ln=7.1+P.rnd()*1.9;WIN.scW.push({i,u:-15+P.rnd()*30,s:ln,ln,ls:ln,t:-16+P.rnd()*32,sp:.75+P.rnd()*.7,v:0,wait:P.rnd()*2,h:wiLH(e,P.rnd()<.5?1:-1,0),lh:null,blk:0,nx:2+P.rnd()*6})}   // 복도를 걷는 학생 6(각자 속도·줄이 다름)
     const P2=wiStu(X,5,47);if(P2){WIN.scP2=P2;for(const [i,u,s,h,sit] of [[0,-3.4,2.25,H(1,0),1],[1,1.4,3.75,H(1,0),1],[2,10.6,12.3,H(0,1),0],[3,14.2,15.5,H(0,1),0],[4,-15.3,18.0,H(0,1),0]]){const [x,z]=wiLW(e,u,s);P2.put(i,x,z,h,0,sit,4.6)}P2.flush()}};   // 2층: 도서관 2(앉음)·과학실 2·미술실 1
 }}
 {const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!X.camera)return;if(WIN.scMk){const f=WIN.scMk;WIN.scMk=null;try{f()}catch(err){console.warn('school crowd',err)}}
   if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||1)*(2.1-.6*d)}   // 밤일수록 형광등을 세게. WIN.schMul 배율(미고5: 3배로 올렸다가, 어두운 건 복도가 아니라 학생이었어서 1로 되돌림)
   if(WIN.scP){const e=WIN.sc,cp=X.camera.position,w=window.__walker,u=e.x-w.x,ss=w.z-e.z,nr=WIN.scP.S?!!(T&&T.onFoot)&&u>-20&&u<20&&ss>-.6&&ss<37:Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
-{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
+{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get walk(){return WIN.scW},set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
   {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(.8-u)/7.3));return SCH.fl===2?4.6:g}}
   /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
   CX.cityWait=()=>{const w=window.__walker;if(!w)return false;const u=21.25-w.x,s=w.z-372.03;return u>-19&&u<19&&s>2.5&&s<36};   // 학교 안 깊숙이(정문 2.5m 안쪽)면 도시를 아직 다 안 만들어도 된다(2026-12-16)
@@ -1278,10 +1283,10 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
   const NM=[['로비','사물함 복도','교실 101','카페테리아','옆 통로','강당','계단','교무실'],['도서관','2층 복도','교실 201','교실 202','과학실','계단','미술실']];
   const ITEMS=['📕 미국 역사 교과서','📗 대수 II 문제집','📓 공책 세 권','🗓️ 시간표','🖼️ 문에 붙인 사진','👟 체육복과 운동화','🍎 사과 하나','🎧 이어폰','✏️ 필통','🔑 자물쇠 번호 쪽지','🧥 후드티','🏀 농구공'];
   let hud=null,btn=null,card=null,cur=null,lastT='';
-  const mk=()=>{if(hud)return;const css=document.createElement('style');css.textContent='#schHud{position:fixed;top:96px;left:calc(50% + 26px);transform:translateX(-50%);z-index:40;pointer-events:none;background:rgba(14,26,60,.82);color:#fff;border:1.5px solid #e8c45a;border-radius:14px;padding:5px 12px;font:600 12px/1.35 system-ui,sans-serif;text-align:center;display:none;white-space:nowrap}#schHud b{color:#e8c45a;font-size:13px}'+
+  const mk=()=>{if(hud)return;const css=document.createElement('style');css.textContent='#schHud{position:fixed;top:96px;left:50%;max-width:calc(100% - 200px);box-sizing:border-box;transform:translateX(-50%);z-index:40;pointer-events:none;background:rgba(14,26,60,.82);color:#fff;border:1.5px solid #e8c45a;border-radius:14px;padding:5px 12px;font:600 12px/1.35 system-ui,sans-serif;text-align:center;display:none;white-space:normal}#schHud b{color:#e8c45a;font-size:13px}'+
       '#schBtn{position:fixed;left:50%;bottom:210px;transform:translateX(-50%);z-index:60;display:none;background:#1f5fbf;color:#fff;border:2px solid #fff;border-radius:24px;padding:10px 20px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}'+
       '#schCard{position:fixed;left:50%;top:242px;transform:translateX(-50%);z-index:70;display:none;width:min(290px,84vw);background:#fffdf6;border-radius:18px;border:3px solid #1f5fbf;box-shadow:0 10px 30px rgba(0,0,0,.45);font:500 14px/1.5 system-ui,sans-serif;color:#222;padding:14px 16px}#schCard h3{margin:0 0 2px;font-size:17px;color:#13306b}#schCard .sub{color:#777;font-size:12px;margin-bottom:8px}#schCard li{list-style:none;padding:3px 0;border-bottom:1px dashed #ddd}#schCard ul{margin:0;padding:0}#schCard button{margin-top:10px;width:100%;padding:9px;border:0;border-radius:12px;background:#13306b;color:#fff;font:700 14px system-ui,sans-serif}';
-    document.head.appendChild(css);hud=document.createElement('div');hud.id='schHud';btn=document.createElement('button');btn.id='schBtn';btn.textContent='🔓 사물함 열기';card=document.createElement('div');card.id='schCard';document.body.append(hud,btn,card);
+    document.head.appendChild(css);hud=document.createElement('div');hud.id='schHud';btn=document.createElement('button');btn.id='schBtn';btn.textContent=TX('🔓 사물함 열기');addEventListener('ns-lang',()=>{btn.textContent=TX('🔓 사물함 열기');lastT=''});card=document.createElement('div');card.id='schCard';document.body.append(hud,btn,card);
     for(const ev of ['pointerdown','touchstart','mousedown'])for(const el of [btn,card])el.addEventListener(ev,q=>q.stopPropagation());
     btn.addEventListener('click',()=>{if(cur)openL(cur)});card.addEventListener('click',q=>{if(q.target.tagName==='BUTTON')closeL()})};
   const doorTex=n=>wiTex(64,128,(x,W,H)=>{x.fillStyle='#1f5fbf';x.fillRect(0,0,W,H);x.fillStyle='#163f80';x.fillRect(0,0,W,3);x.fillRect(0,0,3,H);x.fillRect(W-3,0,3,H);for(let k=0;k<5;k++){x.fillStyle='#123a76';x.fillRect(14,12+k*7,W-28,3)}x.fillStyle='#c9ccd2';x.fillRect(W-16,62,6,22);x.fillStyle='#e8e8e8';x.fillRect(W/2-14,50,28,10);x.fillStyle='#222';x.font='bold 9px Arial';x.textAlign='center';x.fillText(n,W/2,58)});
@@ -1291,23 +1296,58 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     const ins=new THREE.Mesh(new THREE.PlaneGeometry(cw-.02,.88),new THREE.MeshLambertMaterial({map:inTex,emissive:0x404040,emissiveMap:inTex}));ins.position.z=.004;fr.add(ins);
     const piv=new THREE.Group();piv.position.set(-cw/2,0,.012);fr.add(piv);const dm=new THREE.MeshLambertMaterial({map:doorTex(c.no),emissive:0x5a5a5a});const dr=new THREE.Mesh(new THREE.BoxGeometry(cw-.01,.9,.02),[dm,dm,dm,dm,dm,dm]);dr.position.x=cw/2;piv.add(dr);
     SCH.door={hold,piv,a:0,to:-1.9,c};let sd=c.no;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=ITEMS.slice().sort(()=>rnd()-.5).slice(0,4);
-    card.innerHTML='<h3>🔐 사물함 #'+c.no+'</h3><div class="sub">'+c.where+'</div><ul>'+pick.map(t=>'<li>'+t+'</li>').join('')+'</ul><button>닫기</button>';card.style.display='block';btn.style.display='none';try{WIN.T&&WIN.T.sfx('pick')}catch(err){}};
+    card.innerHTML='<h3>'+TX('🔐 사물함 #{0}',c.no)+'</h3><div class="sub">'+c.where+'</div><ul>'+pick.map(t=>'<li>'+TX(t)+'</li>').join('')+'</ul><button>'+TX('닫기')+'</button>';card.style.display='block';btn.style.display='none';try{WIN.T&&WIN.T.sfx('pick')}catch(err){}};
   const closeL=()=>{card.style.display='none';if(SCH.door)SCH.door.to=0};
-  const clockTxt=()=>{let h=0,m=0,s=0;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date()),g=t=>+p.find(q=>q.type===t).value;h=g('hour')%24;m=g('minute');s=g('second')}catch(err){}
-    const t=h*3600+m*60+s,P=[];for(let k=0;k<8;k++)P.push(8*3600+k*50*60);const f=v=>{v=Math.max(0,v);const mm=Math.floor(v/60),ss=v%60;return (mm>=60?Math.floor(mm/60)+'시간 '+(mm%60)+'분':String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'))};
-    if(t<P[0])return '1교시 시작까지 '+f(P[0]-t);for(let k=0;k<8;k++){if(t<P[k]+45*60)return (k+1)+'교시 수업 중 · 끝까지 '+f(P[k]+45*60-t);if(k<7&&t<P[k+1])return (k+2)+'교시 시작까지 '+f(P[k+1]-t)}return '방과 후 · 내일 1교시는 08:00'};
+  const clockTxt=()=>{let h=0,m=0,s=0;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts((window.GNOW?GNOW():new Date())),g=t=>+p.find(q=>q.type===t).value;h=g('hour')%24;m=g('minute');s=g('second')}catch(err){}
+    const t=h*3600+m*60+s,P=[];for(let k=0;k<8;k++)P.push(8*3600+k*50*60);const f=v=>{v=Math.max(0,v);const mm=Math.floor(v/60),ss=v%60;return (mm>=60?TX('{0}시간 {1}분',Math.floor(mm/60),mm%60):String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'))};
+    if(t<P[0])return TX('{0}교시 시작까지 {1}',1,f(P[0]-t));for(let k=0;k<8;k++){if(t<P[k]+45*60)return TX('{0}교시 수업 중 · 끝까지 {1}',k+1,f(P[k]+45*60-t));if(k<7&&t<P[k+1])return TX('{0}교시 시작까지 {1}',k+2,f(P[k+1]-t))}return TX('방과 후 · 내일 1교시는 08:00')};
   const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!WIN.sc1)return;WIN.T=T;mk();const w=window.__walker,u=21.25-w.x,s=w.z-372.03,on=T&&T.onFoot;
     if(!on||u<-20||u>20||s<-.6||s>37)SCH.fl=1;else if(lane(u,s)){if(w.y>4.3)SCH.fl=2;else if(w.y<.3)SCH.fl=1}
     const D=SCH.door;if(D){D.a+=(D.to-D.a)*Math.min(1,dt*7);D.piv.rotation.y=D.a;if(D.to===0&&Math.abs(D.a)<.02){D.hold.parent.remove(D.hold);SCH.door=null}else if(Math.hypot(w.x-D.c.x,w.z-D.c.z)>2.6&&D.to!==0)closeL()}
     // 복도를 걷는 학생(1층 6명)
-    const P=WIN.scP,e=WIN.sc;if(P&&WIN.scW){dt=Math.min(dt||.016,.1);for(const q of WIN.scW){let sw=0;if(q.wait>0)q.wait-=dt;else{const du=q.t-q.u;if(Math.abs(du)<.2){q.t=-16+P.rnd()*32;if(P.rnd()<.3)q.wait=1+P.rnd()*3}else{q.u+=Math.sign(du)*Math.min(Math.abs(du),q.sp*dt);q.h=wiLH(e,Math.sign(du),0);q.ph+=dt*q.sp*4.2;sw=Math.sin(q.ph)*.55}}
-      const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,sw,0)}P.flush()}
+    /* 복도를 걷는 학생(1층 6명). 2026-12-16 미고PO5 사용자 요청: 뚫고 지나가지 않고 피하기, 속도 각자 다르게, 가끔 멈춰 다른 곳 보기, 최대한 자연스럽게.
+       앞 1.8m 안(옆 0.65m 폭)에 사람(플레이어·다른 학생·서 있는 학생·이름 있는 학생·미션 인물)이 있으면 넓은 쪽으로 비켜 지나가고, 양쪽 다 막히면 속도를 줄여 섰다 감.
+       속도는 천천히 오르내리고, 걷다가 가끔(또는 목적지에서) 서서 사물함·지나가는 사람·반대쪽을 1.5~5초 봄 */
+    const P=WIN.scP,e=WIN.sc;if(P&&WIN.scW){dt=Math.min(dt||.016,.1);const R=P.rnd,W=WIN.scW,toU=(x,z)=>{const dx=x-e.x,dz=z-e.z;return [dx*e.nz-dz*e.nx,-dx*e.nx-dz*e.nz]};
+      const ob=[];for(const q of W)ob.push([q.u,q.s,q]);
+      for(const k of [1,2,3]){const q=P.S&&P.S[k];if(q&&q.set){const [a,c]=toU(q.x,q.z);ob.push([a,c,null])}}
+      if(WIN.scStu)for(const q of WIN.scStu)ob.push([q.u,q.s,null]);
+      if(on&&w.y<1.2)ob.push([u,s,'me']);
+      const MS=window.__miss&&window.__miss.M;if(MS)for(const N of MS.npcs.concat(MS.keep))if(N&&N.x!=null){const [a,c]=toU(N.x,N.z);ob.push([a,c,null])}
+      const wr=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a},S0=6.75,S1=9.25;
+      const dU=u0=>{let b=8;for(const d of [8,-13.8,3.5])if(Math.abs(d-u0)<Math.abs(b-u0))b=d;return b};   // 가까운 교실 문(1층 복도 북쪽)
+      // 서 있는 학생 1~3: 모델 받기 전엔 문 안에 숨어 있다가, 받으면 문→복도→자리로 걸어 나옴
+      if(WIN.scStand)for(const g of WIN.scStand){if(g.st===2)continue;const R=P.S[g.i];if(!R)continue;if(!R.I){g.du=dU(g.u);const [x,z]=wiLW(e,g.du,10.5);P.put(g.i,x,z,wiLH(e,0,-1),0,0);continue}
+        if(!g.st){g.st=1;g.pu=g.du;g.ps=10.5;g.path=[[g.du,8.2],[g.u,g.s]]}
+        const [tu,ts]=g.path[0],a=tu-g.pu,c=ts-g.ps,d=Math.hypot(a,c);if(d<.06){g.path.shift();if(!g.path.length){g.st=2;const [x,z]=wiLW(e,g.u,g.s);P.put(g.i,x,z,g.h,0,0);continue}}
+        else{const k=Math.min(1,1.05*dt/d);g.pu+=a*k;g.ps+=c*k;g.hh=wiLH(e,a,c)}const [x,z]=wiLW(e,g.pu,g.ps);P.put(g.i,x,z,g.hh??g.h,0,0)}
+      for(const q of W){let want=0;const du=q.t-q.u,dir=Math.sign(du)||1;
+        {const R=P.S&&P.S[q.i];if(R&&!R.I){q.u=dU(q.u);q.s=q.ls=10.5;q.v=0;q.wait=0;q.ex=1;q.h=wiLH(e,0,-1);const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,0,0);continue}   // 모델 받기 전: 문 안(안 보임)
+         if(q.ex){q.s-=1.05*dt;q.ls=q.s;q.h=wiLH(e,0,-1);if(q.s<=q.ln){q.ex=0;q.ls=q.s}const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,0,0);continue}}   // 받으면 문에서 복도로 걸어 나옴
+        if(q.wait>0){q.wait-=dt;if(q.wait<=0)q.lh=null}
+        else if(Math.abs(du)<.3){q.t=-16+R()*32;if(R()<.55){q.wait=1.5+R()*3.5;q.lh=null}q.ln=7.1+R()*1.9}
+        else{want=q.sp;q.nx-=dt;if(q.nx<=0){q.nx=4+R()*8;if(R()<.35){q.wait=1.5+R()*3;q.lh=null}else q.sp=Math.max(.6,Math.min(1.55,q.sp+(R()-.5)*.3))}}
+        // 앞 살피기
+        let blkC=0,best=null;for(const [ou,os,oq] of ob){if(oq===q)continue;const fu=(ou-q.u)*dir,ds=os-q.s;if(fu<-.4||fu>1.8||Math.abs(ds)>.75)continue;if(!best||fu<best[0])best=[fu,ds,oq]}
+        let ls=q.ln;if(best&&want>0){const [fu,ds]=best,os=q.s+ds,sd=ds>0?-1:1,cand=[os+sd*.9,os-sd*.9];
+          const free=c=>c>S0&&c<S1&&!ob.some(([ou,o2,oq])=>oq!==q&&Math.abs(o2-c)<.62&&(ou-q.u)*dir>-.4&&(ou-q.u)*dir<1.8);
+          const c=cand.find(free);if(c!=null){ls=c;if(fu<.75&&Math.abs(ds)<.6)want*=fu<.45?0:.4}else{want*=fu<.9?0:.35;if(fu<.9){q.blk+=dt;if(q.blk>2.5){q.t=q.u-dir*(3+R()*6);q.blk=0}}}}else q.blk=Math.max(0,q.blk-dt);
+        q.ls+=(ls-q.ls)*Math.min(1,dt*1.6);
+        // 서로 너무 붙으면 살짝 밀어냄
+        for(const [ou,os,oq] of ob){if(oq===q)continue;const a=q.u-ou,c=q.s-os,d=Math.hypot(a,c);if(d<.62&&d>.001){const k=(.62-d)*Math.min(1,dt*6);q.u+=a/d*k*.5;q.s+=c/d*k;q.ls+=c/d*k}}
+        q.ls=Math.max(S0,Math.min(S1,q.ls));
+        q.v+=(want-q.v)*Math.min(1,dt*(want>q.v?1.8:3.2));const ou0=q.u,os0=q.s;q.u+=dir*q.v*dt;q.s+=(q.ls-q.s)*Math.min(1,dt*2.2);
+        // 몸 방향: 걸을 땐 가는 쪽(옆걸음 섞음), 서 있을 땐 둘러볼 곳
+        let th;if(q.v>.12)th=wiLH(e,q.u-ou0,(q.s-os0)*.8);
+        else{if(q.lh==null){const r=R();if(r<.4)q.lh=wiLH(e,(R()-.5)*.6,q.s>8?1:-1);else if(r<.7){let nb=null,nd=6;for(const [ou,os,oq] of ob){if(oq===q)continue;const d=Math.hypot(ou-q.u,os-q.s);if(d<nd){nd=d;nb=[ou,os]}}q.lh=nb?wiLH(e,nb[0]-q.u,nb[1]-q.s):wiLH(e,-dir,0)}else q.lh=wiLH(e,-dir,(R()-.5))}th=q.lh}
+        q.h+=wr(th-q.h)*Math.min(1,dt*(q.v>.12?5:2.2));
+        const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,0,0)}P.flush()}
     const E=SCH.fl===2?WIN.sc2:WIN.sc1;let ri=-1;if(on&&E&&s>.25)ri=E.rooms.findIndex(r=>u>r.u0&&u<r.u1&&s>r.s0&&s<r.s1);
     if(ri>=0)wasIn=true;else if(wasIn&&on&&s<-.4&&Math.abs(u)<4){wasIn=false;try{T.toast('W 46th Street','You stepped out of school')}catch(err){}}else if(!on||s<-2)wasIn=false;
     if(ri<0){hud.style.display=btn.style.display='none';cur=null;return}
-    const ct=clockTxt(),txt='<b>🏫 '+SCH.fl+'층 · '+NM[SCH.fl-1][ri]+'</b><br>'+ct;if(txt!==lastT){hud.innerHTML=txt;lastT=txt}hud.style.display='block';
+    const ct=clockTxt(),txt='<b>🏫 '+TX('{0}층 · {1}',SCH.fl,NM[SCH.fl-1][ri])+'</b><br>'+ct;if(txt!==lastT){hud.innerHTML=txt;lastT=txt}hud.style.display='block';
     cur=null;if(Math.abs(w.y-(SCH.fl-1)*4.6)<.3)for(let j=0;j<WIN.scLock.length;j++){const L=WIN.scLock[j];if(L.fl!==SCH.fl-1)continue;const a=L.ax==='s'?u:s,b=L.ax==='s'?s:u,dd=(b-L.at)*L.f;if(a<L.a0+.05||a>L.a1-.05||dd<0||dd>1.1)continue;
-      const i=Math.min(L.n-1,Math.floor((a-L.a0)/((L.a1-L.a0)/L.n)));cur={L,i,fl:SCH.fl-1,no:(SCH.fl*1000)+j*40+i+101,where:SCH.fl+'층 · '+NM[SCH.fl-1][ri],x:w.x,z:w.z};break}
+      const i=Math.min(L.n-1,Math.floor((a-L.a0)/((L.a1-L.a0)/L.n)));cur={L,i,fl:SCH.fl-1,no:(SCH.fl*1000)+j*40+i+101,where:TX('{0}층 · {1}',SCH.fl,NM[SCH.fl-1][ri]),x:w.x,z:w.z};break}
     btn.style.display=cur&&!SCH.door&&card.style.display!=='block'?'block':'none';
 }}
 
@@ -1336,7 +1376,9 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     if(on&&lv&&w.speed>.1){for(const c of CL){if(c.fl!==fl)continue;const ds=s-c.s,du=c.u-u;if(Math.abs(ds)>1.6||Math.abs(du)>1.6||Math.abs(du)<.08)continue;const vs=Math.cos(w.h);if(vs*ds>=0||Math.abs(vs)<.3)continue;
       const nu=u+Math.sign(du)*Math.min(Math.abs(du),dt*2.4*Math.abs(vs)),nx=21.25-nu;if(window.__wiBlock&&window.__wiBlock(nx,w.z,w.y)===true)continue;w.x=nx;break}}
     // 카메라 방향
-    let tg=null;if(on&&!(window.__fpWalk&&window.__fpWalk())){if(room)tg=room.vy;else if(S.near){const c=S.near,dy=c.i>0?0:Math.PI,k=.45*Math.max(0,(3.5-nd)/3.5);tg=w.camYaw+wr(dy-w.camYaw)*k}}
+    const lk=window.__look&&performance.now()-window.__look.t<4000;   // 손가락으로 시선을 끄는 중·끈 뒤 4초는 카메라를 돌리지 않음
+    if(lk)S.cy=null;
+    let tg=null;if(on&&!lk&&!(window.__fpWalk&&window.__fpWalk())){if(room)tg=room.vy;else if(S.near){const c=S.near,dy=c.i>0?0:Math.PI,k=.45*Math.max(0,(3.5-nd)/3.5);tg=w.camYaw+wr(dy-w.camYaw)*k}}
     if(tg==null){if(S.cy!=null){S.cy+=wr(w.camYaw-S.cy)*Math.min(1,dt*3);if(Math.abs(wr(w.camYaw-S.cy))<.02)S.cy=null}}
     else{if(S.cy==null)S.cy=w.camYaw;S.cy=wr(S.cy+wr(tg-S.cy)*Math.min(1,dt*(room?2.2:3)))}
     if(S.cy!=null&&w.speed<.05&&!(window.TALK&&TALK.on))w.camYaw=S.cy;   // 손을 뗐을 때만 조작 방향이 카메라를 따라감
@@ -1347,10 +1389,10 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
 {const A9=CX.afterLandmarks;CX.afterLandmarks=X=>{A9&&A9(X);const mk=WIN.scMk;if(!mk||!WIN.sc)return;WIN.scMk=()=>{mk();
   const e=WIN.sc,NV=0x1c2a5e,BG=0x6e1a2a,WH=0xf4f2ee;
   const ST=WIN.scStu=[   // n 이름, g 여학생, hr 머리색, sk 피부, u·s 자리, f 보는 쪽(du,ds)
-    {id:'jamie',n:'제이미',g:0,hr:0xc8a060,sk:0xeec6a6,u:4.4,s:9.15,f:[-1,-.7]},
-    {id:'chris',n:'크리스',g:0,hr:0x2a1a10,sk:0xe6bc98,u:3.5,s:8.6,f:[1,.6]},
-    {id:'rachel',n:'레이첼',g:1,hr:0xe2c272,sk:0xf2cdb0,u:-2.5,s:6.85,f:[.5,1]},
-    {id:'kate',n:'케이트',g:1,hr:0x3a2010,sk:0xf0c8a8,u:-1.6,s:7.35,f:[-1,-.3]}];
+    {id:'jamie',n:'Jamie',g:0,hr:0xc8a060,sk:0xeec6a6,u:4.4,s:9.15,f:[-1,-.7]},
+    {id:'chris',n:'Chris',g:0,hr:0x2a1a10,sk:0xe6bc98,u:3.5,s:8.6,f:[1,.6]},
+    {id:'rachel',n:'Rachel',g:1,hr:0xe2c272,sk:0xf2cdb0,u:-2.5,s:6.85,f:[.5,1]},
+    {id:'kate',n:'Kate',g:1,hr:0x3a2010,sk:0xf0c8a8,u:-1.6,s:7.35,f:[-1,-.3]}];
   const P=wiCrowd(X,4,77,(i,L,B)=>{const q=ST[i],m=L.mk;m[0]=m[1]=m[2]=0;const on=p=>{m[(p/22)|0]|=1<<(p%22)};
     for(const k of ['HS','LSLV','TIE','COLLAR','SL','SR'])on(B[k]);if(q.g){on(B.HL);on(B.SKIRT)}else on(B.SHIRTV);
     L.mk0=m.slice();L.cols=[q.sk,q.hr,0x2a2a2a,0];L.col2=[q.g?BG:WH,BG,0x2a1a10,0];L.top=NV;L.pants=q.g?q.sk:0x3a3e48;L.arm=0;L.lh=L.rh=0});
@@ -1359,16 +1401,19 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     x.strokeStyle='#c9a646';x.lineWidth=4;x.stroke();x.fillStyle='#fff';x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,42);
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(.75,.235,1);return s};
   WIN.scTag=[];const me=X.hero&&X.hero();ST.forEach((q,i)=>{const [x,z]=wiLW(e,q.u,q.s);q.h0=wiLH(e,q.f[0],q.f[1]);if(q.id===me){q.me=1;P.put(i,x,z,0,0,0,-60);return}   // 플레이어가 고른 학생은 복도에 세우지 않음
-  P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0);const s=tag(q.n);s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s)});P.flush();
+  const s=tag(q.n);s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s);if(X.npcChar){q.wait=1;s.visible=false;P.put(i,x,z,0,0,0,-60)}else P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0)});P.flush();   // 모델을 받기 전에는 블록·이름표를 숨김(2026-12-16 미고PO5)
   // 게임 모델이 있는 학생(chars/<id>/<id>_game.json, 다른 세션에서 만든 것)은 그 모델로 바꿔 세운다. 없으면 교복 색 행인 몸 그대로
-  WIN.scNpc=[];if(X.npcChar)ST.forEach((q,i)=>!q.me&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)return;return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
-    P.put(i,x,z,0,0,0,-60);P.flush()})}).catch(err=>console.warn('student model',q.id,err)))}}}
+  WIN.scNpc=[];WIN.scPend=0;if(X.npcChar)ST.forEach((q,i)=>!q.me&&++WIN.scPend&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)throw new Error('no model');return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
+    P.put(i,x,z,0,0,0,-60);P.flush();q.wait=0;q.enter=1})}).catch(err=>{q.wait=0;console.warn('student model',q.id,err)}).finally(()=>WIN.scPend--))}}}
+/* 교실 문에서 걸어 나오기(2026-12-16 미고PO5 사용자 요청: 로딩되기 전까지는 화면에 안 나타나고, 받으면 교실 안에서 걸어 나옴). 1층 복도 북쪽 문 u 8(교실 101)·-13.8·3.5(옆 통로), 문 안 s 10.5에서 나와 복도 s 8.2를 거쳐 자리로.
+   플레이어가 멀리 있어 안 보이면 그냥 자리에 선다 */
+const SC_DOOR=[8,-13.8,3.5];WIN.scEnter=(u,s,near)=>{if(!near)return null;let du=SC_DOOR[0];for(const d of SC_DOOR)if(Math.abs(d-u)<Math.abs(du-u))du=d;return [[du,10.5],[du,8.2],[u,s]]};
 /* 학생 대사(2026-12-15 미고4, 미고5 다듬음): 2.6m 안으로 다가가면 그 학생이 플레이어 쪽으로 돌아보고 화면 아래 말풍선에 한 줄(영어 + 한국어)과 목소리(sfx/<id>/hi_<번호>.mp3, 번호는 아래 줄 순서 0부터,
    만들기 tools/voice/school_hi.py). 같은 학생은 9초 뒤에 다시. 셋째 값: 그 학생 이야기라 그 학생으로 플레이할 땐 빼는 줄. 말투: 제이미 담담·자조, 크리스 거들먹·장난, 레이첼 밝고 짧게(제이미 이름은 안 부름), 케이트 도도한 셀럽 */
-const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Lunch is on you. Kidding. Mostly.","점심은 네가 사. 농담이야. 거의."],["Same blazer as last year. Still works.","작년이랑 같은 블레이저. 아직 멀쩡해."],["Chris owes me twenty bucks.","크리스가 나한테 20달러 빚졌어.",'chris'],["Is Rachel here yet? Just asking.","레이첼 왔어? 그냥 물어보는 거야.",'rachel']],
-  chris:[["Skip first period with me.","1교시 나랑 땡땡이 치자."],["Relax. My dad donates.","진정해. 우리 아빠가 기부하거든."],["Detention? Been there. Twice today.","방과 후 남기? 오늘만 벌써 두 번째야."],["Nice shoes. Mine cost more.","신발 예쁘네. 내 건 더 비싸."],["Jamie's broke again. Classic.","제이미 또 빈털터리야. 늘 그렇지.",'jamie'],["Rachel smiled at me. Twice.","레이첼이 나 보고 웃었어. 두 번이나.",'rachel'],["Kate looks good today. Don't tell her.","케이트 오늘 예쁘네. 말하지 마.",'kate']],
-  rachel:[["Morning! You look half asleep.","좋은 아침! 반쯤 자는 얼굴이네."],["Walk me to class?","교실까지 같이 갈래?"],["Hair's fine. Mostly. Right?","머리 괜찮지? 거의. 그렇지?"],["Smile first. Panic later.","일단 웃고, 당황은 나중에."],["Kate's late again. Shocking.","케이트 또 늦는대. 놀랍지도 않다.",'kate'],["Chris keeps texting me. Ugh.","크리스가 자꾸 문자 해. 으.",'chris'],["Is he here yet? Never mind.","걔 왔어? 아냐, 됐어.",'jamie']],
-  kate:[["Don't block my light. I'm filming.","내 조명 가리지 마. 찍는 중이야."],["Shopping after school. Obviously.","방과 후엔 쇼핑. 당연하지."],["Homework? Never heard of it.","숙제? 처음 듣는데."],["Smile. You're in my story.","웃어. 너 내 스토리에 나와."],["This bag? Paris. Last week.","이 가방? 파리. 지난주."],["Rachel copied my bag. Again.","레이첼이 또 내 가방 따라 샀어.",'rachel']]};
+const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Lunch is on you. Kidding. Mostly.","점심은 네가 사. 농담이야. 거의."],["Same blazer as last year. Still works.","작년이랑 같은 블레이저. 아직 멀쩡해."],["Chris owes me twenty bucks.","Chris가 나한테 20달러 빚졌어.",'chris'],["Is Rachel here yet? Just asking.","Rachel 왔어? 그냥 물어보는 거야.",'rachel']],
+  chris:[["Skip first period with me.","1교시 나랑 땡땡이 치자."],["Relax. My dad donates.","진정해. 우리 아빠가 기부하거든."],["Detention? Been there. Twice today.","방과 후 남기? 오늘만 벌써 두 번째야."],["Nice shoes. Mine cost more.","신발 예쁘네. 내 건 더 비싸."],["Jamie's broke again. Classic.","Jamie 또 빈털터리야. 늘 그렇지.",'jamie'],["Rachel smiled at me. Twice.","Rachel이 나 보고 웃었어. 두 번이나.",'rachel'],["Kate looks good today. Don't tell her.","Kate 오늘 예쁘네. 말하지 마.",'kate']],
+  rachel:[["Morning! You look half asleep.","좋은 아침! 반쯤 자는 얼굴이네."],["Walk me to class?","교실까지 같이 갈래?"],["Hair's fine. Mostly. Right?","머리 괜찮지? 거의. 그렇지?"],["Smile first. Panic later.","일단 웃고, 당황은 나중에."],["Kate's late again. Shocking.","Kate 또 늦는대. 놀랍지도 않다.",'kate'],["Chris keeps texting me. Ugh.","Chris가 자꾸 문자 해. 으.",'chris'],["Is he here yet? Never mind.","걔 왔어? 아냐, 됐어.",'jamie']],
+  kate:[["Don't block my light. I'm filming.","내 조명 가리지 마. 찍는 중이야."],["Shopping after school. Obviously.","방과 후엔 쇼핑. 당연하지."],["Homework? Never heard of it.","숙제? 처음 듣는데."],["Smile. You're in my story.","웃어. 너 내 스토리에 나와."],["This bag? Paris. Last week.","이 가방? 파리. 지난주."],["Rachel copied my bag. Again.","Rachel이 또 내 가방 따라 샀어.",'rachel']]};
 /* 2층으로 옮겨 가기(2026-12-15 미고5): 친구끼리 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)으로 45~110초마다 반반 확률로 층을 바꾼다.
    플레이어가 두 자리 어느 쪽에서든 12m 안이면 옮기지 않는다(눈앞에서 사라지지 않게). 자리: u·s·보는 쪽 */
 const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.9,[.7,-.8]],kate:[3.9,4.3,[-1,.5]]},SC_PAIR=[['jamie','chris'],['rachel','kate']];
@@ -1380,7 +1425,7 @@ const scSpot=(q,fl)=>fl===2?SC_ALT2[q.id]:fl?SC_ALT[q.id]:[q.u,q.s,q.f];
     fetch('sfx/'+id+'/hi_'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==vN)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.95;s.connect(g);g.connect(master);s.start();vSrc=s;WIN.X&&WIN.X.npcSay&&WIN.X.npcSay(id,b)}).catch(()=>{})};
   const say=(q,me)=>{const all=SC_LINES[q.id],L=all.map((l,n)=>[l,n]).filter(([l])=>l[2]!==me);q.k=((q.k??Math.floor(Math.random()*L.length))+1)%L.length;const [l,n]=L[q.k];
     if(!box){box=document.createElement('div');box.id='scSay';box.style.cssText='position:fixed;left:50%;top:242px;transform:translateX(-50%);width:min(330px,calc(100vw - 32px));background:rgba(19,48,107,.93);border:2px solid #c9a646;border-radius:14px;padding:9px 13px;color:#fff;font:15px/1.35 sans-serif;z-index:30;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.35)';document.body.appendChild(box);const st=document.createElement('style');st.textContent='#scSay .ko{display:none;margin-top:4px;opacity:.85;font-size:13px}#scSay.tro .ko{display:block}#scSay .tr{display:block;margin-top:5px;text-align:right;font-size:12px;color:#e8c96a;text-decoration:underline;cursor:pointer}';document.head.appendChild(st)}
-    box.classList.remove('tro');box.innerHTML='<b style="color:#e8c96a">'+q.n+'</b><br>'+l[0]+'<span class="ko"></span>';box.style.display='block';boxT=3.8;voice(q.id,n);
+    box.classList.remove('tro');box.innerHTML='<b style="color:#e8c96a">'+TX(q.n)+'</b><br>'+l[0]+'<span class="ko"></span>';box.style.display='block';boxT=3.8;voice(q.id,n);
     const tl=window.TALK&&TALK.trLink&&TALK.trLink(box,l[0],l[1],'tro');   // 영어만 보이고, 기기 언어가 영어가 아니면 '번역보기'를 눌러야 번역(2026-12-15 사용자 요청)
     if(tl){tl.addEventListener('click',()=>{boxT=Math.max(boxT,9)});box.append(tl)}};
   const spot=q=>scSpot(q,q.fl);
@@ -1396,10 +1441,15 @@ const scSpot=(q,fl)=>fl===2?SC_ALT2[q.id]:fl?SC_ALT[q.id]:[q.u,q.s,q.f];
     if(!WIN.scStu[0].tag){WIN.scStu.forEach((q,i)=>{q.i=i;q.fl=0});let k=0;WIN.scStu.forEach(q=>{if(!q.me)q.tag=WIN.scTag[k++]})}
     SC_PAIR.forEach((pr,a)=>{if((pt[a]-=dt)>0)return;pt[a]=45+Math.random()*65;if(Math.random()<.5)return;const Q=pr.map(id=>WIN.scStu.find(o=>o.id===id));
       const far=Q.every(q=>[0,1,2].every(f=>{const p=scSpot(q,f),[x0,z0]=wiLW(e,p[0],p[1]);return Math.hypot(w.x-x0,w.z-z0)>12}));if(far)move(pr,((Q.find(q=>!q.me)||Q[0]).fl+1+(Math.random()<.5?1:0))%3)});
-    WIN.scStu.forEach((q,i)=>{if(q.me)return;if(q.x===undefined||(q.root&&!q.rp&&(q.rp=1)))place(q);   // 모델이 늦게 도착하면 지금 층 자리로 다시
+    WIN.scStu.forEach((q,i)=>{if(q.me)return;if(q.wait){if(q.tag)q.tag.visible=false;return}if(q.x===undefined||(q.root&&!q.rp&&(q.rp=1)))place(q);   // 모델이 늦게 도착하면 지금 층 자리로 다시
+      if(q.enter===1){q.enter=0;const cu=21.25-cp.x,cs=cp.z-372.03,[u0,s0]=scSpot(q,q.fl);q.path=!q.fl&&Math.abs(w.y||0)<1&&cu>-20&&cu<20&&cs>-.6&&cs<37&&Math.hypot(cu-u0,cs-s0)<24?WIN.scEnter(u0,s0,1):null;if(q.path){const [a,b]=q.path[0];q.pu=a;q.ps=b}}
+      if(q.path&&q.root){const [tu,ts]=q.path[0],du=tu-q.pu,ds=ts-q.ps,d=Math.hypot(du,ds),sp=1.15;if(d<.06){q.path.shift();if(!q.path.length){q.path=null;place(q)}}
+        if(q.path){const k=Math.min(1,sp*dt/Math.max(d,.001));q.pu+=du*k;q.ps+=ds*k;const [x2,z2]=wiLW(e,q.pu,q.ps);q.root.position.set(x2,0,z2);let dh=wiLH(e,du,ds)-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*6);
+          if(q.tag)q.tag.position.set(x2,2.05+(q.i%2)*.27,z2);X.npcPose(q.id,q.K,dt,sp);return}}
       const x=q.x,z=q.z;q.cd=Math.max(0,(q.cd||0)-dt);const d=w&&Math.abs((w.y||0)-q.y)<.5?Math.hypot(w.x-x,w.z-z):99;if(d<nd){nd=d;near=q}
       const look=d<3.5?Math.atan2(w.x-x,w.z-z):q.h0;   // 가까이 오면 몸을 플레이어 쪽으로
-      if(q.root){let dh=look-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*3);X.npcPose(q.id,q.K,dt)}
+      if(q.root){const yd=X.stuYield&&X.stuYield(q,x,z,q.y,dt),yw=q.yv>.3;if(yd||q.ox){q.root.position.set(x+q.ox,q.y,z+q.oz);if(q.tag)q.tag.position.set(x+q.ox,q.y+2.05+(q.i%2)*.27,z+q.oz)}   /* 학생들5: 플레이어 앞길이면 옆으로 비킴(index.html stuYield) */
+        let dh=(yw?q.yh:look)-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*(yw?8:3));X.npcPose(q.id,q.K,dt,yw?Math.min(2,q.yv*1.4):0)}
       else{const h0=q.hh??q.h0;q.hh=h0+Math.atan2(Math.sin(look-h0),Math.cos(look-h0))*Math.min(1,dt*3);P.put(i,x,z,q.hh,Math.sin(tt*1.3+i)*.035,0,q.y)}});   // 모델 없는 학생: 팔 살짝 흔들며 숨쉬기
     P.flush();if(near&&!near.cd&&boxT<=0){say(near,me);near.cd=9}}}
 

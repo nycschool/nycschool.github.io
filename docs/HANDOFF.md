@@ -2,6 +2,20 @@
 
 새 대화에서 먼저 읽는 문서입니다. 작업 규칙은 `CLAUDE.md`에 있습니다.
 
+## dev1 → dev2 인수인계 (2026-12-16, 회원 로그인)
+- 브랜치 `claude/dreamy-franklin-i66x94`(dev2도 이 브랜치에서 이어 감, main 배포는 배포 세션). 자세한 것 `tools/account/README.md`
+- 끝낸 것: 이메일 + 메일로 받은 숫자 4개 로그인(school/account.js), 로그아웃 전까지 유지(ns-auth). 첫 접속 때 담당 선생님 픽시가 "전에 온 적 있어요?"(missions.js welcome, TOON.pixie), 테스트 전 교무실 K가 한 번 더, 레벨 정해진 뒤 저장 권유(나중에 가능, 미션 하나 끝나면 한 번 더), 첫 화면 '이미 계정이 있어요 → 로그인', 일시정지 메뉴 로그인·로그아웃. 로그인 창은 시안 B(아래 시트). 레벨은 로그인 뒤 왼쪽 위 칩에만, 기본 BRONZE I(level.js DEF, has()는 그대로 false). 대화 창 갈림길(talk.js pick 보기의 then·wait, 단계 if)
+- 서버: `tools/stats/Code.gs` 하나로 합침(통계 + 회원 + 관리자). 관리자 페이지 /admin/에 비밀번호 칸·회원 탭. 사용자에게 비밀번호 넣은 Code.gs를 파일로 보냄(공개 저장소엔 비밀번호 없음)
+- **dev2가 할 일**: 사용자가 Apps Script 배포 주소(…/exec)를 주면 `stats-config.js`의 STATS_URL·ACCOUNT_URL 둘 다에 넣고 `?v=` 올림(index.html·admin/index.html 둘 다) → 실제 메일 받기·로그인·관리자 페이지를 확인(시험 이메일은 사용자에게 번호 보기로 물음) → 확인 뒤 배포 요청(사용자 권장 보기 1)
+- 시험: 가짜 서버로 page.route를 쓰는 방식(스크래치 acc_test.js·talk_test.js는 사라질 수 있음. stats-config.js를 route로 바꿔 ACCOUNT_URL을 넣고, 그 주소 POST를 Code.gs와 같은 약속으로 답함)
+- 사실: 미션 진행(MISS.done)은 기기에도 저장되지 않아 기기끼리 맞추지 않음
+
+## 제이미2 → 제이미3 인수인계 (2026-12-16)
+- 사용자 요청 "목소리 선택": 학생 목소리 정하기(HANDOFF '미고6' 보기 1번). 학생(제이미·크리스·레이첼·케이트)마다 후보 A·B·C·D를 짧은 대사 한 줄씩 한 파일에 A→D 순서로 이어 들려주고(소리 파일, CLAUDE.md 목소리 후보 규칙) 번호로 고르게 한다. 고르면 `tools/voice/school_hi.py`의 VO를 바꿔 sfx/<id>/hi_n.mp3를 다시 만든다
+- **목소리 확정(2026-12-16 제이미3, 사용자가 후보 A~H 중 고름)**: 제이미 am_adam, 크리스 bm_lewis, 레이첼 af_aoede, 케이트 bf_lily(Kokoro-82M, 모두 lang en-us). 인사 hi_n.mp3 26개 다시 만듦(브랜치 claude/jamie3-voice). 예전 임시: 제이미 am_liam, 크리스 am_puck, 레이첼 af_heart, 케이트 af_bella. 준비: `tools/voice/jack_lines.py` 머리 줄(venv + kokoro-onnx, 모델은 github thewh1teagle/kokoro-onnx model-files-v1.0)
+- 크리스1 세션도 크리스 대사를 손보는 중이라 크리스 목소리는 그 세션과 겹치지 않게 확인
+- 테오 얼굴 기록(이름은 제이미로 바뀜): `tools/characters/makehuman/theo/README.md`
+
 ## 지금 상태 (2026-12-15)
 - 조직 `nycschool`, 저장소 `nycschool/nycschool.github.io`(공개), 브랜치 main. 실제 주소 https://nycschool.github.io/ (GitHub Pages, main에 올리면 자동 배포, 2026-12-15 첫 화면 확인함)
 - 시티 아케이드 0.460 본게임만 복제해 시작함. 시티 아케이드와 완전히 분리(사용자 요청)
@@ -35,6 +49,12 @@
 - 제이미에 남은 것(사용자가 고르기 전엔 하지 않음): 소개 문구(임시 'Old money, new start') 후보 A~D, 대사·목소리(잭 것 임시), 카드 대기 동작(잭 것), 목도리를 새 몸에 맞추기(지금은 어깨까지 퍼짐), 고르기 창 글자 "Who's behind the wheel?"
 - 재료(메이크휴먼 자산)는 컨테이너가 바뀌면 다시 받는다: theo/README.md '재료' 줄. 재료 폴더는 `<재료>/mpfb/mpfb/data`, `<재료>/sys`(+ `sys/comm/h2809`) 모양이어야 함. scipy 필요
 
+## 레이첼2 → 레이첼3 인수인계 (2026-12-16)
+- 브랜치 `claude/rachel`(이 브랜치에서 계속, main 배포는 '배포' 세션). 기록·만드는 법·남은 일은 `tools/characters/makehuman/rachel/README.md` 맨 아래
+- 레이첼2가 한 일: 블레이저 빨간 점(치마 삐져나옴), 게임 머리 12% 어둡게, 대사 187줄·목소리 af_aoede(sfx/rachel), 소개 문구 확정, 카드 고유 동작(머리 넘기기·손가락 인사·허리에 손)·서 있기(케이 값), 얼굴(입 작게·눈 양옆·광대·볼살), 표정 개선본(눈꺼풀·입 안쪽·34 unit·입꼬리 틈·상황 표정 face_expr rachel), 표정 후보 D(이 폭 0.78·faces.json), 이 사이 옅게
+- 레이첼3이 할 일(사용자 요청): ① 게임 모델 눈 감을 때 흰자 쐐기 ② 표정 42개 안어색 개선(anthropic-skills:until-not-awkward) ③ cheer 아랫니 틈. 마치면 rachel/README '표정 사용 제한' 줄을 풀지 사용자에게 물음
+- 재료는 컨테이너마다 다시 받음(rachel/README 1번 + 머리 2893, pip install scipy). 시험 서버는 일 끝나면 끔
+
 ## 어려운일2 (2026-12-15)
 - 케이트1 요청으로 케이트(학생 4) 얼굴을 사용자와 단계별로 확정함. 브랜치 `claude/kate`(어려운일1 브랜치를 합친 위). 기록 `tools/characters/makehuman/kate/README.md` 맨 아래 '얼굴 직접 다듬기'
 - 확정값은 `kate/kate.json`(warp·paint 포함): 눈 65%, 인중 짧게, 입술 F, 갸름 A, 이마 C, 눈 양옆+광대 A. 도구 `kate/face_warp.py`(모양 직접 휘기)·`kate/face_paint.py`(눈썹·눈화장 그림). 다른 학생 인물에도 쓸 수 있음
@@ -53,7 +73,7 @@
 ## 학교 작업 (미고5 → 미고6, 2026-12-15)
 - 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담). 아래 '미고5' 줄이 한 일
 - 미고6에서 사용자에게 물을 다음 할 일(번호 보기): 1 학생 목소리 정하기(학생마다 후보 A·B·C·D 짧게 이어 한 파일, tools/voice/school_hi.py의 VO 바꿔 다시 만듦, Kokoro 모델은 jack_lines.py 준비 줄대로 스크래치에 받기) 2 레이첼·크리스 말하는 장면 찍어 확인 3 과학실·미술실에도 학생 가게(SC_ALT·SC_PAIR) 4 전부 다 하기
-- 미고6: 3번(과학실·미술실에도 학생 가게) 끝냄 — SC_ALT2(fl 2), __school.stuMove(짝,2). 남은 보기: 1 목소리 정하기 2 레이첼·크리스 말하는 장면 확인
+- 미고6: 3번(과학실·미술실에도 학생 가게) 끝냄 — SC_ALT2(fl 2), __school.stuMove(짝,2). 목소리는 제이미3 확정본 가져옴. 남은 보기: 레이첼·크리스 말하는 장면 확인
 - 시험: 서버 8765, ?char=chris, ClaudeTest, 첫 화면 클릭(195,520) 후 #start.click(), window.__walker 옮기기, __school.stuMove(짝,층)·__school.mul(조명 배율). 행인 몸 밝기는 index.html kayLit(PED_GLOW)
 
 ## 학교 작업 (미고5, 2026-12-15)
@@ -94,6 +114,13 @@
 - 남은 것: ① 인물 고르기만 크림·버건디라 다른 세 화면(남색·금색)과 색이 다름 → 맞출지 시안으로 물을 것 ② 다른 화면(How to play, 게임 중 HUD, 미션 창) 디자인 ③ 인물이 여러 명일 때 고르기 카드 3장 모양은 확인 못 함
 - 시안은 항상 A~D 한 장(휴대폰 390×844)으로 그려 보여 주고 승인 뒤 적용(CLAUDE.md)
 
+## PD2 → PD3 인수인계 (2026-12-16, 화면 디자인)
+- 작업 브랜치 `claude/eloquent-galileo-a6uy0w`(main 미반영, 배포 세션이 가져감). PD3도 이 브랜치에서 이어 간다
+- PD2가 끝낸 것(CHANGELOG에 한 줄씩): 인물 고르기를 남색+금색으로(시안 A) + 카드 2장 이상일 때 이름 안 잘리게 / How to play 창(시안 A) / 미션 폴더(왼쪽 위 서랍 폴더 + 빨간 점, 미션 카드 오른쪽 위 폴더 버튼, 들어가는 모션, 시안 C, 목록 창은 시안 A: 할 일·끝낸 일 탭·진행 막대, 코드 `school/talk.js`의 `MF`) / 미션 카드를 맨 위로 / 일시정지 메뉴(시안 A)
+- 이제 남색(#0d1533→#1C2A5E)+금색(#c9a64a)이 첫 화면·플레이어 정보·인물 고르기·로딩·How to play·일시정지·미션 폴더에 적용됨
+- 남은 것: ① 대화 창(`school/talk.js`, 마이크·말풍선)·도시 소개·BUSTED·의상 고르기·'게임 끄기' 확인 창은 아직 점검 안 함(대화 창에 옛 빨강 #ff3b55 있음) ② 게임 중 HUD(돈·길 안내·별·조작 버튼)는 시안 A~D(`docs/mockups/hud_nomap_*.png`)를 그렸지만 사용자가 아직 고르지 않음 ③ 미션 카드 맨 위 이동·폴더로 들어가는 모션 중간·실제 미션을 끝까지 걸어 본 확인은 못 함
+- 시안은 항상 A~D 한 장(휴대폰 390×844)으로 그려 보여 주고 승인 뒤 적용(CLAUDE.md)
+
 ## 주제별 문서
 - 시티 아케이드 때의 인수인계 기록: `docs/HANDOFF_cityarcade.md`(지난 일 참고용, 평소엔 읽지 않음)
 - 코드 위치: `docs/CODEMAP.md` / 결정 기록: `docs/decisions.md` / 게임: `docs/game.md` / 도시: `docs/cities/<도시>.md`
@@ -122,8 +149,10 @@
 ## 학교PO4 (2026-12-15, 브랜치 claude/school-po3)
 - 교실 들어가기(사용자 선택 1: 카지노 VIP룸 방식, 버튼 없음): `cities/manhattan/extras.js` 맨 아래 '교실 들어가기' 블록(CL 교실 5곳, 시험 훅 window.__cls). 파란 두짝 문(2.4m 안이면 열림), 문 앞 1.6m 끌어 주기, 카메라 방향은 엔진 훅 `CX.camYaw`(index.html 카메라). 101 책상 줄을 문에서 비킴
 - 대화 번역보기(사용자 요청): `school/talk.js` 대사·미션 목표 알림은 영어만, 기기 언어가 영어가 아니면 오른쪽 아래 '번역보기'(한국어=대사의 ko, 다른 언어=브라우저 Translator → 구글 번역)
-- 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 크리스·케이트·후드티는 모델이 없어 단순 모형 그대로
-- 배포 요청은 아직 안 보냄(사용자가 고르지 않음)
+- 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel·chris). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 케이트·후드티는 모델이 없어 단순 모형 그대로(케이트 얼굴·머리는 케이트2 세션, 브랜치 claude/kate)
+- 케이트 게임용 모델은 케이트 세션이 만듦(2026-12-16 사용자 지정). chars/kate가 main에 들어오면 index.html `NPC_MODEL`에 'kate'를 더하면 미션 학생도 실제 모델(kayModel의 인물 목록에 kate가 있어야 chars/kate/에서 받음)
+- 미션(다음 미션 고르기·미션 내용)은 'PL' 세션이 담당(2026-12-16 사용자 지정). 학교PO 세션은 미션을 맡지 않음
+- 배포 요청: c37a167까지 배포 세션에 보냄(교실 들어가기·번역보기·레이첼 모델·시선 끌기)
 ## ET1 → ET2 인수인계 (영어 학습 게임, 2026-12-15)
 - 사용자 원칙: 영어공부 느낌 없이 최대한 게임스럽게. 시험지·점수 숫자 노출 금지, 영어를 알아들어야 상황이 풀리는 식
 - 결정: 처음 레벨은 등교 첫날 교무실 장면(직원이 말을 걸고 영어 대답 고르기)으로 정함 / 영어 풀이는 대화 선택지(이해해야 맞는 답, 틀리면 인물 반응이 달라지고 재시도). 단어 뜻 도움(Q3)은 고르지 않음 → 하지 않음
@@ -149,6 +178,14 @@
   - 남은 것: `chars/kate/kate_game.json` 404(main에도 있음). 다른 인물 json도 소수 줄이기 가능(다른 세션이 고치는 중이라 안 건드림)
 - 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS
 
+## 학교PO4 → 미고PO5 인수인계 (2026-12-16)
+- 브랜치 `claude/school-po3` 그대로 이어 씀(배포는 '배포' 세션 전담, main에 직접 올리지 않음)
+- 배포 요청은 f692646까지 보냄(교실 들어가기·번역보기·레이첼/크리스 모델·시선 끌기). 그 뒤 커밋(학생 안경 9dd3136 등)은 아직 배포 요청 안 함
+- 실제 주소(https://nycschool.github.io/) 확인은 아직 안 함: 교실 101 문으로 걸어 들어가기, LOCKDOWN 크리스·레이첼 실제 모델, 휴대폰 걷기 빈 화면 끌기 시선, 대화·목표 알림 번역보기, 학생 안경
+- 학생 안경: 자료실 6가지 `chars/glasses`, 도구·기록 `tools/characters/makehuman/glasses_lib/README.md`. 시안 도구(인물 머리에 안경 씌워 찍는 view.html·shoot.js)는 학교PO4 스크래치에만 있었음 — 필요하면 README대로 다시 만듦
+- 담당 나눔: 미션은 'PL' 세션, 케이트 모델은 케이트 세션. 케이트 모델이 main에 오면 index.html `NPC_MODEL`에 'kate' 추가
+- 할 일(대기): 케이트 모델 `chars/kate`가 main에 들어오면 index.html `NPC_MODEL`(4928줄 근처)에 'kate' 한 줄 추가. 2026-12-16 미고PO5 확인 때는 main·claude/kate 모두 없음
+- 시험 방법: 서버 8765 + playwright, ca-player {char:'jamie',name:'ClaudeTest'}. 미션 끄기 `__miss.M`(npcs 지우고 done 채움), 교실 훅 `window.__cls`, 시선 `window.__look`, 여러 인물 `window.__npc`, 학생 `window.__stu`
 ## FD2 → FD3 인수인계 (2026-12-16)
 - 작업 브랜치 `claude/peaceful-edison-bsgwfn`(main에 직접 올리지 말고 '미고배포' 세션에 배포 요청). FD2가 한 일은 모두 이 브랜치에 있고 배포 요청 보냄(마지막 a7ba83f). 실제 주소 확인은 아직
   - 첫 화면 로딩: 위 'FD1 → FD2' 아래 '첫 화면 로딩 속도' 항목 참고(CITYJOB, CX.part, CX.cityWait)
@@ -156,3 +193,24 @@
   - 시점(사용자 선택 A, 배그 모바일 14·15번 참고): `FPV`(isTouch 옆, 늘 true로 시작), `viewUI()`가 버튼 글자 TPP/FPP, 휴대폰은 `#b-view`를 `#touch` 안 패드 오른쪽 아래로, PC는 오른쪽 위·V키. 걷기 패드 CSS `#touch.foot #steer`(▲▼ span 추가)
 - 인물 파일(베스·올드킹(odin) 등 안 쓰는 인물)은 그대로 두기로 함(사용자 선택 1)
 - 다음 할 일 후보(사용자에게 물을 것): ① 배포 뒤 실제 휴대폰에서 패드·시점 버튼 써 보고 고칠 점 ② 배그 4번 둘러보기(눈) 버튼 시안
+- ET2 추가: K 실제 모델(index.html charModel·kayInst, 미션 인물 d.mh, 말할 때 입 missMouth. 예전 카드용 CharNpc는 안 씀), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
+- 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard).
+- 수업 3과목(2026-12-16 사용자 선택: 화면 시안 A, 선생님마다 방식 다르게, 영어 엠버·세계사 오크·한국어 네이비스): missions.js english·history·korean, 교실 101. LOCKDOWN 뒤 차례로(교실을 나갔다 들어오면 다음 수업). 칠판 글은 아직 '미국사' 그대로 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
+
+## ET2 → ET3 인수인계 (영어 학습 게임, 2026-12-16)
+- 작업 브랜치: `claude/zealous-einstein-pv388v` (ET1·ET2와 같음, main 배포는 배포 세션)
+- ET2에서 한 것: 교무실 장면(시안 A, 직원 K, 1층 교무실 방 시안 B), 대답 고르기로 처음 레벨, 영어 경험치·레벨업, 레벨대별 대사(easy/hard), K 카운터에 남음, 학교 안 인물 실내 밝기, 플레이어용 모델 코드로 미션 인물(charModel·kayInst, 말할 때 입 missMouth), 수업 3과목(교실 101: 영어 엠버·세계사 오크·한국어 네이비스, 선생님마다 방식 다름)
+- 플레이어 실습 과목: 영어·세계사·외국어(한국어) 3개(docs/WORLD.md)
+- 첫 할 일(2026-12-16 사용자 선택 1·2): ① 칠판 글을 과목마다 바꾸고 선생님이 더 크게 보이게(지금 칠판은 extras.js 교실 101의 'Welcome to U.S. History!' 고정, 선생님은 칠판 앞 u 14.2 s 20.4라 대화 카메라에서 작게 보임) ② 과목마다 2·3번째 수업 늘리기(school/missions.js english·history·korean 뒤에, req·fresh·call 방식 그대로, 선생님별 방식 유지: 엠버=마법 주문 고치기 고르기, 오크=옛이야기 듣고 말로 다시 말하기, 네이비스=기계에게 한국어 낱말을 영어로 설명)
+- 대사를 쓸 때는 world 스킬(docs/WORLD.md) 먼저. 칠판 등 디자인 변경은 시안 A~D 먼저
+- 시험: node tools/tests/school_classes.js · school_office.js · school_levels.js (서버 python3 -m http.server 8802 --bind 127.0.0.1, 끝나면 끔)
+
+## TR1 → TR2 인수인계 (2026-12-16, 화면 글 여러 언어)
+- 작업 브랜치 `claude/trusting-faraday-85homt`(커밋 6b57661까지). main 배포는 '미고배포' 세션에 요청함(2cc113b까지 요청, 그 뒤 334fe0c·6b57661은 아직 요청 안 함)
+- 제목: 한국어 그대로, 영어 Suddenly, I'm a New York High Schooler, 일본어 突然、ニューヨークの高校生になった, 스페인어 De repente, estudiante de secundaria en Nueva York(`docs/decisions.md`)
+- `lang.js`: 화면 글 사전 `TX('한국어 원문')`, HTML은 `data-tx`. 언어 = 게임하는법에서 고른 것(cx-howlang) → 기기 언어 → ko·en·ja·es 밖은 영어. 바뀌면 `ns-lang` 이벤트
+- 사용자 규칙: 학생 이름(Jamie·Chris·Rachel·Kate)은 모든 언어에서 영어(한국어 번역 대사 속 이름도). 대사·미션 목표는 영어 + 번역보기(영어 공부용) 그대로
+- 일본어 기기로 플레이해 본 할 일(사용자가 아직 번호를 안 고름): 1 일시정지 화면(Paused·Resume·Sound·Game off, 게임하는법 밑 작은 글 겹침) 2 인물 고르기(STEP·Student ID·Enroll·소개 문구) 3 플레이어 정보 화면 4 첫 화면 위 Credit $0·Goal $20,000 남아 있음 5 게임 화면 위 표시창·FIRST DAY 상자·번역 보기·시계가 몰려 겹침 6 실제 뉴욕 시각이라 새벽에 학교 7 처음 알림(School hallway)이 인물과 겹침 8 목표 상자의 번역 보기 글자가 겹침 9 복도 EXIT까지 키보드로 14초 걸어도 못 감(확인 필요)
+- 시험: `python3 -m http.server 8765`, playwright locale:'ja-JP' 등, #tapStart → #chGo → #idName 'ClaudeTest' → #idGo. 끝나면 서버 끄기
+
+- TR2(2026-12-16): 할 일 1~9 전부 끝냄(사용자 '전부 다 하기' + '시스템메뉴화면도'). 자세한 것은 CHANGELOG 맨 아래 TR2 줄. 일시정지 메뉴는 영어 큰 글 + 작은 번역 방식(How to play와 같은 모양). 학교 나가는 길은 복도 끝 EXIT가 아니라 로비 정문

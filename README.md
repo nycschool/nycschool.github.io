@@ -16,3 +16,4 @@
 ## 라이선스 표시
 
 - three.js: MIT License (`lib/THREE-LICENSE`)
+- 학생 안경 g427 "Glasses (modern form)": punkduck, MakeHuman 커뮤니티 자료실(nid 427), CC-BY 4.0. 나머지 안경(g153·g158·g928·g1233·g3334)은 CC0 (`chars/glasses/`)
