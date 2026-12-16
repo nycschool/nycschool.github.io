@@ -100,6 +100,10 @@ input[type=search],input[type=password]{width:100%;padding:11px 12px;border:1px 
       <div class="kpis">
         <div class="k"><b id="kAll">0</b><span>전체 플레이어</span></div>
         <div class="k"><b id="kToday">0</b><span>오늘 새로 온 사람</span></div>
+        <div class="k"><b id="kStop">-</b><span>가장 많이 멈춘 미션</span></div>
+        <div class="k"><b id="kLv">-</b><span>가장 많은 레벨</span></div>
+        <div class="k"><b id="kMiss">0</b><span>미션 완료 (전체)</span></div>
+        <div class="k"><b id="kDist">0km</b><span id="kDistS">걸은 거리</span></div>
         <div class="k"><b id="kCountry">0</b><span>국가 수</span></div>
         <div class="k"><b id="kAvg">0분</b><span>1인당 평균 플레이 시간</span></div>
         <div class="k"><b id="kActive">0</b><span>오늘 플레이한 사람</span></div>
@@ -111,11 +115,11 @@ input[type=search],input[type=password]{width:100%;padding:11px 12px;border:1px 
       <div class="sec"><h3>방문 (최근 7일)</h3><div class="kpis" style="padding:0 0 10px"><div class="k" style="background:var(--bg)"><b id="vToday">0</b><span>오늘 방문</span></div><div class="k" style="background:var(--bg)"><b id="v7">0</b><span>7일 방문</span></div></div>
         <div id="vFunnel"></div><p class="note">방문은 페이지를 연 횟수. 출발 안 함 = 첫 화면이나 입력 창에서 나간 방문</p></div>
       <div class="sec"><h3>들어온 경로</h3><div id="cRef"></div></div>
-      <div class="sec"><h3>플레이 내용 (전체 판)</h3><div id="cPlay"></div></div>
+      <div class="sec"><h3>미션 진행 (끝낸 사람 · 앞 미션 대비 %)</h3><div id="cMiss"></div><p class="note">미션·레벨은 2026-12-16 기록 시작. 그 전 판은 빠짐</p></div>
+      <div class="sec"><h3>레벨 분포</h3><div id="cLv"></div></div>
       <div class="sec"><h3>하는 시간대 (현지 시각)</h3><div class="days" id="cHour"></div><div class="dlab"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>23시</span></div></div>
       <div class="sec"><h3>국가 상위</h3><div id="cCountry"></div></div>
       <div class="sec"><h3>연령대</h3><div id="cAge"></div></div>
-      <div class="sec"><h3>도시별</h3><div id="cCity"></div></div>
       <div class="sec"><h3>기기</h3><div id="cDev"></div></div>
       <div class="sec"><h3>브라우저</h3><div id="cBrw"></div></div>
       <div class="sec"><h3>화면 방향 (판 기준)</h3><div id="cOri"></div></div>
@@ -179,7 +183,6 @@ function render(){const P=D.players.filter(p=>p.name),S=D.sessions;
   bars($('#cCountry'),count(P,p=>p.country||'-'),cn,'',6);
   const ages=count(P,p=>p.age||'-');const ordered={};Object.keys(AGE).concat('-').forEach(k=>{if(ages[k])ordered[k]=ages[k]});
   bars($('#cAge'),ordered,k=>AGE[k]||'미입력','b');
-  cities(S);
   bars($('#cDev'),count(P,p=>String(p.device||'').split(' · ')[0]),k=>({phone:'휴대폰',tablet:'태블릿',desktop:'PC'}[k]||k),'b');
   const rec=P.slice().sort((a,b)=>new Date(b.firstSeen)-new Date(a.firstSeen)).slice(0,10);
   $('#recent').innerHTML=rec.length?rec.map(p=>`<div class="row" data-pid="${esc(p.pid)}"><div>${esc(p.name)} · ${esc(cn(p.country))} · ${esc(AGE[p.age]||'미입력')}</div><span>${dur(p.playSec)} · ${ago(p.firstSeen)}</span></div>`).join(''):'<p class="empty">아직 없음</p>';
@@ -188,10 +191,7 @@ function render(){const P=D.players.filter(p=>p.name),S=D.sessions;
   $('#vToday').textContent=fmt(V.filter(v=>today(v.at)).length);$('#v7').textContent=fmt(V7.length);
   const stg=count(V7,v=>v.stage||'title');bars($('#vFunnel'),{started:stg.started||0,signup:stg.signup||0,title:stg.title||0},k=>({started:'출발함',signup:'입력만 함',title:'출발 안 함'}[k]),'b');
   bars($('#cRef'),count(P,p=>p.ref||'(기록 전)'),k=>k==='direct'?'직접 입력·북마크':k,'',8);
-  const sum=k=>S.reduce((a,s)=>a+(+s[k]||0),0),SN=S.filter(s=>s.jobs!==''&&s.jobs!=null);
-  $('#cPlay').innerHTML=`<dl class="kv"><dt>미션 완료</dt><dd>${fmt(sum('jobs'))}번 (배달 ${fmt(sum('jobsDelivery'))} · 걸어서 ${fmt(sum('jobsWalk'))} · 레이스 ${fmt(sum('jobsRace'))} · 경찰 따돌리기 ${fmt(sum('jobsEscape'))}${sum('jobsOther')?' · 기타 '+fmt(sum('jobsOther')):''})</dd>
-    <dt>경찰에 잡힘</dt><dd>${fmt(sum('busted'))}번</dd><dt>최고 수배 별</dt><dd>${Math.max(0,...S.map(s=>+s.maxStars||0))}★ (판 평균 ${SN.length?(sum('maxStars')/SN.length).toFixed(1):0})</dd>
-    <dt>주행 거리</dt><dd>${(sum('distKm')).toFixed(1)}km (판 평균 ${SN.length?(sum('distKm')/SN.length).toFixed(1):0}km)</dd><dt>목표 달성한 판</dt><dd>${fmt(S.filter(s=>+s.goal).length)}판 / ${fmt(SN.length)}판</dd></dl>`;
+  school(S);
   const hr=Array(24).fill(0);S.forEach(s=>{if(s.localHour!==''&&s.localHour!=null)hr[+s.localHour]+=+s.playSec||0});const hm=Math.max(1,...hr);
   $('#cHour').innerHTML=hr.map((v,h)=>`<i class="${v?'':'z'}" style="height:${v?Math.max(4,v/hm*100):3}%" title="${h}시 ${mins(v)}"></i>`).join('');
   bars($('#cBrw'),count(P,p=>p.browser||'(기록 전)'),k=>k,'b');
@@ -200,13 +200,24 @@ function render(){const P=D.players.filter(p=>p.name),S=D.sessions;
   list();
   $('#sub').textContent='구글 시트 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 새로고침'}
 
-// 도시별: 판 수(막대), 평균 플레이 시간, 평균 번 돈. 판이 없는 도시도 0으로 보여 준다
-function cities(S){const m={};Object.keys(CITIES).forEach(k=>m[k]={n:0,t:0,e:0});
-  S.forEach(s=>{const k=s.city||'?';const o=m[k]||(m[k]={n:0,t:0,e:0});o.n++;o.t+=+s.playSec||0;o.e+=+s.earned||0});
-  const arr=Object.entries(m).sort((a,b)=>b[1].n-a[1].n),max=Math.max(1,...arr.map(x=>x[1].n));
-  $('#cCity').innerHTML=arr.map(([k,o])=>{const c=CITIES[k]||[k,'',0];
-    return `<div class="city"><div class="hd"><span>${flag(c[1])}</span><b>${esc(c[0])}</b>${c[2]?'<em>BETA</em>':''}<s>${fmt(o.n)}판</s></div><span class="tr"><i style="width:${o.n/max*100}%"></i></span>`+
-      `<div class="st"><span><b>${o.n?mins(o.t/o.n):'-'}</b>평균 플레이</span><span><b>${o.n?'$'+fmt(o.e/o.n):'-'}</b>평균 번 돈</span></div></div>`}).join('')}
+// 학교 진행(2026-12-16 dev2, 시안 B): 서버 칸을 늘리지 않고 학교 게임에서 안 쓰는 칸을 씀. jobsRace=끝낸 미션(MS 순서 비트), jobsEscape=레벨 단계+1(1 이상이면 기록 시작 뒤 판)
+const MS=[['welcome','WELCOME'],['office','FIRST DAY'],['lockdown','LOCKDOWN'],['english','ENGLISH'],['history','WORLD HISTORY'],['korean','KOREAN']];
+const rec_=s=>+s.jobsEscape>=1;   // 기록 시작 뒤 판
+const smiss=s=>MS.filter((x,i)=>(+s.jobsRace||0)&(1<<i)).map(x=>x[0]),slv=s=>Math.max(0,(+s.jobsEscape||0)-1);
+const lvName=st=>{st=+st||0;if(!st)return '테스트 전';if(st>=29)return 'S'+(st-28);return TN[Math.ceil(st/4)-1]};
+function byPid(S){const m={};S.filter(rec_).forEach(s=>{const o=m[s.pid]||(m[s.pid]={done:new Set(),lv:0,lt:0});
+  smiss(s).forEach(x=>o.done.add(x));const t=+new Date(s.updatedAt)||0;if(slv(s)&&t>=o.lt){o.lv=slv(s);o.lt=t}});return m}
+function school(S){const R=byPid(S),ppl=Object.values(R);
+  const cnt=MS.map(([id])=>ppl.filter(o=>o.done.has(id)).length),cm=Math.max(1,...cnt);
+  $('#cMiss').innerHTML=ppl.length?MS.map(([id,nm],i)=>{const v=cnt[i],pv=i?cnt[i-1]:0,pc=i?(pv?Math.round(v/pv*100)+'%':'-'):'';
+    return `<div class="bar"><em style="width:118px">${nm}</em><span class="tr"><i style="width:${v/cm*100}%"></i></span><s style="white-space:nowrap">${fmt(v)}${pc?' <b style="color:var(--hot)">'+pc+'</b>':''}</s></div>`}).join(''):'<p class="empty">아직 없음</p>';
+  const stop={};ppl.forEach(o=>{let last=-1;MS.forEach(([id],i)=>{if(o.done.has(id))last=i});if(last<MS.length-1){const k=MS[last+1][1];stop[k]=(stop[k]||0)+1}});
+  const st=Object.entries(stop).sort((a,b)=>b[1]-a[1])[0];$('#kStop').textContent=st?st[0]:'-';
+  const lv={};ppl.forEach(o=>{const k=lvName(o.lv);lv[k]=(lv[k]||0)+1});
+  const LV={};['테스트 전',...TN,'S1','S2','S3'].forEach(k=>{if(lv[k])LV[k]=lv[k]});bars($('#cLv'),LV,k=>k,'b');
+  const top=Object.entries(lv).filter(([k])=>k!=='테스트 전').sort((a,b)=>b[1]-a[1])[0];$('#kLv').textContent=top?top[0]:'-';
+  $('#kMiss').textContent=fmt(cnt.reduce((a,v)=>a+v,0));
+  const km=S.reduce((a,s)=>a+(+s.distKm||0),0);$('#kDist').textContent=km.toFixed(1)+'km';$('#kDistS').textContent='걸은 거리 (판 평균 '+(S.length?(km/S.length).toFixed(1):0)+'km)'}
 
 // 플레이어 자세히: 목록·최근 가입에서 누르면 연다. 주소 끝 #p=<pid>라 뒤로 가기로 돌아온다
 const dt=t=>{const d=new Date(t);return isNaN(d)?'-':d.toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
@@ -218,24 +229,24 @@ function openPlayer(pid,push){const p=D.players.find(x=>String(x.pid)===String(p
   const cur=document.querySelector('.tabs button[aria-selected="true"]');if(cur)prevTab=cur.dataset.t;
   if(push!==false)try{history.pushState({pid},'','#p='+encodeURIComponent(pid))}catch(e){}
   const S=D.sessions.filter(s=>String(s.pid)===String(pid)).sort((a,b)=>new Date(b.startedAt)-new Date(a.startedAt));
-  const tot=S.reduce((a,s)=>a+(+s.playSec||0),0),earn=S.reduce((a,s)=>a+(+s.earned||0),0);
+  const tot=S.reduce((a,s)=>a+(+s.playSec||0),0);
   const days=new Set(S.map(s=>dkey(s.startedAt)));
   const online=Date.now()-new Date(p.lastSeen)<3*60e3;
   // 도시별
-  const bc={};S.forEach(s=>{const o=bc[s.city]||(bc[s.city]={n:0,t:0,e:0});o.n++;o.t+=+s.playSec||0;o.e+=+s.earned||0});
-  const cityRows=Object.entries(bc).sort((a,b)=>b[1].t-a[1].t).map(([k,o])=>{const c=CITIES[k]||[k,'',0];return `<div class="row"><div>${flag(c[1])} ${esc(c[0])}<small>${o.n}판 · ${mins(o.t)} · 번 돈 $${fmt(o.e)}</small></div></div>`}).join('');
+  const me_=byPid(S)[pid]||{done:new Set(),lv:0};
+  const missRows=MS.map(([id,nm])=>`<div class="row"><div>${me_.done.has(id)?'✓':'·'} ${nm}</div><span>${me_.done.has(id)?'끝냄':''}</span></div>`).join('');
   // 최근 14일 플레이 시간
   const per={};S.forEach(s=>{const k=dkey(s.startedAt);per[k]=(per[k]||0)+(+s.playSec||0)});
   const ds=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);ds.push(dkey(d))}
   const mx=Math.max(1,...ds.map(k=>per[k]||0));
   const bars=ds.map(k=>`<i class="${per[k]?'':'z'}" style="height:${per[k]?Math.max(4,per[k]/mx*100):3}%" title="${k} ${mins(per[k]||0)}"></i>`).join('');
   const V=(D.visits||[]).filter(v=>String(v.pid)===String(pid)||String(v.vid)===String(pid)).sort((a,b)=>new Date(b.at)-new Date(a.at));
-  const jobsT=S.reduce((a,s)=>a+(+s.jobs||0),0),distT=S.reduce((a,s)=>a+(+s.distKm||0),0),bustT=S.reduce((a,s)=>a+(+s.busted||0),0);
+  const distT=S.reduce((a,s)=>a+(+s.distKm||0),0);
   const vRows=V.slice(0,30).map(v=>{const c=CITIES[v.city]||[v.city,'',0];return `<div class="row"><div>${flag(c[1])} ${esc(c[0])} · ${({started:'출발함',signup:'입력만 함',title:'출발 안 함'})[v.stage]||esc(v.stage)}<small>머문 시간 ${dur(v.staySec)} · ${esc(v.browser||'')} · ${({portrait:'세로',landscape:'가로'})[v.orient]||''} · ${esc(v.version||'')}</small></div><span>${dt(v.at)}</span></div>`}).join('');
   // 접속 기록
   const logs=S.map(s=>{const c=CITIES[s.city]||[s.city,'',0];return `<div class="log"><div class="t">${flag(c[1])} ${esc(c[0])}<span>${dt(s.startedAt)}</span></div>
-    <div class="m"><span>플레이 <b>${dur(s.playSec)}</b></span><span>돈 <b>$${fmt(+s.cashStart||0)} → $${fmt(+s.cashEnd||0)}</b></span><span>번 돈 <b>$${fmt(+s.earned||0)}</b></span>
-    ${s.jobs!==''&&s.jobs!=null?`<span>미션 <b>${fmt(+s.jobs||0)}번</b>${+s.jobs?' ('+[['jobsDelivery','배달'],['jobsWalk','걸어서'],['jobsRace','레이스'],['jobsEscape','따돌리기'],['jobsOther','기타']].filter(([k])=>+s[k]).map(([k,n])=>n+' '+s[k]).join(' · ')+')':''}</span><span>잡힘 <b>${fmt(+s.busted||0)}번</b></span><span>최고 별 <b>${+s.maxStars||0}★</b></span><span>거리 <b>${(+s.distKm||0).toFixed(1)}km</b></span>${+s.goal?'<span><b>목표 달성</b></span>':''}<span>현지 <b>${s.localHour}시</b> 시작</span><span>화면 <b>${({portrait:'세로',landscape:'가로'})[s.orient]||'-'}</b></span>`:''}
+    <div class="m"><span>플레이 <b>${dur(s.playSec)}</b></span>
+    ${rec_(s)?`<span>레벨 <b>${esc(tier(slv(s)))}</b></span><span>끝낸 미션 <b>${esc(smiss(s).map(x=>(MS.find(m=>m[0]===x)||[x,x])[1]).join(', ')||'없음')}</b></span>`:''}<span>걸은 거리 <b>${(+s.distKm||0).toFixed(1)}km</b></span>${s.localHour!==''&&s.localHour!=null?`<span>현지 <b>${s.localHour}시</b> 시작</span>`:''}<span>화면 <b>${({portrait:'세로',landscape:'가로'})[s.orient]||'-'}</b></span>
     <span>마지막 기록 <b>${dt(s.updatedAt)}</b></span><span>버전 <b>${esc(s.version)}</b></span><span>기기 <b>${esc(dev(s.device))}</b></span>${s.browser?`<span>브라우저 <b>${esc(s.browser)}</b></span>`:''}</div></div>`}).join('');
   $('#pBody').innerHTML=`
   <div class="sec" style="margin-top:10px"><div class="prof"><span class="fl">${flag(p.country)||'🏳️'}</span><div><h2>${esc(p.name)}</h2><small>${esc(cn(p.country))} · ${esc(AGE[p.age]||'연령대 미입력')}</small></div></div>
@@ -244,17 +255,15 @@ function openPlayer(pid,push){const p=D.players.find(x=>String(x.pid)===String(p
   <div class="kpis" style="padding-top:0">
     <div class="k"><b>${fmt(S.length)}</b><span>판 수</span></div>
     <div class="k"><b>${mins(tot)}</b><span>총 플레이 시간</span></div>
-    <div class="k"><b>$${fmt(+p.bestCash||0)}</b><span>최고 돈</span></div>
-    <div class="k"><b>$${fmt(earn)}</b><span>총 번 돈</span></div>
+    <div class="k"><b>${esc(tier(me_.lv))}</b><span>레벨</span></div>
+    <div class="k"><b>${fmt(me_.done.size)}개</b><span>끝낸 미션</span></div>
     <div class="k"><b>${fmt(days.size)}일</b><span>접속한 날</span></div>
     <div class="k"><b>${S.length?mins(tot/S.length):'0분'}</b><span>판당 평균</span></div>
-    <div class="k"><b>${fmt(jobsT)}번</b><span>미션 완료</span></div>
-    <div class="k"><b>${distT.toFixed(1)}km</b><span>주행 거리</span></div>
-    <div class="k"><b>${fmt(bustT)}번</b><span>경찰에 잡힘</span></div>
+    <div class="k"><b>${distT.toFixed(1)}km</b><span>걸은 거리</span></div>
     <div class="k"><b>${fmt(V.length)}번</b><span>방문 (출발 안 함 ${fmt(V.filter(v=>v.stage!=='started').length)})</span></div>
   </div>
   <div class="sec"><h3>최근 14일 플레이 시간</h3><div class="days">${bars}</div><div class="dlab"><span>${ds[0].slice(5)}</span><span>오늘</span></div></div>
-  <div class="sec"><h3>도시별</h3>${cityRows||'<p class="empty">아직 없음</p>'}</div>
+  <div class="sec"><h3>미션</h3>${missRows}</div>
   <div class="sec"><h3>접속 기록 (${S.length}판, 최근 순)</h3>${logs||'<p class="empty">아직 출발한 적 없음</p>'}</div>
   <div class="sec"><h3>방문 기록 (최근 30번)</h3>${vRows||'<p class="empty">방문 기록 없음 (기록 시작 전 가입)</p>'}</div>
   <div class="sec"><h3>기본 정보</h3><dl class="kv">
