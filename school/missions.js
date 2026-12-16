@@ -16,7 +16,13 @@ window.SCHOOL_MISSIONS=[
        {t:"Yes, I have an account.",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.ask(go):go('no'),
         in:[{npc:"You're logged in! Your progress will be saved. Now go see K at the front office.",ko:"로그인됐어! 이제 진행이 저장돼. 교무실의 K에게 가 봐."}],   // 저장 내용이 있는 계정이면 이 줄 전에 받은 내용으로 새로 시작
         no:[{npc:"No problem. You can log in later from the pause menu. First, go see K at the front office!",ko:"괜찮아. 나중에 일시정지 메뉴에서 로그인할 수 있어. 먼저 교무실의 K에게 가 봐!"}]},
-       {t:"No, this is my first time.",ok:true,then:[{npc:"Welcome! Go to the front office. K will register you.",ko:"환영해! 교무실로 가 봐. K가 등록해 줄 거야."}]}]}}]}}}],
+       {t:"No, this is my first time.",ok:true,then:[   // 처음이면 가입할지 한 번 더 묻기(2026-12-16 미고PO5 사용자 요청)
+         {npc:"Welcome! Do you want to make an account? Then your progress is saved.",ko:"환영해! 계정을 만들래? 그러면 진행이 저장돼."},
+         {pick:{free:1,opts:[
+           {t:"Yes, sign me up.",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.open('save',r=>go(r==='in'?'in':'no')):go('no'),
+            in:[{npc:"Done! Your progress will be saved. Now go to the front office. K will register you.",ko:"됐어! 이제 진행이 저장돼. 교무실로 가 봐. K가 등록해 줄 거야."}],
+            no:[{npc:"That's okay. You can sign up later from the pause menu. Go to the front office. K will register you.",ko:"괜찮아. 나중에 일시정지 메뉴에서 가입할 수 있어. 교무실로 가 봐. K가 등록해 줄 거야."}]},
+           {t:"Maybe later.",ok:true,then:[{npc:"No problem. You can sign up anytime from the pause menu. Go to the front office. K will register you.",ko:"괜찮아. 일시정지 메뉴에서 언제든 가입할 수 있어. 교무실로 가 봐. K가 등록해 줄 거야."}]}]}}]}]}}]}}}],
  end:{title:'Welcome',sub:'담당 선생님 픽시'}},
 {id:'office',tag:'FIRST DAY',start:{u:-10,s:8,r:7},skip:()=>!!(window.LEVEL&&LEVEL.has()),   // 등교 첫날 교무실(2026-12-15 ET2, 사용자 선택: 시안 A·직원 K). 대답 고르기로 처음 영어 레벨을 정한다(lv 낮은 질문→높은 질문). 레벨이 이미 있으면 건너뜀
  steps:[
