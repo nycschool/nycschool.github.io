@@ -87,3 +87,5 @@
 - 2026-12-16 게임 연결(케이트3, 레이첼과 같은 방식): index.html `heroChar`·`kayModel` BR 목록·`KA.kate`(잭 값)·`NPC_MODEL`·`CHARS` 크리스 다음(소개 문구 'Born for the spotlight' 임시), `chars/idle.js` `WHO.kate`(레이첼 값 복사, 고유 동작도 레이첼 것 임시), `chars/face_expr.js` MAP(레이첼 값), 카드 사진 `img/chars/kate.webp`(card_photo.js). 대사·목소리는 없어서 케이 것을 씀. 로컬에서 고르기→정보(ClaudeTest)→복도 걷기 확인
 - 2026-12-16 사용자: 소개 문구 B 'Born for the spotlight' 확정(시안 kate_tag_20261216_145815.jpg)
 - 2026-12-16 사용자 '재킷 안 핑크 블라우스' → `kate/blouse.py`(재킷 V 틈 피부를 둥근 목선으로 칠함, 레이첼 3D 셔츠 조각은 케이트 몸 높이에서 계단처럼 각져서 안 씀). `BLOUSE=1 BLOUSECOL=R,G,B`로 켬(고르기 전이라 기본 끔). 후보 A 248,214,222 / B 244,194,206 / C 232,160,180 / D 226,104,150, 시안 kate_blouse_20261216_150623.jpg. rachel/shirt.py에 SHIRTCOL·SHIRTFIT·SHIRTDY 추가(기본값이면 레이첼 그대로)
+- 2026-12-16 사용자: 블라우스 D(진분홍 226,104,150) + '목부분 일자로' + '그냥 드레스셔츠로' → 기본으로 켬. `kate/blouse.py`(가슴·목 아래 칠하기, 목선 일자 NCURVE 0, NDY 0.20) + `kate/collar.py`(목 둘레에 서 있는 셔츠 깃 'shirt' 조각, 앞 V로 벌어짐, 뒤가 높고 앞이 낮음). 게임 모델 chars/kate에도 shirt 조각 들어감
+- 2026-12-16 사용자 '아랫입술 좀더 얇게' → 후보(lowerlip-volume-incr 0, warp lowlip) A 0.02 / B 0.05 / C 0.08 / D 0.11, 시안 kate_lowlip_20261216_151416.jpg. 고르기 기다림
