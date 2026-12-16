@@ -153,3 +153,5 @@
 ## 게임 제목 다른 말 (2026-12-16 TR1, 사용자 선택)
 - 한국어: 갑자기 미국고등학생이 되었다 (그대로. '미국'은 한국어 제목에만 씀)
 - 영어: Suddenly, I'm a New York High Schooler (아직 화면에 넣지 않고 기록만)
+- 일본어: 突然、ニューヨークの高校生になった (기록만)
+- 스페인어: De repente, estudiante de secundaria en Nueva York (기록만)
