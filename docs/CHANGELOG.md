@@ -1489,3 +1489,4 @@
 - 2026-12-16 세계관: 금융 거물과 케이트 집안은 할아버지들끼리 고교 동창 절친
 - 2026-12-16 세계관: 금융 거물 이름 리처드 올덴버그
 - 2026-12-16 제이미3: 학생 인사 목소리 확정(사용자 선택 6·7·4·8) 제이미 am_adam, 크리스 bm_lewis, 레이첼 af_aoede, 케이트 bf_lily. tools/voice/school_hi.py VO 바꾸고 sfx/<id>/hi_n.mp3 26개 다시 만듦
+- 2026-12-16 미고6: 제이미3 확정 학생 인사 목소리(제이미 am_adam·크리스 bm_lewis·레이첼 af_aoede·케이트 bf_lily) hi_n.mp3 26개·school_hi.py 가져옴
