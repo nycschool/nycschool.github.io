@@ -1,6 +1,6 @@
 #!/bin/bash
 # F3(학생 F 3번 변형: 갈색 머리, 피부 조금 어둡게)에 머리 하나 씌워 찍기
-S=/tmp/claude-0/s/836857831156/scratchpad; h=$1; O=$S/hf/$h; mkdir -p $O
+S=${S:-/tmp/claude-0/s/836857831156/scratchpad}; h=$1; O=$S/hf/$h; mkdir -p $O
 cd /home/user/nycschool.github.io/tools/characters/makehuman
 hd=$([ -d $S/R/sys/hair/$h ] && echo hair/$h || echo comm/h$h)
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.argv[2],tex='hair_h'+sys.argv[3]+'.png') for p in d['parts'] if p['name']=='hair'];json.dump(d,open(sys.argv[4],'w'))" $S/out/FB.json $hd $h $O/cfg.json
