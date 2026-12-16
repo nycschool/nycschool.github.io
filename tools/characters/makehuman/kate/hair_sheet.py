@@ -1,0 +1,12 @@
+from PIL import Image,ImageDraw,ImageFont
+import sys
+F=ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',22); FT=ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',32)
+L=[('long01','긴 생머리'),('bob01','단발'),('bob02','턱선 단발'),('braid01','한 갈래 땋기'),('ponytail01','포니테일'),('2893','지금 머리(웨이브)'),('1471','긴 머리 2'),('176','굵은 곱슬'),('182','프렌치 단발'),('207','머리띠 긴 머리'),('1677','안으로 말린 단발'),('1689','말린 단발+앞머리'),('2445','어깨 기장'),('2479','긴 머리 3'),('2477','올림머리+리본'),('2808','풍성한 웨이브'),('2810','일자 앞머리'),('3542','헝클어진 똥머리'),('3694','단발 3'),('1466','곱슬 긴 머리')]
+C=4;W=270;H=360;top=70
+S=Image.new('RGB',(C*W,top+5*(H+40)),'white');d=ImageDraw.Draw(S);d.text((16,16),'케이트 머리 모양 20가지',font=FT,fill='black')
+for i,(k,n) in enumerate(L):
+    im=Image.open(f'hs/{k}/p_0003.png').convert('RGB');w,h=im.size
+    im=im.crop((int(w*0.12),0,int(w*0.88),int(h*0.9))).resize((W,H))
+    x,y=(i%C)*W,top+(i//C)*(H+40);S.paste(im,(x,y+40))
+    d.rectangle([x,y,x+W-2,y+38],fill='#1C2A5E');d.text((x+8,y+7),f'{chr(65+i)} {n}',font=F,fill='white')
+S.save(sys.argv[1],quality=88)
