@@ -1395,3 +1395,4 @@
 - 2026-12-15 학생들1: 학생 조연 12명 중 1묶음(A~D) 얼굴 확정(A=B후보,B=B,C=D,D=D), 게임용 모델 chars/student_a~d(게임에는 아직 연결 안 함). 만드는 법 tools/characters/makehuman/students/gen_faces.py
 - 2026-12-15 학생들2: 학교 안 학생 21명을 학생 조연 모델 변형(chars/students.json)으로 바꿈(index.html stuCrowd, extras.js wiStu). 브랜치 claude/epic-keller-ybchx8
 - 2026-12-15 학생들2 안어색개선: 머리색 이름별 목표 색(STU_HC)·머리 끝 흰 점 줄임·어두운 피부 붉은 기 줄임(students.json·variants.py SKIN)
+- 2026-12-16 학생들3: 학생 조연 E~H 확정(아프리칸·히스패닉·북유럽 후보 중 E=B,F=B,G=C,H=B), chars/student_e~h, 변형 48명(A~H 번갈아), 은발 색

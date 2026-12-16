@@ -20,3 +20,11 @@
 - 만드는 법: `tools/characters/makehuman/students/gen_faces.py`의 `ST` 표에 E~H를 더해 후보 생성(여학생은 rachel/make_rachel.sh, 남학생은 theo/make_face.sh 방식). 재료는 theo/README.md '재료' 줄대로 다시 받는다
 - 확정하면: 게임용 모델 `chars/student_e`… → `variants.py`의 `BASES`에 한 줄 → `python3 tools/characters/makehuman/students/variants.py` → 엔진은 그대로 늘어남(머리색은 이름별 `STU_HC`로 칠하므로 hairMul만 맞으면 됨). 확인 사진 `node tools/tests/students_sheet.js <폴더> sheet`(서버 8802)
 - 학생들2에서 남긴 것: 앉은 학생 자세 확대 확인, B 모델 머리 틈 밝은 점, 휴대폰 성능 재기(사용자가 아직 고르지 않음)
+
+## 학생들3 (2026-12-16): 학생 E~H 확정
+- 명단(학생들 세션 roster): E 여 갈색 웨이브·목도리·도서관 공부 / F 남 검은 짧은머리·운동복 재킷·강당 농구공 / G 여 은발 단발·헤드폰·복도 음악 / H 남 금발 짧은머리·느슨한 타이·로비 휴대폰. 나머지 I~L은 아직(I 여 흑발 숏컷·스케치북·미술실, J 남 갈색 곱슬·과학 고글·과학실, K 여 밤색 땋은머리·치어 리본·강당, L 남 검은 머리·카메라·복도)
+- 사용자 요청: 후보끼리 "완전히 다르게" → 후보를 아프리칸·히스패닉·북유럽 3가지(인종 비율 + 피부 그림)로, 머리 모양도 후보마다 다르게(39가지 머리 모양 그림에서 추천 조합). `gen_faces.py`의 `FACE`·`SKIN`, 학생별 `hairs`
+- 확정(사용자 2232): E=B 히스패닉·긴 웨이브(2893), F=B 히스패닉·짧은 머리(short02), G=C 북유럽·앞머리 일자 단발(1681), H=B 히스패닉·남자 머리(2892) → `chars/student_e~h`. 남학생 게임용은 `theo/make_game.sh <후보폴더>`, 여학생은 make_rachel.sh가 만든 `game/`
+- 남학생 다른 머리: `theo/tex_theo.py`의 `MHAIR`(기본 재료 hair/<이름> 또는 comm/h<번호>), 앞머리 정리(hairfix)는 2809 말고는 끔. 피부: `SKINSRC`·`SKINTINT`. 은발: `rachel/hairgold.py`의 `HAIRGRAY`
+- 변형 48명: 학생마다 첫 변형(_0)은 명단 머리색(ORIG), 명단 순서는 A~H 번갈아(학교는 앞에서부터 21명을 씀). 엔진 `STU_HC`에 '은발' 추가
+- 재료: 머리 자료는 assets.json nid로 받음(2808 2893 176 1677 3694 1681 2892 등). 받다 끊기면 HTML이 저장되니 확인
