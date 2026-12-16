@@ -159,3 +159,10 @@
 - 담당 나눔: 미션은 'PL' 세션, 케이트 모델은 케이트 세션. 케이트 모델이 main에 오면 index.html `NPC_MODEL`에 'kate' 추가
 - 할 일(대기): 케이트 모델 `chars/kate`가 main에 들어오면 index.html `NPC_MODEL`(4928줄 근처)에 'kate' 한 줄 추가. 2026-12-16 미고PO5 확인 때는 main·claude/kate 모두 없음
 - 시험 방법: 서버 8765 + playwright, ca-player {char:'jamie',name:'ClaudeTest'}. 미션 끄기 `__miss.M`(npcs 지우고 done 채움), 교실 훅 `window.__cls`, 시선 `window.__look`, 여러 인물 `window.__npc`, 학생 `window.__stu`
+## FD2 → FD3 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(main에 직접 올리지 말고 '미고배포' 세션에 배포 요청). FD2가 한 일은 모두 이 브랜치에 있고 배포 요청 보냄(마지막 a7ba83f). 실제 주소 확인은 아직
+  - 첫 화면 로딩: 위 'FD1 → FD2' 아래 '첫 화면 로딩 속도' 항목 참고(CITYJOB, CX.part, CX.cityWait)
+  - 펀치 기능 제거(버튼 안 띄움, X키·왼쪽 클릭 삭제, 게임하는법 줄 삭제), 인물 *_game.json 소수 5자리
+  - 시점(사용자 선택 A, 배그 모바일 14·15번 참고): `FPV`(isTouch 옆, 늘 true로 시작), `viewUI()`가 버튼 글자 TPP/FPP, 휴대폰은 `#b-view`를 `#touch` 안 패드 오른쪽 아래로, PC는 오른쪽 위·V키. 걷기 패드 CSS `#touch.foot #steer`(▲▼ span 추가)
+- 인물 파일(베스·올드킹(odin) 등 안 쓰는 인물)은 그대로 두기로 함(사용자 선택 1)
+- 다음 할 일 후보(사용자에게 물을 것): ① 배포 뒤 실제 휴대폰에서 패드·시점 버튼 써 보고 고칠 점 ② 배그 4번 둘러보기(눈) 버튼 시안
