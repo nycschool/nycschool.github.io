@@ -74,6 +74,10 @@ function match(said,oks){const w=new Set(words(said));let best=0;
    한국어는 대사에 적힌 ko를 쓰고, 다른 언어는 브라우저 번역 기능(Translator) → 안 되면 구글 번역으로 받아 옴(대사 글만 보냄) */
 const LANG=String((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase(),LB=LANG.split('-')[0],NEED_TR=LB!=='en';
 const TRL={ko:['번역보기','번역 숨기기'],ja:['翻訳を見る','翻訳を隠す'],zh:['查看翻译','隐藏翻译'],es:['Ver traducción','Ocultar traducción'],fr:['Voir la traduction','Masquer la traduction'],de:['Übersetzung anzeigen','Übersetzung ausblenden'],pt:['Ver tradução','Ocultar tradução'],vi:['Xem bản dịch','Ẩn bản dịch'],ru:['Показать перевод','Скрыть перевод'],th:['ดูคำแปล','ซ่อนคำแปล'],id:['Lihat terjemahan','Sembunyikan terjemahan'],ar:['عرض الترجمة','إخفاء الترجمة'],it:['Mostra traduzione','Nascondi traduzione'],tr:['Çeviriyi gör','Çeviriyi gizle']}[LB]||['See translation','Hide translation'];
+/* 미션 이름표(FIRST DAY 등)는 플레이어 나라말로(2026-12-16 FD3 사용자 요청). 없는 말은 영어 그대로 */
+const TAGL={'FIRST DAY':{ko:'등교 첫날',ja:'登校初日',zh:'开学第一天',es:'PRIMER DÍA',fr:'PREMIER JOUR',de:'ERSTER TAG',pt:'PRIMEIRO DIA',vi:'NGÀY ĐẦU TIÊN',ru:'ПЕРВЫЙ ДЕНЬ',th:'วันแรก',id:'HARI PERTAMA',ar:'اليوم الأول',it:'PRIMO GIORNO',tr:'İLK GÜN'},
+ 'LOCKDOWN':{ko:'학교 봉쇄',ja:'校舎封鎖',zh:'学校封锁',es:'CIERRE TOTAL',fr:'CONFINEMENT',de:'ABRIEGELUNG',pt:'BLOQUEIO',vi:'PHONG TỎA',ru:'БЛОКИРОВКА',th:'ปิดล็อกโรงเรียน',id:'PENGUNCIAN',ar:'إغلاق المدرسة',it:'BLOCCO TOTALE',tr:'KİLİTLENME'}};
+const tagL=t=>(TAGL[t]&&TAGL[t][LB])||t;
 const trCache=new Map();let trTool=null;
 async function translate(t,ko){if(LB==='ko'&&ko)return ko;const key=LANG+'|'+t;if(trCache.has(key))return trCache.get(key);let out='';
   const lim=(pr,ms)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);   // 기기 번역 모델을 받느라 멈추면 3초 뒤 구글 번역으로
@@ -145,13 +149,13 @@ function answer(said,tapped,alts){const s=cur&&cur.step;if(!s||!s.me)return;
 function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
   el.querySelector('.av').style.background=D.face||'#e9b994';el.querySelector('.av').style.borderColor=D.hair||'#3a2516';
   el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=D.sub||'';
-  const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag||'';
+  const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag?tagL(D.tag):'';
   requestAnimationFrame(()=>el.classList.add('on'));setTimeout(next,450)}
 function close(fin){if(!cur)return;stopRec();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
   const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(c.done)c.done(!!fin)}
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
 let gEl=null;function goal(tag,t,ko){build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
-  if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tag)}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
+  if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tagL(tag))}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
   const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl)}}
 const TALK=window.TALK={on:false,picks:[],trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
 })();
