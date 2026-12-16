@@ -79,3 +79,4 @@
 - 여러 각도 시안 kate_hairY_angles_20261216_135704.jpg
 - 재료 받기 참고: 머리 3694는 assets.json nid 3694의 obj·mhmat·mhclo·diffuse(bob02_diffuse_brown.png) 네 파일만 받으면 됨. scipy는 pip로 설치
 - 2026-12-16 사용자: 잔머리 A(없음) 확정 → `hairtidy.py` WISP 기본 0. 전신 10각도(36도씩) `kate/body_shots.json` → 시안 kate_body10_*.jpg
+- 2026-12-16 사용자 '머리가 너무 작다' → face_warp.py에 머리 전체 크기 `head_s`(환경변수 HEAD_S로 시험) 추가, 후보 A 1.0 / B 1.05 / C 1.10 / D 1.15 시안 kate_headsize_20261216_142843.jpg. 고르기 기다림
