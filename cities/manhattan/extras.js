@@ -1358,7 +1358,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     const E=SCH.fl===2?WIN.sc2:WIN.sc1;let ri=-1;if(on&&E&&s>.25)ri=E.rooms.findIndex(r=>u>r.u0&&u<r.u1&&s>r.s0&&s<r.s1);
     if(ri>=0)wasIn=true;else if(wasIn&&on&&s<-.4&&Math.abs(u)<4){wasIn=false;try{T.toast('W 46th Street','You stepped out of school')}catch(err){}}else if(!on||s<-2)wasIn=false;
     if(ri<0){hud.style.display=btn.style.display='none';cur=null;return}
-    {const key=SCH.fl+'|'+ri;if(key!==lastT){lastT=key;hud.innerHTML='<b>🏫 '+TX(NM[SCH.fl-1][ri])+'</b>';hud.style.display='block';clearTimeout(hud.tm);hud.tm=setTimeout(()=>{hud.style.display='none'},2000)}}   // 새 방에 들어설 때만 방 이름을 2초 보여 줌(층은 빼고), 수업 남은 시간 줄은 뺌(2026-12-16 미고PO5 사용자 선택 1·'1층 빼고')
+    {const key=SCH.fl+'|'+ri;if(key!==lastT){lastT=key;hud.innerHTML='<b>🏫 '+TX(NM[SCH.fl-1][ri])+'</b>';hud.style.display='block';clearTimeout(hud.tm);hud.tm=setTimeout(()=>{hud.style.display='none'},1000)}}   // 새 방에 들어설 때만 방 이름을 1초 보여 줌(층은 빼고, 2초→1초 사용자 요청), 수업 남은 시간 줄은 뺌(2026-12-16 미고PO5 사용자 선택 1·'1층 빼고')
     cur=null;if(Math.abs(w.y-(SCH.fl-1)*4.6)<.3)for(let j=0;j<WIN.scLock.length;j++){const L=WIN.scLock[j];if(L.fl!==SCH.fl-1)continue;const a=L.ax==='s'?u:s,b=L.ax==='s'?s:u,dd=(b-L.at)*L.f;if(a<L.a0+.05||a>L.a1-.05||dd<0||dd>1.1)continue;
       const i=Math.min(L.n-1,Math.floor((a-L.a0)/((L.a1-L.a0)/L.n)));cur={L,i,fl:SCH.fl-1,no:(SCH.fl*1000)+j*40+i+101,where:TX('{0}층 · {1}',SCH.fl,NM[SCH.fl-1][ri]),x:w.x,z:w.z};break}
     btn.style.display=cur&&!SCH.door&&card.style.display!=='block'?'block':'none';
