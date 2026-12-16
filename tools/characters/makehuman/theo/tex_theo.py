@@ -9,7 +9,7 @@ def L(p,mode="RGB",size=None):
     return np.asarray(im).astype(float)
 def save(a,fn,mode="RGB",mx=1024):
     im=Image.fromarray(np.clip(a,0,255).astype(np.uint8),mode); im.thumbnail((mx,mx)); im.save(OUT+"/"+fn,quality=92)
-save(L("skins/young_caucasian_male/young_lightskinned_male_diffuse.png",size=(1024,1024))*np.array([1.02,0.99,0.97]),"skin.jpg")
+save(L(__import__("os").environ.get("SKINSRC","skins/young_caucasian_male/young_lightskinned_male_diffuse.png"),size=(1024,1024))*np.array([float(x) for x in __import__("os").environ.get("SKINTINT","1.02,0.99,0.97").split(",")]),"skin.jpg")   # 학생 조연: 피부 그림·색 바꾸기
 o=L("clothes/male_elegantsuit01/male_elegantsuit01_diffuse.png","RGBA"); H,W,_=o.shape
 rgb=o[...,:3]; lum=rgb.mean(2)/255.; sat=(rgb.max(2)-rgb.min(2))
 yy,xx=np.mgrid[0:H,0:W]/np.array([H,W])[:,None,None]
