@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* 시험용 처음 상태(2026-12-16 FD3 사용자 선택): 주소에 ?fresh=1이면 이 기기 기록(로그인·레벨·인사·설정)을 모두 지우고 처음 온 사람처럼 시작. 주소의 fresh는 지운다 */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get('fresh')!=='1')return;localStorage.clear();sessionStorage.clear();q.delete('fresh');var u=location.pathname+(q.toString()?'?'+q:'')+location.hash;history.replaceState(null,'',u)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="description" content="An open world driving game: cruise, deliver, race and escape the police through real Midtown Manhattan in live New York time and weather">
 <title>갑자기 미국고등학생이 되었다: Manhattan</title>
