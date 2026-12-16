@@ -770,9 +770,8 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=1"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=7"></script>
-<script src="school/missions.js?v=2"></script>
-<script src="school/login.js?v=1"></script>
+<script src="school/talk.js?v=6"></script>
+<script src="school/missions.js?v=1"></script>
 <!--CITY-LOAD-->
 <script>
 /* 도시 목록은 여기 한 곳(window.CITY_LIST). 새 도시는 cities/<id>/에 city.js·map.js(·extras.js)를 두고 아래에 한 줄만 넣으면 된다.
@@ -6464,7 +6463,6 @@ function startGame(){
   if(!AC)initAudio();else AC.resume();
   camPos.set(player.x,6,player.z+10);
   STATS.start();footStart();
-  if(window.LOGIN)setTimeout(()=>LOGIN.first(),700);   // 처음 온 비로그인자: 학생들을 불러오는 동안 픽시가 와서 전에 온 적 있는지 묻는다(2026-12-16 FD3, 시안 A)
   NOCAR?toast('School hallway','Walk to the EXIT at the end of the hall'):toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
 }
 // 시작 버튼: 전체화면으로 바꾸고, 잠깐 로딩 화면을 보여 준 뒤 시작한다
@@ -6659,7 +6657,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
       $('#chPanel').hidden=true;
       if(me&&edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 오른쪽 위 버튼: 캐릭터만 바꾸고 정보 화면은 안 감(2026-12-09 사용자 선택 4)
       if(me&&!me.char&&!edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 예전 플레이어: 정보는 있으니 캐릭터만 받는다
-      {const was=!!me;me={pid:me?me.pid:vid,name:'Player',country:'',age:'',char,sent:0};saveMe();dispatchEvent(new Event('ca-char'));sendMe();if(!was){stage='signup';visit()}const f=after;after=null;f&&f()}})};   // 닉네임·국가·연령대 입력 창은 띄우지 않는다(2026-12-16 FD3 사용자 요청: 로그인할 때 IP 지역·언어만)
+      $('#idErr').textContent='';$('#idPanel').hidden=false;setTimeout(()=>{if(!isTouch)$('#idName').focus()},50)})};
   // 잭이 먼저·처음 골라진 값(2026-12-08 사용자 요청). 이미 정보를 넣은 예전 플레이어(char 없음)는 그대로 케이
   const CHARS=[{id:'jamie',name:'JAMIE',tag:'Old money, new start'},{id:'rachel',name:'RACHEL',tag:'Sunshine with a secret'},{id:'chris',name:'CHRIS',tag:"I'm Chris Hartman."}];/* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
   /* 예전 인물은 고르기에서 뺌(2026-12-15 사용자 선택, docs/WORLD.md: 선생님·교직원으로 나올 예정). 모델·대사·목소리 코드는 그대로 둠. ?char=jack 처럼 주소로는 아직 볼 수 있음 */const CHARS_OLD=[{id:'jack',name:'JACK',tag:'Knows every shortcut'},{id:'kay',name:'KAY',tag:'Loves the open road'},{id:'blackred',name:'BLACKRAY',tag:'Never shuts up'},{id:'pixie',name:'PIXIE',tag:'Small but trouble'},{id:'navis',name:'NAVIS',tag:'Half machine'},{id:'deepdark',name:'DEEPDARK',tag:'Nyx is watching'},{id:'ember',name:'EMBER',tag:'Fire in her hands'},{id:'oak',name:'OAK',tag:'Grows on you.'},{id:'bess',name:'BESS',tag:'Royalty at the wheel'}];   // 올드킹(2026-12-13 킹2, 파일 이름 odin): 10번째, 문구 사용자 선택 A   // 오크(2026-12-12 사용자 결정: 8번째 오크, 9번째 베스. 새인물가오갤나무 세션 모델)   // 베스(2026-12-11 공주5): 소개 문구 2026-12-12 사용자 선택 1번   // 세리나(2026-12-11 세리나4, 파일 이름 ember): 대사·목소리 미정이라 케이 대사에 이름만(요정과 같은 묶음), 팔 자세는 케이 값   /* 딥다크(2026-12-11 마녀5): 사용자 지정 6번째, 대사 DLINES·목소리 sfx/deepdark/ */   // 네이비스(2026-12-11 새인물 네뷸라 세션, 대사·목소리는 미정: 케이 대사에 이름만). 순서는 docs/decisions.md '인물 순서'   // 블랙레드 소개 문구는 임시(데드풀대사1 세션)
