@@ -1314,7 +1314,9 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
     if(on&&lv&&w.speed>.1){for(const c of CL){if(c.fl!==fl)continue;const ds=s-c.s,du=c.u-u;if(Math.abs(ds)>1.6||Math.abs(du)>1.6||Math.abs(du)<.08)continue;const vs=Math.cos(w.h);if(vs*ds>=0||Math.abs(vs)<.3)continue;
       const nu=u+Math.sign(du)*Math.min(Math.abs(du),dt*2.4*Math.abs(vs)),nx=21.25-nu;if(window.__wiBlock&&window.__wiBlock(nx,w.z,w.y)===true)continue;w.x=nx;break}}
     // 카메라 방향
-    let tg=null;if(on&&!(window.__fpWalk&&window.__fpWalk())){if(room)tg=room.vy;else if(S.near){const c=S.near,dy=c.i>0?0:Math.PI,k=.45*Math.max(0,(3.5-nd)/3.5);tg=w.camYaw+wr(dy-w.camYaw)*k}}
+    const lk=window.__look&&performance.now()-window.__look.t<4000;   // 손가락으로 시선을 끄는 중·끈 뒤 4초는 카메라를 돌리지 않음
+    if(lk)S.cy=null;
+    let tg=null;if(on&&!lk&&!(window.__fpWalk&&window.__fpWalk())){if(room)tg=room.vy;else if(S.near){const c=S.near,dy=c.i>0?0:Math.PI,k=.45*Math.max(0,(3.5-nd)/3.5);tg=w.camYaw+wr(dy-w.camYaw)*k}}
     if(tg==null){if(S.cy!=null){S.cy+=wr(w.camYaw-S.cy)*Math.min(1,dt*3);if(Math.abs(wr(w.camYaw-S.cy))<.02)S.cy=null}}
     else{if(S.cy==null)S.cy=w.camYaw;S.cy=wr(S.cy+wr(tg-S.cy)*Math.min(1,dt*(room?2.2:3)))}
     if(S.cy!=null&&w.speed<.05&&!(window.TALK&&TALK.on))w.camYaw=S.cy;   // 손을 뗐을 때만 조작 방향이 카메라를 따라감
