@@ -299,7 +299,7 @@ html[lang=es] #title h1,html[lang=es] #loading .ldname{font-size:clamp(26px,7.6v
 #idMe{display:flex;align-items:center;gap:12px;width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,79,163,.1);color:var(--text);text-align:left}
 #idMe svg{width:44px;height:62px;flex:none}#idMe b{display:block;font:18px 'Bungee',var(--f-display)}#idMe small{font-size:12px;color:var(--dim)}
 /* 캐릭터 바꾸기: 오른쪽 위 사람 아이콘 동그라미(2026-12-08 사용자 선택 시안 1, docs/mockups/city_player_button.html). 예전 '캐릭터 · 닉네임 Change' 줄은 지움 */
-#cpChar{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);background:rgba(63,240,255,.1);color:var(--cyan)}#cpChar svg{width:21px;height:21px}
+#cpChar[hidden]{display:none!important}#cpChar{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);background:rgba(63,240,255,.1);color:var(--cyan)}#cpChar svg{width:21px;height:21px}
 @media (orientation:landscape) and (max-height:500px){#chPanel .cpIn{max-width:600px}#chPanel h2{font-size:20px;margin:0}#chPanel .idSub{margin:0 0 8px}.idStep{margin-top:0}#chList svg{max-width:84px}#chList .chF{height:130px}#chPanel #chList .chF{height:96px!important}#chSoon{display:none}#chGo{padding:9px;font-size:17px;margin-top:10px}#idMe{grid-area:pm;padding:4px 8px}#idMe svg{width:30px;height:42px}#idPanel .idStep{grid-area:st;text-align:left}}
 /* 캐릭터 고르기 새 디자인 B 학생증 + 색 맞춤 시안 A(2026-12-15 사용자 선택): 남색 전체 바탕 + 흰 학생증 카드 + 금색 테두리·버튼 */
 #chPanel{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
@@ -755,7 +755,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
   </div>
   <p class="arcFoot"><span id="credit"></span> · <span id="ver"></span></p>
   <div id="cityPanel" hidden><div class="cpIn">
-    <div class="cpHd"><button class="cpBack" id="cpBack" type="button">‹ Back</button><h2>Boarding</h2><button id="cpChar" type="button" aria-label="Change player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></button></div>
+    <div class="cpHd"><button class="cpBack" id="cpBack" type="button">‹ Back</button><h2>Boarding</h2><button id="cpChar" type="button" aria-label="Change player" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></button></div>
     <div id="cpList" role="radiogroup" aria-label="Cities"></div>
     <div class="cpGo"><button class="go" id="start" type="button">Go ▶</button></div>
   </div></div>
@@ -6918,7 +6918,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
  //   // 1열 탑승권이라 고른 도시가 아래에 있으면 그 자리로   // 플레이어 정보가 없으면 먼저 받는다. 도시 고르기부터 전체 화면(2026-12-04 사용자 요청)
  $('#tapStart').addEventListener('click',open);
  $('#cpBack').addEventListener('click',()=>{$('#cityPanel').hidden=true});
- $('#cpChar').addEventListener('click',()=>{$('#cityPanel').hidden=true;STATS.change(open)});   // 캐릭터·플레이어 정보 바꾸기(2026-12-07 사용자 선택)
+ /* 캐릭터는 한 번 고르면 바꿀 수 없다(2026-12-16 FD4 사용자 결정): 바꾸기 버튼 숨김. 처음부터 다시 하려면 로그아웃 또는 ?fresh=1 */   // 캐릭터·플레이어 정보 바꾸기(2026-12-07 사용자 선택)
  $('#title').addEventListener('click',ev=>{if(ev.target.closest('button,a,#howPanel,#cityPanel,#idPanel,#chPanel,#saved'))return;open()});   // 오락실처럼 화면 아무 데나 눌러도
  $('#start').addEventListener('click',ev=>{if(sel===CITY.id)return;ev.stopImmediatePropagation();const c=L.find(x=>x.id===sel);if(c){$('#ldCity').textContent=String(c.name).toUpperCase();if(window.ldPhoto)ldPhoto(c.id);$('#ldTip').textContent='';$('#loading').hidden=false;$('#cityPanel').hidden=true;navTo(c.url+(c.url.includes('?')?'&':'?')+'go=1',c.url)}},true);   // 다른 도시면 로딩 화면을 먼저 띄우고 그 주소로
  addEventListener('pageshow',e=>{if(e.persisted&&!running){$('#loading').hidden=true}});   // 뒤로 가기로 돌아오면 로딩 화면을 걷는다   // 다른 도시면 출발 대신 그 주소로(go=1: 가서 바로 출발)
