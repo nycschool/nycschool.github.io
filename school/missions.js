@@ -65,5 +65,66 @@ window.SCHOOL_MISSIONS=[
      {npc:"CODE ACCEPTED. Say a command.",ko:"코드 확인. 명령을 말하세요."},
      {me:{hint:"Turn off the music and unlock the doors.",ko:"음악을 끄고 문을 열어.",ok:["Turn off the music and unlock the doors","Turn off the music","Unlock the doors","Stop the music","Open the doors"]},easy:{me:{hint:"Stop the music.",ko:"음악 멈춰.",ok:["Stop the music."]}}},
      {npc:"MUSIC OFF. ALL DOORS UNLOCKED.",ko:"음악 꺼짐. 모든 문 열림."}]}}}],
- end:{title:'Lockdown lifted!',sub:'But who was the guy in the hoodie? To be continued...'}}
+ end:{title:'Lockdown lifted!',sub:'But who was the guy in the hoodie? To be continued...'}},
+/* ---- 수업 3과목(2026-12-16 ET2, 사용자 선택: 화면은 시안 A(대화 창), 선생님마다 방식이 다름. 선생님: 영어 엠버·세계사 오크·한국어 네이비스) ----
+   1층 교실 101(학교 좌표 u 6~18, s 10~22, 칠판 s 22). 선생님은 칠판 앞(u 14.2, s 20.4)에 서 있고, 교실에 들어오면 말을 건다.
+   req: 앞에 끝나야 하는 미션, fresh: 앞 수업이 끝난 뒤 교실을 한 번 나갔다 와야 시작, call: 시작 전 위 안내 글
+   방식: 엠버 = 마법 주문 고치기(낱말 뜻 고르기, 마법이 자꾸 실패함), 오크 = 300살 나무의 옛이야기를 듣고 말로 다시 말하기, 네이비스 = 감정을 배우는 기계에게 한국어 낱말을 영어로 설명해 주기 */
+{id:'english',tag:'ENGLISH',start:{u:12,s:14,r:4.2},req:['lockdown'],fresh:true,call:{t:'English class · Room 101',ko:'영어 수업 · 101호 교실로 가세요'},
+ steps:[
+  {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
+   npc:{kind:'kstaff',mh:'ember',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+    talk:{steps:[
+     {npc:"Good morning, class! I'm Ms. Ember. Today we learn new words... with magic. Watch!",ko:"좋은 아침, 여러분! 난 엠버 선생님이야. 오늘은 새 낱말을… 마법으로 배울 거야. 잘 봐!",
+      easy:{npc:"Hi, class! I'm Ms. Ember. Let's learn words with magic!",ko:"안녕, 여러분! 난 엠버 선생님이야. 마법으로 낱말을 배우자!"},
+      hard:{npc:"Morning, everyone! I'm Ms. Ember. Today's vocabulary comes with a little magic, so watch closely!",ko:"좋은 아침, 모두! 난 엠버 선생님이야. 오늘 낱말엔 마법이 좀 섞여 있으니 잘 봐!"}},
+     {npc:"Oops... my spell fizzled. I forgot the word! I wanted the board to shine. What does 'shine' mean?",ko:"앗… 주문이 피식 꺼졌어. 낱말을 까먹었어! 칠판이 빛나게 하려 했는데. 'shine'이 무슨 뜻이지?"},
+     {pick:{opts:[{t:"To give off bright light.",ok:true},{t:"To fall asleep.",re:"If the board fell asleep, we'd all be in trouble!",ko:"칠판이 잠들면 우리 다 큰일 나!"},{t:"To eat very quickly.",re:"The board isn't hungry, I promise.",ko:"칠판은 배 안 고파, 정말이야."}]}},
+     {npc:"Yes! It worked! Next spell. I need a word that means 'very, very tired'.",ko:"맞아! 됐다! 다음 주문. '아주아주 피곤한'이라는 낱말이 필요해."},
+     {pick:{opts:[{t:"Exhausted.",ok:true},{t:"Excited.",re:"Close, but excited means full of happy energy!",ko:"비슷하지만, excited는 신나서 기운이 넘친다는 뜻이야!"},{t:"Expensive.",re:"Expensive is about money. My bagel was expensive, but I'm not.",ko:"expensive는 돈 얘기야. 내 베이글은 비쌌지만 난 아니야."}]}},
+     {npc:"Perfect. I'm exhausted too. I keep dreaming of a place I can't remember...",ko:"완벽해. 나도 피곤해. 기억나지 않는 어떤 곳 꿈을 자꾸 꿔…",
+      hard:{npc:"Perfect. Honestly, I'm exhausted too. I keep dreaming about a place I can't quite remember...",ko:"완벽해. 솔직히 나도 지쳤어. 잘 기억나지 않는 어떤 곳 꿈을 자꾸 꿔…"}},
+     {npc:"Last spell, and this one is yours. Tell the class one thing you like. Start with 'I like'.",ko:"마지막 주문은 네 차례야. 네가 좋아하는 것 하나를 반 친구들한테 말해 봐. 'I like'로 시작해."},
+     {me:{hint:"I like music.",ko:"나는 음악을 좋아해.",ok:["I like","I like music","I like games","I like pizza","I like soccer","I love"]}},
+     {npc:"Lovely! Me? I like bagels. Every single day. Class dismissed!",ko:"멋지다! 나? 난 베이글이 좋아. 매일매일. 수업 끝!"}]}}}],
+ end:{title:'English class done',sub:'Ms. Ember · 영어 수업 끝'}},
+{id:'history',tag:'WORLD HISTORY',start:{u:12,s:14,r:4.2},req:['english'],fresh:true,call:{t:'World History · Room 101',ko:'세계사 수업 · 101호 교실로 가세요'},
+ steps:[
+  {goal:'Listen to Mr. Oak',ko:'오크 선생님 이야기를 들어요',
+   npc:{kind:'kstaff',mh:'oak',who:'Mr. Oak',sub:'세계사 선생님',face:'#573a22',hair:'#83804c',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+    talk:{steps:[
+     {npc:"Hello, students. I am Mr. Oak. I am three hundred years old. So history... I remember some of it.",ko:"안녕, 학생들. 나는 오크 선생님이다. 나는 300살이야. 그래서 역사는… 좀 기억이 나지.",
+      easy:{npc:"Hello, students. I am Mr. Oak. I am 300 years old. I remember old times.",ko:"안녕, 학생들. 나는 오크 선생님이다. 300살이야. 옛날 일을 기억하지."}},
+     {npc:"In 1773, I was a young tree in Norway. Sailors told stories under my branches. Stories about Boston.",ko:"1773년에 나는 노르웨이의 어린 나무였다. 뱃사람들이 내 가지 아래서 이야기를 했지. 보스턴 이야기를."},
+     {npc:"The people of Boston were angry. Britain put a tax on their tea. So one night, they threw the tea into the harbor.",ko:"보스턴 사람들은 화가 났다. 영국이 차에 세금을 매겼거든. 그래서 어느 밤, 차를 항구에 던져 버렸지.",
+      easy:{npc:"People in Boston were angry. They had to pay money for tea. So they threw the tea into the water.",ko:"보스턴 사람들은 화가 났다. 차에 돈을 더 내야 했거든. 그래서 차를 물에 던졌지."},
+      hard:{npc:"The colonists in Boston were furious. Britain had slapped a tax on their tea, so one night they dumped every crate into the harbor.",ko:"보스턴의 식민지 사람들은 격분했다. 영국이 차에 세금을 매기자, 어느 밤 상자를 모두 항구에 쏟아 버렸지."}},
+     {npc:"Now you tell me. What did they do with the tea?",ko:"이제 네가 말해 봐. 그 사람들이 차를 어떻게 했지?"},
+     {me:{hint:"They threw the tea into the harbor.",ko:"차를 항구에 던졌어요.",ok:["They threw the tea into the harbor","threw the tea","tea into the harbor","They threw it into the water","They dumped the tea"]},
+      easy:{me:{hint:"They threw the tea into the water.",ko:"차를 물에 던졌어요.",ok:["threw the tea into the water","into the water"]}}},
+     {npc:"Yes. They called it the Boston Tea Party. But it was not a party. No cake. I checked.",ko:"그래. 그걸 보스턴 차 사건(티 파티)이라고 불렀다. 하지만 파티는 아니었다. 케이크가 없었거든. 내가 확인했다."},
+     {npc:"Why were they so angry? Think.",ko:"그 사람들은 왜 그렇게 화가 났을까? 생각해 봐."},
+     {pick:{opts:[{t:"They had to pay a tax, but they had no vote.",ok:true},{t:"The tea was too cold.",re:"Cold tea is sad. But that was not the reason.",ko:"식은 차는 슬프지. 하지만 그게 이유는 아니었다."},{t:"They did not like boats.",re:"They liked boats. They used boats to reach the tea.",ko:"배는 좋아했다. 배를 타고 차에 다가갔으니까."}]}},
+     {npc:"Right. 'No taxation without representation.' Hmm. A tree has no vote either. Then why do I exist?",ko:"맞다. '대표 없이 과세 없다.' 흠. 나무도 투표권이 없지. 그럼 나는 왜 존재하는 걸까?"},
+     {me:{hint:"Maybe you exist to teach us.",ko:"선생님은 우리를 가르치려고 계신 걸지도 몰라요.",ok:["Maybe you exist to teach us","to teach us","You teach us","to teach"]}},
+     {npc:"...To teach you. I will think about that in the sun. Class dismissed.",ko:"…너희를 가르치려고. 햇볕 아래서 생각해 보마. 수업 끝."}]}}}],
+ end:{title:'World History done',sub:'Mr. Oak · 세계사 수업 끝'}},
+{id:'korean',tag:'KOREAN',start:{u:12,s:14,r:4.2},req:['history'],fresh:true,call:{t:'Korean class · Room 101',ko:'한국어 수업 · 101호 교실로 가세요'},
+ steps:[
+  {goal:'Help Navis learn',ko:'네이비스 선생님을 도와요',
+   npc:{kind:'kstaff',mh:'navis',who:'Navis',sub:'한국어 선생님',face:'#212837',hair:'#358f9d',u:14.2,s:20.4,h:Math.PI,come:false,r:7.5,flee:[8,10.6],
+    talk:{steps:[
+     {npc:"Greetings. I am Navis. I teach Korean. I am also... learning humans. Today, you will help me.",ko:"반갑다. 나는 네이비스. 한국어를 가르친다. 그리고… 인간을 배우는 중이다. 오늘은 네가 나를 도와라.",
+      easy:{npc:"Hello. I am Navis. I teach Korean. Today, please help me.",ko:"안녕. 나는 네이비스. 한국어를 가르친다. 오늘은 나를 도와줘."}},
+     {npc:"Word one: 배고파. Humans say it a lot. Explain it to me in English.",ko:"첫 낱말: 배고파. 인간들이 자주 말한다. 영어로 설명해 줘."},
+     {pick:{opts:[{t:"It means 'I'm hungry.' You say it before you eat.",ok:true},{t:"It means 'I'm sleepy.'",re:"Sleepy? Then why do humans open the fridge after they say it?",ko:"졸리다고? 그럼 왜 인간들은 그 말을 하고 냉장고를 여는가?"},{t:"It means 'Good morning.'",re:"Negative. My data says humans say it at 3 p.m. too.",ko:"아니다. 내 자료로는 인간들이 오후 3시에도 그 말을 한다."}]}},
+     {npc:"Hungry. I do not eat. But I like to watch humans eat. Word two: 고마워.",ko:"배고프다. 나는 먹지 않는다. 하지만 인간이 먹는 걸 구경하는 건 좋다. 두 번째 낱말: 고마워."},
+     {pick:{opts:[{t:"It means 'Thanks.' You say it to a friend.",ok:true},{t:"It means 'Go away.'",re:"Error. When I said it to my neighbor, he smiled. So it is not 'go away'.",ko:"오류. 이웃에게 그 말을 했더니 웃었다. 그러니 '저리 가'가 아니다."},{t:"It means 'I'm cold.'",re:"No. That is 추워. I know it well. I hate the rain.",ko:"아니다. 그건 추워다. 잘 안다. 나는 비가 싫다."}]}},
+     {npc:"Word three: 설레. When a certain someone walks by, my circuits feel warm and fast. Is that 설레?",ko:"세 번째 낱말: 설레. 어떤 누군가가 지나가면 내 회로가 따뜻하고 빨라진다. 그게 설레인가?",
+      hard:{npc:"Word three: 설레. Whenever a certain someone walks past, my circuits run warm and my processor races. Is that 설레?",ko:"세 번째 낱말: 설레. 어떤 누군가가 지나갈 때마다 회로가 뜨거워지고 처리 장치가 빨라진다. 그게 설레인가?"}},
+     {pick:{opts:[{t:"Yes. It means excited and nervous, like a crush.",ok:true},{t:"No, it means 'broken'.",re:"Broken? I ran a full check. All systems are fine. So... not broken.",ko:"고장? 전체 점검을 했다. 모두 정상이다. 그러니… 고장은 아니다."},{t:"It means 'hungry'.",re:"That was word one. You are testing me. Good.",ko:"그건 첫 낱말이었다. 나를 시험하는군. 좋다."}]}},
+     {npc:"A crush... I will save that in my memory. Now say one Korean word and its meaning, so I can record you.",ko:"짝사랑… 기억에 저장하겠다. 이제 한국어 낱말 하나와 그 뜻을 말해라. 녹음하겠다."},
+     {me:{hint:"Gomawo means thanks.",ko:"고마워는 '고맙다'는 뜻이에요.",ok:["Gomawo means thanks","means thanks","means hungry","means excited","means hello","means thank you"]}},
+     {npc:"Recorded. Thank you... 고마워. Class dismissed.",ko:"녹음 완료. 고맙다… 고마워. 수업 끝."}]}}}],
+ end:{title:'Korean class done',sub:'Navis · 한국어 수업 끝'}}
 ];
