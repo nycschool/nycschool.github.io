@@ -36,6 +36,7 @@ fi
 [ "${HB:-0}" = 1 ] && python3 kate/headband.py $O/kate.json
 python3 -c "import json,sys;M=json.load(open(sys.argv[1]));[m.update(mat={'roughness':float(sys.argv[2])}) for m in M['meshes'] if m['name']=='hair'];json.dump(M,open(sys.argv[1],'w'),separators=(',',':'))" $O/kate.json ${HAIRR:-0.72}   # 머리 광택 줄 줄이기
 [ "${TIDY:-0}" = 1 ] && python3 kate/hairunder.py $O/kate.json   # 속머리(겹 사이 틈 메우기, 다른 머리만)
+[ "${BLOUSE:-0}" = 1 ] && python3 kate/blouse.py $O/kate.json ${BLOUSECOL:-244,194,206}   # 재킷 안 핑크 블라우스(2026-12-16 케이트3): 재킷 V 틈 피부를 매끄러운 목선으로 칠함
 SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(16.3/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
 python3 scale.py $O/kate.json $O/kate.json $SC   # 맨발 키 163cm
 # 게임용 모델(2026-12-16 케이트3, 레이첼과 같은 방식): 속머리(hairin)·이·혀는 뺌 → 저장소 chars/kate/에 복사
