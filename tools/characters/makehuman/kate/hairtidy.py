@@ -36,7 +36,7 @@ if os.environ.get('SCALP','1')!='0':
     # 머리선 높이(눈 높이 기준): 앞 HL(0.60) → 관자놀이 0.38 → 귀 위 0.28 → 귀 뒤 0.12 → 뒤통수 아래 -0.45 → 목덜미 -0.85 (단위 dm)
     # 2026-12-16 안어색개선: 점 단위로 칠하면 이마까지 얼룩이 번져서, 그림 칸마다 3D 자리를 펴서 칠한다.
     #  머리선 아래(이마)는 칠하지 않고, 머리선은 가는 결이 위로 자라는 모양 + 머리선 아래로 듬성한 잔머리(WISP)
-    HLF=float(os.environ.get('HL','0.60')); WISP=float(os.environ.get('WISP','0.5'))
+    HLF=float(os.environ.get('HL','0.60')); WISP=float(os.environ.get('WISP','0'))   # 2026-12-16 사용자: 잔머리 A(없음) 확정
     im=Image.open(D+'/'+bd['tex']).convert('RGB'); W,H=im.size; sk=np.asarray(im).astype(float)
     px=np.stack([U[:,0]*W-0.5,(1-U[:,1])*H-0.5],1)
     T=I[np.any((B[I][:,:,1]>ey-1.0)&(rn[I]<2.2),axis=1)]

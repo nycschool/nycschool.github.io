@@ -78,3 +78,4 @@
 - ③ 잔머리 후보 시안 kate_wisp_20261216_135701.jpg(A 없음 0 / B 옅게 0.3 / C 지금 0.5 / D 진하게 0.8, `WISP=<값> bash make_kate.sh`). 사용자 고르기 기다림
 - 여러 각도 시안 kate_hairY_angles_20261216_135704.jpg
 - 재료 받기 참고: 머리 3694는 assets.json nid 3694의 obj·mhmat·mhclo·diffuse(bob02_diffuse_brown.png) 네 파일만 받으면 됨. scipy는 pip로 설치
+- 2026-12-16 사용자: 잔머리 A(없음) 확정 → `hairtidy.py` WISP 기본 0. 전신 10각도(36도씩) `kate/body_shots.json` → 시안 kate_body10_*.jpg
