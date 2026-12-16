@@ -75,4 +75,5 @@
 
 ## 학생들6 (2026-12-16)
 - 사용자 선택 ①: 새 학생 얼굴 후보 A~D. `gen_faces.py`의 `FACE3`(A 평균 균형형·B 큰 눈·V라인형·C 또렷한 모델형·D 부드러운 미소형, 공통 값 + 여·남 따로), 기준 몸 `W`(여, long01 갈색)·`X`(남, 제이미 머리 짙은 갈색). `python3 students/gen_faces.py <재료> <출력> W X`(8개, 4개 동시 약 1분). 여는 rachel 얼굴값이 강해 조절값을 2배(남 1.5배, 최대 0.9)로 줌. 시안은 스크래치에만(사용자 고르기 기다림)
-- 2026-12-16 사용자 134(전부): ② 여학생 얼굴 처음부터 → `ST['W']`에 `clean=1`(rachel 얼굴값 head·chin·cheek·nose·mouth·eyes·eyebrows·forehead를 빼고 몸만), 여 조절값 1.5배. 후보끼리 차이가 전보다 잘 보임. ①확정·③섞기는 사용자가 후보를 고르면 진행
+- 2026-12-16 사용자 "acd" + 보기 1: 새 얼굴 A·C·D를 여·남 모두 확정 → `chars/student_m`(여 A 평균 균형형)·`student_n`(여 C 또렷한 모델형)·`student_o`(여 D 부드러운 미소형)·`student_p`(남 A)·`student_q`(남 C)·`student_r`(남 D). 만든 법: `gen_faces.py <재료> <출력> WACD XACD` → 여는 `<출력>/WX/game/rachel_game.json`, 남은 `theo/make_game.sh <출력>/XX` → game/jamie_game.json을 `<id>_game.json`으로 이름 바꿔 복사
+  - `variants.py` BASES에 6개 추가(첫 변형 머리색 갈색) → 변형 108명(18 기본 × 6). 학교 앞 21명에 새 얼굴 6명이 첫 변형으로 들어감. 확인: 오류 없음, 학교 안 삼각형 72.2만(전 약 69만)
