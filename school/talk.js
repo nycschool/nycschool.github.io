@@ -166,7 +166,7 @@ const MF={cur:null,f:null,pn:null,
 #mfpn{position:fixed;z-index:57;top:calc(env(safe-area-inset-top,0px) + 66px);left:calc(env(safe-area-inset-left,0px) + 12px);width:min(300px,calc(100% - 24px));background:rgba(13,21,51,.96);border:1px solid #c9a64a;border-radius:12px;padding:10px 12px;color:#fff;font:600 13px/1.35 Montserrat,system-ui,sans-serif}
 #mfpn[hidden]{display:none}#mfpn h4{margin:0 0 6px;font:700 11px Georgia,serif;letter-spacing:.2em;color:#c9a64a}
 #mfpn button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 10px;border-radius:8px;border:1px solid rgba(201,166,74,.5);background:rgba(255,255,255,.06);color:#fff;font:inherit;cursor:pointer}
-#mfpn button.dn{opacity:.55}#mfpn b{display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.08em;color:#c9a64a}#mfpn small{display:block;color:#aab3cc;font-weight:500}`;document.head.append(st)},
+#mfpn button.dn{opacity:.55}.mft{display:flex;gap:6px;margin-bottom:10px}.mft span{flex:1;text-align:center;padding:7px;border-radius:16px;border:1px solid rgba(201,166,74,.5);color:#c9a64a;font:700 12px Montserrat,sans-serif;cursor:pointer}.mft span.on{background:#c9a64a;color:#0d1533}.mfbar{height:6px;border-radius:3px;margin-top:6px;background:rgba(255,255,255,.18)}.mfbar i{display:block;height:100%;border-radius:3px;background:#c9a64a}#mfpn b{display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.08em;color:#c9a64a}#mfpn small{display:block;color:#aab3cc;font-weight:500}`;document.head.append(st)},
  build(){this.css();if(this.f)return;const f=this.f=document.createElement('button');f.id='mfold';f.type='button';f.setAttribute('aria-label','Mission folder');f.innerHTML=FOLD+'<i></i>';(document.getElementById('hud')||document.body).append(f);
   const pn=this.pn=document.createElement('div');pn.id='mfpn';pn.hidden=true;document.body.append(pn);
   f.addEventListener('click',()=>{pn.hidden=!pn.hidden;if(!pn.hidden)this.list()});setInterval(()=>this.upd(),1000)},
@@ -178,10 +178,14 @@ const MF={cur:null,f:null,pn:null,
   an.onfinish=()=>{g.classList.add('docked');f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}},
  pend(){const m=window.__miss&&window.__miss.M,L=window.SCHOOL_MISSIONS||[];return !!(this.cur&&gEl&&!gEl.hidden)||L.some(q=>!(m&&m.done[q.id])&&!(q.skip&&q.skip()))&&!!(m&&m.on)},
  upd(){if(this.f)this.f.classList.toggle('red',this.pend())},
- list(){const m=window.__miss&&window.__miss.M,L=window.SCHOOL_MISSIONS||[],pn=this.pn;let h='<h4>MISSION FOLDER</h4>';
-  if(gEl&&!gEl.hidden&&this.cur)h+=`<button data-now="1"><b>${esc(this.cur.tag)}</b>${esc(this.cur.t||'')}</button>`;
-  for(const q of L){const d=m&&m.done[q.id];if(d)h+=`<button class="dn" disabled><b>✓ ${esc(q.tag||q.id)}</b><small>Done</small></button>`}
-  if(h.indexOf('<button')<0)h+='<small style="color:#aab3cc">No missions right now</small>';pn.innerHTML=h;
+ list(tab){const m=window.__miss&&window.__miss.M,L=window.SCHOOL_MISSIONS||[],pn=this.pn;tab=tab||this.tab||'todo';this.tab=tab;
+  const todo=L.filter(q=>!(m&&m.done[q.id])&&!(q.skip&&q.skip())),done=L.filter(q=>m&&m.done[q.id]),now=gEl&&!gEl.hidden&&this.cur;
+  let h=`<h4>MISSION FOLDER</h4><div class="mft"><span data-t="todo" class="${tab=='todo'?'on':''}">To do ${todo.length+(now&&!(m&&m.on&&todo.includes(m.on))?1:0)}</span><span data-t="done" class="${tab=='done'?'on':''}">Done ${done.length}</span></div>`;
+  if(tab=='todo'){if(now){const on=m&&m.on,tot=on&&on.steps?on.steps.length:0,st=on?Math.max(0,m.step):0;h+=`<button data-now="1"><b>${esc(this.cur.tag)}</b>${esc(this.cur.t||'')}${tot?`<small>Step ${Math.min(st+1,tot)} / ${tot}</small><div class="mfbar"><i style="width:${Math.round(100*st/tot)}%"></i></div>`:''}</button>`}
+    for(const q of todo){if(m&&m.on===q)continue;const g=q.steps&&q.steps[0]&&q.steps[0].goal;h+=`<button disabled><b>${esc(q.tag||q.id)}</b>${esc(g||'')}</button>`}
+    if(h.indexOf('<button')<0)h+='<small style="color:#aab3cc">No missions right now</small>'}
+  else{for(const q of done)h+=`<button class="dn" disabled><b>✓ ${esc(q.tag||q.id)}</b><small>Done</small></button>`;if(!done.length)h+='<small style="color:#aab3cc">Nothing finished yet</small>'}
+  pn.innerHTML=h;for(const t of pn.querySelectorAll('.mft span'))t.addEventListener('click',()=>this.list(t.dataset.t));
   const n=pn.querySelector('[data-now]');if(n)n.addEventListener('click',()=>{pn.hidden=true;if(gEl){gEl.classList.remove('docked');gEl.animate([{transform:'translateX(-50%) scale(.3)',opacity:0},{transform:'translateX(-50%)',opacity:1}],{duration:300})}})}};
 setTimeout(()=>MF.build(),0);
 const TALK=window.TALK={on:false,picks:[],trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
