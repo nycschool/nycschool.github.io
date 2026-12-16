@@ -204,7 +204,7 @@ function acList_() {
 }
 
 /* ---------- 도우미 ---------- */
-function mail_(s) { s = String(s || '').trim().toLowerCase(); return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(s) ? s : ''; }
+function mail_(s) { s = String(s || '').trim().toLowerCase(); return /^[a-z0-9][^\s@]{0,63}@[a-z0-9][^\s@]{0,189}\.[a-z]{2,}$/.test(s) ? s : ''; }   // 첫 글자는 영문·숫자(=·+로 시작하면 시트가 수식으로 읽음)
 function hash_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
 function sheet_ac_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(SHEET);
