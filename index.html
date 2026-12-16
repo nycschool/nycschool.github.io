@@ -5122,14 +5122,15 @@ function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: �
     B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
 /* 학생 비키기(2026-12-16 학생들5 사용자: "다가간다고 서있지말고 옆으로 비키도록"): 플레이어가 걸어오는 길 앞(1.7m 안, 옆으로 1m 안)에 서 있으면
    플레이어 진행 방향의 옆으로(지금 있는 쪽으로) 최대 1.1m 걸어서 비키고, 플레이어가 지나가면 1.5초 뒤 천천히 제자리로. q에 ox·oz(비킨 거리)·yv(비키는 속도)·yh(걷는 방향)를 둔다 */
-function stuYield(q,x,z,y,dt){const w=walker;let tx=0,tz=0;q.ox=q.ox||0;q.oz=q.oz||0;
+const STUB=new Set();   // 학생 몸 막기(2026-12-16 학생들6 사용자: "나도 학생들에 막혀서 못 지나가게"): stuYield를 부른 학생의 지금 자리 q.bp=[x,z,y,시각]. 걷기에서 플레이어를 밀어냄
+function stuYield(q,x,z,y,dt){const w=walker;let tx=0,tz=0;q.ox=q.ox||0;q.oz=q.oz||0;if(q.yp==null)q.yp=.35+Math.random()*.35;   // yp: 학생마다 비키는 최대 거리(0.35~0.7m, "적당히" — 예전 1.1m)
   if(w&&Math.abs((w.y||0)-(y||0))<.6){const mv=Math.hypot((w.x-(q.wx??w.x)),(w.z-(q.wz??w.z)))>.002;q.wx=w.x;q.wz=w.z;if(mv)q.wm=.6;else q.wm=Math.max(0,(q.wm||0)-dt);
     const fx=Math.sin(w.h),fz=Math.cos(w.h),dx=x-w.x,dz=z-w.z,ah=dx*fx+dz*fz,sd=dx*fz-dz*fx;   // ah: 플레이어 앞쪽 거리, sd: 옆 거리(+면 오른쪽)
-    if(q.wm>0&&ah>-.4&&ah<1.7&&Math.abs(sd)<1){const k=Math.min(1.1,1.15-Math.abs(sd)),g0=sd>=0?1:-1,fr=(g,m)=>[.5,1].every(t=>wiBlock(x+fz*g*m*t,z-fx*g*m*t,y)!==true);   // 벽·사물함·책상(wiBlock)에 닿지 않는 쪽·거리로
-      for(const [g,m] of [[g0,k],[-g0,k+Math.abs(sd)*2],[g0,k*.5],[-g0,(k+Math.abs(sd)*2)*.5]])if(m<=1.6&&fr(g,m)){tx=fz*g*m;tz=-fx*g*m;break}q.yk=1.5}}
+    if(q.wm>0&&ah>-.4&&ah<1.7&&Math.abs(sd)<1){const k=Math.min(q.yp,1.15-Math.abs(sd)),g0=sd>=0?1:-1,fr=(g,m)=>[.5,1].every(t=>wiBlock(x+fz*g*m*t,z-fx*g*m*t,y)!==true);   // 벽·사물함·책상(wiBlock)에 닿지 않는 쪽·거리로
+      for(const [g,m] of [[g0,k],[-g0,Math.min(q.yp,k+Math.abs(sd)*2)],[g0,k*.5],[-g0,Math.min(q.yp,k+Math.abs(sd)*2)*.5]])if(m<=1.6&&fr(g,m)){tx=fz*g*m;tz=-fx*g*m;break}q.yk=1.5}}
   if(!tx&&!tz&&(q.yk=Math.max(0,(q.yk||0)-dt))>0){tx=q.ox;tz=q.oz}   // 지나가도 잠깐 그 자리에
   const r=Math.min(1,dt*((tx||tz)?5:1.2)),nx=q.ox+(tx-q.ox)*r,nz=q.oz+(tz-q.oz)*r,vx=nx-q.ox,vz=nz-q.oz,v=dt>0?Math.hypot(vx,vz)/dt:0;
-  q.yv=v;if(v>.05)q.yh=Math.atan2(vx,vz);q.ox=nx;q.oz=nz;return v>.002||Math.abs(nx)+Math.abs(nz)>.002}
+  q.yv=v;if(v>.05)q.yh=Math.atan2(vx,vz);q.ox=nx;q.oz=nz;q.bp=[x+nx,z+nz,y||0,performance.now()];STUB.add(q);return v>.002||Math.abs(nx)+Math.abs(nz)>.002}
 function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 같은 쓰임(put·flush·show·rnd). 모델을 다 받기 전에는 안 보인다
   if(!KAYMH||QS.get('stu')==='0')return null;let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,T=THREE,root=new T.Group(),S=[];root.visible=false;scene.add(root);
   for(let i=0;i<n;i++)S.push({x:0,z:0,h:0,sit:0,y0:0,sp:0,lt:0,set:0,dirty:0,dt:0,I:null,M:null});
@@ -5143,7 +5144,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
     show(v){root.visible=v;if(!v)return;const c=camera.position,now=performance.now()/1000,dt=Math.min(.1,now-(C.lt||now));C.lt=now;for(const q of S)if(q.I&&!q.sit&&q.I.root.visible&&stuYield(q,q.x,q.z,q.y0,dt)&&!q.dirty){const d0=q.dt;q.dt=dt;apply(q);q.dt=d0}for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
-window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera},wiBlock};   // 시험 도구용(tools/tests/students_sheet.js)
+window.__stu={STUB,STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera},wiBlock};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)
@@ -5263,6 +5264,8 @@ function stepWalker(dt){
   const cars=[player].concat(traffic,police,parked);
   for(const c of cars){const dx=w.x-c.x,dz=w.z-c.z,d=Math.hypot(dx,dz);if(d<1.5&&d>.001&&Math.abs(w.y)<1.5){   // 낮은 산책로(굴다리 밑)를 걸을 때는 위 차도의 차에 밀리지 않는다(2026-12-07 잠실)
    w.x=c.x+dx/d*1.5;w.z=c.z+dz/d*1.5}}
+  {const now=performance.now();for(const q of STUB){const p=q.bp;if(!p||now-p[3]>400){if(p&&now-p[3]>3000)STUB.delete(q);continue}if(Math.abs((w.y||0)-p[2])>.6)continue;const dx=w.x-p[0],dz=w.z-p[1],d=Math.hypot(dx,dz),m=.62;   // 학생 몸에 막힘(m: 플레이어+학생 반지름)
+    if(d<m){if(d>1e-4){w.x=p[0]+dx/d*m;w.z=p[1]+dz/d*m}else{w.x=w.px??w.x;w.z=w.pz??w.z}}}}
   w.x=clamp(w.x,WALK.x0,(CX.walkX1&&CX.walkX1(w.z))||WALK.x1);w.z=clamp(w.z,WALK.z0,WALK.z1);   // 도시 훅 CX.walkX1(z): 그 z에서 걸을 수 있는 동쪽 끝(맨해튼 강변 데크, 2026-12-09)
   {let wb=WALKIN.length?wiBlock(w.x,w.z,w.y):undefined;if(wb===undefined&&CX.walkBlock)wb=CX.walkBlock(w.x,w.z,w.y);if(wb===true||(wb!==false&&inWater(w.x,w.z))){w.x=w.px??w.x;w.z=w.pz??w.z}}   // 연못에는 못 들어간다. 도시 훅 CX.walkBlock(x,z,y): true 막음, false 물 위라도 걸음(다리), undefined 기본(2026-12-05 잠실 섬 다리)
   for(const s of PARKWALL){const dx=s[2]-s[0],dz=s[3]-s[1],L2=dx*dx+dz*dz||1;let t=((w.x-s[0])*dx+(w.z-s[1])*dz)/L2;if(t<0||t>1)continue;const cx=s[0]+dx*t,cz=s[1]+dz*t,d=Math.hypot(w.x-cx,w.z-cz);
