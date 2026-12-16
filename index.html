@@ -799,8 +799,8 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=7"></script>
-<script src="school/missions.js?v=1"></script>
+<script src="school/talk.js?v=8"></script>
+<script src="school/missions.js?v=2"></script>
 <script src="school/level_ui.js?v=1"></script>
 <!--CITY-LOAD-->
 <script>
@@ -1064,7 +1064,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.462';
+const VERSION='0.463';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -4862,7 +4862,7 @@ function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0,n=1-k,b=(LITI
   for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k+.7*b)}
   for(const m of STU.mats){const u=m.userData.mul;m.color.setRGB(u[0],u[1],u[2]).multiplyScalar(1-.25*k);m.emissive.setRGB(u[0],u[1],u[2]).multiplyScalar(.204-.154*k+.7*b)}}   // 학생 조연 재질: 변형 색(mul)을 곱한 채 같은 밝기
 function kayFit(dir){
-  let want=QS.get('fit');if(!want)try{const f=JSON.parse(localStorage.getItem('ca-fit')||'null');if(f&&f.c===kayModel.ch)want=f.id}catch(e){}   /* 관리자가 고른 옷(ca-fit {c:캐릭터,id}, 2026-12-10) */
+  let want=kayFit.w||QS.get('fit');if(!want)try{const f=JSON.parse(localStorage.getItem('ca-fit')||'null');if(f&&f.c===kayModel.ch)want=f.id}catch(e){}   /* 관리자가 고른 옷(ca-fit {c:캐릭터,id}, 2026-12-10) */
   return fetch(dir+'outfits/list.json').then(r=>r.json()).then(Ls=>{let it=want&&Ls.find(o=>o.id===want);Ls=Ls.filter(o=>!o.casinoOnly);/* casinoOnly: 카지노에서만 입는 옷(바니걸, 2026-12-07). 무작위로는 안 나오고 시험 주소 ?fit=<id>로만 입는다 */
     if(!it){const sh=[...new Set(Ls.map(o=>o.shape))],s1=sh[Math.random()*sh.length|0],c=Ls.filter(o=>o.shape===s1);it=c[Math.random()*c.length|0]}
     if(!it||it.shape==='tee')return null;
@@ -4873,7 +4873,7 @@ function kayFit(dir){
 /* 2026-12-12 의상공유1: 케이 옷 목폴라 반팔 롱드레스 아이보리(longtee_03)+살색 하이힐(longtee_game.json)을 세 번째로 더함, 셋이 같은 확률. 시험 ?fit=longtee */
 function bessFile(){const F={dress:'hero_game.json',suit:'suit_game.json',longtee:'longtee_game.json'},K=Object.keys(F),f=F[QS.get('fit')]?QS.get('fit'):K[Math.floor(Math.random()*3)];window.__bessFit=f;return F[f]}   // __bessFit: 드레스면 엉덩이 흔들기 HIPS.cd 씀
 /* 세리나(2026-12-12 의상공유1): 빨간 코트(ember_game.json)와 케이 옷 장교 군복 차콜 블랙(officer_02)+검정 하이힐(officer_game.json) 반반 무작위. 시험 ?fit=coat|officer */
-function emberPick(){if(emberPick.v!=null)return emberPick.v;let f=QS.get('fit');if(!f)try{const c=JSON.parse(localStorage.getItem('ca-fit')||'null');if(c&&c.c==='ember')f=c.id}catch(e){}   /* 세리나 새 옷(2026-12-14 댄스게임3, 사용자 "세리나는 123 3개 적용"): 제복·코트·새 옷 3벌(chars/ember/outfits/list.json, 케이 옷을 tools/fit_other.py로 옮김) 중 하나. 새 옷은 비키니 몸(bikini_game.json) 위에 입는다 */
+function emberPick(){if(emberPick.v!=null)return emberPick.v;let f=kayFit.w||QS.get('fit');if(!f)try{const c=JSON.parse(localStorage.getItem('ca-fit')||'null');if(c&&c.c==='ember')f=c.id}catch(e){}   /* 세리나 새 옷(2026-12-14 댄스게임3, 사용자 "세리나는 123 3개 적용"): 제복·코트·새 옷 3벌(chars/ember/outfits/list.json, 케이 옷을 tools/fit_other.py로 옮김) 중 하나. 새 옷은 비키니 몸(bikini_game.json) 위에 입는다 */
   return emberPick.v=f||(Math.random()<.6?'mh':'')}
 function emberFile(){const f=emberPick();if(/^mh/.test(f))return 'bikini_game.json';return (f==='officer'||(f!=='coat'&&Math.random()<.5))?'officer_game.json':'ember_game.json'}
 let NPC_CH=null;function heroChar(){if(NPC_CH)return NPC_CH;const q=QS.get('char');if(q==='jack'||q==='kay'||q==='blackred'||q==='pixie'||q==='navis'||q==='deepdark'||q==='ember'||q==='oak'||q==='bess'||q==='jamie'||q==='rachel'||q==='chris'||q==='kate')return q;try{return STATS.char()}catch(e){return 'kay'}}
@@ -4965,9 +4965,9 @@ function kayInst(M,seat,ch){   // seat: 운전석이면 '<이름>_seat' 조각(�
 /* 여러 인물 모델 함께 띄우기(2026-12-15 학교PO4): 주인공 말고 다른 인물(미션 학생 등) 모델. 주인공 kayModel()과 같은 불러오기를 인물 id마다 한 번씩(NPCM 캐시) 하고,
    그동안만 heroChar·kayModel.ch를 그 인물로 바꿨다가 되돌린다(주인공 상태는 그대로). 만들기 npcInst(M) → {root,K}, 걷기 npcWalk(K,dt,속도). 모델 파일이 있는 인물만 NPC_MODEL에 적는다 */
 const NPC_MODEL=new Set(['jamie','rachel','chris','kate']),NPCM2=new Map();
-function npcModel(id){if(NPCM2.has(id))return NPCM2.get(id);const hc=heroChar,sv={mp:kayMP,ch:kayModel.ch,fk:kayModel.fk,force:kayModel.force,ep:emberPick.v};let p;
-  heroChar=()=>id;kayMP=null;try{p=kayModel()}finally{heroChar=hc;kayMP=sv.mp;kayModel.ch=sv.ch;kayModel.fk=sv.fk;kayModel.force=sv.force;emberPick.v=sv.ep}
-  p=p.then(M=>{M.ch=id;if(kayMP)kayMP.then(Mh=>{kayMouth.M=Mh}).catch(()=>{});return M});NPCM2.set(id,p);return p}   // 입 움직임(kayMouth)은 주인공 것으로 되돌림
+function npcModel(id,fit){const key=id+(fit?':'+fit:'');if(NPCM2.has(key))return NPCM2.get(key);const hc=heroChar,sv={mp:kayMP,ch:kayModel.ch,fk:kayModel.fk,force:kayModel.force,ep:emberPick.v};let p;
+  heroChar=()=>id;kayMP=null;kayFit.w=fit||null;try{p=kayModel()}finally{kayFit.w=null;heroChar=hc;kayMP=sv.mp;kayModel.ch=sv.ch;kayModel.fk=sv.fk;kayModel.force=sv.force;emberPick.v=sv.ep}
+  p=p.then(M=>{M.ch=id;if(kayMP)kayMP.then(Mh=>{kayMouth.M=Mh}).catch(()=>{});return M});NPCM2.set(key,p);return p}   // 입 움직임(kayMouth)은 주인공 것으로 되돌림
 function npcCh(ch,f){const c=kayModel.ch;kayModel.ch=ch;try{return f()}finally{kayModel.ch=c}}
 function npcInst(M){return npcCh(M.ch,()=>{const I=kayInst(M);I.K.ch=M.ch;return I})}
 function npcWalk(K,dt,sp){npcCh(K.ch,()=>kayWalk(K,dt,sp))}
@@ -5555,8 +5555,11 @@ function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,
   return N}
 /* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
 function missHide(N,h){if(N.T&&N.T.root)N.T.root.children.forEach(o=>{if(o.userData.mhG)return;if(h){if(o.visible){o.userData.pv=1;o.visible=false}}else if(o.userData.pv){o.visible=true;o.userData.pv=0}})}   // 블록 모양 잠깐 숨기기·되돌리기
-function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{N.pend=0;if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.userData.mhG=1;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{N.pend=0;missHide(N,0)});
-  if(window.CharNpc){go();return}const sc=document.createElement('script');sc.src='chars/idle.js?v=374';sc.onload=go;sc.onerror=()=>{N.pend=0;missHide(N,0)};document.head.appendChild(sc)}
+function missMH(N){npcModel(N.d.mh,N.d.fit).then(M=>{N.pend=0;if(!N.T.root.parent||N.K)return;const I=npcInst(M);N.T.root.children.forEach(o=>o.visible=false);I.root.userData.mhG=1;N.T.root.add(I.root);N.K=I.K;N.M=M;npcWalk(I.K,0,0);kayLit();
+    const go=()=>{try{const b=M.G.find(o=>o.name==='body');if(window.Mouth&&b){N.mo=Mouth.setup(M,b.g,null,{id:M.ch});N.mo.attach(I.K.B.head)}}catch(e){N.mo=null}};window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)}).catch(()=>{N.pend=0;missHide(N,0)})}
+/* 미션 인물 말할 때 입(2026-12-16 ET2): 대사는 기기 음성(speechSynthesis)이라 소리 파일이 없어, 말하는 동안(TALK.speaking) 음절처럼 열고 닫는 값을 만든다. 크게 벌리지 않음(최대 .6) */
+function missMouth(N,dt){if(!N.mo)return;const on=N===MISS.talkN&&TALK.speaking,t=elapsed;let o=0,r=0;if(on){o=.16+.44*Math.max(0,Math.sin(t*13.5))*(.65+.35*Math.sin(t*3.3+1));r=.25*Math.sin(t*4.7)}
+  N.mv=(N.mv||0)+(o-(N.mv||0))*Math.min(1,dt*18);N.mr=(N.mr||0)+(r-(N.mr||0))*Math.min(1,dt*10);if(!on&&N.mv<.005&&N.ms){return}N.ms=on?1:N.mv>=.005;N.mo.set(N.mv,N.mr)}
 function missClear(){for(const N of MISS.npcs){if(N.d.stay&&N.st!=='gone'){N.st='keep';N.cool=1;MISS.keep.push(N)}else N.T.root.parent&&N.T.root.parent.remove(N.T.root)}MISS.npcs=[];MISS.talkN=null}
 /* 미션이 끝나도 남는 인물(d.stay, 2026-12-15 ET2: 교무실 K는 카운터에 계속 서 있음). 미션을 이미 했거나 건너뛰는 접속에서는 처음부터 그 자리에 세운다.
    가까이 가면 d.again 대화(짧은 인사)를 한 번 하고, 멀어졌다가 다시 오면 또 한다 */
@@ -5566,13 +5569,15 @@ function keepStep(dt){const w=walker;
     if(d<12&&N!==MISS.talkN)N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*3));
     if(D.again&&onFoot&&!TALK.on&&!MISS.talkN){if(N.cool){if(d>(D.r||2.6)+1.5)N.cool=0}else if(d<(D.r||2.6)&&w.y<2){N.cool=1;MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
       TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair},D.again),()=>{MISS.talkN=null})}}
-    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.h;if(N.mh)N.mh.tick(elapsed)}}
-function missStart(M){MISS.on=M;MISS.step=-1;missNext()}
+    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.h;if(N.K){npcWalk(N.K,dt,0);missMouth(N,dt)}}}
+function missStart(M){MISS.on=M;MISS.step=-1;if(M.board&&window.setBoard101)try{setBoard101(M.board)}catch(e){}missNext()}
 function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
   if(!S){missClear();MISS.done[M.id]=1;TALK.goal(null);try{LEVEL.gain('mission')}catch(e){}if(M.end)toast(M.end.title,TX(M.end.sub||''));MISS.on=null;return}
   if(S.goal)TALK.goal(M.tag,S.goal,S.ko);if(S.npc)S.N=missNpc(S.npc);if(S.toast)toast(S.toast[0],S.toast[1]||'')}
 function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;keepStep(dt);
-  if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id]||(M.skip&&M.skip()))continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
+  if(!MISS.on){if(!onFoot||!running)return;let inAny=false,call=null;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id]||(M.skip&&M.skip())||(M.req&&M.req.some(id=>!MISS.done[id])))continue;const [x,z]=mU(M.start.u,M.start.s),inR=Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2;inAny=inAny||inR;if(!call&&M.call)call=M;
+      if(inR&&(!M.fresh||MISS.left)){missStart(M);break}}
+    if(!MISS.on){if(!inAny)MISS.left=true;if(MISS.callM!==call){MISS.callM=call;call?TALK.goal(call.tag,call.call.t,call.call.ko):TALK.goal(null)}return}MISS.callM=undefined}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
     if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
@@ -5582,17 +5587,19 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
-    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.T.prop?N.d.h:N.h;if(N.T.K)npcWalk(N.T.K,dt,sp);else if(!N.T.prop)toonWalk(N.T,dt,sp)}
+    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.T.prop?N.d.h:N.h;if(N.T.K)npcWalk(N.T.K,dt,sp);else if(N.K){npcWalk(N.K,dt,sp);missMouth(N,dt)}else if(!N.T.prop)toonWalk(N.T,dt,sp)}
   // 다음에 말할 학생 머리 위 노란 마름모
   if(!MISS.gem){MISS.gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshBasicMaterial({color:0xffd23a}));scene.add(MISS.gem)}
   const G=S&&S.N&&S.N.st==='wait'?S.N:null;MISS.gem.visible=!!G;if(G){MISS.gem.position.set(G.x,2.15+Math.sin(elapsed*3)*.08,G.z);MISS.gem.rotation.y=elapsed*2}}
 /* 대화 중 카메라: 내 어깨 너머로 말하는 학생을 본다. 대화 창이 화면 아래 절반을 덮으므로 학생이 위쪽 절반에 오도록 아래를 겨눈다 */
 function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,MISS.tc+.04);
   const dx=N.x-w.x,dz=N.z-w.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,k=MISS.tc;
+  if(N.d.cam){const q=N.d.cam,[px,pz]=mU(q.p[0],q.p[1]),[lx,lz]=mU(q.l[0],q.l[1]),c=camera.position;   // 수업 선생님: 교실에 고정한 카메라 자리에서 선생님 상반신과 칠판 글이 함께 보이게(2026-12-16 ET3, 시안 A)
+    c.set(c.x+(px-c.x)*k,c.y+(q.p[2]-c.y)*k,c.z+(pz-c.z)*k);camera.lookAt(lx,q.l[2],lz);return}
   const cx=w.x-ux*1.3+uz*.45,cz=w.z-uz*1.3-ux*.45,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(1.7-c.y)*k,c.z+(cz-c.z)*k);
   camera.lookAt(N.x,.55,N.z)}
 window.addEventListener('ns-levelup',()=>{try{toast('LEVEL UP!',LEVEL.name())}catch(e){}});window.addEventListener('ns-promo',()=>{try{toast('PROMOTION MATCH',TX('왼쪽 위 레벨 칩에서 승급전에 도전하세요'))}catch(e){}});window.addEventListener('ns-promofail',()=>{try{toast('Not yet',TX('다시 도전할 수 있어요'))}catch(e){}});   // 영어 레벨업 알림(숫자는 안 보임, 2026-12-15 ET2)
-window.__miss={M:MISS,start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
+window.__miss={M:MISS,get cam(){return camera},start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
 
 function toggleFoot(){
   if(!running||paused||bustedT>0)return;

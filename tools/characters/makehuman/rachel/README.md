@@ -30,3 +30,4 @@
 - 2026-12-16 레이첼3 표정 38개 안어색 개선(2회): 고친 시트 도구로 다시 보니 눈은 깨끗하고, 뽀뽀(A12)·황홀(B14)에서 아랫입술이 상자처럼 튀어나오고 슬픔(B10) 아랫입술이 부풀었음 → 표정 값은 모든 인물이 같이 쓰므로 레이첼 모델의 unit만 줄임(`../unit_scale.py` mouth-protusion 0.3·mouth-pursing 0.5·mouth-depression 0.5, make_rachel.sh). 표정 목록은 chars/face_expr.js W 38개(예전 42개라고 적은 것은 room1009 목록)
 - 2026-12-16 레이첼3 cheer 아랫니 가운데 틈(혀가 보임) 고침(사용자 선택 C): faces.json cheer mouth-open 0.25→0.12, corner-puller 0.95, elevation 0.35
 - 2026-12-16 레이첼3: 세 가지 고친 뒤 네 표정(grin·wink·angry·cheer) 사진을 보고 사용자 결정 — 사용 제한은 그대로 유지
+- 2026-12-16 레이첼3 얼굴 개선(사용자 선택 A, 블레이크 라이블리 사진 참고): 눈 작게(eye-scale-decr 0.2) 뺌, 눈꺼풀 덮임 eyefold-down 0.8→0.45, height2-decr 0.4→0.15. 게임 모델·카드 사진 다시 만듦
