@@ -6,6 +6,10 @@ FACE={ # 후보: 설명, 인종 비율(얼굴 뼈대), 피부 그림, 피부색,
  'A':('아프리칸',{'african':.9,'caucasian':.1},'african','1.0,0.97,0.95',{'head/head-round':.3,'mouth/mouth-lowerlip-volume-incr':.4,'nose/nose-scale-horiz-incr':.3},{'thick':.09,'flat':.3,'tilt':.05}),
  'B':('히스패닉',{'caucasian':.55,'african':.15,'asian':.3},'caucasian','0.88,0.75,0.62',{'head/head-invertedtriangular':.4,'eyes/l-eye-scale-incr':.3,'eyes/r-eye-scale-incr':.3,'mouth/mouth-cupidsbow-incr':.4,'chin/chin-triangle':.3},{'thick':.1,'flat':0,'tilt':.1}),
  'C':('북유럽',{'caucasian':1},'caucasian','1.06,1.0,0.98',{'head/head-scale-vert-incr':.3,'head/head-square':.4,'chin/chin-prominent-incr':.4,'cheek/l-cheek-bones-incr':.5,'cheek/r-cheek-bones-incr':.5,'nose/nose-scale-vert-incr':.4,'nose/nose-scale-horiz-decr':.3},{'thick':.05,'flat':.7,'tilt':-.03})}
+FACE2={ # 학생 I~L 후보(2026-12-16 학생들4, 사용자 "얼굴 기존과 완전 다르게"): A~H에 없던 동아시아·남아시아/중동·동남아/태평양 혼혈 + 다른 얼굴형(계란·마름모·세모)
+ 'A':('동아시아',{'asian':.95,'caucasian':.05},'asian','1.02,0.98,0.9',{'head/head-oval':.4,'eyes/l-eye-epicanthus-in':.6,'eyes/r-eye-epicanthus-in':.6,'eyes/l-eye-height2-decr':.3,'eyes/r-eye-height2-decr':.3,'nose/nose-scale-vert-decr':.25,'nose/nose-point-up':.2,'cheek/l-cheek-bones-incr':.3,'cheek/r-cheek-bones-incr':.3,'chin/chin-width-decr':.2},{'thick':.06,'flat':.5,'tilt':0}),
+ 'B':('남아시아·중동',{'caucasian':.6,'asian':.2,'african':.2},'caucasian','0.8,0.64,0.5',{'head/head-diamond':.45,'nose/nose-hump-incr':.5,'nose/nose-scale-vert-incr':.35,'nose/nose-point-down':.25,'eyes/l-eye-scale-incr':.35,'eyes/r-eye-scale-incr':.35,'eyebrows/eyebrows-trans-down':.3,'mouth/mouth-lowerlip-volume-incr':.25},{'thick':.14,'flat':.2,'tilt':.08}),
+ 'C':('동남아·태평양 혼혈',{'asian':.5,'african':.3,'caucasian':.2},'asian','0.86,0.72,0.58',{'head/head-triangular':.35,'head/head-fat-incr':.25,'nose/nose-flaring-incr':.5,'nose/nose-scale-horiz-incr':.25,'mouth/mouth-scale-vert-incr':.3,'mouth/mouth-dimples-in':.5,'eyes/l-eye-eyefold-angle-up':.4,'eyes/r-eye-eyefold-angle-up':.4,'chin/chin-prominent-decr':.2},{'thick':.09,'flat':.1,'tilt':.12})}
 SKIN={('asian','f'):'skins/young_asian_female/young_lightskinned_female_diffuse3.png',('asian','m'):'skins/young_asian_male/young_lightskinned_male_diffuse3.png',
  ('african','f'):'skins/young_african_female/young_darkskinned_female_diffuse.png',('african','m'):'skins/young_african_male/young_darkskinned_male_diffuse.png',
  ('caucasian','f'):'skins/young_caucasian_female/young_lightskinned_female_diffuse.png',('caucasian','m'):'skins/young_caucasian_male/young_lightskinned_male_diffuse.png'}
@@ -24,7 +28,7 @@ ST={ # 학생: 몸 기준, 머리, 머리색, 피부색
  'L':dict(g='m',hairs={'A':'short01','B':'220','C':'936'},hc='30,28,28',base={'macrodetails/universal-male-young-averagemuscle-averageweight':.7,'macrodetails/universal-male-young-averagemuscle-minweight':.3,'macrodetails/height/male-young-averagemuscle-averageweight-maxheight':.2,'head/head-scale-horiz-decr':.1,'nose/nose-scale-vert-incr':.1,'chin/chin-prominent-incr':.2},paint={'brow':{'thick':.09,'flat':.3,'col':[30,26,24]}})}   # 검은 머리, 보통 체격 사진부
 for s in sys.argv[3:]:   # 'I'는 후보 A~C 모두, 'IB'처럼 쓰면 그 후보 하나만
     s,only=s[0],s[1:]
-    for f,(desc,race,skin,stint,tg,brow) in FACE.items():
+    for f,(desc,race,skin,stint,tg,brow) in (FACE2 if s in 'IJKL' else FACE).items():
         if only and f not in only: continue
         out=f'{O}/{s}{f}'; os.makedirs(out,exist_ok=True)
         base=json.load(open(f'{MH}/rachel/rachel.json' if ST[s]['g']=='f' else f'{MH}/theo/theo.json'))

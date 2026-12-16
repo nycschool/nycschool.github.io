@@ -9,6 +9,10 @@ HAIR=[('금발',[1,1,1]),('갈색',[.62,.5,.42]),('검정',[.3,.28,.28]),('적�
 SKIN=[[1,1,1],[.93,.86,.8],[.8,.69,.6],[.58,.5,.46],[1.03,.97,.94],[.68,.6,.55]]   # 2026-12-15 안어색개선: 어두운 피부가 주황빛이라 붉은 기를 줄임
 EYE=['파랑','갈색','초록','회색','연갈색']
 GLASS=[None,None,'round','square']
+PROPS=[dict(k='scarf',c='#3e0d14'),dict(k='scarf',c='#7a5432'),dict(k='scarf',c='#101838',c2='#bdb8ae'),dict(k='scarf',c='#55575c',c2='#3e0d14'),
+ dict(k='phones',c='#0c0c0e',c2='#18181b'),dict(k='phones',c='#c9c8c2',c2='#6a6a70'),dict(k='phones',c='#c48090',c2='#e8e0e0'),dict(k='phones',c='#7a1016',c2='#0c0c0e'),
+ dict(k='ball',c='#b04a10'),dict(k='ball',c='#7a3416'),dict(k='phone',c='#0c0c0e'),dict(k='phone',c='#d8d8d2'),dict(k='phone',c='#c46a84')]   # 소품 후보 전부(2026-12-16 학생들4 사용자: "악세서리는 전부 다 다양하게 랜덤으로"). 엔진 stuProp
+PR=random.Random(1216)   # 소품은 따로 뽑아 다른 값(머리색 등)의 무작위 순서를 바꾸지 않는다
 random.seed(1215)
 out=[]
 for b,g in BASES.items():
@@ -16,7 +20,7 @@ for b,g in BASES.items():
         hn,hc=random.choice(HAIR)
         if i==0 and b in ORIG: hn,hc=ORIG[b]   # 첫 변형은 명단 설명의 머리색(뒤 변형의 무작위 순서는 그대로)
         out.append(dict(id=f'{b}_{i}',base=b,sex=g,hair=hn,hairMul=hc,skinMul=random.choice(SKIN),eye=random.choice(EYE),
-            glasses=random.choice(GLASS),height=round(random.uniform(.94,1.06),3),width=round(random.uniform(.92,1.14),3)))   # width: 몸 가로 크기(마름~근육), height: 키
+            glasses=random.choice(GLASS),prop=PR.choice(PROPS),height=round(random.uniform(.94,1.06),3),width=round(random.uniform(.92,1.14),3)))   # width: 몸 가로 크기(마름~근육), height: 키
 out=[out[b*PER+i] for i in range(PER) for b in range(len(BASES))]   # 학교는 앞에서부터 뽑으므로 학생 A~H가 번갈아 오게(2026-12-16)
 json.dump(dict(note='학생 조연 변형(2026-12-15). 엔진 연결은 docs/students.md',variants=out),open(os.path.join(os.path.dirname(__file__),'../../../../chars/students.json'),'w'),ensure_ascii=False,indent=1)
 print(len(out),'명')

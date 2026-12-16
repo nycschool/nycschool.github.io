@@ -18,6 +18,10 @@
    ],
    "eye": "연갈색",
    "glasses": "square",
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
    "height": 0.954,
    "width": 1.09
   },
@@ -38,6 +42,10 @@
    ],
    "eye": "갈색",
    "glasses": "round",
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
    "height": 1.054,
    "width": 0.943
   },
@@ -58,6 +66,10 @@
    ],
    "eye": "연갈색",
    "glasses": null,
+   "prop": {
+    "k": "phone",
+    "c": "#0c0c0e"
+   },
    "height": 0.962,
    "width": 1.117
   },
@@ -78,6 +90,11 @@
    ],
    "eye": "연갈색",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#55575c",
+    "c2": "#3e0d14"
+   },
    "height": 0.974,
    "width": 0.966
   },
@@ -98,6 +115,11 @@
    ],
    "eye": "파랑",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c48090",
+    "c2": "#e8e0e0"
+   },
    "height": 1.047,
    "width": 1.063
   },
@@ -118,6 +140,10 @@
    ],
    "eye": "연갈색",
    "glasses": "round",
+   "prop": {
+    "k": "phone",
+    "c": "#d8d8d2"
+   },
    "height": 1.032,
    "width": 0.923
   },
@@ -138,6 +164,10 @@
    ],
    "eye": "갈색",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#7a5432"
+   },
    "height": 0.946,
    "width": 1.014
   },
@@ -158,6 +188,11 @@
    ],
    "eye": "연갈색",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#101838",
+    "c2": "#bdb8ae"
+   },
    "height": 0.989,
    "width": 1.021
   },
@@ -178,6 +213,10 @@
    ],
    "eye": "회색",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#7a5432"
+   },
    "height": 1.047,
    "width": 1.044
   },
@@ -198,6 +237,10 @@
    ],
    "eye": "갈색",
    "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#7a5432"
+   },
    "height": 1.057,
    "width": 1.044
   },
@@ -218,6 +261,10 @@
    ],
    "eye": "갈색",
    "glasses": "round",
+   "prop": {
+    "k": "ball",
+    "c": "#7a3416"
+   },
    "height": 1.044,
    "width": 1.126
   },
@@ -238,6 +285,11 @@
    ],
    "eye": "초록",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c48090",
+    "c2": "#e8e0e0"
+   },
    "height": 1.01,
    "width": 0.953
   },
@@ -258,6 +310,11 @@
    ],
    "eye": "초록",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
    "height": 1.052,
    "width": 0.958
   },
@@ -278,6 +335,10 @@
    ],
    "eye": "연갈색",
    "glasses": "round",
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
    "height": 1.054,
    "width": 0.956
   },
@@ -298,6 +359,11 @@
    ],
    "eye": "초록",
    "glasses": "round",
+   "prop": {
+    "k": "scarf",
+    "c": "#55575c",
+    "c2": "#3e0d14"
+   },
    "height": 1.052,
    "width": 1.081
   },
@@ -318,6 +384,10 @@
    ],
    "eye": "회색",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#3e0d14"
+   },
    "height": 0.98,
    "width": 0.968
   },
@@ -338,6 +408,10 @@
    ],
    "eye": "회색",
    "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#3e0d14"
+   },
    "height": 1.057,
    "width": 0.976
   },
@@ -358,6 +432,10 @@
    ],
    "eye": "초록",
    "glasses": "round",
+   "prop": {
+    "k": "scarf",
+    "c": "#3e0d14"
+   },
    "height": 0.997,
    "width": 1.017
   },
@@ -378,6 +456,10 @@
    ],
    "eye": "초록",
    "glasses": null,
+   "prop": {
+    "k": "phone",
+    "c": "#c46a84"
+   },
    "height": 1.02,
    "width": 0.937
   },
@@ -398,6 +480,10 @@
    ],
    "eye": "파랑",
    "glasses": null,
+   "prop": {
+    "k": "ball",
+    "c": "#7a3416"
+   },
    "height": 0.96,
    "width": 1.131
   },
@@ -418,6 +504,11 @@
    ],
    "eye": "초록",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#0c0c0e",
+    "c2": "#18181b"
+   },
    "height": 0.993,
    "width": 0.932
   },
@@ -438,6 +529,11 @@
    ],
    "eye": "초록",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
    "height": 0.956,
    "width": 1.052
   },
@@ -458,6 +554,11 @@
    ],
    "eye": "파랑",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
    "height": 1.059,
    "width": 1.057
   },
@@ -478,6 +579,11 @@
    ],
    "eye": "갈색",
    "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#101838",
+    "c2": "#bdb8ae"
+   },
    "height": 1.039,
    "width": 0.959
   },
@@ -498,6 +604,11 @@
    ],
    "eye": "파랑",
    "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#55575c",
+    "c2": "#3e0d14"
+   },
    "height": 1.051,
    "width": 0.964
   },
@@ -518,6 +629,11 @@
    ],
    "eye": "파랑",
    "glasses": "round",
+   "prop": {
+    "k": "scarf",
+    "c": "#55575c",
+    "c2": "#3e0d14"
+   },
    "height": 0.996,
    "width": 1.003
   },
@@ -538,6 +654,11 @@
    ],
    "eye": "파랑",
    "glasses": "round",
+   "prop": {
+    "k": "phones",
+    "c": "#7a1016",
+    "c2": "#0c0c0e"
+   },
    "height": 1.001,
    "width": 1.0
   },
@@ -558,6 +679,11 @@
    ],
    "eye": "회색",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
    "height": 0.961,
    "width": 0.963
   },
@@ -578,6 +704,10 @@
    ],
    "eye": "회색",
    "glasses": "square",
+   "prop": {
+    "k": "ball",
+    "c": "#7a3416"
+   },
    "height": 0.966,
    "width": 0.99
   },
@@ -598,6 +728,10 @@
    ],
    "eye": "초록",
    "glasses": null,
+   "prop": {
+    "k": "phone",
+    "c": "#0c0c0e"
+   },
    "height": 0.986,
    "width": 0.926
   },
@@ -618,6 +752,11 @@
    ],
    "eye": "파랑",
    "glasses": "square",
+   "prop": {
+    "k": "phones",
+    "c": "#c48090",
+    "c2": "#e8e0e0"
+   },
    "height": 0.953,
    "width": 0.923
   },
@@ -638,6 +777,10 @@
    ],
    "eye": "파랑",
    "glasses": null,
+   "prop": {
+    "k": "phone",
+    "c": "#c46a84"
+   },
    "height": 0.984,
    "width": 1.026
   },
@@ -658,6 +801,10 @@
    ],
    "eye": "회색",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#7a5432"
+   },
    "height": 0.985,
    "width": 0.963
   },
@@ -678,6 +825,10 @@
    ],
    "eye": "초록",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#7a5432"
+   },
    "height": 0.954,
    "width": 0.998
   },
@@ -698,6 +849,10 @@
    ],
    "eye": "연갈색",
    "glasses": null,
+   "prop": {
+    "k": "ball",
+    "c": "#7a3416"
+   },
    "height": 1.049,
    "width": 1.051
   },
@@ -718,6 +873,10 @@
    ],
    "eye": "초록",
    "glasses": "round",
+   "prop": {
+    "k": "scarf",
+    "c": "#7a5432"
+   },
    "height": 1.043,
    "width": 0.952
   },
@@ -738,6 +897,10 @@
    ],
    "eye": "초록",
    "glasses": "round",
+   "prop": {
+    "k": "phone",
+    "c": "#d8d8d2"
+   },
    "height": 0.96,
    "width": 1.137
   },
@@ -758,6 +921,11 @@
    ],
    "eye": "파랑",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c9c8c2",
+    "c2": "#6a6a70"
+   },
    "height": 0.97,
    "width": 0.974
   },
@@ -778,6 +946,10 @@
    ],
    "eye": "파랑",
    "glasses": null,
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
    "height": 0.977,
    "width": 1.113
   },
@@ -798,6 +970,11 @@
    ],
    "eye": "초록",
    "glasses": null,
+   "prop": {
+    "k": "scarf",
+    "c": "#101838",
+    "c2": "#bdb8ae"
+   },
    "height": 1.008,
    "width": 0.961
   },
@@ -818,6 +995,11 @@
    ],
    "eye": "갈색",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#c48090",
+    "c2": "#e8e0e0"
+   },
    "height": 0.988,
    "width": 1.131
   },
@@ -838,6 +1020,11 @@
    ],
    "eye": "갈색",
    "glasses": "round",
+   "prop": {
+    "k": "scarf",
+    "c": "#55575c",
+    "c2": "#3e0d14"
+   },
    "height": 1.033,
    "width": 1.12
   },
@@ -858,6 +1045,11 @@
    ],
    "eye": "파랑",
    "glasses": "square",
+   "prop": {
+    "k": "scarf",
+    "c": "#55575c",
+    "c2": "#3e0d14"
+   },
    "height": 0.986,
    "width": 0.933
   },
@@ -878,6 +1070,11 @@
    ],
    "eye": "갈색",
    "glasses": null,
+   "prop": {
+    "k": "phones",
+    "c": "#0c0c0e",
+    "c2": "#18181b"
+   },
    "height": 0.953,
    "width": 1.116
   },
@@ -898,6 +1095,10 @@
    ],
    "eye": "갈색",
    "glasses": null,
+   "prop": {
+    "k": "ball",
+    "c": "#b04a10"
+   },
    "height": 1.046,
    "width": 1.075
   },
@@ -918,6 +1119,10 @@
    ],
    "eye": "갈색",
    "glasses": null,
+   "prop": {
+    "k": "phone",
+    "c": "#d8d8d2"
+   },
    "height": 0.943,
    "width": 0.945
   },
@@ -938,6 +1143,10 @@
    ],
    "eye": "파랑",
    "glasses": "round",
+   "prop": {
+    "k": "phone",
+    "c": "#c46a84"
+   },
    "height": 0.985,
    "width": 0.951
   },
@@ -958,6 +1167,10 @@
    ],
    "eye": "연갈색",
    "glasses": null,
+   "prop": {
+    "k": "phone",
+    "c": "#0c0c0e"
+   },
    "height": 1.046,
    "width": 1.028
   }
