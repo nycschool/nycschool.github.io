@@ -156,6 +156,6 @@ function close(fin){if(!cur)return;stopRec();try{window.speechSynthesis&&speechS
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
 let gEl=null;function goal(tag,t,ko){build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
   if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tagL(tag))}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
-  const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl)}}
+  const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl);tl.click()}}   // 목표는 처음부터 나라말 번역을 펼쳐 둔다(2026-12-16 FD3 사용자 요청: 영어 못하는 아이도 진행할 수 있게)
 const TALK=window.TALK={on:false,picks:[],trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
 })();
