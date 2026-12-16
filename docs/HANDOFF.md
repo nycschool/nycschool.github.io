@@ -41,6 +41,12 @@
 - 제이미에 남은 것(사용자가 고르기 전엔 하지 않음): 소개 문구(임시 'Old money, new start') 후보 A~D, 대사·목소리(잭 것 임시), 카드 대기 동작(잭 것), 목도리를 새 몸에 맞추기(지금은 어깨까지 퍼짐), 고르기 창 글자 "Who's behind the wheel?"
 - 재료(메이크휴먼 자산)는 컨테이너가 바뀌면 다시 받는다: theo/README.md '재료' 줄. 재료 폴더는 `<재료>/mpfb/mpfb/data`, `<재료>/sys`(+ `sys/comm/h2809`) 모양이어야 함. scipy 필요
 
+## 레이첼2 → 레이첼3 인수인계 (2026-12-16)
+- 브랜치 `claude/rachel`(이 브랜치에서 계속, main 배포는 '배포' 세션). 기록·만드는 법·남은 일은 `tools/characters/makehuman/rachel/README.md` 맨 아래
+- 레이첼2가 한 일: 블레이저 빨간 점(치마 삐져나옴), 게임 머리 12% 어둡게, 대사 187줄·목소리 af_aoede(sfx/rachel), 소개 문구 확정, 카드 고유 동작(머리 넘기기·손가락 인사·허리에 손)·서 있기(케이 값), 얼굴(입 작게·눈 양옆·광대·볼살), 표정 개선본(눈꺼풀·입 안쪽·34 unit·입꼬리 틈·상황 표정 face_expr rachel), 표정 후보 D(이 폭 0.78·faces.json), 이 사이 옅게
+- 레이첼3이 할 일(사용자 요청): ① 게임 모델 눈 감을 때 흰자 쐐기 ② 표정 42개 안어색 개선(anthropic-skills:until-not-awkward) ③ cheer 아랫니 틈. 마치면 rachel/README '표정 사용 제한' 줄을 풀지 사용자에게 물음
+- 재료는 컨테이너마다 다시 받음(rachel/README 1번 + 머리 2893, pip install scipy). 시험 서버는 일 끝나면 끔
+
 ## 어려운일2 (2026-12-15)
 - 케이트1 요청으로 케이트(학생 4) 얼굴을 사용자와 단계별로 확정함. 브랜치 `claude/kate`(어려운일1 브랜치를 합친 위). 기록 `tools/characters/makehuman/kate/README.md` 맨 아래 '얼굴 직접 다듬기'
 - 확정값은 `kate/kate.json`(warp·paint 포함): 눈 65%, 인중 짧게, 입술 F, 갸름 A, 이마 C, 눈 양옆+광대 A. 도구 `kate/face_warp.py`(모양 직접 휘기)·`kate/face_paint.py`(눈썹·눈화장 그림). 다른 학생 인물에도 쓸 수 있음
