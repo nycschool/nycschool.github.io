@@ -1467,3 +1467,4 @@
 - 2026-12-16 케이트3: 케이트 게임용 모델 chars/kate 만듦(아직 게임에 연결 안 함)
 - 2026-12-16 케이트3: 케이트 게임 연결(고르기 카드·NPC_MODEL·서 있기, 대사·목소리는 케이 것 임시)
 - 2026-12-16 케이트3: 케이트 재킷 안 진분홍 드레스셔츠(깃 + 가슴 칠하기), chars/kate 다시 만듦
+- 2026-12-16 케이트·제이미 대사 각 187줄(docs/KATE_LINES.md·JAMIE_LINES.md, index.html KTLINES·JMLINES)·목소리 각 187개(Kokoro bf_lily·am_adam → sfx/kate·sfx/jamie, tools/voice/kate_lines.py·jamie_lines.py) 연결, 제이미 임시 잭 대사·목소리 끔, 크리스 heroLines의 없는 CLINES() → CLINES_D로 고침
