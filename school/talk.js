@@ -143,10 +143,14 @@ function speak(t){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).l
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d}
 function status(t){stEl.textContent=t}
+/* 자국어 대화(2026-12-16 FD3 사용자: 픽시가 묻는 건 영어 말고 자국어로 해야 게임을 진행할 수 있다, 케이 레벨 테스트도): 대화 데이터에 native:true면 인물 말과 보기를, 단계에 nat:1이면 그 인물 말만 기기 언어로(레벨 테스트 등은 영어 그대로, 진행 안내만 자국어). 영어 기기는 영어. 한국어는 ko, 다른 말은 번역 */
+const NAT=()=>!!(cur&&cur.D.native&&NEED_TR);
+function natSet(node,en,ko){if(LB==='ko'&&ko){node.textContent=ko;return}node.textContent=en;translate(en,ko).then(t=>{if(t)node.textContent=t}).catch(()=>{})}
 function next(){const c=cur;if(!c)return;while(c.D.steps[c.i]&&c.D.steps[c.i].if&&!c.D.steps[c.i].if())c.i++;   /* {if:()=>참거짓}: 거짓이면 그 단계를 건너뜀(2026-12-16 dev1) */
   mic.style.display=SR&&HASMIC?'':'none';const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
   if(s&&s.pick){pick(s.pick);return}
   if(!s){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');hintEl.classList.remove('tap');status('');setTimeout(()=>close(true),1400);return}
+  if(s.npc&&(NAT()||s.nat&&NEED_TR)){mic.disabled=true;hintEl.textContent='';status('');const d=add('m l','<span class="nt"></span>');natSet(d.querySelector('.nt'),s.npc,s.ko);setTimeout(next,Math.min(4200,900+(LB==='ko'&&s.ko?s.ko.length*70:s.npc.length*38)));return}
   if(s.npc){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
     d.querySelector('.sp').addEventListener('click',()=>speak(s.npc));speak(s.npc);setTimeout(next,Math.min(4200,900+s.npc.length*38));return}
   tries=0;mic.disabled=false;micUI(s)}
@@ -158,14 +162,15 @@ function micUI(s){const on=SR&&HASMIC;mic.style.display=on?'':'none';
    틀리면 그 보기는 흐려지고 인물이 다르게 반응한 뒤 다시 고른다. 처음에 맞혔는지는 TALK.picks에 {level,ok}로 쌓인다 */
 function pick(P){const ft=el.querySelector('.ft'),box=el.querySelector('.chs');ft.classList.add('pk');status('');let first=true;
   const os=P.opts.slice();for(let i=os.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[os[i],os[j]]=[os[j],os[i]]}
-  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';b.textContent=o.t;box.append(b);
-    b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(o.t));
+  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';const NB=NEED_TR&&(cur.D.native===true||P.nat);if(NB)natSet(b,o.t,o.ko);else b.textContent=o.t;box.append(b);
+    b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(NB?b.textContent:o.t));
       if(o.ok){if(P.lv)TALK.picks.push({level:P.lv,ok:first});if(!P.free)gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);
         /* 갈림길(2026-12-16 dev1): o.then:[단계…]은 이 보기를 골랐을 때만 바로 다음에 끼움. o.wait(go)는 다른 창(로그인 등)을 띄웠다가 go(키)로 돌아옴 → o[키] 단계를 끼움(없으면 o.then) */
         const c=cur,go=k=>{if(!c||cur!==c)return;const br=(k&&o[k])||o.then;if(br&&br.length){const st=c.D.steps.slice();st.splice(c.i,0,...br);c.D=Object.assign({},c.D,{steps:st})}setTimeout(next,700)};
         if(o.wait)setTimeout(()=>{try{o.wait(go)}catch(e){go()}},600);else go();return}
       first=false;b.disabled=true;b.classList.add('bad');
-      if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
+      if(o.re&&NAT()){const d=add('m l','<span class="nt"></span>');natSet(d.querySelector('.nt'),o.re,o.ko)}
+      else if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
         d.querySelector('.sp').addEventListener('click',()=>speak(o.re));speak(o.re)}})}
   log.scrollTop=log.scrollHeight}
 function startRec(){if(!cur||!cur.step||!cur.step.me)return;if(!SR){status('문장을 소리 내 읽고 노란 글자를 눌러 주세요');return}
