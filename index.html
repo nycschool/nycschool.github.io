@@ -470,6 +470,16 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #fitGrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((min(92vw,380px) - 20px)*4/9);gap:8px;width:100%;overflow-y:auto;max-height:52vh;min-height:0;flex:0 1 auto;padding:2px;box-sizing:border-box}#fitGrid button{min-height:0;border-radius:10px;border:2px solid transparent;background:#ffffff18;color:#fff;font:600 11px var(--f-body);padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;position:relative}#fitGrid button.on{border-color:var(--amber)}#fitGrid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#fitGrid span{position:relative;background:#000a;width:100%;padding:3px 2px;line-height:1.2}
 #pmHow{border-color:#3ff0ff;color:#3ff0ff;box-shadow:0 0 14px rgba(63,240,255,.5)}#pmHow small[hidden]{display:none}#pmHow small{display:block;font:600 12px var(--f-body);color:#cfefff;text-transform:none;margin-top:2px}
 .pmBtn.off{border-color:#ff5a7a;color:#ff5a7a}#pmOff{margin-top:12px}
+/* 일시정지 메뉴 새 디자인 A 남색+금색(2026-12-16 사용자 선택, 시안 A) */
+#paused{background:rgba(8,12,30,.82)}
+#paused h2{font:800 30px Georgia,serif;letter-spacing:.2em;text-shadow:none;margin:0 0 24px}
+.pmGo,.pmBtn{border-radius:12px;font:700 15px var(--f-body);letter-spacing:.06em}
+.pmGo{background:#c9a64a;color:#0d1533;box-shadow:none}
+.pmBtn{border:1px solid #c9a64a;background:rgba(13,21,51,.8)}
+.pmBtn.off{border-color:rgba(255,255,255,.4);color:#ccd}
+#paused button.kf{outline-color:#c9a64a}
+#pmHow,#pmFit{border-color:#c9a64a;color:#fff;box-shadow:none}#pmHow small{color:#c9a64a}#pmFit small{color:#c9a64a}
+#hpLangBtn,#pmLangBtn{background:#0d1533;border-color:#c9a64a}#pmLangBtn:after{color:#c9a64a}#pmLangList{background:#0d1533;border-color:#c9a64a}#pmLangList button.on{background:#c9a64a;color:#0d1533}
 #howPanel{z-index:70}
 #offScreen{position:fixed;inset:0;z-index:95;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer}
 #offScreen[hidden]{display:none}
