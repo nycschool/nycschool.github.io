@@ -10,7 +10,7 @@ const GOOD=['Yes, I am.','Yes, here they are.',"I'm in tenth grade.",'No. Could 
   await p.waitForFunction(()=>window.__cityReady&&document.getElementById('start'),null,{timeout:90000});
   await p.waitForTimeout(800);await p.evaluate(()=>document.getElementById('start').click());
   await p.waitForFunction(()=>window.__miss&&window.__miss.M.on,null,{timeout:40000});await p.waitForTimeout(3000);
-  const mh=await p.evaluate(()=>!!window.__miss.M.npcs[0].mh);
+  const mh=await p.evaluate(()=>window.__miss.npcs[0].mh&&window.__miss.npcs[0].mo);
   await p.evaluate(()=>{const N=window.__miss.M.npcs[0],w=window.__walker;w.x=N.x;w.px=w.x;w.z=N.z+1.8;w.pz=w.z});   // 카운터 앞, K 맞은편으로 옮김
   await p.waitForFunction(()=>window.TALK&&TALK.on,null,{timeout:40000});
   const who=await p.evaluate(()=>document.querySelector('#talk .hd b').textContent);

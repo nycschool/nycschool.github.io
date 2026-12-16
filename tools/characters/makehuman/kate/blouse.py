@@ -10,7 +10,7 @@ S=np.array(d['suit']['pos'],float).reshape(-1,3); top=S[:,1].max()              
 zc=np.median(P[(np.abs(P[:,1]-(top-1.0))<0.1)][:,2])                                    # 가슴 높이 몸 가운데 앞뒤
 def inside(q):                                                                           # 1=블라우스, 경계는 0.02 폭으로 부드럽게
     x,y,z=q[...,0],q[...,1],q[...,2]
-    yn=top-NDY-0.55*x*x                                                                  # 둥근 목선(가운데가 가장 낮음)
+    yn=top-NDY-float(os.environ.get('NCURVE','0'))*x*x                                # 목선: 0이면 일자(2026-12-16 사용자 '목부분 일자로'), 0.55면 둥근 목선
     a=np.clip((yn-y)/0.02+0.5,0,1)*(y>top-2.6)*(np.abs(x)<1.6)
     return a
 im=Image.open(D+'/'+b['tex']).convert('RGB'); W,H=im.size; A=np.asarray(im).astype(float)
