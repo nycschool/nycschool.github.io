@@ -131,6 +131,7 @@
 "chin_h": 0.05,
 "lowlip": 0.02,
 "head_w": 0.91,
+"head_s": 1.10,
 "cheek": -0.04,
 "temple": 0.04,
 "fore": 0.05,
