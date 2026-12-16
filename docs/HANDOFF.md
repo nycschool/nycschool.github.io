@@ -2,6 +2,14 @@
 
 새 대화에서 먼저 읽는 문서입니다. 작업 규칙은 `CLAUDE.md`에 있습니다.
 
+## dev1 → dev2 인수인계 (2026-12-16, 회원 로그인)
+- 브랜치 `claude/dreamy-franklin-i66x94`(dev2도 이 브랜치에서 이어 감, main 배포는 배포 세션). 자세한 것 `tools/account/README.md`
+- 끝낸 것: 이메일 + 메일로 받은 숫자 4개 로그인(school/account.js), 로그아웃 전까지 유지(ns-auth). 첫 접속 때 담당 선생님 픽시가 "전에 온 적 있어요?"(missions.js welcome, TOON.pixie), 테스트 전 교무실 K가 한 번 더, 레벨 정해진 뒤 저장 권유(나중에 가능, 미션 하나 끝나면 한 번 더), 첫 화면 '이미 계정이 있어요 → 로그인', 일시정지 메뉴 로그인·로그아웃. 로그인 창은 시안 B(아래 시트). 레벨은 로그인 뒤 왼쪽 위 칩에만, 기본 BRONZE I(level.js DEF, has()는 그대로 false). 대화 창 갈림길(talk.js pick 보기의 then·wait, 단계 if)
+- 서버: `tools/stats/Code.gs` 하나로 합침(통계 + 회원 + 관리자). 관리자 페이지 /admin/에 비밀번호 칸·회원 탭. 사용자에게 비밀번호 넣은 Code.gs를 파일로 보냄(공개 저장소엔 비밀번호 없음)
+- **dev2가 할 일**: 사용자가 Apps Script 배포 주소(…/exec)를 주면 `stats-config.js`의 STATS_URL·ACCOUNT_URL 둘 다에 넣고 `?v=` 올림(index.html·admin/index.html 둘 다) → 실제 메일 받기·로그인·관리자 페이지를 확인(시험 이메일은 사용자에게 번호 보기로 물음) → 확인 뒤 배포 요청(사용자 권장 보기 1)
+- 시험: 가짜 서버로 page.route를 쓰는 방식(스크래치 acc_test.js·talk_test.js는 사라질 수 있음. stats-config.js를 route로 바꿔 ACCOUNT_URL을 넣고, 그 주소 POST를 Code.gs와 같은 약속으로 답함)
+- 사실: 미션 진행(MISS.done)은 기기에도 저장되지 않아 기기끼리 맞추지 않음
+
 ## 제이미2 → 제이미3 인수인계 (2026-12-16)
 - 사용자 요청 "목소리 선택": 학생 목소리 정하기(HANDOFF '미고6' 보기 1번). 학생(제이미·크리스·레이첼·케이트)마다 후보 A·B·C·D를 짧은 대사 한 줄씩 한 파일에 A→D 순서로 이어 들려주고(소리 파일, CLAUDE.md 목소리 후보 규칙) 번호로 고르게 한다. 고르면 `tools/voice/school_hi.py`의 VO를 바꿔 sfx/<id>/hi_n.mp3를 다시 만든다
 - **목소리 확정(2026-12-16 제이미3, 사용자가 후보 A~H 중 고름)**: 제이미 am_adam, 크리스 bm_lewis, 레이첼 af_aoede, 케이트 bf_lily(Kokoro-82M, 모두 lang en-us). 인사 hi_n.mp3 26개 다시 만듦(브랜치 claude/jamie3-voice). 예전 임시: 제이미 am_liam, 크리스 am_puck, 레이첼 af_heart, 케이트 af_bella. 준비: `tools/voice/jack_lines.py` 머리 줄(venv + kokoro-onnx, 모델은 github thewh1teagle/kokoro-onnx model-files-v1.0)
@@ -205,4 +213,29 @@
 - 일본어 기기로 플레이해 본 할 일(사용자가 아직 번호를 안 고름): 1 일시정지 화면(Paused·Resume·Sound·Game off, 게임하는법 밑 작은 글 겹침) 2 인물 고르기(STEP·Student ID·Enroll·소개 문구) 3 플레이어 정보 화면 4 첫 화면 위 Credit $0·Goal $20,000 남아 있음 5 게임 화면 위 표시창·FIRST DAY 상자·번역 보기·시계가 몰려 겹침 6 실제 뉴욕 시각이라 새벽에 학교 7 처음 알림(School hallway)이 인물과 겹침 8 목표 상자의 번역 보기 글자가 겹침 9 복도 EXIT까지 키보드로 14초 걸어도 못 감(확인 필요)
 - 시험: `python3 -m http.server 8765`, playwright locale:'ja-JP' 등, #tapStart → #chGo → #idName 'ClaudeTest' → #idGo. 끝나면 서버 끄기
 
+## 나중에 할 일: 여러 명이 같이 하기 (2026-12-16 미고PO5, 사용자 "추후에")
+- 사용자 생각: 최대 4명 또는 8명 정도. 미고PO5 권장안: 친구끼리 방 코드로 최대 4명부터 → 잘 되면 8명
+- 방식 안: 위치·방향·이름만 주고받는 작은 중계 서버(Cloudflare, 무료 범위), 다른 사람 위치는 사이를 부드럽게 이어 그림. 대화·미션은 각자, 같이 미션은 그 다음 단계
+- 주의: 8명이 한 층에 모이면 오래된 휴대폰이 버벅일 수 있음 → 같이 있을 때 학생 조연 줄이기·먼 친구 가볍게 그리기
 - TR2(2026-12-16): 할 일 1~9 전부 끝냄(사용자 '전부 다 하기' + '시스템메뉴화면도'). 자세한 것은 CHANGELOG 맨 아래 TR2 줄. 일시정지 메뉴는 영어 큰 글 + 작은 번역 방식(How to play와 같은 모양). 학교 나가는 길은 복도 끝 EXIT가 아니라 로비 정문
+
+## PL2 → PL3 인수인계 (2026-12-16, 미션진행 담당)
+- 작업 브랜치 `claude/tender-fermat-30niyz`(main은 배포 세션 전담). 배포 요청 보냄: ce43fe0 → '미고배포' 세션
+- PL2가 한 일: ① 학교 게임(NOCAR)에서 시티 아케이드 돌발 이벤트 끔(폭주차·길거리 싸움·케이 혼잣말, index.html `PL2)` 주석으로 grep). 소방차·푸드트럭은 거리 풍경으로 남김 ② LOCKDOWN 후드티(???)를 학생 모델 F(`student_f_0`) + 검은 후드티로: 미션 npc 값 `stu`(학생 변형 id)·`hoodie`(색), 엔진 `stuHoodie`(옷 그림 검게 다시 칠함·머리카락 숨김·머리뼈 후드 껍데기+정수리 덮개·목 밑자락·가슴 끈), missNpc의 `d.stu` 분기 ③ `school/missions.js?v=4`
+- 크리스·레이첼·케이트는 이미 실제 모델로 미션에 나옴(다른 세션 작업, main)
+- 후드티 남은 모양: 몸은 블레이저 모양에 색만 바꿔 앞깃이 보임. 정면만 확인(인물이 플레이어를 보고 돌아서 옆·뒤는 못 찍음)
+- 미션은 11개(FIRST DAY, LOCKDOWN, ENGLISH·WORLD HISTORY·KOREAN 1~3). 이야기 미션은 2개
+- 사용자에게 물어둔 것(아직 안 고름): 1 후속 이야기 미션(A Missing Exam·B Blackout Night·C Election Scandal·D Met Gala) 2 LOCKDOWN 길게 3 후드 깊게 눌러쓰기 4 전부
+- 시험: 서버 8765, localStorage ca-player {char:'jamie',name:'ClaudeTest'}, #start를 코드로 click(), `window.__miss.start('lockdown')`. 특정 단계부터 보려면 SCHOOL_MISSIONS에 steps를 잘라 넣은 미션을 push해서 start. 인물 앞에 서려면 window.__walker x·z·h·camYaw를 바꿈(좌표 x=21.25-u, z=372.03+s)
+
+## FD3 → FD4 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(main에 직접 올리지 말고 '미고배포' 세션에 배포 요청). 작업 전에 늘 `git fetch origin main` 후 합치기(다른 세션이 같은 곳을 자주 고침: 회원 로그인은 dev1·dev2, 픽시 WELCOME 자리·거리는 미고PO5)
+- FD3가 한 일(모두 배포 요청함, 마지막 f837dab — 로그인 창 키보드 고침은 고장 수정으로 바로 요청)
+  - 버드뷰 메뉴·B키 제거(코드는 남김), 미션 이름표 자국어(talk.js TAGL), 목표 알림 번역 자동 펼침
+  - 대화가 끝나면 after(picks) 부르기(talk.js close): 예전엔 안 불려 교무실 레벨·ACCOUNT.seen이 안 됨
+  - 대화 창 반응형(내용만큼 높이, PC 560px 가운데), 대화 중 #toast 숨김, 자국어 안내 중 마이크 숨김
+  - 미션 인물 값: `near`(다가와 서는 거리), `view:{b,s,h,l}`(대화 카메라), `expr`(얼굴 값, npcFace가 모델 받자마자 입힘). 픽시 얼굴 시안 C(눈꺼풀 조금 내림·눈썹 일자·입꼬리 살짝)
+  - 자국어: 대화 `native:true`(픽시 첫 대화, 보기까지), 단계·보기 `nat:1`(케이 계정 묻기·'3층이야'). 레벨 테스트는 영어 그대로(사용자: 진행 관련 말만 자국어). 한국어는 ko, 다른 말은 번역
+  - 첫 화면 '이미 계정이 있어요' 링크 제거(사용자 선택: 로그인은 픽시 대화에서만)
+  - 로그인 창(account.js)이 휴대폰 키보드에 가리던 것: visualViewport 높이로 키보드 위, 창 안 스크롤, 입력칸 보이게, viewport interactive-widget=resizes-content. 실제 휴대폰 키보드 확인은 아직
+- 남은 일(사용자에게 물을 것): ① 배포 뒤 휴대폰에서 로그인 창(키보드)·픽시 대화 확인 ② 픽시에게 '처음이에요'라 해도 케이가 계정을 또 묻는 중복 ③ tools/tests/school_office.js는 첫 미션이 WELCOME으로 바뀌어 예전 순서라 실패

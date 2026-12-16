@@ -5,11 +5,36 @@
 /* 레벨별 대사(2026-12-15 ET2): 단계에 easy:{…}(레벨 1~3)·hard:{…}(레벨 8~10)를 붙이면 그 레벨대에서 바꿔 씀(4~7은 원래 문장). me의 ok는 원래 ok에 더해짐. school/talk.js band() */
 const CLASSCAM={p:[14.1,18.4,1.25],l:[14.1,22,1.25]};   // 수업 대화 카메라(학교 좌표 u,s,높이): 선생님 상반신은 오른쪽, 칠판 글은 그 왼쪽(2026-12-16 ET3, 시안 A)
 window.SCHOOL_MISSIONS=[
+{id:'welcome',tag:'WELCOME',start:{u:-10,s:8,r:7},skip:()=>!(window.ACCOUNT&&ACCOUNT.askFirst),   // 첫 접속(2026-12-16 dev1, 사용자 요청): 담당 선생님 픽시가 "전에 온 적 있어요?" → 예면 로그인(이메일 + 메일 숫자 4개, school/account.js)
+ steps:[
+  {goal:'Pixie wants to talk to you',ko:'픽시 선생님이 말을 걸어요',
+   npc:{kind:'pixie',mh:'pixie',who:'Pixie',sub:'담당 선생님',face:'#f0d2c0',hair:'#81a792',u:-3.6,s:8.4,h:Math.PI/2,come:true,r:9,near:1.35,csp:1.5,view:{b:0,s:.1,h:1.55,l:1.25},expr:{'eye-left-slit':.45,'eye-right-slit':.45,'mouth-corner-puller':1,'eyebrows-left-inner-up':.5,'eyebrows-right-inner-up':.5,'eyebrows-left-down':.3,'eyebrows-right-down':.3},   /* 미고PO5(6m 떨어져 서 있다 1.5m/초로 걸어와 말 걸기, 예전 u:-7.6,r:4) + FD3 시안 C(어깨 위 카메라 view, 다가오는 거리 near 1.15). 배포 세션이 두 브랜치를 합침 2026-12-16 */   /* 2026-12-16 미고PO5(사용자: 앞으로 튀어나와 박을 뻔하다 뒤로 감): 1인칭에서 1.15m까지 온 뒤 카메라가 0.2m 물러나던 것 → 1.35m에서 서고 카메라는 제자리(b 0). 화면 속 거리는 시안 C와 같음(약 1.35m) */
+    talk:{native:true,after:()=>window.ACCOUNT&&ACCOUNT.seen(),steps:[   /* native: 처음부터 자국어(2026-12-16 FD3) */
+     {npc:"Hi there! I'm Pixie, your homeroom teacher. I help new students find their way.",ko:"안녕! 난 픽시, 너의 담당 선생님이야. 새로 온 학생들 길 안내를 맡고 있어."},
+     {npc:"Have you been to this school before?",ko:"전에 이 학교에 와 본 적 있니?"},
+     {pick:{free:1,opts:[
+       {t:"Yes, I have an account.",ko:"응, 계정 있어요",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.ask(go):go('no'),
+        in:[{npc:"You're logged in! Your progress will be saved. Now go see K at the front office.",ko:"로그인됐어! 이제 진행이 저장돼. 교무실의 K에게 가 봐."}],   // 저장 내용이 있는 계정이면 이 줄 전에 받은 내용으로 새로 시작
+        no:[{npc:"No problem. You can log in later from the pause menu. First, go see K at the front office!",ko:"괜찮아. 나중에 일시정지 메뉴에서 로그인할 수 있어. 먼저 교무실의 K에게 가 봐!"}]},
+       {t:"No, this is my first time.",ko:"아니요, 처음이에요",ok:true,then:[   // 처음이면 가입할지 한 번 더 묻기(2026-12-16 미고PO5 사용자 요청)
+         {npc:"Welcome! Do you want to make an account? Then your progress is saved.",ko:"환영해! 계정을 만들래? 그러면 진행이 저장돼."},
+         {pick:{free:1,opts:[
+           {t:"Yes, sign me up.",ko:"네, 가입할래요",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.open('save',r=>go(r==='in'?'in':'no')):go('no'),
+            in:[{npc:"Done! Your progress will be saved. Now go to the front office. K will register you.",ko:"됐어! 이제 진행이 저장돼. 교무실로 가 봐. K가 등록해 줄 거야."}],
+            no:[{npc:"That's okay. You can sign up later from the pause menu. Go to the front office. K will register you.",ko:"괜찮아. 나중에 일시정지 메뉴에서 가입할 수 있어. 교무실로 가 봐. K가 등록해 줄 거야."}]},
+           {t:"Maybe later.",ko:"나중에 할게요",ok:true,then:[{npc:"No problem. You can sign up anytime from the pause menu. Go to the front office. K will register you.",ko:"괜찮아. 일시정지 메뉴에서 언제든 가입할 수 있어. 교무실로 가 봐. K가 등록해 줄 거야."}]}]}}]}]}}]}}}],
+ end:{title:'Welcome',sub:'담당 선생님 픽시'}},
 {id:'office',tag:'FIRST DAY',start:{u:-10,s:8,r:7},skip:()=>!!(window.LEVEL&&LEVEL.has()),   // 등교 첫날 교무실(2026-12-15 ET2, 사용자 선택: 시안 A·직원 K). 대답 고르기로 처음 영어 레벨을 정한다(lv 낮은 질문→높은 질문). 레벨이 이미 있으면 건너뜀
  steps:[
   {goal:'Check in with K at the front office',ko:'교무실 직원 K에게 등록하세요',
-   npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:{steps:[{npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},
-    talk:{after:r=>window.LEVEL&&LEVEL.place(r),steps:[
+   npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:{steps:[{nat:1,npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},
+    talk:{after:r=>window.LEVEL&&LEVEL.place(r),steps:[   /* 레벨 테스트는 영어, 진행 안내(nat:1)만 자국어(2026-12-16 FD3) */
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),nat:1,npc:"Hi! Before we start, have you registered at this school before?",ko:"안녕! 시작하기 전에, 전에 이 학교에 등록한 적 있니?"},   // 테스트 전 케이가 묻기(2026-12-16 dev1, 사용자 요청). 로그인 안 했을 때만
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),pick:{free:1,nat:1,opts:[
+       {t:"Yes, I have an account.",ko:"네, 계정 있어요",ok:true,wait:go=>ACCOUNT.ask(go),
+        in:[{nat:1,npc:"Hmm, I can't find your records yet. Let's set up your file now.",ko:"음, 아직 기록이 없네. 지금 서류를 만들자."}],
+        no:[{nat:1,npc:"That's okay. You can log in later. Let's register you for now.",ko:"괜찮아. 로그인은 나중에 해도 돼. 일단 등록하자."}]},
+       {t:"No, I'm new here.",ko:"아니요, 처음이에요",ok:true}]}},   /* 계정 묻기는 진행 관련이라 자국어(2026-12-16 FD3) */
      {npc:"Good morning! You look a little lost. Are you the new student?",ko:"좋은 아침! 좀 헤매는 것 같네. 새로 온 학생이니?"},
      {pick:{lv:1,opts:[{t:"Yes, I am.",ok:true},{t:"Good night!",re:"Good night? It's eight in the morning!",ko:"잘 자라고? 지금 아침 8시야!"},{t:"I am a teacher.",re:"Oh? You look a little young for that!",ko:"어머? 선생님이라기엔 좀 어려 보이는데!"}]}},
      {npc:"Welcome! I'm K from the front office. Do you have your transfer papers?",ko:"환영해! 난 교무실의 K야. 전학 서류 가져왔니?"},
@@ -18,7 +43,8 @@ window.SCHOOL_MISSIONS=[
      {pick:{lv:4,opts:[{t:"I'm in tenth grade.",ok:true},{t:"I'm in the gym.",re:"Ha, no, you're in the hallway. I mean, what year are you?",ko:"하하, 여긴 복도야. 몇 학년이냐는 거야."},{t:"My grade was an A.",re:"Impressive! But I meant your school year.",ko:"대단한데! 근데 학년을 물어본 거야."}]}},
      {npc:"Your homeroom is Room 305, with Mr. Harris. Do you know where that is?",ko:"담임 교실은 305호, 해리스 선생님 반이야. 어딘지 아니?"},
      {pick:{lv:6,opts:[{t:"No. Could you show me the way?",ok:true},{t:"Yes, I'm Mr. Harris.",re:"You are? Then who's teaching your class?",ko:"네가? 그럼 너희 반은 누가 가르치니?"},{t:"Room 305 is my favorite.",re:"Your favorite? You haven't even seen it yet!",ko:"제일 좋아한다고? 아직 가 보지도 않았잖아!"}]}},
-     {npc:"Sure, it's on the third floor. And here's your locker combination. Please don't share it with anyone.",ko:"그래, 3층이야. 그리고 이건 사물함 비밀번호야. 아무한테도 알려 주지 마."},
+     {nat:1,npc:"Sure, it's on the third floor.",ko:"그래, 3층이야."},   /* 진행 안내만 자국어. 뒷부분은 다음 레벨 문제의 답이 되므로 영어(2026-12-16 FD3) */
+     {npc:"And here's your locker combination. Please don't share it with anyone.",ko:"그리고 이건 사물함 비밀번호야. 아무한테도 알려 주지 마."},
      {pick:{lv:8,opts:[{t:"Got it. I'll keep it to myself.",ok:true},{t:"Sure, I'll tell everyone.",re:"Everyone?! That's exactly what I asked you not to do.",ko:"모두한테?! 그게 바로 하지 말라는 거야."},{t:"Can I share my lunch with you?",re:"That's sweet, but I was talking about your locker code.",ko:"고맙지만, 사물함 번호 얘기였어."}]}},
      {npc:"One more thing. If you're ever late, you have to sign in here first and get a tardy slip.",ko:"하나 더. 지각하면 먼저 여기서 이름 적고 지각 확인증을 받아야 해."},
      {pick:{lv:10,opts:[{t:"So if I'm late, I should stop by this office first?",ok:true},{t:"So I can skip class if I'm late?",re:"Nice try. Nobody skips class here.",ko:"좋은 시도였어. 여기선 아무도 수업 안 빠져."},{t:"So the office opens late?",re:"No, the office opens early. You should come on time!",ko:"아니, 교무실은 일찍 열어. 너는 제시간에 와야지!"}]}},
