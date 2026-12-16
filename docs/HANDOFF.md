@@ -134,3 +134,13 @@
 - ET2 한 일(2026-12-15): 시안 A(메신저형)·직원 K(사용자 선택)로 교무실 장면 적용. school/missions.js 맨 앞 'office' 미션(복도 시작 자리에서 K가 다가옴, 레고 모양 TOON.kstaff), talk.js 대답 고르기 {pick:{lv,opts}}, vocab/level.js LEVEL.place(교무실 결과→레벨, 예전 시험은 LEVEL.test). 교무실 끝나면 바로 LOCKDOWN 시작. 3D 교무실 방은 아직 없음(복도에서 대화)
 - ET2 추가: K 실제 모델(chars/idle.js CharNpc, 미션 인물 d.mh), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
 - 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard). 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
+
+## FD1 → FD2 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(origin/main 합친 위). FD1이 한 일(모두 index.html·CHANGELOG, 배포 요청은 '미고배포' 세션에 보냄): 미니맵 네비 버튼 삭제, 게임하는법 4개 언어를 걷기·학교 생활로 교체, 캐릭터 고르기 2×2(한 쪽 4명 `CHPP`, 4번째 칸 COMING SOON)·상반신 카드·학년 줄 삭제, 로딩 소리 제거(`__logoSfx` 무력화)
+- **이어서 할 일: 첫 화면 로딩 속도**(사용자가 1번 '도시 만들기 미루기' 또는 2번 '싼 방법'을 고르기 전에 시작하지 않는다)
+  - 측정(이 컨테이너, 그래픽 가속 없음): 첫 화면까지 약 4.7초, 내려받기 약 4MB(`chars/jamie/jamie_game.json` 1MB, `index.html` 0.9MB, `lib/three.min.js` 0.6MB, `cities/manhattan/map.js` 0.4MB, `extras.js` 0.2MB)
+  - 시간 대부분은 맨해튼 도시 생성(`runGen` 1.9초, `genRest` 1.0초, `genBld`, `genGround`, `flatMesh`, extras `afterLandmarks`). 첫 화면·캐릭터 고르기·시작 복도(HALL)는 도시를 안 쓴다. 도시는 EXIT를 나설 때 필요
+  - 어려움: `boot(data)`(index.html)가 `DEDGES`·`edgeAt` 같은 도시 데이터를 바로 쓰는 구조라 단순히 미룰 수 없다
+  - 싼 방법 후보: jamie_game.json 압축·경량화, 스크립트 읽는 순서·지연, 로고 최소 1초(작은 효과)
+  - 측정 도구 예: playwright + CDP `Profiler`(샘플링 1ms)로 함수별 포함 시간 집계
+- 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS
