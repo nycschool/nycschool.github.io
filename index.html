@@ -802,7 +802,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="chars/face_expr.js?v=3"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="school/talk.js?v=16"></script>
-<script src="school/missions.js?v=6"></script>
+<script src="school/missions.js?v=7"></script>
 <script src="school/level_ui.js?v=3"></script>
 <script src="school/account.js?v=5"></script>
 <!--CITY-LOAD-->
@@ -1067,7 +1067,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.477';
+const VERSION='0.478';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -5621,8 +5621,8 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
     if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
     if(N.st==='come'){if(d>(window.__near||D.near||1.9)){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
-    if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
-      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}   // 교무실 대답 → 처음 레벨: talk.js 닫을 때 D.after를 부름(여기서 또 부르면 두 번)
+    if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);npcFace(N,window.__expr||D.expr);
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;npcFace(N,null);if(!fin){N.st='wait';return}   // 교무실 대답 → 처음 레벨: talk.js 닫을 때 D.after를 부름(여기서 또 부르면 두 번)
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
@@ -5630,6 +5630,14 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
   // 다음에 말할 학생 머리 위 노란 마름모
   if(!MISS.gem){MISS.gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshBasicMaterial({color:0xffd23a}));scene.add(MISS.gem)}
   const G=S&&S.N&&S.N.st==='wait'?S.N:null;MISS.gem.visible=!!G;if(G){MISS.gem.position.set(G.x,2.15+Math.sin(elapsed*3)*.08,G.z);MISS.gem.rotation.y=elapsed*2}}
+/* 대화 상대 표정(2026-12-16 FD3 사용자: "왜 표정이 썩어있음"): 미션 인물 d.expr(chars/face_expr.js 표정 번호)을 대화하는 동안 입힌다. 입 벌림은 빼고 입꼬리·눈썹·눈만. 대화가 끝나면 원래 얼굴 */
+function npcFace(N,c){const M=N&&N.M;if(!M||!M.G||!M.mo||!window.FACE_EXPR)return;const w=c&&typeof c==='object'?c:c&&FACE_EXPR.W[c];const o0=M.mo.o0;
+  for(const o of M.G){if(!o.mo)continue;const A=o.g.attributes.position,a=A.array,body=A===M.mo.A;
+    if(!o.fU){const U=new Set();for(const k in o.mo)for(const i of o.mo[k].i)U.add(i);o.fU=[...U];o.fB=Float32Array.from(body?o0:a)}
+    for(const i of o.fU){const j=3*i;a[j]=o.fB[j];a[j+1]=o.fB[j+1];a[j+2]=o.fB[j+2]}
+    if(w)for(const k in w){if(k==='mouth-open')continue;const v=w[k]*(k.startsWith('mouth-')?FACE_EXPR.MG:1),D=o.mo[k];if(!v||!D)continue;for(let q=0;q<D.i.length;q++){const j=3*D.i[q];a[j]+=D.d[3*q]*v;a[j+1]+=D.d[3*q+1]*v;a[j+2]+=D.d[3*q+2]*v}}
+    if(body)for(const i of o.fU){const j=3*i;o0[j]=a[j];o0[j+1]=a[j+1];o0[j+2]=a[j+2]}A.needsUpdate=true}}
+window.__npcFace=npcFace;
 /* 대화 중 카메라: 내 어깨 너머로 말하는 학생을 본다. 대화 창이 화면 아래 절반을 덮으므로 학생이 위쪽 절반에 오도록 아래를 겨눈다 */
 function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,MISS.tc+.04);
   const dx=N.x-w.x,dz=N.z-w.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,k=MISS.tc;
