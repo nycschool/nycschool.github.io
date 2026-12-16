@@ -137,10 +137,11 @@
 
 ## FD1 → FD2 인수인계 (2026-12-16)
 - 작업 브랜치 `claude/peaceful-edison-bsgwfn`(origin/main 합친 위). FD1이 한 일(모두 index.html·CHANGELOG, 배포 요청은 '미고배포' 세션에 보냄): 미니맵 네비 버튼 삭제, 게임하는법 4개 언어를 걷기·학교 생활로 교체, 캐릭터 고르기 2×2(한 쪽 4명 `CHPP`, 4번째 칸 COMING SOON)·상반신 카드·학년 줄 삭제, 로딩 소리 제거(`__logoSfx` 무력화)
-- **이어서 할 일: 첫 화면 로딩 속도**(사용자가 1번 '도시 만들기 미루기' 또는 2번 '싼 방법'을 고르기 전에 시작하지 않는다)
-  - 측정(이 컨테이너, 그래픽 가속 없음): 첫 화면까지 약 4.7초, 내려받기 약 4MB(`chars/jamie/jamie_game.json` 1MB, `index.html` 0.9MB, `lib/three.min.js` 0.6MB, `cities/manhattan/map.js` 0.4MB, `extras.js` 0.2MB)
-  - 시간 대부분은 맨해튼 도시 생성(`runGen` 1.9초, `genRest` 1.0초, `genBld`, `genGround`, `flatMesh`, extras `afterLandmarks`). 첫 화면·캐릭터 고르기·시작 복도(HALL)는 도시를 안 쓴다. 도시는 EXIT를 나설 때 필요
-  - 어려움: `boot(data)`(index.html)가 `DEDGES`·`edgeAt` 같은 도시 데이터를 바로 쓰는 구조라 단순히 미룰 수 없다
-  - 싼 방법 후보: jamie_game.json 압축·경량화, 스크립트 읽는 순서·지연, 로고 최소 1초(작은 효과)
-  - 측정 도구 예: playwright + CDP `Profiler`(샘플링 1ms)로 함수별 포함 시간 집계
+- **첫 화면 로딩 속도(FD2에서 끝냄, 사용자 선택 1번 '도시 만들기 미루기')**
+  - 맨해튼처럼 칸 없는 도시: `runGen(genGround/genBld/genRest(WHOLE))`를 바로 돌리지 않고 `CITYJOB` 줄에 세워 `frame()`에서 `cityJobStep(ms)`로 나눠 만든다. 로고(#splash)가 있는 동안 쉼, 첫 화면 14ms, 로딩 화면 40ms, 학교 안 8ms. `CX.cityWait()`가 false(학교 밖)거나 버드뷰면 한 번에 끝낸다. 상태 `window.__cityJob`(done·work·max), 끝난 시각 `window.__cityReadyT`
+  - WHOLE.G는 장면 안 그룹. genRest 줄을 세우는 자리에서 그때까지 장면에 놓인 합칠 물체(`bakeable`)를 그룹으로 옮겨 예전처럼 합친다. 미룬 생성은 전용 난수 RG를 쓴다
+  - 건물(genBld) 결과가 필요한 도시 코드는 `CX.afterCity`(맨해튼: 타임스스퀘어 전광판 TSF·TKB·TSG 합치기, 예전 afterLandmarks A1)
+  - 같이 고침: flatMesh 꼭짓점 열쇠를 숫자 3단 Map으로, 합치기 뒤 3만 개 빼기를 한꺼번에(0.4초→0)
+  - 측정(이 컨테이너): 엔진 준비 4.3→1.9초, 로고 끝 6.5→3.8초. 나눠 만들 때 한 장면 최대 약 0.06~0.1초 멈칫
+  - 남은 싼 방법(안 함): jamie_game.json 1MB 압축, afterLandmarks(명소·학교 0.8초쯤) 나누기, `chars/kate/kate_game.json` 404(main에도 있음)
 - 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS

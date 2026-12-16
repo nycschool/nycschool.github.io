@@ -781,7 +781,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=102"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=103"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -1017,7 +1017,7 @@ if(!window.THREE){ $('#title').hidden=true; $('#nogl').hidden=false; return; }
 
 /* ---------- 유틸 ---------- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const R=mulberry32(20261129);
+let R=mulberry32(20261129);const RG=mulberry32(20261216);   // RG: 첫 화면 뒤로 미룬 도시 만들기 전용(언제 만들어도 같은 모양)
 const rr=(a,b)=>a+(b-a)*R();
 const rf=(a,b)=>a+(b-a)*Math.random();
 const pick=(arr,f=R)=>arr[Math.floor(f()*arr.length)];
@@ -1302,8 +1302,8 @@ function needUV(m){return !!(m.map||m.alphaMap||m.emissiveMap||m.lightMap||m.aoM
 function freeCPU(){this.gpuBytes=this.array.byteLength;this.array=new this.array.constructor(0)}   // 그래픽 카드로 보낸 뒤 JS 쪽 사본을 버린다
 function flatMesh(B,mat,ro){const T=new Map(),UV=needUV(mat),NOR=!mat.isMeshBasicMaterial;   // 같은 꼭짓점은 한 번만(인덱스), 법선은 8비트(전부 위쪽), 단색은 uv·선 재질은 법선 생략
   for(let i=0;i<B.p.length;i+=9){const cx=(B.p[i]+B.p[i+3]+B.p[i+6])/3,cz=(B.p[i+2]+B.p[i+5]+B.p[i+8])/3,k=Math.floor(cx/300)+':'+Math.floor(cz/300);let t=T.get(k);if(!t)T.set(k,t={p:[],u:[],idx:[],V:new Map()});
-    for(let j=0;j<3;j++){const o=i+j*3,x=B.p[o],y=B.p[o+1],z=B.p[o+2],vk=x+','+y+','+z;let v=t.V.get(vk);
-      if(v===undefined){v=t.p.length/3;t.V.set(vk,v);t.p.push(x,y,z);if(UV)t.u.push(B.u[o/3*2],B.u[o/3*2+1])}t.idx.push(v)}}
+    for(let j=0;j<3;j++){const o=i+j*3,x=B.p[o],y=B.p[o+1],z=B.p[o+2],vx=t.V.get(x)||(t.V.set(x,new Map()),t.V.get(x)),vz=vx.get(z)||(vx.set(z,new Map()),vx.get(z));let v=vz.get(y);   // 숫자 열쇠 3단(글자 열쇠보다 몇 배 빠름, 2026-12-16)
+      if(v===undefined){v=t.p.length/3;vz.set(y,v);t.p.push(x,y,z);if(UV)t.u.push(B.u[o/3*2],B.u[o/3*2+1])}t.idx.push(v)}}
   let last=null;for(const t of T.values()){const g=new THREE.BufferGeometry(),nv=t.p.length/3;g.setAttribute('position',new THREE.Float32BufferAttribute(t.p,3));if(UV)g.setAttribute('uv',new THREE.Float32BufferAttribute(t.u,2));
     if(NOR){const n=new Int8Array(t.p.length);for(let i=1;i<n.length;i+=3)n[i]=127;g.setAttribute('normal',new THREE.BufferAttribute(n,3,true))}
     g.setIndex(new THREE.BufferAttribute(nv>65535?new Uint32Array(t.idx):new Uint16Array(t.idx),1));g.computeBoundingBox();g.computeBoundingSphere();
@@ -1328,9 +1328,9 @@ const groundMat=(map,col,em,less)=>new THREE.MeshLambertMaterial({map,color:col|
 const STREAM=!!(MT.tile&&MT.tiles),SCN=scene,CX=window.CITY_X||{};   // CX: 도시 전용 코드(cities/<도시>/extras.js, ENGINE_PLAN 6단계)
 const SHM={},shared=(TC,k,f)=>{if(!TC.K)return f();let m=SHM[k];if(!m){m=SHM[k]=f();m.userData.shared=1}return m};   // 칸들이 같이 쓰는 재질(칸을 지워도 남는다)
 const runGen=g=>{for(;;){const r=g.next();if(r.done)return r.value}};
-const WHOLE={K:null,G:scene,TR:VIEW,B:BLDS,E:EDGES,N:DNODES,P:PARKP,V:[],LE:EDGES,TREE:EDGES.filter(e=>e.cls===2),PZ:PLAZAS,YN:0};
+const WHOLE={K:null,Y:!STREAM,G:STREAM?scene:new THREE.Group(),TR:VIEW,B:BLDS,E:EDGES,N:DNODES,P:PARKP,V:[],LE:EDGES,TREE:EDGES.filter(e=>e.cls===2),PZ:PLAZAS,YN:0};
 function tileCtx(K,TB,TV){const [ti,tj]=K.split(',').map(Number),E=EDGES.filter(e=>e.tk===K),DE=E.filter(e=>e.drive);
-  return {K,G:new THREE.Group(),TR:{x0:ti*TSZ,z0:tj*TSZ,x1:(ti+1)*TSZ,z1:(tj+1)*TSZ},B:TB,E,N:DNODES.filter(n=>n.tk===K),P:PARKP.filter(p=>p.tk===K),V:TV||[],LE:DE,TREE:DE.filter(e=>e.w>=(STY.palms?9:14)),
+  return {K,Y:1,G:new THREE.Group(),TR:{x0:ti*TSZ,z0:tj*TSZ,x1:(ti+1)*TSZ,z1:(tj+1)*TSZ},B:TB,E,N:DNODES.filter(n=>n.tk===K),P:PARKP.filter(p=>p.tk===K),V:TV||[],LE:DE,TREE:DE.filter(e=>e.w>=(STY.palms?9:14)),
     PZ:PLAZAS.filter(p=>TKEY(p.pts[0][0],p.pts[0][1])===K),YN:0}}
 function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
 {
@@ -1360,16 +1360,18 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
   const PP=flatBuf();for(const p of TC.P){const c=cumOf(p.pts);stripAlong(PP,p.pts,c,0,c[c.length-1],-p.w/2,p.w/2,.02,6);for(const q of [p.pts[0],p.pts[p.pts.length-1]])disc(PP,q[0],q[1],p.w/2,.02,6,8)}
   if(!TC.K||PP.p.length)flatMesh(PP,shared(TC,'path',()=>groundMat(walkTex,STY.pathColor||0xb8a8a0,0,true)),1);
   // 차도
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   const R=flatBuf();
-  for(const e of TC.E){stripAlong(R,e.pts,e.cum,0,e.len,-e.hw,e.hw,.02,12);for(const q of e.pts)disc(R,q[0],q[1],e.hw,.02,12);if(e.isl)for(const r of e.isl)flatQuad(R,[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]],.02,12)}   // e.isl: 사거리 안 섬 자리를 차도로 칠함
+  for(const e of TC.E){if(TC.Y&&++TC.YN%120===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}stripAlong(R,e.pts,e.cum,0,e.len,-e.hw,e.hw,.02,12);for(const q of e.pts)disc(R,q[0],q[1],e.hw,.02,12);if(e.isl)for(const r of e.isl)flatQuad(R,[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]],.02,12)}   // e.isl: 사거리 안 섬 자리를 차도로 칠함
   if(!TC.K||R.p.length)flatMesh(R,GROUND.road=shared(TC,'road',()=>groundMat(asphaltTex,0,0,true)),1);
   // 보행 광장 (타임스스퀘어 등): 교차하는 차도 아래에 깔린다
   const PZ=flatBuf();for(const p of TC.PZ){const c=cumOf(p.pts);stripAlong(PZ,p.pts,c,0,c[c.length-1],-p.w/2,p.w/2,.015,8);for(const q of p.pts)disc(PZ,q[0],q[1],p.w/2,.015,8,12)}
   if(!TC.K||PZ.p.length)flatMesh(PZ,shared(TC,'plaza',()=>new THREE.MeshLambertMaterial({map:plazaTex,emissive:0x2a1022,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-.5,polygonOffsetUnits:-.5,depthFunc:THREE.LessDepth})),2);
   // 차선, 중앙선, 연석선, 횡단보도
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   const Y=flatBuf(),Wt=flatBuf(),C=flatBuf(),Z=flatBuf();
   const crossHW=(n,e)=>{let m=0;for(const o of NODES[n].e)if(o!==e)m=Math.max(m,o.hw);return m};
-  for(const e of TC.E){
+  for(const e of TC.E){if(TC.Y&&++TC.YN%120===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
     if(e.inJ)continue;   // 분리 도로 사거리 안쪽 토막: 선을 그리지 않는다
     const ia=NODES[e.a].e.length>=3,ib=NODES[e.b].e.length>=3;
     const s0=ia?crossHW(e.a,e)+4.4:0,s1=ib?e.len-crossHW(e.b,e)-4.4:e.len;if(s1-s0<2)continue;
@@ -1385,6 +1387,7 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
   /* 연석(2026-12-08 사용자 승인, 시안 docs/mockups/sidewalk_curb.png 2안): 차도 끝을 따라 15cm 턱(옆면) + 폭 30cm 밝은 돌 테두리(윗면), 교차로 모서리는 반지름 3m로 둥글게.
      엔진 전체가 높이 0 전제(건물·사람·소품)라 보도 전체를 올리지 않고, 테두리 뒤로 SL(m)에 걸쳐 보도 바닥을 비스듬히 내려 예전 높이에 잇는다. 그림만 바뀌고 부딪힘은 예전과 같다.
      다른 길·광장 위에 걸치는 조각과 폭이 좁은 중앙 분리대 조각은 뺀다(나란히 겹친 넓은 도로에서 턱이 차선을 가로지르지 않게) */
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   if(FEAT.curb){const CH=.15,CW=.3,SL=1.2,CR=3,T=new Map(),SLB=flatBuf(),RF=flatBuf(),_kq={d:0,nx:0,nz:0,e:null},PI=Math.PI;
     const chunk=(x,z)=>{const k=Math.floor(x/300)+':'+Math.floor(z/300);let t=T.get(k);if(!t)T.set(k,t={p:[],n:[],i:[]});return t};
     // 한 조각: 차도 끝 a→b(각각 [x,z,nx,nz], n은 보도 쪽). 옆면·윗면은 돌, 뒤 경사(sl m)는 보도 바닥 재질
@@ -1418,7 +1421,7 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
         W.push(w)}
       return W};
     const ptOut=(L,s,side)=>edgePt(L.e,L.A?s:L.e.len-s,L.A?side:-side);
-    for(const e of TC.E){if(e.a===e.b||e.len<.5)continue;
+    for(const e of TC.E){if(TC.Y&&++TC.YN%80===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}if(e.a===e.b||e.len<.5)continue;
       const WA=wedges(e.a),WB=wedges(e.b),fa=WA.find(w=>w.a.e===e&&w.a.A),fb=WA.find(w=>w.b.e===e&&w.b.A),ga=WB.find(w=>w.a.e===e&&!w.a.A),gb=WB.find(w=>w.b.e===e&&!w.b.A);
       // 길 양쪽 턱: 진행 방향 오른쪽(+)은 a 끝에서 fa.s1, b 끝에서 gb.s2만큼 비우고, 왼쪽(-)은 fb.s2, ga.s1만큼 비운다
       for(const [sg,sA,sB] of [[1,fa?fa.s1:0,gb?gb.s2:0],[-1,fb?fb.s2:0,ga?ga.s1:0]])if(e.len-sA-sB>.3)run(edgePath(e,sg,sA,e.len-sB),SL);
@@ -1440,7 +1443,18 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
       const m=new THREE.Mesh(g,mat);CUR.add(m);const bb=g.boundingBox;addFar(m,(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2,Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2,true)}}
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genGround(WHOLE));
+/* 도시 만들기를 첫 화면 뒤로 미룬다(2026-12-16 FD2, 사용자 선택 1번): 바닥·건물·CX.afterCity·소품·합치기를 차례로 줄 세워 두고
+   장면마다 몇 ms씩 만든다(cityJob). 첫 화면·학교 안에서는 나눠 만들고, 학교 밖으로 나가면(CX.cityWait가 false) 남은 것을 한 번에 끝낸다. 칸 도시(STREAM)는 예전 그대로 */
+const CITYJOB=STREAM?null:{q:[],g:null,done:false,t0:performance.now(),ms:0};window.__cityJob=CITYJOB;
+if(CITYJOB){scene.add(WHOLE.G);CITYJOB.q.push(()=>genGround(WHOLE))}
+const bakeable=o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.renderOrder!==0||o.children.length)return false;const mats=Array.isArray(o.material)?o.material:[o.material];
+  if(mats.some(m=>m.transparent||m.depthWrite===false||m.side===THREE.BackSide||m.fog===false))return false;const g=o.geometry;return !!(g.attributes.position&&g.attributes.normal&&g.attributes.uv)};   // genRest 합치기가 가져가는 물체
+function cityJobStep(ms){const J=CITYJOB;if(!J||J.done)return;const t0=performance.now();
+  while(performance.now()-t0<ms){
+    if(!J.g){const f=J.q.shift();if(!f){J.done=true;J.ms=performance.now()-J.t0;window.__cityReadyT=performance.now();break}J.g=f()}
+    const R0=R,s0=performance.now();R=RG;let r;try{r=J.g.next()}catch(e){console.error(e);r={done:true};CUR=SCN;CURK=null}finally{R=R0}
+    const sl=performance.now()-s0;if(sl>(J.max||0)){J.max=sl;J.maxAt=r.value}if(r.done)J.g=null}
+  J.work=(J.work||0)+performance.now()-t0}
 {const GS=STREAM?9000:6000,m=new THREE.Mesh(new THREE.PlaneGeometry(GS,GS,48,48).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x1a1421}));m.position.y=CX.plateY!=null?CX.plateY:CX.groundHoles?Math.min(-.08,(STY.waterY||0)-1.5):-.08;m.renderOrder=3;scene.add(m);}   // 땅에 구멍을 내는 도시(잠실 낮은 산책로)는 받침 판이 구덩이를 덮지 않게 물보다 아래로. 판은 48×48칸으로 나눈다: 삼각형 2개짜리 통판은 원점에서 먼 곳(피지 시작점 1.3km)에서 깊이 오차가 10cm를 넘어 위의 바닥을 덮고 보랏빛으로 보였다(2026-12-06)
 
 // 미니맵 원본 (1m = MPX 픽셀)
@@ -1891,7 +1905,7 @@ let neonLeft=STY.neonCount!=null?STY.neonCount:70;   // 네온 간판 수 style.
   const bufs=new Map(),buf=m=>{let b=bufs.get(m);if(!b)bufs.set(m,b={p:[],n:[],u:[]});return b};
   const tip=new THREE.MeshBasicMaterial({color:0xff3344});
   if(CX.noShop)for(const q of CX.noShop){const b=inBuilding(q[0],q[1],0);if(b)b.noShop=true}   // 도시 전용: 이 점이 든 건물은 엔진 기본 1층 상점·차양을 안 붙임(걸어 들어가는 가게 유리를 가려서)
-  for(const b of TC.B){if(TC.K&&++TC.YN%40===0){CUR=SCN;yield 'bld';CUR=TC.G;CURK=TC.K}
+  for(const b of TC.B){if(TC.Y&&++TC.YN%40===0){CUR=SCN;yield 'bld';CUR=TC.G;CURK=TC.K}
     if(CX.building&&CX.building(b,XAPI))continue;   // 도시 전용 모양(파리 개선문 등)
     let P=b.pts,n=P.length;let A=0;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n];A+=a[0]*c[1]-c[0]*a[1]}
     const sg=A>0?1:-1,h=b.h;
@@ -1934,7 +1948,7 @@ let neonLeft=STY.neonCount!=null?STY.neonCount:70;   // 네온 간판 수 style.
   for(const [m,B] of bufs){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));scene.add(new THREE.Mesh(g,m))}
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genBld(WHOLE));
+if(CITYJOB)CITYJOB.q.push(()=>genBld(WHOLE));
 // 주요 건물 간판: 도로를 향한 가장 긴 벽에 붙인다
 {
   const tex=(lm)=>{const st=lm.st,[c,x]=cnv(1024,st==='moma'?256:160),W=c.width,H=c.height;x.textAlign='center';x.textBaseline='middle';
@@ -1963,6 +1977,7 @@ if(!STREAM)runGen(genBld(WHOLE));
   }
 }
 if(CX.afterLandmarks)CX.afterLandmarks(XAPI);   // 도시 전용(맨해튼: 링컨센터 광장 분수)
+if(CX.afterCity){if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);CX.afterCity(XAPI);for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else CX.afterCity(XAPI)}   // 도시 전용: 건물(genBld)을 다 만든 뒤 한 번(맨해튼: 타임스스퀘어 전광판 합치기)
 /* 경계: 밖으로 이어지는 길은 공사 바리케이드로 막고, 센트럴 파크는 돌담 */
 {
   // 주황·흰 사선 줄무늬 바리케이드 + ROAD CLOSED 표지판 + 고깔 + 노란 경고등. 차가 실제로 멈추는 자리에 세운다
@@ -2028,14 +2043,14 @@ const PL=TC.K?[]:palms;   // 이 칸의 나무
 /* 나무: 센트럴 파크 숲과 옆길 가로수 */
 {
   const nearPath=(x,z)=>{for(const p of PARKP)for(let i=1;i<p.pts.length;i++){const a=p.pts[i-1],b=p.pts[i],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/L2;t=t<0?0:t>1?1:t;if(Math.hypot(a[0]+dx*t-x,a[1]+dz*t-z)<p.w/2+2.5)return true}return false};
-  for(let k=0,KN=TC.K?0:4500;k<KN;k++){const x=rr(PARK.x0,PARK.x1),z=rr(PARK.z0,PARK.z1);if(!inPark(x,z)||inWater(x,z)||nearPath(x,z)||inBuilding(x,z,2))continue;PL.push({x,z,h:rr(3.6,6.5),y:0,big:1})}
-  for(const e of TC.TREE){
+  for(let k=0,KN=TC.K?0:4500;k<KN;k++){if(TC.Y&&++TC.YN%500===0){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}const x=rr(PARK.x0,PARK.x1),z=rr(PARK.z0,PARK.z1);if(!inPark(x,z)||inWater(x,z)||nearPath(x,z)||inBuilding(x,z,2))continue;PL.push({x,z,h:rr(3.6,6.5),y:0,big:1})}
+  for(const e of TC.TREE){if(TC.Y&&++TC.YN%60===0){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
     for(const sd of [-1,1])for(let s=14;s<e.len-14;s+=rr(9,13)){if(R()<1-(STY.palms?.5:.32)*(STY.treeMul??1))continue;   // style.treeMul: 옆길 가로수 배율(맨해튼 .5, 2026-12-09 사용자 요청)
       const p=edgeAt(e,s),o=sd*(e.hw+1.6),x=p.x-p.dz*o,z=p.z+p.dx*o;
       if(inBuilding(x,z,1.4)||x<VIEW.x0||x>VIEW.x1)continue;PL.push({x,z,h:STY.palms?rr(6,10):rr(2.8,4),y:0})}}
 }
 
-if(TC.K){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
 // 칸 녹지(TC.V) 안 나무: 넓이에 따라 몇 그루
 for(const f of TC.V){const P=[];let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<f.length;i+=2){const x=f[i]/10,z=f[i+1]/10;P.push([x,z]);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
   const n=Math.min(60,Math.floor((x1-x0)*(z1-z0)/260));for(let k=0;k<n;k++){const x=rr(x0,x1),z=rr(z0,z1);if(!inPoly(P,x,z)||inBuilding(x,z,1.5)||roadDepth(ROAD_Q,x,z,_road).d>-1.5)continue;PL.push({x,z,h:rr(3.2,5.5),y:0,big:1})}}
@@ -2077,7 +2092,7 @@ for(const f of TC.V){const P=[];let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<
   for(const t of T.values()){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(t.p,3));g2.setAttribute('uv',new THREE.Float32BufferAttribute(t.u,2));g2.computeBoundingBox();
     const m=new THREE.Mesh(g2,mat);m.renderOrder=5;scene.add(m);const bb=g2.boundingBox;addFar(m,(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2,Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2,true)}
 }
-if(TC.K){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
 /* 가로등 인스턴싱: 길을 따라 40m마다 양쪽 번갈아. style.lamps:false면 가로등 없음(외딴 시골길, NATURE_PLAN 7) */
 {
   const spots=[];
@@ -2103,7 +2118,7 @@ if(TC.K){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
   }
 }
 
-if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
 /* 맨해튼 거리 소품: 실제 거리 이름 표지판, 신호등, 소화전, 맨홀 증기, 지하철 입구 */
 {
   // 거리 이름 표지판: 모든 이름을 그림 한 장에 모아 재질 하나로 (그리는 횟수 줄이기)
@@ -2125,8 +2140,8 @@ if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
   const add=(g,m,x,y,z,ry)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;scene.add(o);return o};
   const sg=new THREE.PlaneGeometry(2.3,.58),bulb=new THREE.SphereGeometry(.13,8,6);
   let q=0;
-  if(CX.props){for(const v of CX.props(TC,{add,signG,signAtlas,R,rr,edgeAt,inBuilding,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d})){if(TC.K){CUR=SCN;yield v;CUR=TC.G;CURK=TC.K}}}   // 도시 전용 거리 소품(파리)
-  else for(const N0 of TC.N){if(TC.K&&++TC.YN%25===0){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}if(N0.e.length<3)continue;q++;
+  if(CX.props){for(const v of CX.props(TC,{add,signG,signAtlas,R,rr,edgeAt,inBuilding,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d})){if(TC.Y){CUR=SCN;yield v;CUR=TC.G;CURK=TC.K}}}   // 도시 전용 거리 소품(파리)
+  else for(const N0 of TC.N){if(TC.Y&&++TC.YN%25===0){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}if(N0.e.length<3)continue;q++;
     let ev=null,eh=null;for(const e of N0.e){const p=edgeAt(e,e.a===N0.id?1:e.len-1);if(Math.abs(p.dz)>Math.abs(p.dx)){if(!ev||e.hw>ev.hw)ev=e}else if(!eh||e.hw>eh.hw)eh=e}
     if(!ev||!eh)continue;
     let sx=R()<.5?1:-1,sz=R()<.5?1:-1,px,pz,ok=false;
@@ -2159,11 +2174,11 @@ if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
   }
 }
 
-if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
 /* 도시의 움직이지 않는 물체를 재질별로 한 덩어리로 합쳐 그리는 횟수를 줄인다 */
 {
   const groups=new Map(),gone=[],TILED=new Set([...(CX.tiledMats||[]),...cityMats,...brickMats,...glassMats,roofMat]),FARM=new Set([shopAtlas,palMat]);   // 건물 벽·지붕만 구역으로 나눈다
-  for(const o of [...scene.children]){if(TC.K&&++TC.YN%60===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
+  for(const o of [...scene.children]){if(TC.Y&&++TC.YN%60===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
     if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.renderOrder!==0||o.children.length)continue;
     const mats=Array.isArray(o.material)?o.material:[o.material];
     if(mats.some(m=>m.transparent||m.depthWrite===false||m.side===THREE.BackSide||m.fog===false))continue;
@@ -2184,8 +2199,8 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
           b.idx.push(j)}}}
     gone.push(o);
   }
-  for(const o of gone)scene.remove(o);
-  for(const b of groups.values()){if(TC.K&&++TC.YN%12===0){CUR=SCN;yield 'bake2';CUR=TC.G;CURK=TC.K}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
+  {const GS=new Set(gone);for(const o of gone){o.parent=null;o.dispatchEvent({type:'removed'})}scene.children=scene.children.filter(o=>!GS.has(o))}   // 한꺼번에 빼기(하나씩 remove하면 3만 개에서 0.4초)
+  for(const b of groups.values()){if(TC.Y&&++TC.YN%12===0){CUR=SCN;yield 'bake2';CUR=TC.G;CURK=TC.K}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
     const nq=new Int16Array(b.nor.length);for(let i=0;i<nq.length;i++)nq[i]=Math.round(b.nor[i]*32767);g.setAttribute('normal',new THREE.BufferAttribute(nq,3,true));   // 법선은 16비트(-1~1)로: 화면은 같고 크기는 절반
     if(b.uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.setIndex(new THREE.BufferAttribute(b.n>65535?new Uint32Array(b.idx):new Uint16Array(b.idx),1));
     g.computeBoundingSphere();for(const a of [g.index,...Object.values(g.attributes)])a.onUpload(freeCPU);   // 그래픽 카드로 보낸 뒤엔 JS 쪽 사본을 버린다(그래픽이 초기화되면 어차피 새로 불러온다)
@@ -2197,7 +2212,7 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
   window.__baked=[gone.length,groups.size];
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genRest(WHOLE));
+if(CITYJOB){for(const o of [...scene.children])if(bakeable(o))WHOLE.G.add(o);CITYJOB.q.push(()=>genRest(WHOLE))}   // 지금까지 장면에 놓인 움직이지 않는 물체도 예전처럼 합치기에 넣는다
 
 /* 칸 관리 (map.js에 tile·tiles가 있는 도시만): 차 주변 1000m 안 칸 파일을 받아 두고, 560m 안 칸을 만들고, 720m 밖 칸은 지운다 */
 const TILES={data:new Map(),built:new Map(),pend:new Set(),queue:[],job:null,t:0,max:0,last:0,mmDirty:false};
@@ -6391,6 +6406,7 @@ function frame(now){
   requestAnimationFrame(frame);
   let dt=Math.min(.05,(now-last)/1000);last=now;
   applyEnv(dt);
+  if(CITYJOB&&!CITYJOB.done&&(running||!document.getElementById('splash'))){const need=running&&(BIRD.on||!(CX.cityWait&&CX.cityWait()));cityJobStep(need?1e9:!$('#loading').hidden?40:running?8:14)}   // 미룬 도시 만들기: 회사 로고가 떠 있는 동안은 쉬고(로고가 빨리 걷히게), 첫 화면 14ms, 로딩 화면(가려짐) 40ms, 학교 안 8ms씩. 학교 밖·버드뷰면 한 번에 끝낸다
   if(running&&!paused){const steps=dt>.025?2:1;try{for(let s=0;s<steps;s++)update(dt/steps)}catch(err){console.error(err)}}   // 한 곳에서 오류가 나도 화면은 계속 그린다
   else if(!running){ // 타이틀 화면: 천천히 도는 카메라
     elapsed+=dt;if(NOCAR&&CX.titleCam)CX.titleCam(elapsed,camera);else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
