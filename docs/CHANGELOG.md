@@ -1597,3 +1597,4 @@
 - 2026-12-16 케이트·제이미 대사 각 187줄(docs/KATE_LINES.md·JAMIE_LINES.md, index.html KTLINES·JMLINES)·목소리 각 187개(Kokoro bf_lily·am_adam → sfx/kate·sfx/jamie, tools/voice/kate_lines.py·jamie_lines.py) 연결, 제이미 임시 잭 대사·목소리 끔, 크리스 heroLines의 없는 CLINES() → CLINES_D로 고침
 - 2026-12-16 FD3: 픽시 얼굴 시안 C 적용(눈꺼풀 조금 내림·눈썹 일자·입꼬리 살짝, missions.js expr). 미션 인물 d.expr은 모델 받자마자 입힘(npcFace)
 - 2026-12-16 0.482 배포: 케이트·제이미 자기 대사·목소리(케이트5), FD3 픽시 얼굴 다듬기 시안 C(눈·눈썹·입꼬리, missions.js v10, 걸어오기 값은 미고PO5 것 유지), dev2 CLAUDE.md 규칙(배포 세션)
+- 2026-12-16 케이트5: 케이트 오른쪽 옆머리 끝 흰 점 다듬기(edgefix 틈 메우기 2.6·17, chars/kate/hair.png)
