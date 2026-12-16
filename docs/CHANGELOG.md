@@ -1480,3 +1480,5 @@
 - 2026-12-16 크리스1: 크리스 대사 목소리 126개(Kokoro bm_lewis, sfx/chris/<상황>_<번호>.mp3, tools/voice/chris_lines.py), 고르기 카드 인사 welcome 0~7
 - 2026-12-16 학생들5: 학생 눈 흰자가 노랗던 것 고침(눈동자만 칠함), 학생 얼굴 스스로 밝기 0x343434→0x202020(사용자 선택 C)
 - 2026-12-16 미션진행: 미션 학생 이름을 머리 위가 아니라 가슴 명찰(HELLO MY NAME IS)로 붙임(index.html nameBadge·missBadge)
+- 2026-12-16 TR1: 영어 제목 Suddenly, I'm a New York High Schooler 정함(decisions.md, 기록만)
+- 2026-12-16 TR1: 일본어·스페인어 제목 정함(decisions.md, 기록만)
