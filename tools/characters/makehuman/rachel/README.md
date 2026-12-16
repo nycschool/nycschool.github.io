@@ -31,3 +31,4 @@
 - 2026-12-16 레이첼3 cheer 아랫니 가운데 틈(혀가 보임) 고침(사용자 선택 C): faces.json cheer mouth-open 0.25→0.12, corner-puller 0.95, elevation 0.35
 - 2026-12-16 레이첼3: 세 가지 고친 뒤 네 표정(grin·wink·angry·cheer) 사진을 보고 사용자 결정 — 사용 제한은 그대로 유지
 - 2026-12-16 레이첼3 얼굴 개선(사용자 선택 A, 블레이크 라이블리 사진 참고): 눈 작게(eye-scale-decr 0.2) 뺌, 눈꺼풀 덮임 eyefold-down 0.8→0.45, height2-decr 0.4→0.15. 게임 모델·카드 사진 다시 만듦
+- 2026-12-16 레이첼3 머리 크기(사용자 선택 B): head-scale-horiz-decr 0.12→0.47, vert-decr 0.15→0.5, depth-decr 0.35 새로. 키 174cm는 그대로(만들 때 다시 맞춤). 게임 모델·카드 사진 다시 만듦, 눈 감기·입 표정 점검함
