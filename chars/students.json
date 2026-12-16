@@ -1,0 +1,965 @@
+{
+ "note": "학생 조연 변형(2026-12-15). 엔진 연결은 docs/students.md",
+ "variants": [
+  {
+   "id": "student_a_0",
+   "base": "student_a",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "연갈색",
+   "glasses": "square",
+   "height": 0.954,
+   "width": 1.09
+  },
+  {
+   "id": "student_b_0",
+   "base": "student_b",
+   "sex": "m",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "갈색",
+   "glasses": "round",
+   "height": 1.054,
+   "width": 0.943
+  },
+  {
+   "id": "student_c_0",
+   "base": "student_c",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "연갈색",
+   "glasses": null,
+   "height": 0.962,
+   "width": 1.117
+  },
+  {
+   "id": "student_d_0",
+   "base": "student_d",
+   "sex": "m",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "연갈색",
+   "glasses": "square",
+   "height": 0.974,
+   "width": 0.966
+  },
+  {
+   "id": "student_e_0",
+   "base": "student_e",
+   "sex": "f",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "height": 1.047,
+   "width": 1.063
+  },
+  {
+   "id": "student_f_0",
+   "base": "student_f",
+   "sex": "m",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "연갈색",
+   "glasses": "round",
+   "height": 1.032,
+   "width": 0.923
+  },
+  {
+   "id": "student_g_0",
+   "base": "student_g",
+   "sex": "f",
+   "hair": "은발",
+   "hairMul": [
+    0.9,
+    0.92,
+    0.96
+   ],
+   "skinMul": [
+    1,
+    1,
+    1
+   ],
+   "eye": "갈색",
+   "glasses": "square",
+   "height": 0.946,
+   "width": 1.014
+  },
+  {
+   "id": "student_h_0",
+   "base": "student_h",
+   "sex": "m",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "연갈색",
+   "glasses": "square",
+   "height": 0.989,
+   "width": 1.021
+  },
+  {
+   "id": "student_a_1",
+   "base": "student_a",
+   "sex": "f",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "회색",
+   "glasses": "square",
+   "height": 1.047,
+   "width": 1.044
+  },
+  {
+   "id": "student_b_1",
+   "base": "student_b",
+   "sex": "m",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "height": 1.057,
+   "width": 1.044
+  },
+  {
+   "id": "student_c_1",
+   "base": "student_c",
+   "sex": "f",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "갈색",
+   "glasses": "round",
+   "height": 1.044,
+   "width": 1.126
+  },
+  {
+   "id": "student_d_1",
+   "base": "student_d",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "height": 1.01,
+   "width": 0.953
+  },
+  {
+   "id": "student_e_1",
+   "base": "student_e",
+   "sex": "f",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "height": 1.052,
+   "width": 0.958
+  },
+  {
+   "id": "student_f_1",
+   "base": "student_f",
+   "sex": "m",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "연갈색",
+   "glasses": "round",
+   "height": 1.054,
+   "width": 0.956
+  },
+  {
+   "id": "student_g_1",
+   "base": "student_g",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "초록",
+   "glasses": "round",
+   "height": 1.052,
+   "width": 1.081
+  },
+  {
+   "id": "student_h_1",
+   "base": "student_h",
+   "sex": "m",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    1,
+    1,
+    1
+   ],
+   "eye": "회색",
+   "glasses": "square",
+   "height": 0.98,
+   "width": 0.968
+  },
+  {
+   "id": "student_a_2",
+   "base": "student_a",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "회색",
+   "glasses": null,
+   "height": 1.057,
+   "width": 0.976
+  },
+  {
+   "id": "student_b_2",
+   "base": "student_b",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "초록",
+   "glasses": "round",
+   "height": 0.997,
+   "width": 1.017
+  },
+  {
+   "id": "student_c_2",
+   "base": "student_c",
+   "sex": "f",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "height": 1.02,
+   "width": 0.937
+  },
+  {
+   "id": "student_d_2",
+   "base": "student_d",
+   "sex": "m",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "height": 0.96,
+   "width": 1.131
+  },
+  {
+   "id": "student_e_2",
+   "base": "student_e",
+   "sex": "f",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "height": 0.993,
+   "width": 0.932
+  },
+  {
+   "id": "student_f_2",
+   "base": "student_f",
+   "sex": "m",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "height": 0.956,
+   "width": 1.052
+  },
+  {
+   "id": "student_g_2",
+   "base": "student_g",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "height": 1.059,
+   "width": 1.057
+  },
+  {
+   "id": "student_h_2",
+   "base": "student_h",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "height": 1.039,
+   "width": 0.959
+  },
+  {
+   "id": "student_a_3",
+   "base": "student_a",
+   "sex": "f",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "height": 1.051,
+   "width": 0.964
+  },
+  {
+   "id": "student_b_3",
+   "base": "student_b",
+   "sex": "m",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "파랑",
+   "glasses": "round",
+   "height": 0.996,
+   "width": 1.003
+  },
+  {
+   "id": "student_c_3",
+   "base": "student_c",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "파랑",
+   "glasses": "round",
+   "height": 1.001,
+   "width": 1.0
+  },
+  {
+   "id": "student_d_3",
+   "base": "student_d",
+   "sex": "m",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "회색",
+   "glasses": null,
+   "height": 0.961,
+   "width": 0.963
+  },
+  {
+   "id": "student_e_3",
+   "base": "student_e",
+   "sex": "f",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "회색",
+   "glasses": "square",
+   "height": 0.966,
+   "width": 0.99
+  },
+  {
+   "id": "student_f_3",
+   "base": "student_f",
+   "sex": "m",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "height": 0.986,
+   "width": 0.926
+  },
+  {
+   "id": "student_g_3",
+   "base": "student_g",
+   "sex": "f",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "파랑",
+   "glasses": "square",
+   "height": 0.953,
+   "width": 0.923
+  },
+  {
+   "id": "student_h_3",
+   "base": "student_h",
+   "sex": "m",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "height": 0.984,
+   "width": 1.026
+  },
+  {
+   "id": "student_a_4",
+   "base": "student_a",
+   "sex": "f",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "회색",
+   "glasses": "square",
+   "height": 0.985,
+   "width": 0.963
+  },
+  {
+   "id": "student_b_4",
+   "base": "student_b",
+   "sex": "m",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "초록",
+   "glasses": "square",
+   "height": 0.954,
+   "width": 0.998
+  },
+  {
+   "id": "student_c_4",
+   "base": "student_c",
+   "sex": "f",
+   "hair": "갈색",
+   "hairMul": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "연갈색",
+   "glasses": null,
+   "height": 1.049,
+   "width": 1.051
+  },
+  {
+   "id": "student_d_4",
+   "base": "student_d",
+   "sex": "m",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "초록",
+   "glasses": "round",
+   "height": 1.043,
+   "width": 0.952
+  },
+  {
+   "id": "student_e_4",
+   "base": "student_e",
+   "sex": "f",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "초록",
+   "glasses": "round",
+   "height": 0.96,
+   "width": 1.137
+  },
+  {
+   "id": "student_f_4",
+   "base": "student_f",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "height": 0.97,
+   "width": 0.974
+  },
+  {
+   "id": "student_g_4",
+   "base": "student_g",
+   "sex": "f",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "파랑",
+   "glasses": null,
+   "height": 0.977,
+   "width": 1.113
+  },
+  {
+   "id": "student_h_4",
+   "base": "student_h",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    1,
+    1,
+    1
+   ],
+   "eye": "초록",
+   "glasses": null,
+   "height": 1.008,
+   "width": 0.961
+  },
+  {
+   "id": "student_a_5",
+   "base": "student_a",
+   "sex": "f",
+   "hair": "금발",
+   "hairMul": [
+    1,
+    1,
+    1
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "height": 0.988,
+   "width": 1.131
+  },
+  {
+   "id": "student_b_5",
+   "base": "student_b",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    1,
+    1,
+    1
+   ],
+   "eye": "갈색",
+   "glasses": "round",
+   "height": 1.033,
+   "width": 1.12
+  },
+  {
+   "id": "student_c_5",
+   "base": "student_c",
+   "sex": "f",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "파랑",
+   "glasses": "square",
+   "height": 0.986,
+   "width": 0.933
+  },
+  {
+   "id": "student_d_5",
+   "base": "student_d",
+   "sex": "m",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.8,
+    0.69,
+    0.6
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "height": 0.953,
+   "width": 1.116
+  },
+  {
+   "id": "student_e_5",
+   "base": "student_e",
+   "sex": "f",
+   "hair": "회금발",
+   "hairMul": [
+    0.85,
+    0.82,
+    0.78
+   ],
+   "skinMul": [
+    1.03,
+    0.97,
+    0.94
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "height": 1.046,
+   "width": 1.075
+  },
+  {
+   "id": "student_f_5",
+   "base": "student_f",
+   "sex": "m",
+   "hair": "검정",
+   "hairMul": [
+    0.3,
+    0.28,
+    0.28
+   ],
+   "skinMul": [
+    0.68,
+    0.6,
+    0.55
+   ],
+   "eye": "갈색",
+   "glasses": null,
+   "height": 0.943,
+   "width": 0.945
+  },
+  {
+   "id": "student_g_5",
+   "base": "student_g",
+   "sex": "f",
+   "hair": "적갈색",
+   "hairMul": [
+    0.95,
+    0.55,
+    0.4
+   ],
+   "skinMul": [
+    0.93,
+    0.86,
+    0.8
+   ],
+   "eye": "파랑",
+   "glasses": "round",
+   "height": 0.985,
+   "width": 0.951
+  },
+  {
+   "id": "student_h_5",
+   "base": "student_h",
+   "sex": "m",
+   "hair": "밤색",
+   "hairMul": [
+    0.55,
+    0.38,
+    0.32
+   ],
+   "skinMul": [
+    0.58,
+    0.5,
+    0.46
+   ],
+   "eye": "연갈색",
+   "glasses": null,
+   "height": 1.046,
+   "width": 1.028
+  }
+ ]
+}
