@@ -1390,8 +1390,9 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
   WIN.scTag=[];const me=X.hero&&X.hero();ST.forEach((q,i)=>{const [x,z]=wiLW(e,q.u,q.s);q.h0=wiLH(e,q.f[0],q.f[1]);if(q.id===me){q.me=1;P.put(i,x,z,0,0,0,-60);return}   // 플레이어가 고른 학생은 복도에 세우지 않음
   P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0);const s=tag(q.n);s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s)});P.flush();
   // 게임 모델이 있는 학생(chars/<id>/<id>_game.json, 다른 세션에서 만든 것)은 그 모델로 바꿔 세운다. 없으면 교복 색 행인 몸 그대로
-  WIN.scNpc=[];if(X.npcChar)ST.forEach((q,i)=>!q.me&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)return;return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
-    P.put(i,x,z,0,0,0,-60);P.flush()})}).catch(err=>console.warn('student model',q.id,err)))}}}
+  WIN.scNpc=[];WIN.scPend=0;if(X.npcChar)ST.forEach((q,i)=>!q.me&&++WIN.scPend&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)return;return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
+    P.put(i,x,z,0,0,0,-60);P.flush()})}).catch(err=>console.warn('student model',q.id,err)).finally(()=>WIN.scPend--))}}}
+(window.LOADWAIT=window.LOADWAIT||[]).push(()=>{const w=window.__walker,u=w?21.25-w.x:99,s=w?w.z-372.03:99;if(!(u>-20&&u<20&&s>-.6&&s<37))return true;return !!WIN.scStu&&!WIN.scPend});   // 학교 안에서 시작하면 이름 있는 학생 모델을 다 받을 때까지 로딩 화면 유지(index.html loadReady)
 /* 학생 대사(2026-12-15 미고4, 미고5 다듬음): 2.6m 안으로 다가가면 그 학생이 플레이어 쪽으로 돌아보고 화면 아래 말풍선에 한 줄(영어 + 한국어)과 목소리(sfx/<id>/hi_<번호>.mp3, 번호는 아래 줄 순서 0부터,
    만들기 tools/voice/school_hi.py). 같은 학생은 9초 뒤에 다시. 셋째 값: 그 학생 이야기라 그 학생으로 플레이할 땐 빼는 줄. 말투: 제이미 담담·자조, 크리스 거들먹·장난, 레이첼 밝고 짧게(제이미 이름은 안 부름), 케이트 도도한 셀럽 */
 const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Lunch is on you. Kidding. Mostly.","점심은 네가 사. 농담이야. 거의."],["Same blazer as last year. Still works.","작년이랑 같은 블레이저. 아직 멀쩡해."],["Chris owes me twenty bucks.","크리스가 나한테 20달러 빚졌어.",'chris'],["Is Rachel here yet? Just asking.","레이첼 왔어? 그냥 물어보는 거야.",'rachel']],

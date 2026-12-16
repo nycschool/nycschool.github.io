@@ -820,7 +820,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=105"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=106"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -5104,7 +5104,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
   for(let i=0;i<n;i++)S.push({x:0,z:0,h:0,sit:0,y0:0,sp:0,lt:0,set:0,dirty:0,dt:0,I:null,M:null});
   const apply=q=>{const I=q.I;if(!I)return;const K=I.K,R=I.root;R.position.set(q.x,(q.y0||0)+(q.sit?.47-q.M.hipY*K.hs:0),q.z);R.rotation.y=q.h;if(!R.visible&&q.pose)return;q.pose=1;if(q.sit)stuSit(K,q.M);else kayWalk(K,q.dt,q.sp)};
   const st=STU.used;STU.used+=n;
-  stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuLoad(v).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>console.warn('student',e))}}).catch(()=>{});
+  stuData().then(V=>{for(let i=0;i<n;i++){const v=V[(st+i)%V.length],q=S[i];stuLoad(v).then(M=>{q.M=M;q.I=stuInst(M,v);q.I.root.visible=false;root.add(q.I.root);apply(q)}).catch(e=>{q.fail=1;console.warn('student',e)})}}).catch(()=>{S.forEach(q=>q.fail=1)});
   const C={rnd,root,S,
     put(i,x,z,h,sw,sit,y0){const q=S[i],now=performance.now()/1000;if(q.set&&!sit){const dt=Math.min(.1,now-q.lt),d=Math.hypot(x-q.x,z-q.z);if(dt>0){q.sp+=(Math.min(3,d/dt)-q.sp)*.25;q.dt=dt}}if(q.set&&q.x===x&&q.z===z&&!sit&&q.sp<.05)q.sp=0;
       q.x=x;q.z=z;q.h=h;q.sit=sit;q.y0=y0||0;q.lt=now;q.set=1;q.dirty=1},
@@ -5547,13 +5547,16 @@ function nameBadge(name){const c=document.createElement('canvas');c.width=256;c.
   x.fillStyle='#fff';x.font='bold 15px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('HELLO MY NAME IS',128,11);x.fillStyle='#111';let f=46;x.font='bold '+f+'px Arial,sans-serif';while(x.measureText(name).width>228&&f>16){f-=2;x.font='bold '+f+'px Arial,sans-serif'}x.fillText(name,128,60);
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.064),new THREE.MeshBasicMaterial({map:t}));m.position.set(.1,1.12,.17);return m}
 function missBadge(N){if(N.d.prop||!N.d.who)return;if(N.bd&&N.bd.parent)N.bd.parent.remove(N.bd);N.bd=nameBadge(N.d.who);N.T.root.add(N.bd)}
-function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);missBadge(N);if(d.mh)missMH(N);
-  if(!d.prop&&NPC_MODEL.has(d.kind))npcModel(d.kind).then(M=>{if(!MISS.npcs.includes(N))return;const I=npcInst(M),old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;
-    if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)}).catch(()=>{});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
+function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);missBadge(N);
+  const real=!d.prop&&(d.mh||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1);setTimeout(()=>{if(N.pend){N.pend=0;missHide(N,0)}},8000)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게). 8초 안에 못 받으면 블록 그대로 보임
+  if(d.mh)missMH(N);
+  if(!d.prop&&!d.mh&&NPC_MODEL.has(d.kind))npcModel(d.kind).then(M=>{N.pend=0;if(!MISS.npcs.includes(N)){missHide(N,0);return}const I=npcInst(M),old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;
+    if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)}).catch(()=>{N.pend=0;missHide(N,0)});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
   return N}
 /* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
-function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{});
-  if(window.CharNpc){go();return}const sc=document.createElement('script');sc.src='chars/idle.js?v=374';sc.onload=go;document.head.appendChild(sc)}
+function missHide(N,h){if(N.T&&N.T.root)N.T.root.children.forEach(o=>{if(o.userData.mhG)return;if(h){if(o.visible){o.userData.pv=1;o.visible=false}}else if(o.userData.pv){o.visible=true;o.userData.pv=0}})}   // 블록 모양 잠깐 숨기기·되돌리기
+function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{N.pend=0;if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.userData.mhG=1;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{N.pend=0;missHide(N,0)});
+  if(window.CharNpc){go();return}const sc=document.createElement('script');sc.src='chars/idle.js?v=374';sc.onload=go;sc.onerror=()=>{N.pend=0;missHide(N,0)};document.head.appendChild(sc)}
 function missClear(){for(const N of MISS.npcs){if(N.d.stay&&N.st!=='gone'){N.st='keep';N.cool=1;MISS.keep.push(N)}else N.T.root.parent&&N.T.root.parent.remove(N.T.root)}MISS.npcs=[];MISS.talkN=null}
 /* 미션이 끝나도 남는 인물(d.stay, 2026-12-15 ET2: 교무실 K는 카운터에 계속 서 있음). 미션을 이미 했거나 건너뛰는 접속에서는 처음부터 그 자리에 세운다.
    가까이 가면 d.again 대화(짧은 인사)를 한 번 하고, 멀어졌다가 다시 오면 또 한다 */
@@ -6607,7 +6610,15 @@ function loadChime(){if(!AC||muted)return;try{const t0=AC.currentTime+.05,out=AC
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.025,t0+1.2);g.gain.linearRampToValueAtTime(0,t0+2.9);o.connect(g);g.connect(f);o.start(t0);o.stop(t0+3)}
   setTimeout(()=>{try{out.disconnect();fb.disconnect()}catch(e){}},4500)}catch(e){}}
 function showLoading(then){loadChime();const L=$('#loading');if(window.ldPhoto)ldPhoto(CITY.id);$('#ldCity').textContent=String(CITY.name||'').toUpperCase();$('#ldTip').textContent='Tip: '+pick(TIPS,Math.random);L.hidden=false;L.classList.remove('go');void L.offsetWidth;L.classList.add('go');
-  setTimeout(()=>{then&&then();L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','go')},450)},1600)}
+  setTimeout(()=>{then&&then();const t0=performance.now(),wait=()=>{if(performance.now()-t0<20000&&!loadReady()){setTimeout(wait,120);return}
+    L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','go')},450)};wait()},1600)}
+/* 로딩 화면은 인물 모델을 다 받을 때까지(최대 20초) 걷지 않는다(2026-12-16 미고PO5 사용자 요청: 인물이 블록으로 나왔다가 정교한 인물로 바뀌는 문제는 로딩 때 받아 두기).
+   볼 것: 주인공, 미션 인물(N.pend), 학교 학생 조연(STU.crowds), 도시 코드가 window.LOADWAIT에 넣은 확인 함수(이름 있는 학생 등) */
+window.LOADWAIT=window.LOADWAIT||[];
+function loadReady(){try{if(onFoot&&!(walker.P&&walker.P.K))return false;
+  if(MISS.npcs.concat(MISS.keep).some(N=>N.pend))return false;
+  if(STU.crowds.some(C=>C.S.some(q=>!q.I&&!q.fail)))return false;
+  return window.LOADWAIT.every(f=>{try{return f()!==false}catch(e){return true}})}catch(e){return true}}
 // 게임하는법 창(2026-12-09 사용자 승인, 시안 docs/mockups/how_to_play/sian2 + 언어 상자에 국기): 언어 4개(오른쪽 위 상자), 탭 3개(기본 사용법·미션·내리기·다른 차)
 const HOWTO=(()=>{
   const FL={ko:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path d="M10 10a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 1 5 0a5 5 0 0 1-10 0z" fill="#0047a0"/><g stroke="#000" stroke-width="1"><path d="M4 4.6l3-2.2M4.8 5.8l3-2.2M5.6 7l3-2.2M21.4 15.2l3-2.2M22.2 16.4l3-2.2M23 17.6l3-2.2M4 15.4l3 2.2M21.4 4.8l3 2.2M23 2.4l3 2.2"/></g></svg>',
