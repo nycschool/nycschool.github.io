@@ -116,6 +116,9 @@ def decimate(m, target):
     for it in filter(None, lk.split(',')):
         nm, vv = it.split(':')
         if nm == m['name'] and 'uv' in m: locked |= np.array(m['uv'], float).reshape(-1, 2)[:, 1] >= float(vv)
+    for it in filter(None, os.environ.get('LOCKY', '').split(',')):   # 'hair:8.0' = hair 조각에서 높이가 이 값 이상인 점(두피를 덮는 머리통)은 줄이지 않는다(2026-12-16 학생들5: 머리를 줄이면 뒤통수 두피가 비침)
+        nm, yy = it.split(':')
+        if nm == m['name']: locked |= P[:, 1] >= float(yy)
     # 이음매 점 묶음은 같은 무리로 보고 같이 잠금(위에서 함)
     Fa = np.array(F); N, A = tri_normals(P, Fa)
     Q = np.zeros((nv, 4, 4))
