@@ -157,4 +157,5 @@
 - 실제 주소(https://nycschool.github.io/) 확인은 아직 안 함: 교실 101 문으로 걸어 들어가기, LOCKDOWN 크리스·레이첼 실제 모델, 휴대폰 걷기 빈 화면 끌기 시선, 대화·목표 알림 번역보기, 학생 안경
 - 학생 안경: 자료실 6가지 `chars/glasses`, 도구·기록 `tools/characters/makehuman/glasses_lib/README.md`. 시안 도구(인물 머리에 안경 씌워 찍는 view.html·shoot.js)는 학교PO4 스크래치에만 있었음 — 필요하면 README대로 다시 만듦
 - 담당 나눔: 미션은 'PL' 세션, 케이트 모델은 케이트 세션. 케이트 모델이 main에 오면 index.html `NPC_MODEL`에 'kate' 추가
+- 할 일(대기): 케이트 모델 `chars/kate`가 main에 들어오면 index.html `NPC_MODEL`(4928줄 근처)에 'kate' 한 줄 추가. 2026-12-16 미고PO5 확인 때는 main·claude/kate 모두 없음
 - 시험 방법: 서버 8765 + playwright, ca-player {char:'jamie',name:'ClaudeTest'}. 미션 끄기 `__miss.M`(npcs 지우고 done 채움), 교실 훅 `window.__cls`, 시선 `window.__look`, 여러 인물 `window.__npc`, 학생 `window.__stu`
