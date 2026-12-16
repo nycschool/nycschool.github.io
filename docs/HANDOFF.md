@@ -2,6 +2,12 @@
 
 새 대화에서 먼저 읽는 문서입니다. 작업 규칙은 `CLAUDE.md`에 있습니다.
 
+## 제이미2 → 제이미3 인수인계 (2026-12-16)
+- 사용자 요청 "목소리 선택": 학생 목소리 정하기(HANDOFF '미고6' 보기 1번). 학생(제이미·크리스·레이첼·케이트)마다 후보 A·B·C·D를 짧은 대사 한 줄씩 한 파일에 A→D 순서로 이어 들려주고(소리 파일, CLAUDE.md 목소리 후보 규칙) 번호로 고르게 한다. 고르면 `tools/voice/school_hi.py`의 VO를 바꿔 sfx/<id>/hi_n.mp3를 다시 만든다
+- 지금 임시 목소리: 제이미 am_liam, 크리스 am_puck, 레이첼 af_heart, 케이트 af_bella(Kokoro-82M). 준비: `tools/voice/jack_lines.py` 머리 줄(venv + kokoro-onnx, 모델은 github thewh1teagle/kokoro-onnx model-files-v1.0)
+- 크리스1 세션도 크리스 대사를 손보는 중이라 크리스 목소리는 그 세션과 겹치지 않게 확인
+- 테오 얼굴 기록(이름은 제이미로 바뀜): `tools/characters/makehuman/theo/README.md`
+
 ## 지금 상태 (2026-12-15)
 - 조직 `nycschool`, 저장소 `nycschool/nycschool.github.io`(공개), 브랜치 main. 실제 주소 https://nycschool.github.io/ (GitHub Pages, main에 올리면 자동 배포, 2026-12-15 첫 화면 확인함)
 - 시티 아케이드 0.460 본게임만 복제해 시작함. 시티 아케이드와 완전히 분리(사용자 요청)
