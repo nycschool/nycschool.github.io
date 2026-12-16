@@ -146,6 +146,15 @@ body.birdOn #b-ab{display:none!important}#b-ab.punch{display:none!important}/* �
 #t-boost{border-color:rgba(63,240,255,.5)!important}
 #touch.foot #steer{width:132px;height:132px;border-radius:50%}
 #touch.foot #steer span{display:none}
+/* 걷기 이동 패드·시점 버튼: 배그식(2026-12-16 사용자 선택 A, 시안 view_abc): 반투명 판 + ▲▼◀▶ + 회색 손잡이, 패드 오른쪽 아래 둥근 시점 버튼(1인칭일 때 TPP, 3인칭일 때 FPP) */
+#touch.foot #steer{width:150px;height:150px;background:radial-gradient(circle,rgba(0,0,0,.18) 0 58%,rgba(0,0,0,.28) 59% 100%);border:2px solid rgba(255,255,255,.35)}
+#touch.foot #steer span{display:block;font-size:13px;color:rgba(255,255,255,.8)}
+#touch.foot #steer .l{left:8px}#touch.foot #steer .r{right:8px}
+#touch.foot #steer .u,#touch.foot #steer .d{left:50%;transform:translateX(-50%)}#touch.foot #steer .u{top:6px}#touch.foot #steer .d{top:auto;bottom:6px}
+#touch.foot #knob{background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,.12));border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 0 7px rgba(0,0,0,.12)}
+#b-view{position:relative}#b-view svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#b-view b{position:relative;font:800 11px system-ui,sans-serif;letter-spacing:.3px;color:#fff}
+#touch #b-view{position:absolute;left:calc(var(--sl) + 14px + 154px);bottom:calc(var(--sb) + 4px);width:48px;height:48px;margin:0;border-radius:50%;background:rgba(10,12,20,.45);border:0;box-shadow:none;touch-action:none}
+#touch:not(.foot) #b-view{display:none}
 #b-boost,.btns button{white-space:nowrap}
 #touch.foot #t-hand,#touch.foot #t-brake,#touch.foot #t-boost{visibility:hidden}
 
@@ -681,7 +690,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 
 <button id="b-ab" type="button" hidden aria-label="Ability"><svg class="i-punch" viewBox="0 0 24 24"><path d="M6 9a2 2 0 0 1 4 0V8a2 2 0 0 1 4 0 2 2 0 0 1 4 0v1a2 2 0 0 1 2 2v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 0-4z" fill="#fff"/></svg><svg class="i-wand" viewBox="0 0 24 24"><path d="M3 21l10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 2l1.6 3.6 3.9.4-2.9 2.6.8 3.9L16 10.5 12.6 12.5l.8-3.9-2.9-2.6 3.9-.4z" fill="#fff"/></svg><svg class="i-laser" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3.5" fill="#fff"/><path d="M9 12h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M10 7l3 2M10 17l3-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-2 9 9-12h-6l3-8z" fill="#fff"/></svg><svg class="i-oak" viewBox="0 0 24 24"><path d="M12 2c-5 3-8 8-6 13 1 3 4 4 6 4s5-1 6-4c2-5-1-10-6-13z" fill="#fff"/><path d="M12 22V7M12 12l-3-2M12 15l3-2" stroke="#3f8a2a" stroke-width="1.6" fill="none"/></svg><svg class="i-shake" viewBox="0 0 24 24"><path d="M12 4a7 7 0 0 0-7 7c0 4 3 8 7 8s7-4 7-8a7 7 0 0 0-7-7zm0 2v12" fill="#fff" stroke="#d6408f" stroke-width="1.4"/><path d="M1 9l2 2-2 2M23 9l-2 2 2 2" stroke="#fff" stroke-width="1.6" fill="none"/></svg><svg class="i-crow" viewBox="0 0 24 24"><path d="M2 13c3-1 5-4 8-4 1-2 3-3 5-2l2 1 3-1-2 3c0 3-2 5-5 6l1 4-2-1-1-3c-3 0-6-1-9-3z" fill="#fff"/></svg><svg class="i-fire" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#fff"/></svg><svg class="i-fog" viewBox="0 0 24 24"><path d="M3 8h14M6 12h15M3 16h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><svg class="i-eye" viewBox="0 0 24 24"><path d="M1 12q11-11 22 0q-11 11-22 0z" fill="#fff"/><ellipse cx="12" cy="12" rx="2" ry="4.6" fill="#b3123f"/></svg><svg class="i-meteor" viewBox="0 0 24 24"><circle cx="8" cy="16" r="5" fill="#fff"/><path d="M11 12L21 3M13 16l8-6M7 10l6-7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-ring" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9.5" ry="5.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M12 3c1 3 3 4 3 7a3 3 0 0 1-6 0c0-2 2-4 3-7z" fill="#fff"/></svg><b></b><kbd>G</kbd></button>
 <div id="touch" hidden>
-  <div id="steer"><span class="l">◀</span><span class="r">▶</span><div id="knob"></div><div id="yoke"></div></div>
+  <div id="steer"><span class="l">◀</span><span class="r">▶</span><span class="u">▲</span><span class="d">▼</span><div id="knob"></div><div id="yoke"></div></div>
   <div class="rpad">
     <button id="t-hand" type="button"><span>Drift</span><kbd>SPACE</kbd></button>
     <button id="t-gas" type="button"><span>Gas</span><kbd>W</kbd></button>
@@ -5554,6 +5563,7 @@ function readInput(){
   inp.boost=!!((k.ShiftLeft||k.ShiftRight||tBoost||performance.now()<boostUntil)&&(boost>.02||nitro>0)&&inp.throttle>0);
 }
 const isTouch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
+let FPV=true;   // 늘 1인칭으로 시작(2026-12-16 사용자 요청), 버튼·V키로 3인칭과 번갈아
 function hold(el,on){
   el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){};el.classList.add('on');on(true)});
   const off=()=>{el.classList.remove('on');on(false)};
@@ -5910,7 +5920,7 @@ const GOAL=CITY.goal;let goalDone=!!(trip&&trip.goal);
  const c=document.createElement('button');c.id='b-shot';c.type='button';c.setAttribute('aria-label','Screenshot');c.innerHTML='<i></i>';n.style.display='none';/* 네비 버튼 삭제(2026-12-15 사용자 요청): 화면에서만 뺌, 네비는 켜진 채 */r.append(n,f,c);$('.tr').prepend(r,$('#wx'));c.addEventListener('click',takeShot)}
 {const g=document.createElement('button');g.id='b-set';g.type='button';g.setAttribute('aria-label','Settings');g.innerHTML='<i></i>';
  g.style.setProperty('--gear','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>')+'")');
- const v=document.createElement('button');v.id='b-view';v.type='button';v.setAttribute('aria-label','Driver view on / off');v.textContent='1P';v.classList.toggle('on',fpv());v.addEventListener('click',toggleView);$('#wx').after(g);g.after(v);/* 1인칭 버튼은 톱니 아래(윗줄에 넣으면 좁은 휴대폰에서 돈 상자와 겹침) */g.addEventListener('click',()=>{if(!paused)togglePause()})}$('#hud').append($('#mpill'));   // 오른쪽 위: 내리기 아이콘, 날씨 / 맨 위 가운데: 미션 한 줄
+ const v=document.createElement('button');v.id='b-view';v.type='button';v.setAttribute('aria-label','Driver view on / off');v.innerHTML='<svg viewBox="0 0 48 48"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M10 18a15 15 0 0 1 25-6"/><path d="M38 30a15 15 0 0 1-25 6"/></g><path d="M36 6l1 8-8-1z" fill="#fff"/><path d="M12 42l-1-8 8 1z" fill="#fff"/></svg><b></b>';v.addEventListener('click',toggleView);$('#wx').after(g);if(isTouch)$('#touch').append(v);else g.after(v);viewUI();/* 1인칭 버튼은 톱니 아래(윗줄에 넣으면 좁은 휴대폰에서 돈 상자와 겹침) */g.addEventListener('click',()=>{if(!paused)togglePause()})}$('#hud').append($('#mpill'));   // 오른쪽 위: 내리기 아이콘, 날씨 / 맨 위 가운데: 미션 한 줄
 // 화면 캡처: 누르는 순간 한 번 더 그려서 바로 읽는다(버퍼 보존 옵션 없이). 안드로이드·PC는 PNG를 바로 내려받아 저장(안드로이드는 사진첩에 보임), 아이폰만 공유 창.
 function takeShot(){
   try{renderer.render(scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
@@ -5937,8 +5947,9 @@ const NAV={pts:null,t:0,txt:'',key:''};
 /* 운전자 1인칭 시점(2026-12-05 사용자 선택 A안, docs/mockups/first_person.png): 버튼 #b-view, PC는 V키. 차 안 Kay 눈 자리에서 보고 Kay 머리는 숨긴다(손은 핸들에 보임) */
 const FP_EYE=[.42,1.62,-.6],FP_WT=-.45;let fpOn=false;
 const LB={k:0};   // 뒤돌아보기(2026-12-11 사용자 선택 1안, 시안 docs/mockups/lookback/sian.png): PC Q키를 누르는 동안 카메라가 차 앞으로 가서 뒤를 본다. k 0→1, 0.15초   // FP_WT: 1인칭 때 핸들을 눈 쪽으로 세운다(손도 따라감)
-function fpv(){try{return localStorage.getItem('cx-fpv')==='1'}catch(e){return false}}
-function toggleView(){const on=!fpv();try{localStorage.setItem('cx-fpv',on?'1':'0')}catch(e){}$('#b-view').classList.toggle('on',on)}
+function fpv(){return FPV}
+function viewUI(){const b=$('#b-view b');if(b)b.textContent=FPV?'TPP':'FPP'}   // 누르면 바뀔 시점을 보여 줌(배그식)
+function toggleView(){FPV=!FPV;viewUI()}
 // 차 안(계기판·바늘 두 개·앞유리 틀·백미러)은 1인칭일 때만 보이는 단순한 상자들. 차가 바뀌면 새 차에 다시 만든다
 function fpCockpit(P){if(P.fpc)return P.fpc;const g=new THREE.Group(),dk=new THREE.MeshLambertMaterial({color:0x2a2a34,emissive:0x101016}),tr=new THREE.MeshLambertMaterial({color:0x5a5a6c,emissive:0x1c1c24}),
   face=new THREE.MeshBasicMaterial({color:0x0c0c12}),rim=new THREE.MeshBasicMaterial({color:0x9aa0b4}),nd=new THREE.MeshBasicMaterial({color:0xff4a3a}),
