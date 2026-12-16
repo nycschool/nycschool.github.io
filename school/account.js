@@ -33,9 +33,9 @@
   function drop(){auth=null;ls(AK,null);paint()}   // 서버가 이 기기 표를 모르면(다른 데서 지움 등) 로그아웃 상태로
 
   /* ---------- 창 ---------- */
-  var css='#acPanel{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,10,28,.82);font-family:var(--f-body,sans-serif)}#acPanel[hidden]{display:none}'
-   +'#acPanel .ac{width:100%;max-width:360px;background:linear-gradient(180deg,#1C2A5E,#0d1533);border:1.5px solid #c9a64a;border-radius:18px;padding:26px 22px 20px;color:#fff;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}'
-   +'#acPanel h3{margin:0 0 4px;font:700 22px var(--f-display,sans-serif);letter-spacing:.04em;color:#fff}#acPanel .s{margin:0 0 18px;font-size:14px;color:#c9cfe6;line-height:1.45}'
+  var css='#acPanel{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,10,28,.45);font-family:var(--f-body,sans-serif)}#acPanel[hidden]{display:none}'
+   +'#acPanel .ac{width:100%;max-width:520px;box-sizing:border-box;background:#0f1a40;border-top:2px solid #c9a64a;border-radius:24px 24px 0 0;padding:14px 22px calc(env(safe-area-inset-bottom,0px) + 26px);color:#fff;text-align:left;box-shadow:0 -10px 34px rgba(0,0,0,.45);animation:acUp .28s ease-out}@keyframes acUp{from{transform:translateY(100%)}}#acPanel .grab{width:44px;height:5px;border-radius:3px;background:#3a4a86;margin:0 auto 16px}#acPanel .lk{display:block;margin:10px auto 0;text-align:center}#acPanel .code{margin:4px 0}'
+   +'#acPanel h3{margin:0 0 6px;font:800 22px system-ui,'Noto Sans KR',sans-serif;color:#fff}#acPanel .s{margin:0 0 18px;font-size:14px;color:#c9cfe6;line-height:1.45}'
    +'#acPanel input{width:100%;box-sizing:border-box;height:50px;border-radius:12px;border:1.5px solid #3a4a86;background:#0a1130;color:#fff;font-size:17px;padding:0 14px;outline:none}#acPanel input:focus{border-color:#c9a64a}'
    +'#acPanel .code{display:flex;gap:10px;justify-content:center}#acPanel .code input{width:58px;height:66px;padding:0;text-align:center;font:700 30px var(--f-num,monospace)}'
    +'#acPanel .go{width:100%;height:52px;margin-top:14px;border:0;border-radius:12px;background:#c9a64a;color:#0d1533;font:800 17px var(--f-body,sans-serif)}#acPanel .go:disabled{opacity:.5}'
@@ -46,8 +46,8 @@
     P=document.createElement('div');P.id='acPanel';P.hidden=true;document.body.appendChild(P);return P}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function close(res){if(P)P.hidden=true;clearInterval(timer);var f=then;then=null;if(f)f(res)}
-  function stepMail(){var p=el(),sv=mode==='save',lv='';try{var I=window.LEVEL&&LEVEL.info&&LEVEL.info();if(sv&&I)lv='<div class="lv">'+esc(I.name+(I.div?' '+I.div:''))+'</div>'}catch(e){}
-    p.innerHTML='<form class="ac" novalidate>'+lv+'<h3>'+(sv?'Save your progress':'Log in')+'</h3><p class="s">'+esc(T(sv?'이메일로 저장하면 다른 기기에서도 이어 할 수 있어요':'가입한 이메일을 넣으면 숫자 4개를 보내 드려요'))+'</p>'
+  function stepMail(){var p=el(),sv=mode==='save';   // 레벨은 여기서 알려 주지 않음 — 로그인 뒤 왼쪽 위 칩에서 확인(2026-12-16 사용자)
+    p.innerHTML='<form class="ac" novalidate><div class="grab"></div><h3>'+(sv?'Save your progress':'Log in')+'</h3><p class="s">'+esc(T(sv?'이메일로 저장하면 다른 기기에서도 이어 할 수 있어요':'가입한 이메일을 넣으면 숫자 4개를 보내 드려요'))+'</p>'
       +'<input type="email" inputmode="email" autocomplete="email" placeholder="email@example.com" value="'+esc(email)+'"><p class="err"></p>'
       +'<button class="go" type="submit">'+esc(T('숫자 받기'))+'</button>'
       +'<button class="lk" type="button" data-k="later">'+esc(T(sv?'나중에':'닫기'))+'</button></form>';
@@ -59,7 +59,7 @@
   function errMsg(r){var e=r&&r.err;return e==='wait'?T('잠시 뒤 다시 보낼 수 있어요')+' ('+r.sec+'s)':e==='day_limit'||e==='quota'?T('오늘은 더 보낼 수 없어요. 내일 다시 해 주세요'):e==='bad_email'?T('이메일 주소를 확인해 주세요'):T('연결이 안 돼요. 잠시 뒤 다시 해 주세요')}
   function send(cb){api('send',{email:email}).then(function(r){if(r&&r.ok){wait=60;cb(true)}else cb(false,errMsg(r))}).catch(function(){cb(false,errMsg())})}
   function stepCode(){var p=el();
-    p.innerHTML='<form class="ac" novalidate><h3>'+esc(T('메일로 받은 숫자 4개'))+'</h3><p class="s">'+esc(email)+'</p>'
+    p.innerHTML='<form class="ac" novalidate><div class="grab"></div><h3>'+esc(T('메일로 받은 숫자 4개'))+'</h3><p class="s">'+esc(email)+'</p>'
       +'<div class="code">'+[0,1,2,3].map(function(){return '<input inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code">'}).join('')+'</div><p class="err"></p>'
       +'<button class="go" type="submit" disabled>'+esc(T('확인'))+'</button>'
       +'<button class="lk" type="button" data-k="re"></button><button class="lk" type="button" data-k="back">'+esc(T('이메일 바꾸기'))+'</button></form>';

@@ -35,8 +35,8 @@ function draw(){const I=L().info();if(!I)return;const T=L().TIERS,s=I.step;
   h+='<div class="ls">'+T.names.map((n,i)=>`<div class="${i===I.tier?'me':''}">${shield(T.colors[i],'',20)}${n} I–IV</div>`).join('')+T.s.map((c,i)=>`<div class="${I.S&&I.name==='S'+(i+1)?'me':''}">${shield(c,'',20)}S${i+1}</div>`).join('')+'</div>';
   pn.innerHTML=h;pn.querySelector('.x').onclick=()=>{ov.hidden=true};
   const g=pn.querySelector('#lvPromo');if(g)g.onclick=()=>{ov.hidden=true;L().promoMatch(()=>{draw();upd()})}}
-function upd(){build();const hud=document.getElementById('hud');const I=L()&&L().has()?L().info():null;
-  const show=!!I&&hud&&!hud.hidden&&!(window.TALK&&TALK.on);chip.hidden=!show;if(!I)return;
+function upd(){build();const hud=document.getElementById('hud');const I=L()&&L().info?L().info():null,AC=window.ACCOUNT;
+  const show=!!I&&(!AC||!AC.on||!!AC.state)&&hud&&!hud.hidden&&!(window.TALK&&TALK.on);chip.hidden=!show;if(!I)return;
   const k=I.step+':'+(L()._promo&&L()._promo()?1:0);if(k!==key){key=k;chip.innerHTML=shield(I.color,'',16)+`<span>${L().name()}</span>`;chip.classList.toggle('pr',!!(L()._promo&&L()._promo()))}
   if(!ov.hidden)draw()}
 setInterval(()=>{try{upd()}catch(e){}},700);

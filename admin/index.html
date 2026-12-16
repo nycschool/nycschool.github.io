@@ -80,19 +80,20 @@ input[type=search],input[type=password]{width:100%;padding:11px 12px;border:1px 
 </style>
 </head>
 <body>
-<header><button id="logout" type="button" hidden>키 지우기</button><h1>갑자기 미국고등학생이 되었다 관리자</h1><small id="sub">구글 시트</small> <small id="tnote" style="color:#ffc34d"></small></header>
+<header><button id="logout" type="button" hidden>로그아웃</button><h1>갑자기 미국고등학생이 되었다 관리자</h1><small id="sub">구글 시트</small> <small id="tnote" style="color:#ffc34d"></small></header>
 <main>
   <section id="login" class="sec" style="margin-top:16px" hidden>
-    <h3>관리자 키</h3>
-    <input id="key" type="password" autocomplete="current-password" placeholder="Apps Script에 넣은 ADMIN_KEY">
+    <h3>비밀번호</h3>
+    <input id="key" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호">
     <button class="btn" id="keyGo" type="button">열기</button>
     <p class="msg" id="err"></p>
-    <p class="note">키는 이 기기의 브라우저에만 저장됩니다.</p>
+    <p class="note">비밀번호는 이 기기의 브라우저에만 저장됩니다.</p>
   </section>
   <div id="app" hidden>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-t="sum">요약</button>
       <button role="tab" aria-selected="false" data-t="list">플레이어 목록</button>
+      <button role="tab" aria-selected="false" data-t="mem">회원</button>
       <button role="tab" aria-selected="false" data-t="exp">내보내기</button>
     </div>
     <div id="t-sum">
@@ -103,6 +104,8 @@ input[type=search],input[type=password]{width:100%;padding:11px 12px;border:1px 
         <div class="k"><b id="kAvg">0분</b><span>1인당 평균 플레이 시간</span></div>
         <div class="k"><b id="kActive">0</b><span>오늘 플레이한 사람</span></div>
         <div class="k"><b id="kSess">0</b><span>전체 판 수</span></div>
+        <div class="k"><b id="kMem">0</b><span>회원(이메일 로그인)</span></div>
+        <div class="k"><b id="kMemT">0</b><span>오늘 가입한 회원</span></div>
       </div>
       <div class="sec"><h3>최근 가입</h3><div id="recent"></div></div>
       <div class="sec"><h3>방문 (최근 7일)</h3><div class="kpis" style="padding:0 0 10px"><div class="k" style="background:var(--bg)"><b id="vToday">0</b><span>오늘 방문</span></div><div class="k" style="background:var(--bg)"><b id="v7">0</b><span>7일 방문</span></div></div>
@@ -122,6 +125,10 @@ input[type=search],input[type=password]{width:100%;padding:11px 12px;border:1px 
       <div style="padding:14px 16px 10px"><input id="q" type="search" placeholder="닉네임·국가로 찾기"></div>
       <div class="sec"><div id="plist"></div></div>
     </div>
+    <div id="t-mem" hidden>
+      <div style="padding:14px 16px 10px"><input id="mq" type="search" placeholder="이메일·닉네임으로 찾기"></div>
+      <div class="sec"><div id="mlist"></div><p class="note">회원 = 이메일로 로그인한 사람(2026-12-16). 레벨은 마지막으로 저장된 값</p></div>
+    </div>
     <div id="t-player" hidden>
       <button class="back" id="pBack" type="button">◀ 목록으로</button>
       <div id="pBody"></div>
@@ -131,14 +138,16 @@ input[type=search],input[type=password]{width:100%;padding:11px 12px;border:1px 
         <button class="btn" id="dlP" type="button">플레이어 목록 받기</button>
         <button class="btn alt" id="dlS" type="button">판(세션) 기록 받기</button>
         <button class="btn alt" id="dlV" type="button">방문 기록 받기</button>
+        <button class="btn alt" id="dlM" type="button">회원 목록 받기</button>
         <p class="note">구글 시트에서 직접 보고 고칠 수도 있습니다. 엑셀에서 한글이 깨지지 않게 저장합니다.</p>
       </div>
     </div>
   </div>
 </main>
-<script src="../stats-config.js?v=1"></script>
+<script src="../stats-config.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s),KK='ca-admin-key';
+window.STATS_URL=window.STATS_URL||window.ACCOUNT_URL||'';   // 서버는 통계·회원이 한 주소(tools/stats/Code.gs)
 // 도시 이름·국기·BETA는 게임(index.html의 도시 목록 ALL)과 맞춘다. 새 도시를 넣으면 여기에도 한 줄
 const CITIES={manhattan:['Manhattan','US',0],paris:['Paris','FR',1],seoul:['Seoul','KR',1],patagonia:['Patagonia','AR',1],vik:['Vík','IS',1],lofoten:['Lofoten','NO',1]};
 const flag=c=>c&&/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'';
@@ -204,7 +213,7 @@ const dt=t=>{const d=new Date(t);return isNaN(d)?'-':d.toLocaleString('ko-KR',{y
 const dkey=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dur=s=>{s=Math.round(+s||0);if(s<60)return s+'초';const m=Math.floor(s/60);if(m<60)return m+'분 '+(s%60)+'초';return Math.floor(m/60)+'시간 '+(m%60)+'분'};
 let prevTab='list';
-function showTab(t){document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===t)));['sum','list','exp','player'].forEach(k=>$('#t-'+k).hidden=k!==t);scrollTo(0,0)}
+function showTab(t){document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===t)));['sum','list','mem','exp','player'].forEach(k=>$('#t-'+k).hidden=k!==t);scrollTo(0,0)}
 function openPlayer(pid,push){const p=D.players.find(x=>String(x.pid)===String(pid));if(!p)return;
   const cur=document.querySelector('.tabs button[aria-selected="true"]');if(cur)prevTab=cur.dataset.t;
   if(push!==false)try{history.pushState({pid},'','#p='+encodeURIComponent(pid))}catch(e){}
@@ -277,20 +286,31 @@ async function load(){
   if(!key){$('#login').hidden=false;$('#app').hidden=true;return}
   $('#sub').textContent='불러오는 중…';
   try{const r=await fetch(window.STATS_URL+'?key='+encodeURIComponent(key),{cache:'no-store'});const j=await r.json();
-    if(!j.ok){key='';$('#login').hidden=false;$('#app').hidden=true;$('#err').textContent='키가 맞지 않습니다.';$('#sub').textContent='구글 시트';return}
+    if(!j.ok){key='';$('#login').hidden=false;$('#app').hidden=true;$('#err').textContent='비밀번호가 맞지 않습니다. (여러 번 틀리면 10분 동안 막힘)';$('#sub').textContent='구글 시트';return}
     // 클로드 테스트(2026-12-04 사용자 정책): test 표시나 이름 ClaudeTest인 기록은 모든 통계·목록에서 뺀다
     const isT=x=>+x.test===1||/^claudetest/i.test(String(x.name||''));const tp=new Set(j.players.filter(isT).map(p=>String(p.pid)));
     const P0=j.players.length,S0=j.sessions.length,V0=(j.visits||[]).length;
     j.players=j.players.filter(p=>!isT(p));j.sessions=j.sessions.filter(s=>!isT(s)&&!tp.has(String(s.pid)));j.visits=(j.visits||[]).filter(v=>!isT(v)&&!tp.has(String(v.pid)));
     j.hidden=(P0-j.players.length)+(S0-j.sessions.length)+(V0-j.visits.length);
-    D=j;$('#login').hidden=true;$('#app').hidden=false;$('#logout').hidden=false;render();const m=/#p=([^&]+)/.exec(location.hash);if(m)openPlayer(decodeURIComponent(m[1]),false)}
+    D=j;$('#login').hidden=true;$('#app').hidden=false;$('#logout').hidden=false;render();members();const m=/#p=([^&]+)/.exec(location.hash);if(m)openPlayer(decodeURIComponent(m[1]),false)}
   catch(e){$('#sub').textContent='불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';if(!D.players.length){$('#login').hidden=false;$('#err').textContent='연결 실패: '+e.message}}}
 
 $('#keyGo').addEventListener('click',()=>{key=$('#key').value.trim();if(!key)return;try{localStorage.setItem(KK,key)}catch(e){}$('#err').textContent='';load()});
 $('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#keyGo').click()});
 $('#logout').addEventListener('click',()=>{key='';try{localStorage.removeItem(KK)}catch(e){}location.reload()});
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));['sum','list','exp','player'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t)}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));['sum','list','mem','exp','player'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t)}));
 $('#q').addEventListener('input',list);
+// 회원(2026-12-16 dev1): 이메일 로그인한 사람. 레벨 step → 티어 이름(vocab/level.js와 같은 규칙)
+const TN=['IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND'],RM=['IV','III','II','I'];
+const tier=st=>{st=+st||0;if(!st)return '테스트 전';if(st>=29)return 'S'+(st-28);return TN[Math.ceil(st/4)-1]+' '+RM[(st-1)%4]};
+function members(){const M=(D.accounts||[]).filter(m=>!/^claudetest/i.test(String(m.name||'')));const q=($('#mq').value||'').trim().toLowerCase();
+  $('#kMem').textContent=fmt(M.length);$('#kMemT').textContent=fmt(M.filter(m=>today(m.created)).length);
+  const L=M.filter(m=>!q||String(m.email).toLowerCase().includes(q)||String(m.name).toLowerCase().includes(q)).sort((a,b)=>new Date(b.lastLogin||b.created)-new Date(a.lastLogin||a.created));
+  $('#mlist').innerHTML=L.length?L.map(m=>`<div class="row" style="padding:10px 0;border-bottom:1px solid rgba(128,128,128,.2)"><b>${esc(m.email)}</b><br><small>${esc(m.name||'닉네임 없음')} · ${esc(tier(m.step))} · 기기 ${+m.devices||0}대 · 가입 ${esc(dkey(m.created))} · 최근 로그인 ${esc(ago(m.lastLogin)||'-')}</small>${m.pid?` <button class="btn alt" style="padding:4px 10px;font-size:12px" type="button" data-pid="${esc(m.pid)}">플레이 기록</button>`:''}</div>`).join(''):'<p class="note">아직 회원이 없습니다.</p>';
+  $('#mlist').querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>openPlayer(b.dataset.pid,true))}
+$('#mq').addEventListener('input',members);
+$('#dlM').addEventListener('click',()=>csv((D.accounts||[]).map(m=>({email:m.email,name:m.name,level:tier(m.step),devices:m.devices,created:m.created,lastLogin:m.lastLogin,pid:m.pid})),'members'));
+
 $('#pBack').addEventListener('click',()=>{if(/#p=/.test(location.hash))history.back();else showTab(prevTab)});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(/#p=/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}}));
 $('#dlP').addEventListener('click',()=>csv(D.players,'players'));
