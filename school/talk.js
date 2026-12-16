@@ -17,6 +17,7 @@ const css=`
 #talk .hd small{font:500 12px 'Noto Sans KR',system-ui,sans-serif;color:#889}
 #talk .tag{margin-left:auto;font:800 12px Montserrat,system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#ff3b55;border-radius:8px;padding:5px 9px}
 #talk .x{border:0;background:none;font-size:22px;color:#99a;padding:4px 6px;cursor:pointer}
+body:has(#talk.on) #toast{visibility:hidden}   /* 대화 중에는 큰 안내 글자(School hallway 등)를 숨겨 말하는 인물이 잘 보이게(2026-12-16 FD3) */
 #talk .log{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 12px;-webkit-overflow-scrolling:touch}
 #talk .m{max-width:80%;margin-top:10px;padding:10px 13px;border-radius:18px;font:600 16px/1.35 Montserrat,system-ui,sans-serif;word-break:break-word}
 #talk .l{background:#fff;color:#111;border:1px solid #e2e4ec;border-bottom-left-radius:4px}
