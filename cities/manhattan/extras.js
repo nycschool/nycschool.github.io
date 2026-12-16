@@ -1349,10 +1349,10 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
 {const A9=CX.afterLandmarks;CX.afterLandmarks=X=>{A9&&A9(X);const mk=WIN.scMk;if(!mk||!WIN.sc)return;WIN.scMk=()=>{mk();
   const e=WIN.sc,NV=0x1c2a5e,BG=0x6e1a2a,WH=0xf4f2ee;
   const ST=WIN.scStu=[   // n 이름, g 여학생, hr 머리색, sk 피부, u·s 자리, f 보는 쪽(du,ds)
-    {id:'jamie',n:'제이미',g:0,hr:0xc8a060,sk:0xeec6a6,u:4.4,s:9.15,f:[-1,-.7]},
-    {id:'chris',n:'크리스',g:0,hr:0x2a1a10,sk:0xe6bc98,u:3.5,s:8.6,f:[1,.6]},
-    {id:'rachel',n:'레이첼',g:1,hr:0xe2c272,sk:0xf2cdb0,u:-2.5,s:6.85,f:[.5,1]},
-    {id:'kate',n:'케이트',g:1,hr:0x3a2010,sk:0xf0c8a8,u:-1.6,s:7.35,f:[-1,-.3]}];
+    {id:'jamie',n:'Jamie',g:0,hr:0xc8a060,sk:0xeec6a6,u:4.4,s:9.15,f:[-1,-.7]},
+    {id:'chris',n:'Chris',g:0,hr:0x2a1a10,sk:0xe6bc98,u:3.5,s:8.6,f:[1,.6]},
+    {id:'rachel',n:'Rachel',g:1,hr:0xe2c272,sk:0xf2cdb0,u:-2.5,s:6.85,f:[.5,1]},
+    {id:'kate',n:'Kate',g:1,hr:0x3a2010,sk:0xf0c8a8,u:-1.6,s:7.35,f:[-1,-.3]}];
   const P=wiCrowd(X,4,77,(i,L,B)=>{const q=ST[i],m=L.mk;m[0]=m[1]=m[2]=0;const on=p=>{m[(p/22)|0]|=1<<(p%22)};
     for(const k of ['HS','LSLV','TIE','COLLAR','SL','SR'])on(B[k]);if(q.g){on(B.HL);on(B.SKIRT)}else on(B.SHIRTV);
     L.mk0=m.slice();L.cols=[q.sk,q.hr,0x2a2a2a,0];L.col2=[q.g?BG:WH,BG,0x2a1a10,0];L.top=NV;L.pants=q.g?q.sk:0x3a3e48;L.arm=0;L.lh=L.rh=0});
@@ -1367,10 +1367,10 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     P.put(i,x,z,0,0,0,-60);P.flush()})}).catch(err=>console.warn('student model',q.id,err)))}}}
 /* 학생 대사(2026-12-15 미고4, 미고5 다듬음): 2.6m 안으로 다가가면 그 학생이 플레이어 쪽으로 돌아보고 화면 아래 말풍선에 한 줄(영어 + 한국어)과 목소리(sfx/<id>/hi_<번호>.mp3, 번호는 아래 줄 순서 0부터,
    만들기 tools/voice/school_hi.py). 같은 학생은 9초 뒤에 다시. 셋째 값: 그 학생 이야기라 그 학생으로 플레이할 땐 빼는 줄. 말투: 제이미 담담·자조, 크리스 거들먹·장난, 레이첼 밝고 짧게(제이미 이름은 안 부름), 케이트 도도한 셀럽 */
-const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Lunch is on you. Kidding. Mostly.","점심은 네가 사. 농담이야. 거의."],["Same blazer as last year. Still works.","작년이랑 같은 블레이저. 아직 멀쩡해."],["Chris owes me twenty bucks.","크리스가 나한테 20달러 빚졌어.",'chris'],["Is Rachel here yet? Just asking.","레이첼 왔어? 그냥 물어보는 거야.",'rachel']],
-  chris:[["Skip first period with me.","1교시 나랑 땡땡이 치자."],["Relax. My dad donates.","진정해. 우리 아빠가 기부하거든."],["Detention? Been there. Twice today.","방과 후 남기? 오늘만 벌써 두 번째야."],["Nice shoes. Mine cost more.","신발 예쁘네. 내 건 더 비싸."],["Jamie's broke again. Classic.","제이미 또 빈털터리야. 늘 그렇지.",'jamie'],["Rachel smiled at me. Twice.","레이첼이 나 보고 웃었어. 두 번이나.",'rachel'],["Kate looks good today. Don't tell her.","케이트 오늘 예쁘네. 말하지 마.",'kate']],
-  rachel:[["Morning! You look half asleep.","좋은 아침! 반쯤 자는 얼굴이네."],["Walk me to class?","교실까지 같이 갈래?"],["Hair's fine. Mostly. Right?","머리 괜찮지? 거의. 그렇지?"],["Smile first. Panic later.","일단 웃고, 당황은 나중에."],["Kate's late again. Shocking.","케이트 또 늦는대. 놀랍지도 않다.",'kate'],["Chris keeps texting me. Ugh.","크리스가 자꾸 문자 해. 으.",'chris'],["Is he here yet? Never mind.","걔 왔어? 아냐, 됐어.",'jamie']],
-  kate:[["Don't block my light. I'm filming.","내 조명 가리지 마. 찍는 중이야."],["Shopping after school. Obviously.","방과 후엔 쇼핑. 당연하지."],["Homework? Never heard of it.","숙제? 처음 듣는데."],["Smile. You're in my story.","웃어. 너 내 스토리에 나와."],["This bag? Paris. Last week.","이 가방? 파리. 지난주."],["Rachel copied my bag. Again.","레이첼이 또 내 가방 따라 샀어.",'rachel']]};
+const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Lunch is on you. Kidding. Mostly.","점심은 네가 사. 농담이야. 거의."],["Same blazer as last year. Still works.","작년이랑 같은 블레이저. 아직 멀쩡해."],["Chris owes me twenty bucks.","Chris가 나한테 20달러 빚졌어.",'chris'],["Is Rachel here yet? Just asking.","Rachel 왔어? 그냥 물어보는 거야.",'rachel']],
+  chris:[["Skip first period with me.","1교시 나랑 땡땡이 치자."],["Relax. My dad donates.","진정해. 우리 아빠가 기부하거든."],["Detention? Been there. Twice today.","방과 후 남기? 오늘만 벌써 두 번째야."],["Nice shoes. Mine cost more.","신발 예쁘네. 내 건 더 비싸."],["Jamie's broke again. Classic.","Jamie 또 빈털터리야. 늘 그렇지.",'jamie'],["Rachel smiled at me. Twice.","Rachel이 나 보고 웃었어. 두 번이나.",'rachel'],["Kate looks good today. Don't tell her.","Kate 오늘 예쁘네. 말하지 마.",'kate']],
+  rachel:[["Morning! You look half asleep.","좋은 아침! 반쯤 자는 얼굴이네."],["Walk me to class?","교실까지 같이 갈래?"],["Hair's fine. Mostly. Right?","머리 괜찮지? 거의. 그렇지?"],["Smile first. Panic later.","일단 웃고, 당황은 나중에."],["Kate's late again. Shocking.","Kate 또 늦는대. 놀랍지도 않다.",'kate'],["Chris keeps texting me. Ugh.","Chris가 자꾸 문자 해. 으.",'chris'],["Is he here yet? Never mind.","걔 왔어? 아냐, 됐어.",'jamie']],
+  kate:[["Don't block my light. I'm filming.","내 조명 가리지 마. 찍는 중이야."],["Shopping after school. Obviously.","방과 후엔 쇼핑. 당연하지."],["Homework? Never heard of it.","숙제? 처음 듣는데."],["Smile. You're in my story.","웃어. 너 내 스토리에 나와."],["This bag? Paris. Last week.","이 가방? 파리. 지난주."],["Rachel copied my bag. Again.","Rachel이 또 내 가방 따라 샀어.",'rachel']]};
 /* 2층으로 옮겨 가기(2026-12-15 미고5): 친구끼리 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)으로 45~110초마다 반반 확률로 층을 바꾼다.
    플레이어가 두 자리 어느 쪽에서든 12m 안이면 옮기지 않는다(눈앞에서 사라지지 않게). 자리: u·s·보는 쪽 */
 const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.9,[.7,-.8]],kate:[3.9,4.3,[-1,.5]]},SC_PAIR=[['jamie','chris'],['rachel','kate']];
