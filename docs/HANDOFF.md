@@ -174,3 +174,5 @@
 - 사용자 규칙: 학생 이름(Jamie·Chris·Rachel·Kate)은 모든 언어에서 영어(한국어 번역 대사 속 이름도). 대사·미션 목표는 영어 + 번역보기(영어 공부용) 그대로
 - 일본어 기기로 플레이해 본 할 일(사용자가 아직 번호를 안 고름): 1 일시정지 화면(Paused·Resume·Sound·Game off, 게임하는법 밑 작은 글 겹침) 2 인물 고르기(STEP·Student ID·Enroll·소개 문구) 3 플레이어 정보 화면 4 첫 화면 위 Credit $0·Goal $20,000 남아 있음 5 게임 화면 위 표시창·FIRST DAY 상자·번역 보기·시계가 몰려 겹침 6 실제 뉴욕 시각이라 새벽에 학교 7 처음 알림(School hallway)이 인물과 겹침 8 목표 상자의 번역 보기 글자가 겹침 9 복도 EXIT까지 키보드로 14초 걸어도 못 감(확인 필요)
 - 시험: `python3 -m http.server 8765`, playwright locale:'ja-JP' 등, #tapStart → #chGo → #idName 'ClaudeTest' → #idGo. 끝나면 서버 끄기
+
+- TR2(2026-12-16): 할 일 1~9 전부 끝냄(사용자 '전부 다 하기' + '시스템메뉴화면도'). 자세한 것은 CHANGELOG 맨 아래 TR2 줄. 일시정지 메뉴는 영어 큰 글 + 작은 번역 방식(How to play와 같은 모양). 학교 나가는 길은 복도 끝 EXIT가 아니라 로비 정문

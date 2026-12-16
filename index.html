@@ -103,13 +103,14 @@ kbd{font:700 10px var(--f-num);letter-spacing:.04em;padding:1px 5px;border:1px s
 
 #toast{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;pointer-events:none;
   font:22px var(--f-display);letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 18px rgba(255,79,163,.6);
-  opacity:0;transition:opacity .25s;white-space:nowrap}
+  opacity:0;transition:opacity .25s;white-space:nowrap;background:rgba(10,14,30,.55);border-radius:14px;padding:6px 14px}   /* 어두운 바탕: 인물과 겹쳐도 읽히게(2026-12-16 TR2, 할 일 7) */
 #toast.show{opacity:1}
+body:has(#paused:not([hidden])) :is(#tgoal,#toast,#ksub){visibility:hidden}   /* 일시정지 메뉴 뒤로 목표 상자·알림이 비쳐 겹치던 것(2026-12-16 TR2) */
 #ksub{position:absolute;left:50%;top:48%;transform:translateX(-50%);max-width:min(300px,80vw);text-align:center;pointer-events:none;font:italic 600 13px var(--f-body);color:#ffe08a;text-shadow:0 1px 3px #000,0 0 8px #000;opacity:0;transition:opacity .25s}
 #ksub.show{opacity:1}
 #ksub.hi{top:41%}   /* 베스 엉덩이 흔들 때는 머리·손 위로(2026-12-13 사용자 요청) */
 #ksub b{font-style:normal;color:#ffd23f;margin-right:5px}
-#toast small{display:block;font:600 14px var(--f-body);color:var(--dim);margin-top:4px}
+#toast small{white-space:normal;max-width:86vw;margin-left:auto;margin-right:auto;display:block;font:600 14px var(--f-body);color:var(--dim);margin-top:4px}
 #toast q{display:block;font:italic 600 14px var(--f-body);color:#ffe08a;margin-top:6px;quotes:none}
 #toast q b{font-style:normal;color:#ffd23f;margin-right:5px}
 #goal{width:150px;font:700 10px var(--f-num);letter-spacing:.14em;color:var(--dim);text-shadow:0 1px 3px #000}
@@ -485,6 +486,7 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #pmFitP{width:min(92vw,380px);max-height:80vh}#fitTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}#fitTabs button.q{opacity:.4;border-style:dashed}#fitTabs button{min-width:0;padding:9px 0;border-radius:6px;border:2px solid #fff6;background:none;color:#fff;font:13px 'Bungee',var(--f-display)}#fitTabs button.on{background:var(--amber);color:#1a0716;border-color:var(--amber)}
 #fitGrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc((min(92vw,380px) - 20px)*4/9);gap:8px;width:100%;overflow-y:auto;max-height:52vh;min-height:0;flex:0 1 auto;padding:2px;box-sizing:border-box}#fitGrid button{min-height:0;border-radius:10px;border:2px solid transparent;background:#ffffff18;color:#fff;font:600 11px var(--f-body);padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;position:relative}#fitGrid button.on{border-color:var(--amber)}#fitGrid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#fitGrid span{position:relative;background:#000a;width:100%;padding:3px 2px;line-height:1.2}
 #pmHow{border-color:#3ff0ff;color:#3ff0ff;box-shadow:0 0 14px rgba(63,240,255,.5)}#pmHow small[hidden]{display:none}#pmHow small{display:block;font:600 12px var(--f-body);color:#cfefff;text-transform:none;margin-top:2px}
+.pm small.s{display:block;font:600 12px var(--f-body);text-transform:none;margin-top:2px;letter-spacing:0;opacity:.9}.pm .s:empty{display:none}#paused p.pmT{margin:-20px 0 22px;font:600 14px var(--f-body);color:#cfefff}   /* 일시정지 메뉴 번역 작은 글(2026-12-16 TR2) */
 .pmBtn.off{border-color:#ff5a7a;color:#ff5a7a}#pmOff{margin-top:12px}
 #howPanel{z-index:70}
 #offScreen{position:fixed;inset:0;z-index:95;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer}
@@ -711,7 +713,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
 if(document.documentElement.classList.contains('go1')){var m=/[?&]city=([a-z]+)/.exec(location.search);ldPhoto(m?m[1]:'manhattan');document.getElementById('ldCity').textContent=(m?m[1]:'manhattan').toUpperCase()}
 if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="title" class="over">
-  <div class="arcTop"><span id="arcCredit">Credit $0</span><span>Goal <span id="goalTop">$20,000</span></span></div>
+  <div class="arcTop" style="display:none"><span id="arcCredit">Credit $0</span><span>Goal <span id="goalTop">$20,000</span></span></div>
   <div class="card">
     <h1 data-tx="갑자기<br>미국고등학생이<br>되었다">갑자기<br>미국고등학생이<br>되었다</h1>
     <div class="eyebrow" id="eyebrow" hidden>Manhattan stage</div>
@@ -731,19 +733,19 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
    <symbol id="ch-jack" viewBox="0 0 120 170"><rect x="51" y="78" width="18" height="18" fill="#c9966e"/><ellipse cx="60" cy="56" rx="22" ry="27" fill="#dcaa82"/><path d="M37 52Q35 26 60 25Q86 25 83 51Q81 39 72 36Q60 40 47 36Q40 42 37 52Z" fill="#161412"/><circle cx="51" cy="58" r="2.6" fill="#3b2516"/><circle cx="69" cy="58" r="2.6" fill="#3b2516"/><path d="M45 50L56 49M64 49L75 50" stroke="#161412" stroke-width="2.6"/><path d="M60 58L58 67L62 67" stroke="#b78562" stroke-width="1.6" fill="none"/><path d="M53 73Q60 77 67 73" stroke="#9a5a48" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M20 170Q22 102 60 96Q98 102 100 170Z" fill="#f4f3f0"/><path d="M50 97L60 114L70 97Z" fill="#dcaa82"/><path d="M47 96L56 116L60 104M73 96L64 116L60 104" stroke="#cfcdc8" stroke-width="2" fill="#fbfbfa"/><path d="M60 116V170" stroke="#dddbd6" stroke-width="1.6"/></symbol>
   </defs></svg>
   <div id="chPanel" hidden><div class="cpIn">
-    <div class="cpHd idHd"><button class="cpBack" id="chBack" type="button" hidden>‹ Back</button><div class="idStep" id="chStep">STEP 1 / 2</div></div><h2>ST. HALDEN ACADEMY</h2><p class="idSub">Student ID</p>
+    <div class="cpHd idHd"><button class="cpBack" id="chBack" type="button" hidden data-tx="‹ 뒤로">‹ Back</button><div class="idStep" id="chStep" data-tx="단계 1 / 2">STEP 1 / 2</div></div><h2>ST. HALDEN ACADEMY</h2><p class="idSub" data-tx="학생증">Student ID</p>
     <div id="chWrap"><div id="chList" role="radiogroup" aria-label="Players"></div><button class="chArw" id="chPrev" type="button" aria-label="Previous players">‹</button><button class="chArw" id="chNext" type="button" aria-label="More players">›</button></div>
     <div id="chPg"><button type="button" id="chPgL" aria-label="Previous players">◀</button><span id="chPgN">1 / 1</span><button type="button" id="chPgR" aria-label="More players">▶</button></div>
     <button class="go" id="chGo" type="button">Next ▶</button>
   </div></div>
   <div id="idPanel" hidden><form class="cpIn" id="idForm" novalidate>
-    <div class="cpHd idHd"><button class="cpBack" id="idBack" type="button">‹ Back</button><div class="idStep">STEP 2 / 2</div></div><h2>Player info</h2><p class="idSub">Tell us about you</p>
-    <label for="idName">NAME</label><input id="idName" maxlength="16" autocomplete="nickname" placeholder="Nickname" enterkeyhint="next">
-    <label for="idCountry">COUNTRY <small>Optional</small></label><select id="idCountry"></select>
-    <span class="idL" id="idAgeL">AGE <small>Optional</small></span><div id="idAge" role="radiogroup" aria-labelledby="idAgeL"></div>
+    <div class="cpHd idHd"><button class="cpBack" id="idBack" type="button" data-tx="‹ 뒤로">‹ Back</button><div class="idStep" data-tx="단계 2 / 2">STEP 2 / 2</div></div><h2 data-tx="플레이어 정보">Player info</h2><p class="idSub" data-tx="나에 대해 알려 주세요">Tell us about you</p>
+    <label for="idName" data-tx="이름">NAME</label><input id="idName" maxlength="16" autocomplete="nickname" placeholder="Nickname" enterkeyhint="next">
+    <label for="idCountry" data-tx="나라 &lt;small&gt;선택&lt;/small&gt;">COUNTRY <small>Optional</small></label><select id="idCountry"></select>
+    <span class="idL" id="idAgeL" data-tx="나이 &lt;small&gt;선택&lt;/small&gt;">AGE <small>Optional</small></span><div id="idAge" role="radiogroup" aria-labelledby="idAgeL"></div>
     <p id="idErr" role="alert"></p>
-    <button class="go" id="idGo" type="submit">Let's go</button>
-    <p class="idPriv">Used only for play statistics. Not shared.</p>
+    <button class="go" id="idGo" type="submit" data-tx="시작하기">Let's go</button>
+    <p class="idPriv" data-tx="플레이 통계에만 쓰고 공유하지 않아요.">Used only for play statistics. Not shared.</p>
   </form></div>
   <div id="howPanel" hidden><div class="howCard hp">
     <div class="hpTop"><div><h2 class="hpH">How to play</h2><div class="hpSub" id="hpSub"></div></div><div class="hpLang"><button id="hpLangBtn" type="button" aria-label="Language"></button><div id="hpLangList" hidden></div></div></div>
@@ -755,16 +757,16 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 </div>
 <!-- 설정 메뉴(2026-12-03 사용자 승인, 시안 2 + Game off 확인): 온도 아래 톱니(#b-set)나 P키로 연다. 여는 동안 게임이 멈춘다 -->
 <div id="paused" class="over" hidden><div class="hpLang" id="pmLang"><button id="pmLangBtn" type="button" aria-label="Language"></button><div id="pmLangList" hidden></div></div><div class="pm">
-  <h2>Paused</h2>
-  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume</button><button class="pmBtn" id="pmSound" type="button">Sound: On</button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small data-tx="옷 변경하기 (관리자)">옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off</button></div>
+  <h2>Paused</h2><p class="pmT s" data-tx="일시정지">일시정지</p>
+  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume<small class="s" data-tx="계속하기">계속하기</small></button><button class="pmBtn" id="pmSound" type="button"><span>Sound: On</span><small class="s" data-tx="소리: 켬">소리: 켬</small></button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small data-tx="옷 변경하기 (관리자)">옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off<small class="s" data-tx="게임 끄기">게임 끄기</small></button></div>
   <div class="pmB" id="pmFitP" hidden><div id="fitTabs"></div><div id="fitGrid"></div><button class="pmGo" id="fitGo" type="button">Apply</button><button class="pmBtn" id="fitBack" type="button">Back</button></div>
-  <div class="pmB" id="pmAsk" hidden><p>Turn off the game?</p><button class="pmBtn off" id="pmYes" type="button">Yes, turn off</button><button class="pmGo" id="pmNo" type="button">No, keep driving</button></div>
+  <div class="pmB" id="pmAsk" hidden><p data-tx="게임을 끌까요?">Turn off the game?</p><button class="pmBtn off" id="pmYes" type="button">Yes, turn off<small class="s" data-tx="네, 끌게요">네, 끌게요</small></button><button class="pmGo" id="pmNo" type="button">No, keep playing<small class="s" data-tx="아니요, 계속할게요">아니요, 계속할게요</small></button></div>
 </div></div>
-<div id="offScreen" hidden><b>GAME OFF</b><small>Tap to turn on</small></div>
+<div id="offScreen" hidden><b>GAME OFF</b><small data-tx="눌러서 켜기">Tap to turn on</small></div>
 <div id="busted" class="over" hidden><div class="card"><h2>BUSTED</h2><p id="bustmsg">You paid a fine.</p></div></div>
 <div id="nogl" class="over" hidden><div class="card"><h2 style="font:32px var(--f-display)">3D graphics are unavailable</h2><p class="tag">WebGL is turned off in this browser. Please open the game in a recent version of Chrome or Safari.</p></div></div>
 
-<script src="lang.js?v=3"></script>
+<script src="lang.js?v=4"></script>
 <script src="stats-config.js?v=1"></script>
 <script src="vocab/words.js?v=1"></script>
 <script src="vocab/level.js?v=1"></script>
@@ -772,7 +774,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=7"></script>
+<script src="school/talk.js?v=8"></script>
 <script src="school/missions.js?v=2"></script>
 <!--CITY-LOAD-->
 <script>
@@ -792,7 +794,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=106"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=107"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -2488,8 +2490,12 @@ function stepSkyLayers(){const k=ENV.last,w=ENV.wx;if(!k)return;
 // 바람 {s:km/h, d:불어오는 방위(도), g:돌풍 km/h}. Open-Meteo에서 날씨와 함께 받는다(엘 찰텐 extras.js가 차를 민다). 시험용: ?wind=속도,방위,돌풍
 if(QS.has('wind')){const [s,d,g]=QS.get('wind').split(',').map(Number);ENV.wind={s:s||0,d:d||0,g:g||s||0};ENV.windForced=1}
 if(ENV.forced)ENV.wx=QS.get('wx');
+/* 게임 시각(2026-12-16 TR2, 할 일 6: 실제 뉴욕 시각이라 새벽에 학교): 접속할 때 뉴욕이 07:00~15:30이면 실제 시각 그대로, 그 밖이면 07:40부터 실제 속도로 흐른다(1교시 20분 전).
+   GNOW()가 그 시각의 Date. 시계·수업 안내·하늘이 모두 이것을 쓴다. ?hour= 시험은 그대로 */
+var GOFF;window.GNOW=GNOW;function GNOW(){if(GOFF===undefined)GOFF=(()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:CITY.tz,hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value,t=(g('hour')%24)*3600+g('minute')*60+g('second');
+  return t>=7*3600&&t<15.5*3600?0:(7*3600+40*60-t)*1000}catch(e){return 0}})();return new Date(Date.now()+GOFF)}
 function localHour(){if(ENV.fixedHour!==null)return ENV.fixedHour;
-  try{const p=new Intl.DateTimeFormat('en-US',{timeZone:CITY.tz,hour12:false,hour:'2-digit',minute:'2-digit'}).formatToParts(new Date());return (+p.find(x=>x.type==='hour').value%24)+(+p.find(x=>x.type==='minute').value)/60}catch(e){return 19}}
+  try{const p=new Intl.DateTimeFormat('en-US',{timeZone:CITY.tz,hour12:false,hour:'2-digit',minute:'2-digit'}).formatToParts(GNOW());return (+p.find(x=>x.type==='hour').value%24)+(+p.find(x=>x.type==='minute').value)/60}catch(e){return 19}}
 const WX_KEY='ca-wx-'+CITY.id,WX_AGE=6*3600*1000;   // 날씨는 6시간에 한 번만 받고 브라우저에 저장해 둔다
 function wxCache(){try{const o=JSON.parse(localStorage.getItem(WX_KEY)||'null');return o&&o.wx?o:null}catch(e){return null}}
 async function fetchWeather(){if(ENV.forced)return;
@@ -5660,7 +5666,7 @@ $('#b-reset').addEventListener('click',()=>{if(running&&!onFoot)resetPlayer()});
 $('#b-foot').addEventListener('click',toggleFoot);
 $('#resume').addEventListener('click',togglePause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)togglePause()});
-function togglePause(){if(!running||gameIsOff)return;paused=!paused;for(const x of document.querySelectorAll('#paused .kf'))x.classList.remove('kf');if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#paused'))document.activeElement.blur();$('#paused').hidden=!paused;if(paused){$('#pmMain').hidden=false;$('#pmAsk').hidden=true;$('#pmFitP').hidden=true;$('#pmSound').textContent='Sound: '+(muted?'Off':'On')}if(AC){paused?AC.suspend():AC.resume()}if(!paused)goFullscreen()}   // 다시 시작하면 풀린 전체 화면을 다시 켠다(앱 전환·뒤로 가기·Esc로 풀림, 2026-12-04 사용자 요청)
+function togglePause(){if(!running||gameIsOff)return;paused=!paused;for(const x of document.querySelectorAll('#paused .kf'))x.classList.remove('kf');if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#paused'))document.activeElement.blur();$('#paused').hidden=!paused;if(paused){$('#pmMain').hidden=false;$('#pmAsk').hidden=true;$('#pmFitP').hidden=true;pmSnd()}if(AC){paused?AC.suspend():AC.resume()}if(!paused)goFullscreen()}   // 다시 시작하면 풀린 전체 화면을 다시 켠다(앱 전환·뒤로 가기·Esc로 풀림, 2026-12-04 사용자 요청)
 // Game off(2026-12-03 사용자 요청: 첫 화면이 아니라 끄기). 웹페이지는 스스로 탭을 닫을 수 없는 경우가 많아, 닫기를 시도하고 안 닫히면 소리·그리기를 모두 멈춘 검은 화면으로
 let gameIsOff=false;
 function gameOff(){try{saveTrip()}catch(e){}try{STATS.flush()}catch(e){}   // 탭이 안 닫혀도 마지막 플레이 기록을 보낸다(docs/STATS.md)
@@ -5701,7 +5707,7 @@ function birdCam(dt){const k=keys,B=BIRD,fx=Math.sin(B.yaw),fz=Math.cos(B.yaw);
   if(Math.abs(camera.fov-62)>.05){camera.fov=62;camera.updateProjectionMatrix()}
   scene.fog.far=Math.min(1300,Math.max(ENV.last?ENV.last.far:330,330+(B.y-gy)*4));   // 높이 날수록 멀리 보인다
   B.t-=dt;if(B.t<=0){B.t=.2;$('#birdAlt').textContent='ALT '+Math.round(B.y-gy)+' m'}}
-$('#pmSound').addEventListener('click',()=>{toggleSound();$('#pmSound').textContent='Sound: '+(muted?'Off':'On')});
+function pmSnd(){const b=$('#pmSound');b.firstChild.textContent='Sound: '+(muted?'Off':'On');const m=b.querySelector('small');m.dataset.tx=muted?'소리: 끔':'소리: 켬';m.innerHTML=TX(m.dataset.tx)}$('#pmSound').addEventListener('click',()=>{toggleSound();pmSnd()});
 $('#pmHow').addEventListener('click',()=>{const h=$('#howPanel');if(h.parentNode!==document.body)document.body.append(h);HOWTO.open()});
 {let FC=['jack','kay'],FN={},fc='kay',fid='',LS={};   /* 인물 탭은 고르기 화면 인물 목록(STATS.chars) 그대로, 3칸씩 줄바꿈하고 빈칸은 '?'(2026-12-11 사용자 선택 A안, docs/mockups/fit_tabs.jpg) */
   const showFit=()=>{$('#pmFit').hidden=!STATS.admin()};addEventListener('ca-admin',showFit);
@@ -5785,6 +5791,7 @@ let toastT=0;
 function toast(a,b,c){el.toast.innerHTML='';el.toast.append(a);if(b){const s=document.createElement('small');s.textContent=b;el.toast.append(s)}
   if(c){const i=c.indexOf(': '),q=document.createElement('q'),w=document.createElement('b');w.textContent=(i<0?'Kay':c.slice(0,i))+':';q.append(w,i<0?c:c.slice(i+2));el.toast.append(q)}   // 'Kay: ' 없는 대사(연료·자갈 기본 문구 등)는 케이 대사로
   if(c&&c===lastLine&&Math.random()<KAY_VOICE_P)kaySay(lastKey);
+  {const g=document.getElementById('tgoal'),r=g&&!g.hidden&&g.offsetParent!==null&&g.getBoundingClientRect();el.toast.style.top=r&&r.height?Math.round(r.bottom+12)+'px':''}   // 목표 상자가 있으면 그 바로 밑(2026-12-16 TR2, 할 일 7)
   el.toast.classList.add('show');toastT=c?3.4:2.4}
 /* ---------- 케이 (세계관: 혼자 떠난 세계 도시 로드트립. 제이크는 2026-12-03에 뺐다). 미션 알림에 한 줄씩 ---------- */
 const LINES={
@@ -6530,11 +6537,11 @@ function startGame(){
   if(!AC)initAudio();else AC.resume();
   camPos.set(player.x,6,player.z+10);
   STATS.start();footStart();
-  NOCAR?toast('School hallway','Walk to the EXIT at the end of the hall'):toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
+  NOCAR?toast('School hallway',TX('로비 정문으로 나가면 46번가예요')):toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
 }
 // 시작 버튼: 전체화면으로 바꾸고, 잠깐 로딩 화면을 보여 준 뒤 시작한다
 window.__nocar=()=>({running,onFoot,mk:marker.g.visible,pk:pickups.length,stars,tr:traffic.length});   // 시험용
-const TIPS=NOCAR?['Walk to the EXIT at the end of the school hallway','Out on W 46th St you can walk anywhere in Midtown','Cars stop for you at crosswalks. Mostly']:['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
+const TIPS=NOCAR?['Walk out the front doors in the school lobby','Out on W 46th St you can walk anywhere in Midtown','Cars stop for you at crosswalks. Mostly']:['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
 /* 주소 옮기기·다시 불러오기는 모두 여기로(2026-12-08 사용자 요청: Tap에서 켠 전체 화면이 끝까지 유지되게, 어떤 경로로도 맨 위 페이지를 새로 열지 않기).
    url: 갈 주소('/?city=paris&go=1'), 없으면 지금 도시 다시 불러오기. top: 주소창에 보일 주소('/?city=paris')
    틀 안(EMB)이면 틀만 바꾼다(맨 위 문서는 그대로라 전체 화면 유지). 맨 위 문서이고 전체 화면이면 toShell로 껍데기가 된다. 전체 화면이 아니면(아이폰·PC 창) 예전처럼 주소를 연다 */
@@ -6582,37 +6589,37 @@ const HOWTO=(()=>{
     es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>'};
   const L={
   ko:{n:"한국어",sub:"게임하는법",tabs:["기본 사용법", "학교 생활", "학교 밖"],ok:"확인",
-    goal:g=>"복도 끝 EXIT로 나가면 맨해튼 46번가예요. 걸어서 학교와 거리를 돌아다녀요.",ph:"📱 휴대폰",pc:"⌨️ PC 키보드",
+    goal:g=>"복도 가운데에서 로비로 내려가 정문으로 나가면 맨해튼 46번가예요. 걸어서 학교와 거리를 돌아다녀요.",ph:"📱 휴대폰",pc:"⌨️ PC 키보드",
     touch:[["왼쪽 패드", "누른 채 미는 쪽으로 걸어요"], ["달리기 버튼", "누르고 있으면 달려요"], ["톱니", "일시정지 · 소리"], ["📷 · 1P", "사진 · 시점 바꾸기"]],
     keys:[["W A S D · ←↑→↓", "걷기"], ["Shift", "달리기"], ["V · C", "시점 · 사진"], ["P·Esc·Tab · M", "메뉴(일시정지) · 소리"], ["↑↓ · Enter (메뉴)", "메뉴에서 고르기"], ["Z · 1 · 2 · 3", "미니맵 확대 (Z 돌려가며 / 1 300m · 2 1km · 3 전체)"], ["O", "전체 화면 켜기·끄기"], ["H · ?", "게임하는법 열기·닫기"], ["Enter (첫 화면)", "다음 · 시작"]],
     mIntro:"학교 안은 실제 건물처럼 걸어 들어가요.",
     ms:[["🏫", "학교 안 걷기", "로비 · 사물함 복도 · 교실 101 · 카페테리아 · 강당. 화면 위 표시창에 층·방 이름과 수업 남은 시간이 나와요"], ["🔓", "사물함 열기", "사물함 앞에 서면 나오는 \"사물함 열기\" 버튼을 눌러요"], ["🪜", "2층 가기", "계단으로 올라가면 도서관과 교실이 더 있어요"], ["🧑‍🎓", "학교 친구들", "복도를 걷는 학생들 사이를 지나가 보세요"]],
     tipH:"팁",tip:"미니맵의 학교 이름표(엘리스 하트먼 고등학교)를 보고 찾아가요.",
-    f:["복도에서 거리로", "시작은 학교 복도예요. 끝의 EXIT까지 걸어가요", "EXIT를 지나면 W 46th St로 나와요", "학교에 들어가기", "46번가 남쪽의 엘리스 하트먼 고등학교 정문으로 걸어 들어가요", "거리 걷기", "차가 횡단보도에서는 서 줘요. 그래도 길을 건널 땐 주변을 잘 보세요", "⚠️ 차가 많은 길에서는 조심해서 걸어요"]},
+    f:["복도에서 거리로", "시작은 학교 사물함 복도예요. 복도 가운데에서 로비로 걸어가요", "로비 정문으로 나가면 W 46th St예요", "학교에 들어가기", "46번가 남쪽의 엘리스 하트먼 고등학교 정문으로 걸어 들어가요", "거리 걷기", "차가 횡단보도에서는 서 줘요. 그래도 길을 건널 땐 주변을 잘 보세요", "⚠️ 차가 많은 길에서는 조심해서 걸어요"]},
   en:{n:"English",sub:"How to play",tabs:["Basics", "School life", "Outside"],ok:"Got it",
-    goal:g=>"Walk to the EXIT at the end of the hallway and you are on W 46th St in Manhattan. Explore the school and the streets on foot.",ph:"📱 Phone",pc:"⌨️ PC keyboard",
+    goal:g=>"Walk from the middle of the hallway into the lobby and out the front doors, and you are on W 46th St in Manhattan. Explore the school and the streets on foot.",ph:"📱 Phone",pc:"⌨️ PC keyboard",
     touch:[["Left pad", "Hold and push to walk that way"], ["Run button", "Hold to run"], ["Gear icon", "Pause · Sound"], ["📷 · 1P", "Photo · Change view"]],
     keys:[["W A S D · ←↑→↓", "Walk"], ["Shift", "Run"], ["V · C", "View · Photo"], ["P·Esc·Tab · M", "Open menu (pause) · Sound"], ["↑↓ · Enter (menu)", "Choose · Select in the menu"], ["Z · 1 · 2 · 3", "Minimap zoom (Z cycles / 1 300m · 2 1km · 3 ALL)"], ["O", "Fullscreen on/off"], ["H · ?", "Open/close How to play"], ["Enter (start screen)", "Next · Start"]],
     mIntro:"Inside the school you walk through the building like a real one.",
     ms:[["🏫", "Walk the school", "Lobby · locker hall · room 101 · cafeteria · auditorium. The panel at the top shows the floor, the room and the time left in class"], ["🔓", "Open a locker", "Stand at a locker and tap the \"Open locker\" button"], ["🪜", "Go upstairs", "Take the stairs for the library and more classrooms"], ["🧑‍🎓", "Your schoolmates", "Make your way through the students in the hall"]],
     tipH:"Tips",tip:"Find the school on the minimap by its label, Ellis Hartman High School.",
-    f:["From hallway to street", "You start in the school hallway. Walk to the EXIT at the end", "Past the EXIT you come out on W 46th St", "Enter the school", "Walk in through the front doors of Ellis Hartman High School, south of 46th St", "Walking the streets", "Cars stop for you at crosswalks. Still, look around before you cross", "⚠️ Be careful on busy roads"]},
+    f:["From hallway to street", "You start in the locker hallway. Walk to the lobby off the middle of the hall", "Out the lobby front doors is W 46th St", "Enter the school", "Walk in through the front doors of Ellis Hartman High School, south of 46th St", "Walking the streets", "Cars stop for you at crosswalks. Still, look around before you cross", "⚠️ Be careful on busy roads"]},
   ja:{n:"日本語",sub:"遊び方",tabs:["基本操作", "学校生活", "学校の外"],ok:"OK",
-    goal:g=>"廊下の突き当たりのEXITから出ると、マンハッタンの46番街です。歩いて学校や街を探検しよう。",ph:"📱 スマホ",pc:"⌨️ PCキーボード",
+    goal:g=>"廊下の真ん中からロビーへ進み、正面玄関を出るとマンハッタンの46番街です。歩いて学校や街を探検しよう。",ph:"📱 スマホ",pc:"⌨️ PCキーボード",
     touch:[["左のパッド", "押したまま倒した方向へ歩きます"], ["ダッシュボタン", "押し続けると走ります"], ["歯車", "一時停止・サウンド"], ["📷 · 1P", "写真 · 視点切り替え"]],
     keys:[["W A S D · ←↑→↓", "歩く"], ["Shift", "走る"], ["V · C", "視点 · 写真"], ["P·Esc·Tab · M", "メニュー（一時停止）· サウンド"], ["↑↓ · Enter（メニュー）", "メニューで選ぶ"], ["Z · 1 · 2 · 3", "ミニマップの拡大（Zで切り替え / 1 300m · 2 1km · 3 全体）"], ["O", "全画面 オン/オフ"], ["H · ?", "遊び方を開く/閉じる"], ["Enter（スタート画面）", "次へ · スタート"]],
     mIntro:"学校の中は本物の建物のように歩いて入れます。",
     ms:[["🏫", "学校の中を歩く", "ロビー · ロッカーの廊下 · 教室101 · カフェテリア · 講堂。画面上の表示で階・部屋の名前と授業の残り時間がわかります"], ["🔓", "ロッカーを開ける", "ロッカーの前に立つと出る「ロッカーを開ける」ボタンを押します"], ["🪜", "2階へ", "階段を上ると図書館や教室があります"], ["🧑‍🎓", "学校の友だち", "廊下を歩く生徒たちの間を進んでみましょう"]],
     tipH:"ヒント",tip:"ミニマップのラベル（エリス・ハートマン高校）で学校を探そう。",
-    f:["廊下から街へ", "スタートは学校の廊下。突き当たりのEXITまで歩きます", "EXITを出るとW 46th Stに出ます", "学校に入る", "46番街の南にあるエリス・ハートマン高校の正面玄関から入ります", "街を歩く", "横断歩道では車が止まってくれます。それでも渡る前に周りを見ましょう", "⚠️ 車の多い道では気をつけて歩こう"]},
+    f:["廊下から街へ", "スタートはロッカー廊下。廊下の真ん中からロビーへ歩きます", "ロビーの正面玄関を出るとW 46th Stです", "学校に入る", "46番街の南にあるエリス・ハートマン高校の正面玄関から入ります", "街を歩く", "横断歩道では車が止まってくれます。それでも渡る前に周りを見ましょう", "⚠️ 車の多い道では気をつけて歩こう"]},
   es:{n:"Español",sub:"Cómo jugar",tabs:["Básico", "Vida escolar", "Fuera"],ok:"Entendido",
-    goal:g=>"Camina hasta la salida EXIT al final del pasillo y saldrás a la calle W 46th, en Manhattan. Explora el instituto y las calles a pie.",ph:"📱 Móvil",pc:"⌨️ Teclado de PC",
+    goal:g=>"Desde el centro del pasillo baja al vestíbulo y sal por la puerta principal: estarás en la calle W 46th, en Manhattan. Explora el instituto y las calles a pie.",ph:"📱 Móvil",pc:"⌨️ Teclado de PC",
     touch:[["Pad izquierdo", "Mantén y empuja para caminar hacia allí"], ["Botón de correr", "Mantén pulsado para correr"], ["Engranaje", "Pausa · Sonido"], ["📷 · 1P", "Foto · Cambiar vista"]],
     keys:[["W A S D · ←↑→↓", "Caminar"], ["Shift", "Correr"], ["V · C", "Vista · Foto"], ["P·Esc·Tab · M", "Menú (pausa) · Sonido"], ["↑↓ · Enter (menú)", "Elegir en el menú"], ["Z · 1 · 2 · 3", "Zoom del minimapa (Z alterna / 1 300m · 2 1km · 3 TODO)"], ["O", "Pantalla completa sí/no"], ["H · ?", "Abrir/cerrar Cómo jugar"], ["Enter (pantalla inicial)", "Siguiente · Empezar"]],
     mIntro:"Dentro del instituto caminas por el edificio como en uno real.",
     ms:[["🏫", "Recorre el instituto", "Vestíbulo · pasillo de taquillas · aula 101 · cafetería · auditorio. El panel de arriba muestra la planta, la sala y el tiempo que queda de clase"], ["🔓", "Abrir una taquilla", "Ponte frente a una taquilla y pulsa el botón «Abrir taquilla»"], ["🪜", "Subir al piso 2", "Por las escaleras hay biblioteca y más aulas"], ["🧑‍🎓", "Tus compañeros", "Abre paso entre los estudiantes del pasillo"]],
     tipH:"Consejos",tip:"Encuentra el instituto en el minimapa por su etiqueta, Ellis Hartman High School.",
-    f:["Del pasillo a la calle", "Empiezas en el pasillo del instituto. Camina hasta la salida EXIT", "Al pasar el EXIT sales a la calle W 46th", "Entrar al instituto", "Entra por la puerta principal del Ellis Hartman High School, al sur de la calle 46", "Caminar por la calle", "Los coches paran en los pasos de peatones. Aun así, mira antes de cruzar", "⚠️ Ten cuidado en las calles con mucho tráfico"]}};
+    f:["Del pasillo a la calle", "Empiezas en el pasillo de casilleros. Camina al vestíbulo desde el centro del pasillo", "Por la puerta principal del vestíbulo sales a la calle W 46th", "Entrar al instituto", "Entra por la puerta principal del Ellis Hartman High School, al sur de la calle 46", "Caminar por la calle", "Los coches paran en los pasos de peatones. Aun así, mira antes de cruzar", "⚠️ Ten cuidado en las calles con mucho tráfico"]}};
   const COL=['#ffb02e','#7dff8a','#5ad8ff','#ff4fa3','#ff3b55'],esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   let lang='en',tab=0;
   try{const s=localStorage.getItem('cx-howlang');if(L[s])lang=s;else{const n=(navigator.language||'').slice(0,2);if(L[n])lang=n}}catch(e){}
@@ -6690,21 +6697,25 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
   addEventListener('pagehide',()=>{ping(true);visit(true)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){ping(true);visit(true)}});
   // 입력 창
-  const AGES=[['u14','Under 14'],['14-19','14–19'],['20s','20s'],['30s','30s'],['40s','40s'],['50+','50+']];
+  const AGES=[['u14','14세 미만'],['14-19','14–19'],['20s','20대'],['30s','30대'],['40s','40대'],['50+','50대 이상']];   // 글은 TX(lang.js) 키
   const CC='AD AE AF AG AI AL AM AO AR AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GH GI GL GM GN GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
   let built=false,age='',after=null;
   const build=()=>{if(built)return;built=true;
-    let dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
     const flag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
-    const list=CC.map(c=>[c,(dn&&dn.of(c))||c]).sort((a,b)=>a[1].localeCompare(b[1]));
     const sel=$('#idCountry'),guess=((navigator.language||'').split('-')[1]||'').toUpperCase();
-    sel.innerHTML='<option value="">Not selected</option>'+list.map(([c,n])=>`<option value="${c}">${flag(c)} ${n}</option>`).join('');
-    if(CC.includes(guess))sel.value=guess;
-    const box=$('#idAge');AGES.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('role','radio');b.setAttribute('aria-checked','false');
+    /* 화면 글 언어(2026-12-16 TR2): 나라 이름·나이·닉네임 칸·인물 소개 문구를 지금 언어로. 언어가 바뀌면(ns-lang) 다시 */
+    let first=1;const loc=()=>{const L=(window.UIL&&UIL.lang)||'en',v=first&&CC.includes(guess)?guess:sel.value;first=0;let dn=null;try{dn=new Intl.DisplayNames([L,'en'],{type:'region'})}catch(e){}
+      const list=CC.map(c=>[c,(dn&&dn.of(c))||c]).sort((a,b)=>a[1].localeCompare(b[1],L));
+      sel.innerHTML='<option value="">'+TX('고르지 않음')+'</option>'+list.map(([c,n])=>`<option value="${c}">${flag(c)} ${n}</option>`).join('');sel.value=v;
+      $('#idName').placeholder=TX('닉네임');[...$('#idAge').children].forEach((b,i)=>{b.textContent=TX(AGES[i][1])});
+      for(const x of $('#chList').children){const c=CHARS.find(q=>q.id===x.dataset.id),i=x.querySelector('i');if(c&&i)i.textContent=TX(c.tag)}
+      {const m=$('#chList').querySelector('.chMore');if(m)m.innerHTML='<u>?</u>'+TX('다른 인물도<br>곧 나와요')}
+      if(!$('#chPanel').hidden)$('#chGo').textContent=TX(edit&&me?'완료 ✓':'입학 ▶');if($('#idErr').textContent)$('#idErr').textContent=TX('닉네임을 넣어 주세요')};
+    const box=$('#idAge');AGES.forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=TX(t);b.setAttribute('role','radio');b.setAttribute('aria-checked','false');
       b.addEventListener('click',()=>{age=age===v?'':v;for(const x of box.children)x.setAttribute('aria-checked',String(x===b&&age===v));$('#idErr').textContent=''});box.appendChild(b)});
     $('#idForm').addEventListener('submit',ev=>{ev.preventDefault();
       const name=$('#idName').value.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16),country=sel.value;
-      const err=!name?'Enter a nickname':'';   // 닉네임만 필수(국가·연령대는 골라도 되고 안 골라도 됨)
+      const err=!name?TX('닉네임을 넣어 주세요'):'';   // 닉네임만 필수(국가·연령대는 골라도 되고 안 골라도 됨)
       $('#idErr').textContent=err;if(err)return;
       const was=!!me;me={pid:me?me.pid:vid,name,country,age,char,sent:0};saveMe();dispatchEvent(new Event('ca-char'));sendMe();if(!was){stage='signup';visit()}
       $('#idPanel').hidden=true;const f=after;after=null;f&&f()});
@@ -6713,10 +6724,10 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
     // 캐릭터 카드. 늘릴 때는 CHARS에 한 줄 더하고 #ch-<id> 그림을 넣는다
     const cl=$('#chList');CHARS.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.id=c.id;b.setAttribute('role','radio');
       // 실사 그림(2026-12-08 사용자 선택 A 숨쉬기, 시안 docs/mockups/char_select_real.html): 게임 모델을 찍은 img/chars/<id>.webp. 못 읽으면 예전 그림
-      b.innerHTML=`<span class="chF"><img src="img/chars/${c.id}.webp" alt=""></span><b${c.name.length>6?' class="long"':''}>${c.name}</b><i>${c.tag}</i>`;b.querySelector('img').onerror=function(){this.parentNode.outerHTML=`<svg><use href="#ch-${c.id}"/></svg>`};
+      b.innerHTML=`<span class="chF"><img src="img/chars/${c.id}.webp" alt=""></span><b${c.name.length>6?' class="long"':''}>${c.name}</b><i>${TX(c.tag)}</i>`;b.querySelector('img').onerror=function(){this.parentNode.outerHTML=`<svg><use href="#ch-${c.id}"/></svg>`};
       b.addEventListener('click',()=>{char=c.id;for(const x of cl.children)if(x.dataset.id)x.setAttribute('aria-checked',String(x===b));
         if(!matchMedia('(prefers-reduced-motion:reduce)').matches){b.classList.remove('pop');b.offsetWidth;b.classList.add('pop');if(window.CharIdlePlay)CharIdlePlay(b.querySelector('.chF'));chSay(c.id,b.querySelector('.chF'))}});cl.appendChild(b)});
-    {const d=document.createElement('div');d.className='chMore';d.innerHTML='<u>?</u>More players<br>coming soon';cl.appendChild(d)}   // 마지막 칸 "곧 추가"(2026-12-11 사용자 선택 a)
+    {const d=document.createElement('div');d.className='chMore';d.innerHTML='<u>?</u>'+TX('다른 인물도<br>곧 나와요');cl.appendChild(d)}   // 마지막 칸 "곧 추가"(2026-12-11 사용자 선택 a)
     for(const [id,k] of [['chPrev',-1],['chNext',1],['chPgL',-1],['chPgR',1]])$('#'+id).addEventListener('click',()=>chPage(chPg+k,1));
     {let sx=null;cl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});cl.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)chPage(chPg+(dx<0?1:-1),1)},{passive:true})}   // 휴대폰은 밀어서도 넘김
     $('#chGo').addEventListener('click',()=>{const c=CHARS.find(x=>x.id===char)||CHARS[0];char=c.id;
@@ -6724,9 +6735,10 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
       $('#chPanel').hidden=true;
       if(me&&edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 오른쪽 위 버튼: 캐릭터만 바꾸고 정보 화면은 안 감(2026-12-09 사용자 선택 4)
       if(me&&!me.char&&!edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 예전 플레이어: 정보는 있으니 캐릭터만 받는다
-      $('#idErr').textContent='';$('#idPanel').hidden=false;setTimeout(()=>{if(!isTouch)$('#idName').focus()},50)})};
+      $('#idErr').textContent='';$('#idPanel').hidden=false;setTimeout(()=>{if(!isTouch)$('#idName').focus()},50)});
+    loc();addEventListener('ns-lang',loc)};
   // 잭이 먼저·처음 골라진 값(2026-12-08 사용자 요청). 이미 정보를 넣은 예전 플레이어(char 없음)는 그대로 케이
-  const CHARS=[{id:'jamie',name:'JAMIE',tag:'Old money, new start'},{id:'rachel',name:'RACHEL',tag:'Sunshine with a secret'},{id:'chris',name:'CHRIS',tag:"I'm Chris Hartman."},{id:'kate',name:'KATE',tag:'Born for the spotlight'}];/* 케이트(2026-12-16 케이트3): 소개 문구 사용자 확정(B), 대사·목소리는 아직 없어 케이 것을 씀 *//* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
+  const CHARS=[{id:'jamie',name:'JAMIE',tag:'대대로 부자, 새 출발'},{id:'rachel',name:'RACHEL',tag:'비밀을 품은 햇살'},{id:'chris',name:'CHRIS',tag:'내가 Chris Hartman이야.'},{id:'kate',name:'KATE',tag:'스포트라이트를 위해 태어났다'}];/* tag는 TX 키(lang.js, 영어 원문 Old money, new start / Sunshine with a secret / I'm Chris Hartman. / Born for the spotlight) *//* 케이트(2026-12-16 케이트3): 소개 문구 사용자 확정(B), 대사·목소리는 아직 없어 케이 것을 씀 *//* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
   /* 예전 인물은 고르기에서 뺌(2026-12-15 사용자 선택, docs/WORLD.md: 선생님·교직원으로 나올 예정). 모델·대사·목소리 코드는 그대로 둠. ?char=jack 처럼 주소로는 아직 볼 수 있음 */const CHARS_OLD=[{id:'jack',name:'JACK',tag:'Knows every shortcut'},{id:'kay',name:'KAY',tag:'Loves the open road'},{id:'blackred',name:'BLACKRAY',tag:'Never shuts up'},{id:'pixie',name:'PIXIE',tag:'Small but trouble'},{id:'navis',name:'NAVIS',tag:'Half machine'},{id:'deepdark',name:'DEEPDARK',tag:'Nyx is watching'},{id:'ember',name:'EMBER',tag:'Fire in her hands'},{id:'oak',name:'OAK',tag:'Grows on you.'},{id:'bess',name:'BESS',tag:'Royalty at the wheel'}];   // 올드킹(2026-12-13 킹2, 파일 이름 odin): 10번째, 문구 사용자 선택 A   // 오크(2026-12-12 사용자 결정: 8번째 오크, 9번째 베스. 새인물가오갤나무 세션 모델)   // 베스(2026-12-11 공주5): 소개 문구 2026-12-12 사용자 선택 1번   // 세리나(2026-12-11 세리나4, 파일 이름 ember): 대사·목소리 미정이라 케이 대사에 이름만(요정과 같은 묶음), 팔 자세는 케이 값   /* 딥다크(2026-12-11 마녀5): 사용자 지정 6번째, 대사 DLINES·목소리 sfx/deepdark/ */   // 네이비스(2026-12-11 새인물 네뷸라 세션, 대사·목소리는 미정: 케이 대사에 이름만). 순서는 docs/decisions.md '인물 순서'   // 블랙레드 소개 문구는 임시(데드풀대사1 세션)
   let char='jamie',edit=false;
   // 카드 대기 동작(2026-12-08 사용자 선택: 잭 목 풀기, 케이 허리 돌리기): 고르기 창을 처음 열 때 chars/idle.js와 두 모델을 받아 카드 사진 자리에 직접 그린다. 못 받으면 사진 그대로. 움직임 줄이기 설정이면 하지 않는다
@@ -6743,7 +6755,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
     chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/CHPP|0)!==chPg));
     $('#chPrev').disabled=$('#chPgL').disabled=chPg===0;$('#chNext').disabled=$('#chPgR').disabled=chPg===N-1;$('#chPgN').textContent=(chPg+1)+' / '+N;chLive()};
   const chLive=()=>{if(!window.CharIdle)return;for(const x of $('#chList').children){const f=x.querySelector('.chF');if(!f)continue;if(!x.classList.contains('off'))CharIdle(f,x.dataset.id);else CharIdleStop(f)}};   // 보이는 3명만 3D, 나머지는 끔(2026-12-11 사용자 선택 B)
-  const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=e?'Done ✓':'Enroll ▶';for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터
+  const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=TX(e?'완료 ✓':'입학 ▶');for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터
   // 관리자(2026-12-10 사용자 요청): 관리자 페이지에서 지정한 플레이어에게만 옷 변경 메뉴가 보인다. 서버에 참/거짓만 묻는다(Code.gs act=me)
   let adm=false;const chkAdm=()=>{if(!URL_||!me)return;fetch(URL_+'?act=me&pid='+encodeURIComponent(me.pid),{cache:'no-store'}).then(r=>r.json()).then(j=>{adm=adm||!!(j&&j.admin);dispatchEvent(new Event('ca-admin'))}).catch(()=>{})};
   // 저장소 파일 방식(2026-12-10 사용자 선택 2번): admin-pids.json의 pids에 들어 있으면 Apps Script 없이도 관리자. 서버 방식과 둘 중 하나만 맞아도 관리자
