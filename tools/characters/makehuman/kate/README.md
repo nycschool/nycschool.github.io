@@ -87,3 +87,15 @@
 - 2026-12-16 게임 연결(케이트3, 레이첼과 같은 방식): index.html `heroChar`·`kayModel` BR 목록·`KA.kate`(잭 값)·`NPC_MODEL`·`CHARS` 크리스 다음(소개 문구 'Born for the spotlight' 임시), `chars/idle.js` `WHO.kate`(레이첼 값 복사, 고유 동작도 레이첼 것 임시), `chars/face_expr.js` MAP(레이첼 값), 카드 사진 `img/chars/kate.webp`(card_photo.js). 대사·목소리는 없어서 케이 것을 씀. 로컬에서 고르기→정보(ClaudeTest)→복도 걷기 확인
 - 2026-12-16 사용자: 소개 문구 B 'Born for the spotlight' 확정(시안 kate_tag_20261216_145815.jpg)
 - 2026-12-16 사용자 '재킷 안 핑크 블라우스' → `kate/blouse.py`(재킷 V 틈 피부를 둥근 목선으로 칠함, 레이첼 3D 셔츠 조각은 케이트 몸 높이에서 계단처럼 각져서 안 씀). `BLOUSE=1 BLOUSECOL=R,G,B`로 켬(고르기 전이라 기본 끔). 후보 A 248,214,222 / B 244,194,206 / C 232,160,180 / D 226,104,150, 시안 kate_blouse_20261216_150623.jpg. rachel/shirt.py에 SHIRTCOL·SHIRTFIT·SHIRTDY 추가(기본값이면 레이첼 그대로)
+- 2026-12-16 사용자: 블라우스 D(진분홍 226,104,150) + '목부분 일자로' + '그냥 드레스셔츠로' → 기본으로 켬. `kate/blouse.py`(가슴·목 아래 칠하기, 목선 일자 NCURVE 0, NDY 0.20) + `kate/collar.py`(목 둘레에 서 있는 셔츠 깃 'shirt' 조각, 앞 V로 벌어짐, 뒤가 높고 앞이 낮음). 게임 모델 chars/kate에도 shirt 조각 들어감
+- 2026-12-16 사용자 '아랫입술 좀더 얇게' → 후보(lowerlip-volume-incr 0, warp lowlip) A 0.02 / B 0.05 / C 0.08 / D 0.11, 시안 kate_lowlip_20261216_151416.jpg. 고르기 기다림
+- 2026-12-16 사용자: 아랫입술 A(lowerlip-volume-incr 0, lowlip 0.02) 확정 → kate.json 반영, chars/kate 다시 만듦. '턱 조금 더 짧게' → 후보 chin_h A 0.09 / B 0.105 / C 0.12 / D 0.135, 시안 kate_chin2_20261216_153814.jpg. 고르기 기다림
+- 2026-12-16 사용자: 턱 A(chin_h 0.09) 확정 → kate.json 반영, chars/kate 다시 만듦
+
+## 2026-12-16 케이트3 → 케이트4 인수인계
+- 확정된 것(모두 kate.json·make_kate.sh 기본값에 들어감): 머리 3694 단발, 잔머리 없음(A), 머리 10% 크게(head_s 1.10), 턱 chin_h 0.09, 눈 eye 0.787, 아랫입술 얇게(lowerlip-volume-incr 0), 셔츠 어깨 체크무늬 지움, 재킷 안 진분홍 드레스셔츠(collar.py 깃 + blouse.py 일자 목선, 226,104,150)
+- 게임: `chars/kate/`(make_kate.sh 끝에서 `<출력>/game/`에 만들어짐 → 복사). index.html·chars/idle.js·face_expr.js·img/chars/kate.webp 연결 끝, 소개 문구 'Born for the spotlight' 확정. 대사·목소리는 케이 것, 서 있기·고유 동작은 레이첼 것(임시). claude/kate 브랜치에만 있음(main 반영은 배포 세션)
+- 남은 일(사용자가 고르기 전): 케이트 대사·목소리, 케이트 고유 서 있기 동작, 코 조금 더 길게(사용자가 중간에 멈춤), 머리 바깥 테두리 흰 줄, 입술 사이 흰 줄
+- 재료 다시 받기: 위 '재료 받기 참고' 줄(MPFB2·기본 재료 zip, assets.json nid 3694의 4파일, pip scipy). 한국어 글꼴: apt-get install fonts-wqy-zenhei(없으면)
+- 시험 사진 도구: 각도 `kate/angles.sh` + `angle_sheet.py`, 전신 10각도 `kate/body_shots.json`, 이마 가까이 `forehead_shots.json`
+- 2026-12-16 케이트4: 코 길이 C 확정(nose-scale-vert-decr 0.4→0.1). 입 크기 후보 A~D(mouth-scale-horiz-decr·vert-decr: A 0.5·0.35 / B 0.65·0.4 / C 0.8·0.45 / D 1.0·0.5) 고르기 기다림

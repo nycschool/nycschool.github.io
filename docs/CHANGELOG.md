@@ -1491,3 +1491,4 @@
 - 2026-12-16 제이미3: 학생 인사 목소리 확정(사용자 선택 6·7·4·8) 제이미 am_adam, 크리스 bm_lewis, 레이첼 af_aoede, 케이트 bf_lily. tools/voice/school_hi.py VO 바꾸고 sfx/<id>/hi_n.mp3 26개 다시 만듦
 - 2026-12-16 미고6: 제이미3 확정 학생 인사 목소리(제이미 am_adam·크리스 bm_lewis·레이첼 af_aoede·케이트 bf_lily) hi_n.mp3 26개·school_hi.py 가져옴
 - 2026-12-16 미고PO5: 복도 걷는 학생 6명이 사람(플레이어·학생·미션 인물)을 피해 비켜 지나가고, 속도 각자 다르게 오르내림, 가끔 멈춰 사물함·옆 사람·반대쪽을 봄(extras.js scW, 시험 훅 __school.walk)
+- 2026-12-16 케이트3: 케이트 재킷 안 진분홍 드레스셔츠(깃 + 가슴 칠하기), chars/kate 다시 만듦
