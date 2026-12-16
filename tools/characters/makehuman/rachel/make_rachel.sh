@@ -40,4 +40,6 @@ echo "게임용: $O/game/ → 저장소 chars/rachel/에 복사"
 # 표정 개선본(2026-12-16 레이첼2, 세리나표정1·2와 같은 방법): 눈꺼풀 메움·입 안쪽 어둡게, 표정 unit 34개(자기 고해상도 모델에서), 눈 감을 때 눈알 밖으로 밀기(PUSH 0.14, BIG 0.08)
 python3 lidfill.py $O/game/body.jpg $O/rachel.json $O/game/body.jpg 4 2.5 0.97 && python3 innerdark.py $O/game/body.jpg $O/game/body.jpg 110 45 42 2
 UNITS=all BASE=$O/rachel.json PUSH=0.14 BIG=0.08 python3 -I expr_game.py $O/game/rachel_game.json | tail -1
+# 눈 감을 때 흰자 쐐기 고침(2026-12-16 레이첼3 사용자 선택 B): 눈꺼풀 가장자리를 끝까지 내려 살짝 겹치게, 속눈썹 조금 내림, 감을 때 눈알 살짝 뒤로
+GAP=-0.015 KL=0.4 python3 -I eyelid_seal.py $O/game/rachel_game.json | tail -1 && BACK=0.25 SHR=0.08 python3 -I eyeball_close.py $O/game/rachel_game.json | tail -1
 echo "마지막으로 저장소 뿌리에서 서버 8811을 켜고 한 번만: node tools/characters/makehuman/expr_seal.js rachel $O/game/rachel_game.json (입꼬리 틈 보정, 두 번 돌리면 두 번 더해짐)"
