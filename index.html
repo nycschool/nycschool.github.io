@@ -5074,7 +5074,8 @@ function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: �
 function stuYield(q,x,z,y,dt){const w=walker;let tx=0,tz=0;q.ox=q.ox||0;q.oz=q.oz||0;
   if(w&&Math.abs((w.y||0)-(y||0))<.6){const mv=Math.hypot((w.x-(q.wx??w.x)),(w.z-(q.wz??w.z)))>.002;q.wx=w.x;q.wz=w.z;if(mv)q.wm=.6;else q.wm=Math.max(0,(q.wm||0)-dt);
     const fx=Math.sin(w.h),fz=Math.cos(w.h),dx=x-w.x,dz=z-w.z,ah=dx*fx+dz*fz,sd=dx*fz-dz*fx;   // ah: 플레이어 앞쪽 거리, sd: 옆 거리(+면 오른쪽)
-    if(q.wm>0&&ah>-.4&&ah<1.7&&Math.abs(sd)<1){const k=Math.min(1.1,1.15-Math.abs(sd)),g=sd>=0?1:-1;tx=fz*g*k;tz=-fx*g*k;q.yk=1.5}}
+    if(q.wm>0&&ah>-.4&&ah<1.7&&Math.abs(sd)<1){const k=Math.min(1.1,1.15-Math.abs(sd)),g0=sd>=0?1:-1,fr=(g,m)=>[.5,1].every(t=>wiBlock(x+fz*g*m*t,z-fx*g*m*t,y)!==true);   // 벽·사물함·책상(wiBlock)에 닿지 않는 쪽·거리로
+      for(const [g,m] of [[g0,k],[-g0,k+Math.abs(sd)*2],[g0,k*.5],[-g0,(k+Math.abs(sd)*2)*.5]])if(m<=1.6&&fr(g,m)){tx=fz*g*m;tz=-fx*g*m;break}q.yk=1.5}}
   if(!tx&&!tz&&(q.yk=Math.max(0,(q.yk||0)-dt))>0){tx=q.ox;tz=q.oz}   // 지나가도 잠깐 그 자리에
   const r=Math.min(1,dt*((tx||tz)?5:1.2)),nx=q.ox+(tx-q.ox)*r,nz=q.oz+(tz-q.oz)*r,vx=nx-q.ox,vz=nz-q.oz,v=dt>0?Math.hypot(vx,vz)/dt:0;
   q.yv=v;if(v>.05)q.yh=Math.atan2(vx,vz);q.ox=nx;q.oz=nz;return v>.002||Math.abs(nx)+Math.abs(nz)>.002}
@@ -5091,7 +5092,7 @@ function stuCrowd(n,seed){   // 학교 학생 n명 묶음. extras.js wiCrowd와 
     show(v){root.visible=v;if(!v)return;const c=camera.position,now=performance.now()/1000,dt=Math.min(.1,now-(C.lt||now));C.lt=now;for(const q of S)if(q.I&&!q.sit&&q.I.root.visible&&stuYield(q,q.x,q.z,q.y0,dt)&&!q.dirty){const d0=q.dt;q.dt=dt;apply(q);q.dt=d0}for(const q of S)if(q.I){const on=Math.hypot(c.x-q.x,c.z-q.z)<STU.far&&Math.abs(c.y-q.y0)<6;if(on&&!q.I.root.visible){q.I.root.visible=true;q.dirty=1}else q.I.root.visible=on}}};
   STU.crowds.push(C);return C}
 XAPI.stuCrowd=(n,seed)=>stuCrowd(n,seed);
-window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera}};   // 시험 도구용(tools/tests/students_sheet.js)
+window.__stu={STU,stuData,stuModel,stuLoad,stuInst,stuProp,stuSit,kayWalk,scene,get hall(){return typeof HALL!=="undefined"?HALL:{}},hallLeave:()=>{},get renderer(){return renderer},get camera(){return camera},wiBlock};   // 시험 도구용(tools/tests/students_sheet.js)
 const _ks=new THREE.Vector3(),_kd=new THREE.Vector3(),_ke=new THREE.Vector3(),_kp=new THREE.Vector3(),_kv=new THREE.Vector3(),_kpq=new THREE.Quaternion(),_kq2=new THREE.Quaternion();
 // 어깨 보정 섞기: 팔이 몸 옆으로 내려온 만큼(벌린 자세 0 → 서 있는 자세 1) 셔츠 어깨 이동량을 섞는다. 팔을 앞으로 뻗으면(운전) 줄인다
 const SHF=window.__SHF={on:1,lo:28};   // lo: 벌린 자세에서 이만큼(도) 내리면 전부 섞음(쇄골 7 + 팔 21)
