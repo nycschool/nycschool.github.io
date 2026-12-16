@@ -7,8 +7,8 @@ python3 rachel/tex_rachel.py $R/sys $O >/dev/null
 python3 kate/tex_kate.py $R/sys $O >/dev/null
 HAIR=${HAIR:-2893}   # 머리 바꾸기(2026-12-16, 학생들3 업데이트 방식): 기본 재료 이름(long01·bob02…)이면 sys/hair/, 숫자면 자료실 sys/comm/h<번호>
 if [ -d "$R/sys/hair/$HAIR" ]; then HD=hair/$HAIR; else HD=comm/h$HAIR; fi
-HT=$(grep -i '^diffuseTexture' $R/sys/$HD/*.mhmat 2>/dev/null | head -1 | awk '{print $2}'); [ -n "$HT" ] && [ -f "$R/sys/$HD/$HT" ] && HT=$R/sys/$HD/$HT || HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|norm|thumb|render|demo|pic|gui|bump|spec| " | head -1)
-if [ "$HAIR" != 2893 ]; then WAVE=${WAVE:-0}; VOL=${VOL:-0}; fi   # 물결·볼륨은 지금 머리(2893)에 맞춘 값이라 다른 머리는 기본 끔
+HT=$(grep -i '^diffuseTexture' $R/sys/$HD/*.mhmat 2>/dev/null | head -1 | awk '{print $2}' | tr -d '\r'); [ -n "$HT" ] && [ -f "$R/sys/$HD/$HT" ] && HT=$R/sys/$HD/$HT || HT=$(ls $R/sys/$HD/*.png | grep -viE "nrm|norm|thumb|render|demo|pic|gui|bump|spec| " | head -1)
+if [ "$HAIR" != 2893 ]; then WAVE=${WAVE:-0}; VOL=${VOL:-0}; TOPSMOOTH=${TOPSMOOTH:-0}; TIDY=${TIDY:-1}; fi   # 물결·볼륨·정수리 다듬기는 지금 머리(2893)에 맞춘 값이라 다른 머리는 기본 끔(다듬기를 켜면 2808 등 조각 머리가 얼룩짐), 대신 머리 정리(hairtidy)
 python3 hairtex_any.py "$HT" $O h$HAIR
 python3 kate/hairbrown.py $O/hn_h$HAIR.png ${HAIRCOL:-0.34,0.23,0.17}
 python3 -c "import json,sys;d=json.load(open(sys.argv[1]));[p.update(dir=sys.argv[2],tex='hn_h'+sys.argv[3]+'.png') for p in d['parts'] if p['name']=='hair'];json.dump(d,open(sys.argv[4],'w'))" $J $HD $HAIR $O/cfg.json
@@ -22,6 +22,8 @@ python3 rachel/suitfix.py $O
 [ "${WAVE:-0.2}" != 0 ] && python3 rachel/hairwave.py $O/model.json ${WAVE:-0.18} ${WAVEL:-1.15} ${WAVEY:-9.5}
 # 정수리·옆머리(볼륨 넣은 곳)도 매끈하게: 물결 없이(세기 0) 다듬기만 귀 위까지 한 번 더(2026-12-16)
 [ "${TOPSMOOTH:-3}" != 0 ] && HSMOOTH=${TOPSMOOTH:-3} python3 rachel/hairwave.py $O/model.json 0 1 ${TOPY:-10.8} | tail -1
+# 다른 머리: 튀어나온 가닥 당기기 + 머리카락 밑 두피를 머리색으로(2026-12-16 케이트2)
+[ "${TIDY:-0}" = 1 ] && python3 kate/hairtidy.py $O/model.json | tail -2
 python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/kate.json >/dev/null
 # 얼굴 모양·그림 직접 다듬기(몸값 json에 "warp"/"paint"가 있을 때만. 2026-12-15 어려운일2)
