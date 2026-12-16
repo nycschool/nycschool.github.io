@@ -113,5 +113,6 @@
  ],
  "eyeside": 0.3,
  "cheekfill": 0.05,
- "cheekbone": 0.015
+ "cheekbone": 0.015,
+ "teeth": 0.78
 }

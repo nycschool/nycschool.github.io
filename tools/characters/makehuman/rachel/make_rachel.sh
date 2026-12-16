@@ -29,6 +29,8 @@ python3 -I rig.py $M $O $O/model.json $O/t.r.json >/dev/null
 python3 -I expr.py $M $O $O/model.json $O/t.r.json $O/rachel.json >/dev/null
 SC=$(python3 -c "import numpy as np,sys;b=np.load(sys.argv[1])[:13380];print(17.6/(b[:,1].max()-b[:,1].min()))" $O/base.npy)
 python3 scale.py $O/rachel.json $O/rachel.json $SC   # 맨발 키 176cm
+# 이 사이 어두운 곳 옅게(2026-12-16 레이첼2, 케이 자산2와 같은 값: 회색 232 + 그림자 절반)
+python3 -I expressions/teeth_gray.py $O/rachel.json $O/teeth.jpg $O/teeth.jpg 232 >/dev/null && python3 -I expressions/teeth_soften.py $O/teeth.jpg $O/teeth.jpg 0.5 >/dev/null
 rm -f $O/t.r.json; echo "완료: MHDIR=$O MODEL=rachel.json"
 # 게임용(삼각형 약 1.4만, 블레이저는 줄이면 등 자국이 생겨(제이미 기록) 그대로, 모델 1.1MB + 그림 0.3MB): 머리카락은 줄이면 두피가 비쳐서 그대로 둔다
 mkdir -p $O/game && HEADY=7.6 COVERS=suit,shoes TARGET='{"body":4200,"eyes":320,"lashes":160,"shoes":400,"suit":4200,"shirt":600,"hair":99999}' python3 decimate.py $O/rachel.json $O/tmp_game.json | tail -1

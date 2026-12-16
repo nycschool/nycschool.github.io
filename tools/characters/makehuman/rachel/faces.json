@@ -1,0 +1,41 @@
+{
+ "grin": {
+  "mouth-corner-puller": 0.8,
+  "mouth-elevation": 0.25,
+  "mouth-open": 0.08,
+  "mouth-upward-retraction": 0.1,
+  "eye-left-slit": 0.35,
+  "eye-right-slit": 0.35,
+  "eyebrows-left-up": 0.2,
+  "eyebrows-right-up": 0.2
+ },
+ "wink": {
+  "mouth-corner-puller": 0.6,
+  "mouth-elevation": 0.35,
+  "eye-left-closure": 0.95,
+  "eyebrows-left-down": 0.2,
+  "eye-right-slit": 0.15,
+  "eyebrows-right-up": 0.15
+ },
+ "angry": {
+  "eyebrows-left-down": 0.8,
+  "eyebrows-right-down": 0.8,
+  "eye-left-slit": 0.35,
+  "eye-right-slit": 0.35,
+  "mouth-depression-retraction": 0.15,
+  "nose-left-elevation": 0.4,
+  "nose-right-elevation": 0.4,
+  "nose-left-dilatation": 0.3,
+  "nose-right-dilatation": 0.3
+ },
+ "cheer": {
+  "mouth-corner-puller": 0.85,
+  "mouth-elevation": 0.3,
+  "mouth-open": 0.25,
+  "mouth-upward-retraction": 0.1,
+  "eyebrows-left-up": 0.5,
+  "eyebrows-right-up": 0.5,
+  "eye-left-slit": 0.3,
+  "eye-right-slit": 0.3
+ }
+}
