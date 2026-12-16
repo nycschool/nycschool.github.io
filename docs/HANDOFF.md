@@ -50,10 +50,36 @@
 - 없는 게임용 문서·도구(`docs/casino.md`, `docs/room1009*.md`, `tools/casino/`, `tools/room1009/`, `tools/dance_*`)를 지울지. 지금은 "이 저장소에 없음" 안내 줄만 붙여 두었다(2026-12-15, 목록은 `docs/tools.md` 맨 위)
 - 세계관 문서 `docs/WORLD.md`와 인물 대사 문서는 시티 아케이드 때 내용 그대로다(위 "게임 내용 바꾸기"에서 함께)
 
+## 학교 작업 (미고5 → 미고6, 2026-12-15)
+- 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담). 아래 '미고5' 줄이 한 일
+- 미고6에서 사용자에게 물을 다음 할 일(번호 보기): 1 학생 목소리 정하기(학생마다 후보 A·B·C·D 짧게 이어 한 파일, tools/voice/school_hi.py의 VO 바꿔 다시 만듦, Kokoro 모델은 jack_lines.py 준비 줄대로 스크래치에 받기) 2 레이첼·크리스 말하는 장면 찍어 확인 3 과학실·미술실에도 학생 가게(SC_ALT·SC_PAIR) 4 전부 다 하기
+- 미고6: 3번(과학실·미술실에도 학생 가게) 끝냄 — SC_ALT2(fl 2), __school.stuMove(짝,2). 남은 보기: 1 목소리 정하기 2 레이첼·크리스 말하는 장면 확인
+- 시험: 서버 8765, ?char=chris, ClaudeTest, 첫 화면 클릭(195,520) 후 #start.click(), window.__walker 옮기기, __school.stuMove(짝,층)·__school.mul(조명 배율). 행인 몸 밝기는 index.html kayLit(PED_GLOW)
+
+## 학교 작업 (미고5, 2026-12-15)
+- 미고5 끝냄(작업 브랜치 claude/gifted-tesla-pgvdp5): ① 학생 말풍선 대사 다듬음(extras.js SC_LINES, 6~7줄씩) ② 말풍선 뜰 때 목소리(sfx/jamie·chris·rachel·kate/hi_n.mp3, 만들기 tools/voice/school_hi.py. 목소리는 임시: 제이미 am_liam·크리스 am_puck·레이첼 af_heart·케이트 af_bella) ③ 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)이 45~110초마다 반반 확률로 층을 바꿈(SC_ALT·SC_PAIR, 시험 훅 __school.stuMove(짝,층)) ④ 학교 안(카메라 기준)이면 사람도 밝게: 엔진 X.litIn(0~1)·LITIN(index.html kayLit)
+- 미고5 추가: 펀치 버튼 숨김(#b-ab.punch), 악셀 버튼 → 둥근 뛰는 사람 버튼(#t-gas), 행인 몸 밤 밝히기(uGlow)가 주석에 묻혀 안 되던 것 고침(길 .25·학교 안 .6, kayLit), 학교 조명 배율 WIN.schMul(지금 1, 시험 훅 __school.mul), 모델 학생 말할 때 입(X.npcSay)
+- 남은 것: 학생 목소리 확정, 케이트 모델
+
+## 학교 작업 (미고4 → 미고5, 2026-12-15)
+- 작업 브랜치 그대로 `claude/gifted-tesla-pgvdp5`(main 배포는 배포 세션 전담)
+- 미고4 끝낸 것: 학생 4명 1층 복도 자리(extras.js 맨 아래 WIN.scStu), 제이미·레이첼·크리스 실제 모델(엔진 npcChar·npcPose, XAPI hero), 다가가면 돌아보기+말풍선(SC_LINES, 임시 대사), 숨쉬기, HALL 코드 삭제, 밤 실내 밝기(wiSchMat·WIN.schL)
+- 미고5 할 일(사용자 선택 4 = 전부): ① 학생 말풍선 대사 다듬기(인물 말투, docs/RACHEL_LINES.md 참고, 지금은 임시 4줄씩) ② 말풍선 뜰 때 목소리(목소리 파일 있는 인물부터, sfx/<id>/) ③ 2층(도서관·과학실)에도 학생이 가끔 옮겨 가 있게 ④ (사용자 "복도가 왜 이리 어둡나요") 벽·바닥은 밝혔으나 사람(행인 pedCrowd·인물 모델)이 밤 빛이라 아직 어두움 → 학교 안에서는 사람도 밝게
+- 케이트 모델은 아직 없음(브랜치 생기면 합치기만 하면 저절로 모델로 바뀜). 다른 세션 브랜치 합칠 때 index.html 충돌은 손으로(고르기 CHARS·heroChar·kayModel BR·KA·heroLines에 학생 id 모두 넣기)
+- 시험: 서버 8765, localStorage ca-player {char:'chris',name:'ClaudeTest'}, ?char=chris, 첫 화면 클릭(195,520) 후 #start.click(), window.__walker 위치 옮겨 찍기. 지금 시각이 새벽이라 밤 화면으로 찍힘
+
+## 학교 작업 (미국고교3 → 미고4, 2026-12-15)
+- 미고4 추가: 제이미·레이첼·크리스는 실제 모델(엔진 npcChar, 다른 세션 브랜치 합침), 케이트는 모델이 생기면 저절로 바뀜. 다가가면 말풍선 대사(SC_LINES, 임시)와 돌아보기·숨쉬기
+- 미고4에서 끝냄: ② 학생 4명 1층 복도 자리(WIN.scStu 자리·머리색, 모습 정해지면 몸만 바꾸면 됨) ③ HALL 코드 삭제
+- 작업 브랜치 `claude/gifted-tesla-pgvdp5` (배포는 배포 세션 전담, main에 직접 올리지 않음)
+- 미고4 할 일(사용자 선택 2·3): ② 학생 4명(제이미·레이첼·크리스·케이트, docs/WORLD.md)을 3D 학교 안 정해진 자리에 세우기 ③ 예전 복도 장면 HALL 코드(index.html hallBuild·hallEnter·hallLeave·hallStep·hallCam, 'inhall' 클래스, __hallLeave 시험 훅) 지워 정리. 게임 시작·첫 화면은 이미 3D 학교 복도(CX.footStart·CX.titleCam)라 HALL은 안 쓰임. 지우면 footStart의 hallEnter 대신 그냥 넘어가게
+- 학교 코드: `cities/manhattan/extras.js` 맨 아래 학교 블록(1층 walkIn 'school', 2층 'school2' y 4.6, 사람 WIN.scP·scP2, 걷는 학생 WIN.scW, 사물함 WIN.scLock, 표시창·사물함 UI). 좌표 u = 21.25 - x, s = z - 372.03
+- 시험: 스크래치에 있던 도구는 사라질 수 있음. 서버 8765 + playwright로 시작 후 window.__walker 위치를 옮겨 찍으면 됨(계단은 0.25m씩 옮겨야 오름). 시험 훅 window.__school(SCH·cam·T)
+
 ## 학교 작업 (미국고교2 → 미국고교3, 2026-12-15)
 - 작업 브랜치 `claude/gifted-tesla-pgvdp5` (main 1df4593까지 합침, main에는 아직 안 올림. 사용자: 배포는 다른 작업과 모아서 나중에)
 - 끝난 것: 맨해튼 46번가 남쪽(지도 건물 1218번, 120 W 46th St)에 학교 건물 겉모습(시안 D). 이름은 지어낸 **엘리스 하트먼 고등학교**(현판 ELLIS HARTMAN / HIGH SCHOOL, 지붕 위 떠 있는 이름, 미니맵). 코드: `cities/manhattan/city.js` landmarks `jko:1`, `cities/manhattan/extras.js` `jkoSchool()`. 기록: `docs/decisions.md` '학교 위치'
-- 학교 안 걷기 1층 완성(미국고교3, 2026-12-15): `cities/manhattan/extras.js` 맨 아래 '엘리스 하트먼 고등학교 안 걷기' 블록(walkIn name 'school'). 로비·사물함 복도·교실 101·카페테리아·옆 통로·강당 + 학생 10명. 실내라 햇빛을 절반만 받게 재질 색을 0.5로. 엔진 `wiCam`(index.html): 걸어 들어가는 곳 안에서 카메라가 옆방 벽을 넘지 않게. 2층·계단·사물함 열기·표시창·걷는 학생도 넣음(같은 블록 아래쪽, 2026-12-15 main 배포). 2층은 walkIn y 4.6, 계단 길(u -6.5~0.8, s 13.25~15.55)은 CX.groundY 비탈, 층 상태 WIN.sch.fl. 시험 훅 window.__school(SCH·cam·T)
+- 학교 안 걷기 1층 완성(미국고교3, 2026-12-15): `cities/manhattan/extras.js` 맨 아래 '엘리스 하트먼 고등학교 안 걷기' 블록(walkIn name 'school'). 로비·사물함 복도·교실 101·카페테리아·옆 통로·강당 + 학생 10명. 실내라 햇빛을 절반만 받게 재질 색을 0.5로. 엔진 `wiCam`(index.html): 걸어 들어가는 곳 안에서 카메라가 옆방 벽을 넘지 않게. 2층·계단·사물함 열기·표시창·걷는 학생도 넣음(같은 블록 아래쪽, 2026-12-15 main 배포). 2층은 walkIn y 4.6, 계단 길(u -6.5~0.8, s 13.25~15.55)은 CX.groundY 비탈, 층 상태 WIN.sch.fl. 시험 훅 window.__school(SCH·cam·T). 게임 시작·첫 화면도 3D 학교 1층 복도(엔진 훅 CX.footStart·CX.titleCam, 없으면 예전 HALL 장면). 이 변경은 작업 브랜치에만 있음(배포는 배포 세션)
 - (지난 계획) **학교 안 3D로 걸어 다니기(시안 A, 2026-12-15 사용자 선택)**. 엔진 `X.walkIn`(index.html 1672줄 설명, 예: extras.js 레지던스 인·그랜드 센트럴)으로 1층에 방을 만든다. 시안 그림은 지난 세션 스크래치에만 있음(파란 사물함 복도를 뒤에서 따라가는 화면, 사물함 앞 '사물함 열기' 버튼, 남은 시간·위치 표시)
 - 정면 문: 정면 벽(가장 긴 북쪽 벽, x 2.4~40.1, z≈372.2) 가운데 x 21.25. walkIn o = {x:21.25, z:372.03, nx:0, nz:-1, front:'doors', doors:[{u:0,hw:1.6}], doorH 3.6}. 좌표 u = -(x-21.25)(서쪽이 +), s = z-372.03(안쪽 깊이)
 - 건물 윤곽 주의: 가운데 뒤쪽에 빈 마당(u -8.65~1.05, s 16.9~29.9)이 있어 그 자리엔 방을 두지 않는다. 쓸 수 있는 범위 u -18.8~18.8, s 0~37(서쪽 뒤 일부는 더 좁음)
@@ -62,7 +88,65 @@
 - 게임 내용 바꾸기: 글·설정은 0.461에서 함(맨해튼만, 학교생활 미션 다섯, 수학여행 경비. `docs/decisions.md` '게임 내용을 학교 이야기로'). 남은 것: 선생님 과목과 인물 고르기 문구, 새 주인공(학생) 만들기, 목소리 대사 다시 쓰기·녹음, 학교 건물 간판·미니맵 이름표
 - 문서·도구 안에 남은 시티 아케이드 이름과 없는 폴더(room1009 등) 언급 정리
 
+## PD1 → PD2 인수인계 (2026-12-15, 화면 디자인)
+- 작업 브랜치 `claude/eloquent-galileo-a6uy0w`(main에는 아직 안 올림, 배포 세션이 가져감). 이어서 할 세션(PD2)은 이 브랜치를 받아 간다
+- 끝난 것(모두 index.html CSS 블록, CHANGELOG에 한 줄씩): 첫 화면 = 남색+금색(시안 A), 인물 고르기 = 학생증(시안 B, 크림·버건디), 플레이어 정보 = 남색+금색(시안 D), 로딩 = 학교 복도(시안 A)
+- 남은 것: ① 인물 고르기만 크림·버건디라 다른 세 화면(남색·금색)과 색이 다름 → 맞출지 시안으로 물을 것 ② 다른 화면(How to play, 게임 중 HUD, 미션 창) 디자인 ③ 인물이 여러 명일 때 고르기 카드 3장 모양은 확인 못 함
+- 시안은 항상 A~D 한 장(휴대폰 390×844)으로 그려 보여 주고 승인 뒤 적용(CLAUDE.md)
+
 ## 주제별 문서
 - 시티 아케이드 때의 인수인계 기록: `docs/HANDOFF_cityarcade.md`(지난 일 참고용, 평소엔 읽지 않음)
 - 코드 위치: `docs/CODEMAP.md` / 결정 기록: `docs/decisions.md` / 게임: `docs/game.md` / 도시: `docs/cities/<도시>.md`
 - 작은 조정은 `docs/CHANGELOG.md` 맨 아래에 한 줄
+
+## 영어 학습 게임 (english teacher 세션, 2026-12-15)
+- 방향(사용자): 별도 영어선생님 없음. 미국 학교라 모든 대사가 영어이고 고교 필수어휘 약 1000개를 학습. 단어장은 학종파이터 영어퀴즈 것을 그대로 씀: `vocab/words.js`(1097개, [단어,뜻,난이도1·2·3] = 441·361·295)
+- 세기 도구: `node tools/vocab/count.js docs/*_LINES.md` (MISS=1이면 안 나온 단어 목록). 지금 옛 대사에는 난이도1 185개, 2 58개, 3 12개만 나옴
+- 레벨 1~10(2026-12-15): `vocab/level.js`(window.LEVEL). 난이도1=레벨1~4, 2=5~7, 3=8~10, 같은 난이도는 짧은 단어가 쉬움. 플레이어 정보 뒤 15문제 미니테스트(index.html `open`의 LEVEL.ensure) → localStorage ns-level. 레벨 상승 방식은 추후 논의(미션 영어 진행을 보고 판단). 대사 난이도는 같은 대사에서 단어만 레벨별로 바꾸는 방식(사용자 선택). 단어 누르기·단어장 저장은 아직 안 만듦
+## 학교 대화 미션 (학교PO3, 2026-12-15, 브랜치 claude/school-po3)
+- 게임 주목적은 비영어권 학생의 영어 학습. 학생이 다가와 말을 걸고 마이크로 영어 대답(docs/decisions.md '게임 컨셉·제목')
+- 대화 창 `school/talk.js`(시안 C 메신저형, TALK.open·TALK.goal·TALK.say 시험용). 미션 내용 `school/missions.js`(window.SCHOOL_MISSIONS, 학교 좌표 u·s)
+- 엔진 index.html '학교 대화 미션'(MISS·missStep·missCam, 시험 window.__miss). 학생은 지금 단순 모형(TOON.chris·rachel·kate·hood). 실제 모델로 바꾸려면 주인공 모델 하나만 불러오는 kayModel을 여러 인물용으로 고치는 엔진 작업이 먼저 필요
+- 첫 미션 LOCKDOWN: 복도 크리스 → 카페테리아 레이첼(열쇠 카드) → 옆 통로 케이트(코드 1984) → 강당 후드티(도망) → 무대 앞 음향 콘솔에 코드·명령 말하기. 끝: 'To be continued'
+- 미고4가 학생 4명을 학교에 세우면 미션 학생과 겹칠 수 있음. 미션 학생은 미션 중에만 나타남
+- 예전 HALL 복도의 제이미 대화는 지움(HALL은 미국고교3 학교로 바뀜)
+
+## 학교PO3 → 학교PO4 인수인계 (2026-12-15)
+- 사용자 선택: **여러 인물 모델을 함께 띄우는 엔진 작업**(미션 학생을 단순 모형 대신 실제 모델로). 레이첼 모델은 브랜치 `claude/rachel`(chars/rachel/rachel_game.json), 제이미는 main 쪽 `claude/kind-fermi-dvhc9w`(chars/jamie). 크리스·케이트 모델은 아직 없음
+- 지금 구조(index.html): `kayModel()`이 주인공 하나만 Promise로 한 번 받아 둠(heroChar()로 인물 결정, kayModel.ch) → `kayInst(M[,seat])`가 {root,K} → `loadKay()`가 walker.P로 씀, 걷기는 `kayWalk(K,dt,speed)`
+- 할 일: kayModel을 인물 id를 받는 캐시(Map)로 바꾸고 kayInst 안의 인물별 분기(kayModel.ch·heroChar() 참조)를 인자로 넘기기 → `npcModel(id)`로 미션 학생(missNpc, TOON.chris·rachel·kate)에 붙이기. 모델 없는 인물은 지금 단순 모형 그대로
+- 대화 미션 엔진·LOCKDOWN 내용은 위 '학교 대화 미션' 항목. 시험: 서버 8765, ca-player {char:'jamie',name:'ClaudeTest'}, `window.__miss.start('lockdown')`, `TALK.say('문장')`
+- **먼저 할 일(사용자 새 요청, 2026-12-15 16시 50분경): "교실로 들어갈 수 있게, 기존 카지노의 VIP룸 참조"**. 카지노 코드는 이 저장소에 없음. VIP룸 방식은 `docs/casino.md` 32·42줄(벽의 문 → 문 버튼으로 들어가는 따로 된 방, 나가기 버튼). 학교 교실 문 자리: `cities/manhattan/extras.js` 학교 블록 rooms(교실 101 u 12 s 10~22, 2층 school2 교실들). 어떤 교실 문이 지금 안 열리는지 먼저 확인하고, 디자인이 바뀌면 시안부터(CLAUDE.md). 미고4 세션(학교 건물 담당)과 겹치지 않게 HANDOFF '학교 작업' 확인
+- 사용자에게 아직 답을 받지 않은 것: 다음 미션 A(Missing Exam)·B(Blackout Night)·C(Election Scandal)·D(Met Gala) 중 고르기, 통계 Apps Script 연결(새 시트는 만들어 둠, docs/STATS.md)
+
+## 학교PO4 (2026-12-15, 브랜치 claude/school-po3)
+- 교실 들어가기(사용자 선택 1: 카지노 VIP룸 방식, 버튼 없음): `cities/manhattan/extras.js` 맨 아래 '교실 들어가기' 블록(CL 교실 5곳, 시험 훅 window.__cls). 파란 두짝 문(2.4m 안이면 열림), 문 앞 1.6m 끌어 주기, 카메라 방향은 엔진 훅 `CX.camYaw`(index.html 카메라). 101 책상 줄을 문에서 비킴
+- 대화 번역보기(사용자 요청): `school/talk.js` 대사·미션 목표 알림은 영어만, 기기 언어가 영어가 아니면 오른쪽 아래 '번역보기'(한국어=대사의 ko, 다른 언어=브라우저 Translator → 구글 번역)
+- 여러 인물 모델(할 일 2): index.html `npcModel(id)`(인물별 캐시 NPCM, 불러오는 동안만 heroChar·kayModel.ch를 바꿨다 되돌림) → `npcInst(M)`·`npcWalk(K,dt,sp)`. 모델 있는 인물은 `NPC_MODEL`(jamie·rachel·chris). 미션 학생(missNpc)은 단순 모형으로 먼저 서고 모델을 받으면 바꿔 끼움. 레이첼 모델 파일 chars/rachel은 claude/rachel 브랜치에서 그대로 가져옴(index.html kayModel의 rachel 한 줄·KA.rachel도 그 브랜치와 똑같이 고쳐 합칠 때 충돌 없게). 케이트·후드티는 모델이 없어 단순 모형 그대로(케이트 얼굴·머리는 케이트2 세션, 브랜치 claude/kate)
+- 케이트 게임용 모델은 케이트 세션이 만듦(2026-12-16 사용자 지정). chars/kate가 main에 들어오면 index.html `NPC_MODEL`에 'kate'를 더하면 미션 학생도 실제 모델(kayModel의 인물 목록에 kate가 있어야 chars/kate/에서 받음)
+- 미션(다음 미션 고르기·미션 내용)은 'PL' 세션이 담당(2026-12-16 사용자 지정). 학교PO 세션은 미션을 맡지 않음
+- 배포 요청: c37a167까지 배포 세션에 보냄(교실 들어가기·번역보기·레이첼 모델·시선 끌기)
+## ET1 → ET2 인수인계 (영어 학습 게임, 2026-12-15)
+- 사용자 원칙: 영어공부 느낌 없이 최대한 게임스럽게. 시험지·점수 숫자 노출 금지, 영어를 알아들어야 상황이 풀리는 식
+- 결정: 처음 레벨은 등교 첫날 교무실 장면(직원이 말을 걸고 영어 대답 고르기)으로 정함 / 영어 풀이는 대화 선택지(이해해야 맞는 답, 틀리면 인물 반응이 달라지고 재시도). 단어 뜻 도움(Q3)은 고르지 않음 → 하지 않음
+- 지금 있는 15문제 시험(`vocab/level.js` makeTest·run, index.html `open`의 LEVEL.ensure)은 시험지 모양이라 교무실 장면으로 대체할 예정. 레벨 1~10 배치·LEVEL.get()/answer()는 그대로 씀. 레벨 상승 방식은 추후 논의
+- 학교PO 브랜치(`claude/school-po3`)를 이 브랜치에 합침(6089fea). 대화 창(메신저형)·미션 엔진·LOCKDOWN·교실 들어가기가 이미 있음 → 영어 대사 선택지는 그 엔진 위에 만든다(index.html에서 grep: 대화 창·미션)
+- 첫 할 일: 기존 대화 창·미션 엔진 구조 읽기 → 교무실 장면 시안 A~D(HTML 목업, 휴대폰 세로 390×844) → 사용자가 고르면 적용(디자인은 시안 먼저)
+- 이 브랜치: `claude/zealous-einstein-pv388v` (main 배포는 배포 세션)
+- ET2 한 일(2026-12-15): 시안 A(메신저형)·직원 K(사용자 선택)로 교무실 장면 적용. school/missions.js 맨 앞 'office' 미션(복도 시작 자리에서 K가 다가옴, 레고 모양 TOON.kstaff), talk.js 대답 고르기 {pick:{lv,opts}}, vocab/level.js LEVEL.place(교무실 결과→레벨, 예전 시험은 LEVEL.test). 교무실 끝나면 바로 LOCKDOWN 시작. 3D 교무실 방은 아직 없음(복도에서 대화)
+- ET2 추가: K 실제 모델(chars/idle.js CharNpc, 미션 인물 d.mh), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
+- 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard). 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
+
+## FD1 → FD2 인수인계 (2026-12-16)
+- 작업 브랜치 `claude/peaceful-edison-bsgwfn`(origin/main 합친 위). FD1이 한 일(모두 index.html·CHANGELOG, 배포 요청은 '미고배포' 세션에 보냄): 미니맵 네비 버튼 삭제, 게임하는법 4개 언어를 걷기·학교 생활로 교체, 캐릭터 고르기 2×2(한 쪽 4명 `CHPP`, 4번째 칸 COMING SOON)·상반신 카드·학년 줄 삭제, 로딩 소리 제거(`__logoSfx` 무력화)
+- **첫 화면 로딩 속도(FD2에서 끝냄, 사용자 선택 1번 '도시 만들기 미루기')**
+  - 맨해튼처럼 칸 없는 도시: `runGen(genGround/genBld/genRest(WHOLE))`를 바로 돌리지 않고 `CITYJOB` 줄에 세워 `frame()`에서 `cityJobStep(ms)`로 나눠 만든다. 로고(#splash)가 있는 동안 쉼, 첫 화면 14ms, 로딩 화면 40ms, 학교 안 8ms. `CX.cityWait()`가 false(학교 밖)거나 버드뷰면 한 번에 끝낸다. 상태 `window.__cityJob`(done·work·max), 끝난 시각 `window.__cityReadyT`
+  - WHOLE.G는 장면 안 그룹. genRest 줄을 세우는 자리에서 그때까지 장면에 놓인 합칠 물체(`bakeable`)를 그룹으로 옮겨 예전처럼 합친다. 미룬 생성은 전용 난수 RG를 쓴다
+  - 건물(genBld) 결과가 필요한 도시 코드는 `CX.afterCity`(맨해튼: 타임스스퀘어 전광판 TSF·TKB·TSG 합치기, 예전 afterLandmarks A1)
+  - 같이 고침: flatMesh 꼭짓점 열쇠를 숫자 3단 Map으로, 합치기 뒤 3만 개 빼기를 한꺼번에(0.4초→0)
+  - 측정(이 컨테이너): 엔진 준비 4.3→1.9초, 로고 끝 6.5→3.8초. 나눠 만들 때 한 장면 최대 약 0.06~0.1초 멈칫
+  - 2차(같은 날): 엔진 '주요 건물 간판'+`CX.landmark` 묶음(`lmSigns`)도 줄로. 맨해튼 extras는 `CX.part=f`(setter, `CX.cityParts`에 쌓임)로 명소 조각 11개를 줄에 세움. 첫 화면에 필요한 학교·실내 걷기(1031·1134·1346줄)만 `CX.afterLandmarks`로 바로. 줄 순서: 바닥→건물→간판·명소→afterCity→조각들→소품·합치기
+  - 타임스스퀘어 전광판 카드(tsAds): 처음엔 바탕만, 글꼴 받은 뒤 6ms씩 나눠 그림. 합치기는 삼각형 15000개마다 쉼. jamie_game.json 소수 5자리로(gzip 308→219KB)
+  - 최종 측정(이 컨테이너): 엔진 준비 4.3→1.6~1.8초, 로고 끝 6.5→3.4~4.0초(잴 때마다 흔들림), 나눠 만들 때 한 장면 최대 약 0.05초(부하 때 0.09초)
+  - 남은 것: `chars/kate/kate_game.json` 404(main에도 있음). 다른 인물 json도 소수 줄이기 가능(다른 세션이 고치는 중이라 안 건드림)
+- 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS

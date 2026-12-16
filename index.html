@@ -42,7 +42,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 #wx{font:600 11px var(--f-body);color:#c8d8ff;text-shadow:0 1px 3px #000,0 0 8px #000;letter-spacing:.03em;margin-top:-4px}
 #loc small{display:block;font-weight:600;color:#ffd23f}
 #cash{font:700 22px var(--f-num);color:#9dffc8;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(80,255,170,.45)}
-#miniwrap{position:relative;align-self:flex-start;line-height:0}
+#miniwrap{position:relative;align-self:flex-start;line-height:0}#miniwrap{display:none!important}/* 미니맵 삭제(2026-12-15 사용자 요청): 화면에서만 뺌, 코드는 그대로 */
 #mmZoom{display:flex;gap:4px;margin-top:5px;line-height:1;pointer-events:auto}#mmZoom button{flex:1;min-width:0;padding:5px 0;border-radius:5px;background:rgba(14,10,24,.8);border:1px solid rgba(255,255,255,.18);font:700 10px var(--f-body);color:#b9a9d6;cursor:pointer}#mmZoom button.on{background:#3ff0ff;color:#0c0618;border-color:#3ff0ff}   /* 미니맵 네모·나침반 안쪽·배율 버튼(2026-12-04 사용자 승인, 300m·1km·ALL) */
 #fuelRing{position:relative;width:50px;height:50px;margin:2px 0 12px;align-self:flex-start;line-height:1}#fuelRing svg{position:absolute;inset:0;width:100%;height:100%}#fuelRing .bg{fill:rgba(14,10,24,.85);stroke:rgba(255,255,255,.15);stroke-width:5}#fuelRing .fg{fill:none;stroke:#ffb347;stroke-width:5;stroke-linecap:round;stroke-dasharray:144.5 145;transition:stroke-dasharray .4s}#fuelRing b{position:absolute;inset:0;display:grid;place-items:start center;padding-top:7px;font:14px/1 sans-serif}#fuelRing small{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 9px/1 var(--f-num);color:#fff;letter-spacing:0;text-shadow:0 1px 2px #000}#fuelRing.fill small{font-size:7px;bottom:9px}#fuelRing.low .fg{stroke:#ff4a3d}#fuelRing.low small{color:#ffb0a6}#fuelRing.fill .fg{stroke:#7dffb0}   /* 연료 동그라미(2026-12-04 사용자 요청, 시안 A) */
 #compass{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(14,10,24,.85);border:1px solid rgba(255,255,255,.35);box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
@@ -127,7 +127,7 @@ kbd{font:700 10px var(--f-num);letter-spacing:.04em;padding:1px 5px;border:1px s
 #b-ab b{position:absolute;bottom:-17px;left:0;right:0;font:700 11px sans-serif;color:#fff;text-shadow:0 1px 2px #000}#b-ab.crow b::after{content:'CURSE'}#b-ab.fire b::after{content:'FIRE'}#b-ab.fog b::after{content:'FOG'}#b-ab.eye b::after{content:'EYE'}#b-ab.meteor b::after{content:'METEOR'}#b-ab.ring b::after{content:'RING'}#b-ab.punch b::after{content:'PUNCH'}#b-ab.wand b::after{content:'WAND'}#b-ab.laser b::after{content:'LASER'}#b-ab.shake b::after{content:'SHAKE'}#b-ab.oak b::after{content:'NATURE'}#b-ab.bolt b::after{content:'BOLT'}
 #ab-fog{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at 50% 62%,rgba(26,15,56,0) 0,rgba(26,15,56,.5) 42%,rgba(5,3,12,.93) 100%)}
 #b-ab kbd{position:absolute;top:-6px;right:-6px;font-size:10px}
-body.birdOn #b-ab{display:none!important}#b-ab[hidden]{display:none}
+body.birdOn #b-ab{display:none!important}#b-ab.punch{display:none!important}/* 펀치 버튼 삭제(2026-12-15 사용자 요청) */#b-ab[hidden]{display:none}
 /* 터치 조작 */
 #touch{position:fixed;left:0;right:0;bottom:0;padding:0 calc(var(--sr) + 14px) calc(var(--sb) + 14px) calc(var(--sl) + 14px);
   display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
@@ -187,6 +187,13 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 #cityIntro .ciIt{display:flex;align-items:center;gap:10px;font:700 12px var(--f-num);color:#fff;margin:6px 0}#cityIntro .ciIt svg{flex:none;width:22px;height:22px}
 #title.hasIntro .tap{margin-top:22px}
 @media (prefers-reduced-motion:reduce){#title .tap{animation:none}}
+/* 첫 화면 새 디자인 A 남색+금색(2026-12-15 사용자 선택, 시안 A): 복도 위에 남색을 덮고 금색 선·글씨 */
+#title{background:linear-gradient(180deg,rgba(13,21,51,.9),rgba(24,36,82,.62) 50%,rgba(13,21,51,.93))}
+#title h1{font:900 clamp(34px,10.8vw,46px)/1.2 var(--f-body);text-shadow:0 3px 14px rgba(0,0,0,.8);text-transform:none}
+#title h1::before{content:'ST. HALDEN ACADEMY';display:block;margin-bottom:26px;font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;text-shadow:none}
+#title h1::after{content:'';display:block;width:84px;margin:26px auto 0;border-top:2px solid #c9a64a}
+#title .tap{font:800 18px var(--f-body);letter-spacing:.2em;color:#c9a64a}
+
 #cityPanel{position:fixed;inset:0;display:flex;overflow-y:auto;padding:calc(var(--st) + 12px) max(16px,var(--sr)) calc(var(--sb) + 96px) max(16px,var(--sl));background:linear-gradient(180deg,#1c1036,#0c0618)}
 #cityPanel[hidden]{display:none}
 .cpIn{max-width:460px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:100%}
@@ -240,6 +247,19 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 #idGo{margin-top:auto;padding:16px;width:100%;font:24px 'Bungee',var(--f-display);text-transform:uppercase;position:sticky;bottom:0}
 #idGo:disabled{opacity:.45;box-shadow:none}
 #idPanel .idPriv{font-size:11px;color:#8a7fa6;text-align:center;margin:12px 0 0;line-height:1.5}
+/* 플레이어 정보 화면 새 디자인 D 남색+금색(2026-12-15 사용자 선택, 시안 D) */
+#idPanel{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
+#idPanel .idStep,#idPanel .cpBack{color:#fff;opacity:.8}
+#idPanel h2{font:900 28px var(--f-body);text-shadow:none;text-transform:none;margin:34px 0 6px}
+#idPanel .idSub{font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;text-transform:uppercase;margin:0 0 24px}
+#idPanel label,#idPanel .idL{font:700 11px Georgia,serif;color:#c9a64a}
+#idName,#idCountry{background-color:rgba(255,255,255,.08);border:1px solid rgba(201,166,74,.55);border-radius:10px;height:50px}
+#idName:focus,#idCountry:focus{border-color:#c9a64a;box-shadow:0 0 0 2px rgba(201,166,74,.25)}
+#idAge button{border:1px solid rgba(255,255,255,.27);border-radius:8px;color:#ccd}
+#idAge button[aria-checked="true"]{border-color:#c9a64a;color:#c9a64a;background:rgba(201,166,74,.14)}
+#idGo{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;font:800 18px var(--f-body);letter-spacing:.1em;text-transform:none}
+#idGo::after{content:' ▶'}
+
 /* 캐릭터 고르기(2026-12-07 사용자 선택: 시안 char_select2 1안). 처음 한 번만 캐릭터 → 플레이어 정보 순서, 지도 고르기 창의 Change로 다시 */
 #chPanel{position:fixed;inset:0;display:flex;overflow-y:auto;padding:calc(var(--st) + 12px) max(16px,var(--sr)) calc(var(--sb) + 16px) max(16px,var(--sl));background:linear-gradient(180deg,#1c1036,#0c0618);z-index:2}
 #chPanel[hidden]{display:none}
@@ -268,6 +288,33 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 /* 캐릭터 바꾸기: 오른쪽 위 사람 아이콘 동그라미(2026-12-08 사용자 선택 시안 1, docs/mockups/city_player_button.html). 예전 '캐릭터 · 닉네임 Change' 줄은 지움 */
 #cpChar{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);background:rgba(63,240,255,.1);color:var(--cyan)}#cpChar svg{width:21px;height:21px}
 @media (orientation:landscape) and (max-height:500px){#chPanel .cpIn{max-width:600px}#chPanel h2{font-size:20px;margin:0}#chPanel .idSub{margin:0 0 8px}.idStep{margin-top:0}#chList svg{max-width:84px}#chList .chF{height:130px}#chPanel #chList .chF{height:96px!important}#chSoon{display:none}#chGo{padding:9px;font-size:17px;margin-top:10px}#idMe{grid-area:pm;padding:4px 8px}#idMe svg{width:30px;height:42px}#idPanel .idStep{grid-area:st;text-align:left}}
+/* 캐릭터 고르기 새 디자인 B 학생증 + 색 맞춤 시안 A(2026-12-15 사용자 선택): 남색 전체 바탕 + 흰 학생증 카드 + 금색 테두리·버튼 */
+#chPanel{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
+#chPanel .idHd{margin-top:0}#chPanel .idStep,#chPanel .cpBack{color:#fff;opacity:.8}
+#chPanel h2{font:800 15px Georgia,serif;letter-spacing:.25em;color:#fff;text-shadow:none;margin:2px 0 0}
+#chPanel .idSub{font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;margin:0 0 30px;text-transform:uppercase}
+#chPanel #chWrap{margin-top:auto;margin-bottom:auto}
+#chPanel #chList:not(:has(>button:nth-of-type(2))){grid-template-columns:minmax(0,1fr);max-width:320px;margin:0 auto}
+#chPanel #chList .chMore{display:none}
+#chPanel.one .chArw,#chPanel.one #chPg{display:none}
+#chPanel #chList button{background:#fff;border:0;border-radius:16px;padding:0 0 14px;box-shadow:0 14px 30px rgba(0,0,0,.28);color:#1a2547;overflow:hidden}
+#chPanel #chList button[aria-checked="true"]{background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.28),0 0 0 3px #c9a64a}
+#chPanel #chList button[aria-checked="true"]::after{background:#c9a64a;color:#0d1533}
+#chPanel #chList .chF{margin:0 0 6px;background:linear-gradient(180deg,#dfe4f2,#fff);padding-top:10px;-webkit-mask:none;mask:none;max-height:44vh}
+#chPanel #chList b{font:900 28px Georgia,serif;letter-spacing:.04em;text-align:left;padding:0 18px;margin-top:6px;color:#1a2547}#chPanel #chList b.long{font-size:20px}
+#chPanel #chList i{font:italic 15px Georgia,serif;color:#1C2A5E;text-align:left;padding:0 18px}
+#chPanel #chList button::before{content:'GRADE 11 · NEW STUDENT · NYC';order:9;margin:10px 18px 0;padding-top:8px;border-top:2px solid #c9a64a;font-size:10px;letter-spacing:.15em;color:#667;text-align:left}
+/* 캐릭터 고르기 반응형 2×2(2026-12-16 사용자 요청): 세로 화면은 2열 2줄, 가로로 넓으면 4열 1줄. 한 쪽 4명 */
+#chPanel #chList{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#chPanel #chList .chF{max-height:21vh;margin-bottom:2px}
+#chPanel #chList b{font-size:22px;padding:0 12px;margin-top:4px}#chPanel #chList b.long{font-size:16px}
+#chPanel #chList i{font-size:13px;padding:0 12px;line-height:1.2}
+#chPanel #chList button::before{content:none!important;display:none}   /* 맨 아래 GRADE 11 · NEW STUDENT · NYC 줄 삭제(2026-12-16 사용자 요청) */
+#chPanel #chList .chF{overflow:hidden;position:relative;margin-bottom:10px}
+#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
+#chPanel #chList:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))::after{content:'NEW STUDENT\A COMING SOON';white-space:pre;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(201,166,74,.55);border-radius:16px;color:#c9a64a;font:600 11px Georgia,serif;letter-spacing:.2em;min-height:120px}   /* 학생 4명 중 아직 없는 자리 */
+@media (min-aspect-ratio:1/1){#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr))}#chPanel #chList .chF{max-height:44vh}}
+#chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
 @media (orientation:landscape) and (max-height:500px){
   #idForm{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;max-width:720px;align-content:start;min-height:0;
@@ -321,6 +368,18 @@ h1{font:clamp(40px,9vw,72px)/1 var(--f-display);margin:6px 0 10px;text-wrap:bala
 .hpSec{font:700 14px var(--f-body);color:#ffd23f;margin:10px 0 6px}
 .hpP{margin:0;color:#e6e0f2}
 .hpStep{display:flex;gap:10px;margin-bottom:9px}.hpStep i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--hot);font:700 13px/24px var(--f-body);text-align:center;font-style:normal}
+/* 게임하는법 새 디자인 A 남색+금색(2026-12-15 사용자 선택, 시안 A) */
+#howPanel{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
+.hpH{font:800 22px Georgia,serif;letter-spacing:.12em;text-shadow:none}
+.hpSub{font:600 11px Georgia,serif;letter-spacing:.25em;color:#c9a64a;text-transform:uppercase}
+.hpLang button,#hpLangList{background:#0d1533;border-color:rgba(201,166,74,.6)}
+#hpLangBtn:after{color:#c9a64a}#hpLangList button.on{background:#c9a64a;color:#0d1533}
+.hpTabs{border-bottom-color:rgba(255,255,255,.2)}.hpTabs button{color:#99a}.hpTabs button.on{color:#fff;border-bottom-color:#c9a64a}
+.hpGoal{background:rgba(201,166,74,.12);border-left-color:#c9a64a}
+.hpDl dt.t{background:#2b3b7a}
+.hpSec{font:700 14px Georgia,serif;color:#c9a64a}
+.hpStep i{background:#c9a64a;color:#0d1533}
+#howPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.1em}
 @media (max-height:430px){#title h1 br{display:none}#title .eyebrow{margin:10px 0 18px}.how{margin-top:10px}#howPanel .tag{display:block}#cityIntro .ciCard{display:none}#cityIntro{margin-top:8px}}
 @media (max-height:700px) and (min-height:431px){#cityIntro .ciIt{margin:3px 0}#cityIntro{margin-top:10px}}
 #busted h2,#paused h2{font:clamp(44px,10vw,80px)/1 var(--f-display);margin:0;color:var(--red);text-shadow:0 0 24px rgba(255,59,85,.6);text-align:center}
@@ -442,6 +501,9 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
   box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 5px 10px rgba(0,0,0,.55);transform:perspective(220px) rotateX(14deg);transition:transform .06s}
 #t-gas.on{transform:perspective(220px) rotateX(26deg) translateY(3px);background:repeating-linear-gradient(180deg,#7a5a78 0 7px,#3a2638 7px 13px)!important}
 #t-gas span,#t-gas kbd{display:none!important}
+/* 악셀 버튼 → 뛰는 모양 버튼(2026-12-15 미고5 사용자 요청): 페달 줄무늬 대신 둥근 버튼에 달리는 사람 그림 */
+#t-gas{width:84px!important;height:84px!important;border-radius:50%!important;transform:none;background:rgba(19,48,107,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z'/%3E%3C/svg%3E") center/58% no-repeat!important;border:3px solid #c9a646!important;box-shadow:0 5px 12px rgba(0,0,0,.45)}
+#t-gas.on{transform:scale(.92);background:rgba(31,95,191,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z'/%3E%3C/svg%3E") center/58% no-repeat!important}
 #t-boost{grid-column:2!important;grid-row:2!important;width:78px!important;height:104px!important;border-radius:12px!important;background:#0a080e;border:1px solid rgba(255,255,255,.28)!important;
   color:#fff;font:800 12px var(--f-body)!important;letter-spacing:.08em}
 #t-gear{grid-column:1!important;grid-row:1/3!important;align-self:end;margin-bottom:-4px}   /* 두 줄에 걸쳐 놓아 페달·부스터 사이가 벌어지지 않게 */
@@ -482,6 +544,21 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #loading.go .ldbar{animation:ldfill 1.5s cubic-bezier(.4,.1,.3,1) forwards}#loading.go .ldcar{animation:ldcar 1.5s cubic-bezier(.4,.1,.3,1) forwards}
 @keyframes ldfill{to{width:100%}}@keyframes ldcar{to{left:100%}}
 #loading .ldtip{font:600 13px var(--f-body);color:#d8d0e8;min-height:18px}
+/* 로딩 화면 새 디자인 A 복도(2026-12-15 사용자 선택, 시안 A): 사물함 복도 끝 밝은 문, 막대가 차오름. 예전 석양·도시·자동차는 숨김 */
+#loading .ldph,#loading .ldfade,#loading .ldcity,#loading .ldcar{display:none!important}
+#loading .ldsky{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
+#loading .ldsky::before{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,#d9c9a8,#8c7a58);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+#loading .ldsky::after{left:50%;top:42%;width:17%;height:14%;margin:-7% 0 0 -8.5%;border-radius:2px;background:#fff8d8;box-shadow:0 0 60px 20px rgba(255,248,216,.55)}
+#loading .ldbox{position:absolute;inset:0;width:auto;padding:0 20px}
+#loading .ldbox::before,#loading .ldbox::after{content:'';position:absolute;top:24%;width:38%;height:40%}
+#loading .ldbox::before{left:0;background:repeating-linear-gradient(90deg,#2a5fa8 0 22px,#1f4a86 22px 24px);clip-path:polygon(0 0,100% 30%,100% 70%,0 100%)}
+#loading .ldbox::after{right:0;background:repeating-linear-gradient(90deg,#1f4a86 0 22px,#2a5fa8 22px 24px);clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)}
+#loading .ldname{position:absolute;left:0;right:0;top:11%;font:900 clamp(30px,8.5vw,44px)/1.2 var(--f-body);background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#loading .ldsub{position:absolute;left:0;right:0;top:5%;margin:0;font:600 11px Georgia,serif;letter-spacing:.3em;color:#c9a64a;text-shadow:none}
+#loading .ldsub::before{content:'ST. HALDEN ACADEMY · '}
+#loading .ldroad{position:absolute;left:50px;right:50px;bottom:21%;margin:0}
+#loading .ldbar{background:#c9a64a;box-shadow:none}
+#loading .ldtip{position:absolute;left:20px;right:20px;bottom:15%;color:#fff}
 /* 로딩 배경 사진(2026-12-04 사용자 승인 시안): img/cities/<id>_ld.jpg = 그 도시 첫 화면 장면(tools/shots/loading_shots.js로 찍음). 천천히 확대·흐르고 글자는 아래 */
 #loading .ldph{position:absolute;inset:-6%;background:center/cover no-repeat;opacity:0;transition:opacity .35s}
 #loading.ph .ldph{opacity:1;animation:ldZoom 14s ease-out forwards}
@@ -500,7 +577,7 @@ body.birdOn #hud,body.birdOn #touch{display:none!important}
 #splash:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
 #splash.out{animation:spOut .45s steps(5) forwards}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
-html.go1 #loading{display:flex!important}html.nocar #speedo,html.nocar #b-foot,html.nocar #fuelRing,html.nocar #fuelCard,html.nocar .cash,html.nocar #goal,html.nocar #mpill,html.nocar #mission,html.nocar #stars,html.nocar #heatlbl,html.nocar #heat,html.nocar #bust,html.nocar #saved{display:none!important}html.inhall #miniwrap,html.inhall #mpill,html.inhall #mission{visibility:hidden}   /* 차 없음: 속도계·내리기 버튼 숨김 */
+html.go1 #loading{display:flex!important}html.nocar #speedo,html.nocar #b-foot,html.nocar #fuelRing,html.nocar #fuelCard,html.nocar .cash,html.nocar #goal,html.nocar #mpill,html.nocar #mission,html.nocar #stars,html.nocar #heatlbl,html.nocar #heat,html.nocar #bust,html.nocar #saved{display:none!important}   /* 차 없음: 속도계·내리기 버튼 숨김 */
 html.go1 #title{display:none!important}
 .spW,.spP{display:flex;filter:drop-shadow(0 0 6px rgba(255,255,255,.6));zoom:.5}   /* 글자 크기 절반(2026-12-03 사용자 승인, 시안 docs/mockups/splash_logo_size.html) */
 .spW{gap:var(--g)}.spP{gap:var(--g)}
@@ -562,7 +639,7 @@ else{(function(){var R=window.__rec=[],A=EventTarget.prototype.addEventListener;
  try{var A=new (window.AudioContext||window.webkitAudioContext)();
   var go=function(){if(A.state!=='running'){A.close();return}logoSnd(A,.05,.05,t1+.05)};
   A.state==='running'?go():Promise.race([A.resume(),new Promise(function(r){setTimeout(r,150)})]).then(go,go)}catch(e){}
- window.__logoSfx=function(){if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
+ window.__logoSfx=function(){return;/* 로딩 소리 제거(2026-12-16 사용자 요청) */if(played)return;played=true;try{var B=new (window.AudioContext||window.webkitAudioContext)();B.resume();logoSnd(B,0,.04,.5)}catch(e){}};
  var t0=performance.now(),frames=-1,done=false;
  function tick(now){if(done)return;var ready=window.__cityReady;if(ready)frames++;
   var el=(now-t0)/1000;
@@ -644,7 +721,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
    <symbol id="ch-jack" viewBox="0 0 120 170"><rect x="51" y="78" width="18" height="18" fill="#c9966e"/><ellipse cx="60" cy="56" rx="22" ry="27" fill="#dcaa82"/><path d="M37 52Q35 26 60 25Q86 25 83 51Q81 39 72 36Q60 40 47 36Q40 42 37 52Z" fill="#161412"/><circle cx="51" cy="58" r="2.6" fill="#3b2516"/><circle cx="69" cy="58" r="2.6" fill="#3b2516"/><path d="M45 50L56 49M64 49L75 50" stroke="#161412" stroke-width="2.6"/><path d="M60 58L58 67L62 67" stroke="#b78562" stroke-width="1.6" fill="none"/><path d="M53 73Q60 77 67 73" stroke="#9a5a48" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M20 170Q22 102 60 96Q98 102 100 170Z" fill="#f4f3f0"/><path d="M50 97L60 114L70 97Z" fill="#dcaa82"/><path d="M47 96L56 116L60 104M73 96L64 116L60 104" stroke="#cfcdc8" stroke-width="2" fill="#fbfbfa"/><path d="M60 116V170" stroke="#dddbd6" stroke-width="1.6"/></symbol>
   </defs></svg>
   <div id="chPanel" hidden><div class="cpIn">
-    <div class="cpHd idHd"><button class="cpBack" id="chBack" type="button" hidden>‹ Back</button><div class="idStep" id="chStep">STEP 1 / 2</div></div><h2>Choose player</h2><p class="idSub">Who's behind the wheel?</p>
+    <div class="cpHd idHd"><button class="cpBack" id="chBack" type="button" hidden>‹ Back</button><div class="idStep" id="chStep">STEP 1 / 2</div></div><h2>ST. HALDEN ACADEMY</h2><p class="idSub">Student ID</p>
     <div id="chWrap"><div id="chList" role="radiogroup" aria-label="Players"></div><button class="chArw" id="chPrev" type="button" aria-label="Previous players">‹</button><button class="chArw" id="chNext" type="button" aria-label="More players">›</button></div>
     <div id="chPg"><button type="button" id="chPgL" aria-label="Previous players">◀</button><span id="chPgN">1 / 1</span><button type="button" id="chPgR" aria-label="More players">▶</button></div>
     <button class="go" id="chGo" type="button">Next ▶</button>
@@ -655,7 +732,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     <label for="idCountry">COUNTRY <small>Optional</small></label><select id="idCountry"></select>
     <span class="idL" id="idAgeL">AGE <small>Optional</small></span><div id="idAge" role="radiogroup" aria-labelledby="idAgeL"></div>
     <p id="idErr" role="alert"></p>
-    <button class="go" id="idGo" type="submit">Let's drive</button>
+    <button class="go" id="idGo" type="submit">Let's go</button>
     <p class="idPriv">Used only for play statistics. Not shared.</p>
   </form></div>
   <div id="howPanel" hidden><div class="howCard hp">
@@ -678,10 +755,14 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="nogl" class="over" hidden><div class="card"><h2 style="font:32px var(--f-display)">3D graphics are unavailable</h2><p class="tag">WebGL is turned off in this browser. Please open the game in a recent version of Chrome or Safari.</p></div></div>
 
 <script src="stats-config.js?v=1"></script>
+<script src="vocab/words.js?v=1"></script>
+<script src="vocab/level.js?v=1"></script>
 <script src="lib/three.min.js"></script>
 <script src="tools/characters/mouth.js?v=3"></script>
-<script src="chars/face_expr.js?v=1"></script>
+<script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
+<script src="school/talk.js?v=6"></script>
+<script src="school/missions.js?v=1"></script>
 <!--CITY-LOAD-->
 <script>
 /* 도시 목록은 여기 한 곳(window.CITY_LIST). 새 도시는 cities/<id>/에 city.js·map.js(·extras.js)를 두고 아래에 한 줄만 넣으면 된다.
@@ -700,7 +781,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=101"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=83"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=104"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -936,7 +1017,7 @@ if(!window.THREE){ $('#title').hidden=true; $('#nogl').hidden=false; return; }
 
 /* ---------- 유틸 ---------- */
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const R=mulberry32(20261129);
+let R=mulberry32(20261129);const RG=mulberry32(20261216);   // RG: 첫 화면 뒤로 미룬 도시 만들기 전용(언제 만들어도 같은 모양)
 const rr=(a,b)=>a+(b-a)*R();
 const rf=(a,b)=>a+(b-a)*Math.random();
 const pick=(arr,f=R)=>arr[Math.floor(f()*arr.length)];
@@ -1221,8 +1302,8 @@ function needUV(m){return !!(m.map||m.alphaMap||m.emissiveMap||m.lightMap||m.aoM
 function freeCPU(){this.gpuBytes=this.array.byteLength;this.array=new this.array.constructor(0)}   // 그래픽 카드로 보낸 뒤 JS 쪽 사본을 버린다
 function flatMesh(B,mat,ro){const T=new Map(),UV=needUV(mat),NOR=!mat.isMeshBasicMaterial;   // 같은 꼭짓점은 한 번만(인덱스), 법선은 8비트(전부 위쪽), 단색은 uv·선 재질은 법선 생략
   for(let i=0;i<B.p.length;i+=9){const cx=(B.p[i]+B.p[i+3]+B.p[i+6])/3,cz=(B.p[i+2]+B.p[i+5]+B.p[i+8])/3,k=Math.floor(cx/300)+':'+Math.floor(cz/300);let t=T.get(k);if(!t)T.set(k,t={p:[],u:[],idx:[],V:new Map()});
-    for(let j=0;j<3;j++){const o=i+j*3,x=B.p[o],y=B.p[o+1],z=B.p[o+2],vk=x+','+y+','+z;let v=t.V.get(vk);
-      if(v===undefined){v=t.p.length/3;t.V.set(vk,v);t.p.push(x,y,z);if(UV)t.u.push(B.u[o/3*2],B.u[o/3*2+1])}t.idx.push(v)}}
+    for(let j=0;j<3;j++){const o=i+j*3,x=B.p[o],y=B.p[o+1],z=B.p[o+2],vx=t.V.get(x)||(t.V.set(x,new Map()),t.V.get(x)),vz=vx.get(z)||(vx.set(z,new Map()),vx.get(z));let v=vz.get(y);   // 숫자 열쇠 3단(글자 열쇠보다 몇 배 빠름, 2026-12-16)
+      if(v===undefined){v=t.p.length/3;vz.set(y,v);t.p.push(x,y,z);if(UV)t.u.push(B.u[o/3*2],B.u[o/3*2+1])}t.idx.push(v)}}
   let last=null;for(const t of T.values()){const g=new THREE.BufferGeometry(),nv=t.p.length/3;g.setAttribute('position',new THREE.Float32BufferAttribute(t.p,3));if(UV)g.setAttribute('uv',new THREE.Float32BufferAttribute(t.u,2));
     if(NOR){const n=new Int8Array(t.p.length);for(let i=1;i<n.length;i+=3)n[i]=127;g.setAttribute('normal',new THREE.BufferAttribute(n,3,true))}
     g.setIndex(new THREE.BufferAttribute(nv>65535?new Uint32Array(t.idx):new Uint16Array(t.idx),1));g.computeBoundingBox();g.computeBoundingSphere();
@@ -1247,9 +1328,9 @@ const groundMat=(map,col,em,less)=>new THREE.MeshLambertMaterial({map,color:col|
 const STREAM=!!(MT.tile&&MT.tiles),SCN=scene,CX=window.CITY_X||{};   // CX: 도시 전용 코드(cities/<도시>/extras.js, ENGINE_PLAN 6단계)
 const SHM={},shared=(TC,k,f)=>{if(!TC.K)return f();let m=SHM[k];if(!m){m=SHM[k]=f();m.userData.shared=1}return m};   // 칸들이 같이 쓰는 재질(칸을 지워도 남는다)
 const runGen=g=>{for(;;){const r=g.next();if(r.done)return r.value}};
-const WHOLE={K:null,G:scene,TR:VIEW,B:BLDS,E:EDGES,N:DNODES,P:PARKP,V:[],LE:EDGES,TREE:EDGES.filter(e=>e.cls===2),PZ:PLAZAS,YN:0};
+const WHOLE={K:null,Y:!STREAM,G:STREAM?scene:new THREE.Group(),TR:VIEW,B:BLDS,E:EDGES,N:DNODES,P:PARKP,V:[],LE:EDGES,TREE:EDGES.filter(e=>e.cls===2),PZ:PLAZAS,YN:0};
 function tileCtx(K,TB,TV){const [ti,tj]=K.split(',').map(Number),E=EDGES.filter(e=>e.tk===K),DE=E.filter(e=>e.drive);
-  return {K,G:new THREE.Group(),TR:{x0:ti*TSZ,z0:tj*TSZ,x1:(ti+1)*TSZ,z1:(tj+1)*TSZ},B:TB,E,N:DNODES.filter(n=>n.tk===K),P:PARKP.filter(p=>p.tk===K),V:TV||[],LE:DE,TREE:DE.filter(e=>e.w>=(STY.palms?9:14)),
+  return {K,Y:1,G:new THREE.Group(),TR:{x0:ti*TSZ,z0:tj*TSZ,x1:(ti+1)*TSZ,z1:(tj+1)*TSZ},B:TB,E,N:DNODES.filter(n=>n.tk===K),P:PARKP.filter(p=>p.tk===K),V:TV||[],LE:DE,TREE:DE.filter(e=>e.w>=(STY.palms?9:14)),
     PZ:PLAZAS.filter(p=>TKEY(p.pts[0][0],p.pts[0][1])===K),YN:0}}
 function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
 {
@@ -1279,16 +1360,18 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
   const PP=flatBuf();for(const p of TC.P){const c=cumOf(p.pts);stripAlong(PP,p.pts,c,0,c[c.length-1],-p.w/2,p.w/2,.02,6);for(const q of [p.pts[0],p.pts[p.pts.length-1]])disc(PP,q[0],q[1],p.w/2,.02,6,8)}
   if(!TC.K||PP.p.length)flatMesh(PP,shared(TC,'path',()=>groundMat(walkTex,STY.pathColor||0xb8a8a0,0,true)),1);
   // 차도
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   const R=flatBuf();
-  for(const e of TC.E){stripAlong(R,e.pts,e.cum,0,e.len,-e.hw,e.hw,.02,12);for(const q of e.pts)disc(R,q[0],q[1],e.hw,.02,12);if(e.isl)for(const r of e.isl)flatQuad(R,[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]],.02,12)}   // e.isl: 사거리 안 섬 자리를 차도로 칠함
+  for(const e of TC.E){if(TC.Y&&++TC.YN%120===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}stripAlong(R,e.pts,e.cum,0,e.len,-e.hw,e.hw,.02,12);for(const q of e.pts)disc(R,q[0],q[1],e.hw,.02,12);if(e.isl)for(const r of e.isl)flatQuad(R,[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]],.02,12)}   // e.isl: 사거리 안 섬 자리를 차도로 칠함
   if(!TC.K||R.p.length)flatMesh(R,GROUND.road=shared(TC,'road',()=>groundMat(asphaltTex,0,0,true)),1);
   // 보행 광장 (타임스스퀘어 등): 교차하는 차도 아래에 깔린다
   const PZ=flatBuf();for(const p of TC.PZ){const c=cumOf(p.pts);stripAlong(PZ,p.pts,c,0,c[c.length-1],-p.w/2,p.w/2,.015,8);for(const q of p.pts)disc(PZ,q[0],q[1],p.w/2,.015,8,12)}
   if(!TC.K||PZ.p.length)flatMesh(PZ,shared(TC,'plaza',()=>new THREE.MeshLambertMaterial({map:plazaTex,emissive:0x2a1022,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-.5,polygonOffsetUnits:-.5,depthFunc:THREE.LessDepth})),2);
   // 차선, 중앙선, 연석선, 횡단보도
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   const Y=flatBuf(),Wt=flatBuf(),C=flatBuf(),Z=flatBuf();
   const crossHW=(n,e)=>{let m=0;for(const o of NODES[n].e)if(o!==e)m=Math.max(m,o.hw);return m};
-  for(const e of TC.E){
+  for(const e of TC.E){if(TC.Y&&++TC.YN%120===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
     if(e.inJ)continue;   // 분리 도로 사거리 안쪽 토막: 선을 그리지 않는다
     const ia=NODES[e.a].e.length>=3,ib=NODES[e.b].e.length>=3;
     const s0=ia?crossHW(e.a,e)+4.4:0,s1=ib?e.len-crossHW(e.b,e)-4.4:e.len;if(s1-s0<2)continue;
@@ -1304,6 +1387,7 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
   /* 연석(2026-12-08 사용자 승인, 시안 docs/mockups/sidewalk_curb.png 2안): 차도 끝을 따라 15cm 턱(옆면) + 폭 30cm 밝은 돌 테두리(윗면), 교차로 모서리는 반지름 3m로 둥글게.
      엔진 전체가 높이 0 전제(건물·사람·소품)라 보도 전체를 올리지 않고, 테두리 뒤로 SL(m)에 걸쳐 보도 바닥을 비스듬히 내려 예전 높이에 잇는다. 그림만 바뀌고 부딪힘은 예전과 같다.
      다른 길·광장 위에 걸치는 조각과 폭이 좁은 중앙 분리대 조각은 뺀다(나란히 겹친 넓은 도로에서 턱이 차선을 가로지르지 않게) */
+  if(TC.Y){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}
   if(FEAT.curb){const CH=.15,CW=.3,SL=1.2,CR=3,T=new Map(),SLB=flatBuf(),RF=flatBuf(),_kq={d:0,nx:0,nz:0,e:null},PI=Math.PI;
     const chunk=(x,z)=>{const k=Math.floor(x/300)+':'+Math.floor(z/300);let t=T.get(k);if(!t)T.set(k,t={p:[],n:[],i:[]});return t};
     // 한 조각: 차도 끝 a→b(각각 [x,z,nx,nz], n은 보도 쪽). 옆면·윗면은 돌, 뒤 경사(sl m)는 보도 바닥 재질
@@ -1337,7 +1421,7 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
         W.push(w)}
       return W};
     const ptOut=(L,s,side)=>edgePt(L.e,L.A?s:L.e.len-s,L.A?side:-side);
-    for(const e of TC.E){if(e.a===e.b||e.len<.5)continue;
+    for(const e of TC.E){if(TC.Y&&++TC.YN%80===0){CUR=SCN;yield 'ground';CUR=TC.G;CURK=TC.K}if(e.a===e.b||e.len<.5)continue;
       const WA=wedges(e.a),WB=wedges(e.b),fa=WA.find(w=>w.a.e===e&&w.a.A),fb=WA.find(w=>w.b.e===e&&w.b.A),ga=WB.find(w=>w.a.e===e&&!w.a.A),gb=WB.find(w=>w.b.e===e&&!w.b.A);
       // 길 양쪽 턱: 진행 방향 오른쪽(+)은 a 끝에서 fa.s1, b 끝에서 gb.s2만큼 비우고, 왼쪽(-)은 fb.s2, ga.s1만큼 비운다
       for(const [sg,sA,sB] of [[1,fa?fa.s1:0,gb?gb.s2:0],[-1,fb?fb.s2:0,ga?ga.s1:0]])if(e.len-sA-sB>.3)run(edgePath(e,sg,sA,e.len-sB),SL);
@@ -1359,7 +1443,18 @@ function* genGround(TC){const scene=TC.G;CUR=TC.G;CURK=TC.K;try{
       const m=new THREE.Mesh(g,mat);CUR.add(m);const bb=g.boundingBox;addFar(m,(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2,Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2,true)}}
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genGround(WHOLE));
+/* 도시 만들기를 첫 화면 뒤로 미룬다(2026-12-16 FD2, 사용자 선택 1번): 바닥·건물·CX.afterCity·소품·합치기를 차례로 줄 세워 두고
+   장면마다 몇 ms씩 만든다(cityJob). 첫 화면·학교 안에서는 나눠 만들고, 학교 밖으로 나가면(CX.cityWait가 false) 남은 것을 한 번에 끝낸다. 칸 도시(STREAM)는 예전 그대로 */
+const CITYJOB=STREAM?null:{q:[],g:null,done:false,t0:performance.now(),ms:0};window.__cityJob=CITYJOB;
+if(CITYJOB){scene.add(WHOLE.G);CITYJOB.q.push(()=>genGround(WHOLE))}
+const bakeable=o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.renderOrder!==0||o.children.length)return false;const mats=Array.isArray(o.material)?o.material:[o.material];
+  if(mats.some(m=>m.transparent||m.depthWrite===false||m.side===THREE.BackSide||m.fog===false))return false;const g=o.geometry;return !!(g.attributes.position&&g.attributes.normal&&g.attributes.uv)};   // genRest 합치기가 가져가는 물체
+function cityJobStep(ms){const J=CITYJOB;if(!J||J.done)return;const t0=performance.now();
+  while(performance.now()-t0<ms){
+    if(!J.g){const f=J.q.shift();if(!f){J.done=true;J.ms=performance.now()-J.t0;window.__cityReadyT=performance.now();break}J.g=f()}
+    const R0=R,s0=performance.now();R=RG;let r;try{r=J.g.next()}catch(e){console.error(e);r={done:true};CUR=SCN;CURK=null}finally{R=R0}
+    const sl=performance.now()-s0;if(sl>(J.max||0)){J.max=sl;J.maxAt=r.value}if(r.done)J.g=null}
+  J.work=(J.work||0)+performance.now()-t0}
 {const GS=STREAM?9000:6000,m=new THREE.Mesh(new THREE.PlaneGeometry(GS,GS,48,48).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x1a1421}));m.position.y=CX.plateY!=null?CX.plateY:CX.groundHoles?Math.min(-.08,(STY.waterY||0)-1.5):-.08;m.renderOrder=3;scene.add(m);}   // 땅에 구멍을 내는 도시(잠실 낮은 산책로)는 받침 판이 구덩이를 덮지 않게 물보다 아래로. 판은 48×48칸으로 나눈다: 삼각형 2개짜리 통판은 원점에서 먼 곳(피지 시작점 1.3km)에서 깊이 오차가 10cm를 넘어 위의 바닥을 덮고 보랏빛으로 보였다(2026-12-06)
 
 // 미니맵 원본 (1m = MPX 픽셀)
@@ -1767,7 +1862,7 @@ function wiCam(ax,az,cx,cz,y){   // 걷는 사람이 걸어 들어가는 곳 안
     return 1}
   return 1}
 window.__wiBlock=wiBlock;window.__wiT={walkIn,inBuilding,wiCam};   // 시험 도구용(tools/tests/walkin_shot.js, walkin_big.js)
-const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
+const XAPI={walkIn,addFar,ground:GND,sunAt,skyHour:skyHourOf,get tunnels(){return TUNS},get fuel(){return FUEL&&(fuelStations(),FUEL.nextText=fuelNextText,FUEL)},THREE,get CUR(){return CUR},scene,windowMat,WARM,MIX,COOL,stoneMat,spireMat,roofMat,cnv,pick:a=>pick(a),R,rr,LL,MT,STY,aniso,ironMat,buildingGeo,texGlow,inBuilding,inWater,bldAdd,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d,get LANDMARKS(){return LANDMARKS},get ENV(){return ENV},get GROUND(){return GROUND},get camera(){return camera},localHour:()=>localHour(),get PED(){return PED},pedCrowd:(n,o)=>pedCrowd(n,o),npcChar:c=>npcChar(c),npcPose:(c,K,dt)=>npcSwap(c,()=>kayWalk(K,dt,0)),npcSay:(c,b)=>npcSay(c,b),hero:()=>heroChar(),litIn:v=>{if(v!==LITIN){LITIN=v;kayLit()}},get TSQ(){return TSQ},get PLAZAS(){return PLAZAS},carRoad:(x,z,pad)=>{const r=roadDepth(EDGE_Q,x,z,{});return r.d>-(pad||0)?(r.e&&r.e.name||'?'):''}};   // carRoad: 차가 다니는 길(광장 제외) 이름, 아니면 ''   // extras.js가 쓰는 엔진 도구. PED: 길 행인 InstancedMesh 묶음(읽기만, 방콕 우산)
 /* 망사르 지붕 도우미 (도시 전용 CX.mansard(b,h,X) → {mh:지붕 높이, ins:안쪽으로 들어가는 폭, dormer:지붕창 벽 재질, win:지붕창 유리 재질, chim:굴뚝 재질, gap:지붕창 간격} 또는 null) */
 function mansardPlan(P,sg,MS){let Q=P.slice(),ch=true;const tol=1;   // 거의 일직선인 점과 아주 짧은 변을 지워 1m 안쪽으로 다듬는다
   while(ch&&Q.length>3){ch=false;for(let i=0;i<Q.length&&Q.length>3;i++){const a=Q[(i+Q.length-1)%Q.length],b=Q[i],c=Q[(i+1)%Q.length],L=Math.hypot(c[0]-a[0],c[1]-a[1])||1;
@@ -1810,7 +1905,7 @@ let neonLeft=STY.neonCount!=null?STY.neonCount:70;   // 네온 간판 수 style.
   const bufs=new Map(),buf=m=>{let b=bufs.get(m);if(!b)bufs.set(m,b={p:[],n:[],u:[]});return b};
   const tip=new THREE.MeshBasicMaterial({color:0xff3344});
   if(CX.noShop)for(const q of CX.noShop){const b=inBuilding(q[0],q[1],0);if(b)b.noShop=true}   // 도시 전용: 이 점이 든 건물은 엔진 기본 1층 상점·차양을 안 붙임(걸어 들어가는 가게 유리를 가려서)
-  for(const b of TC.B){if(TC.K&&++TC.YN%40===0){CUR=SCN;yield 'bld';CUR=TC.G;CURK=TC.K}
+  for(const b of TC.B){if(TC.Y&&++TC.YN%40===0){CUR=SCN;yield 'bld';CUR=TC.G;CURK=TC.K}
     if(CX.building&&CX.building(b,XAPI))continue;   // 도시 전용 모양(파리 개선문 등)
     let P=b.pts,n=P.length;let A=0;for(let i=0;i<n;i++){const a=P[i],c=P[(i+1)%n];A+=a[0]*c[1]-c[0]*a[1]}
     const sg=A>0?1:-1,h=b.h;
@@ -1853,9 +1948,9 @@ let neonLeft=STY.neonCount!=null?STY.neonCount:70;   // 네온 간판 수 style.
   for(const [m,B] of bufs){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));scene.add(new THREE.Mesh(g,m))}
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genBld(WHOLE));
-// 주요 건물 간판: 도로를 향한 가장 긴 벽에 붙인다
-{
+if(CITYJOB)CITYJOB.q.push(()=>genBld(WHOLE));
+// 주요 건물 간판: 도로를 향한 가장 긴 벽에 붙인다(칸 없는 도시는 첫 화면 뒤 도시 만들기 줄에서, 2026-12-16)
+const lmSigns=()=>{
   const tex=(lm)=>{const st=lm.st,[c,x]=cnv(1024,st==='moma'?256:160),W=c.width,H=c.height;x.textAlign='center';x.textBaseline='middle';
     if(st==='carnegie'){x.fillStyle='#f1e6cc';x.fillRect(0,0,W,H);x.fillStyle='#8a1220';x.font='bold 92px Georgia,serif';x.fillText(lm.sign,W/2,H/2+4,W-60)}
     else if(st==='radio'){x.fillStyle='#14101c';x.fillRect(0,0,W,H);x.shadowColor='#ff2a3a';x.shadowBlur=24;x.fillStyle='#ff4050';x.font='900 84px "Arial Black",Impact,sans-serif';x.fillText(lm.sign,W/2,H/2+4,W-50)}
@@ -1880,8 +1975,11 @@ if(!STREAM)runGen(genBld(WHOLE));
         const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.1),new THREE.MeshLambertMaterial({color:fm[k+1],side:THREE.DoubleSide,emissive:fm[k+1],emissiveIntensity:.3}));fl.position.set(px+f.nx*.9,y+hgt/2+3.5,pz+f.nz*.9);fl.rotation.y=Math.atan2(f.nx,f.nz)+Math.PI/2;scene.add(fl)}}}}
     if(CX.landmark)CX.landmark(lm,b,XAPI);   // 도시 전용 명소 모양(맨해튼: 새해 공, 다코타, 성당)
   }
-}
+};
+if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);lmSigns();for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else lmSigns();
 if(CX.afterLandmarks)CX.afterLandmarks(XAPI);   // 도시 전용(맨해튼: 링컨센터 광장 분수)
+for(const f of [CX.afterCity,...(CX.cityParts||[])]){if(!f)continue;   // 도시 전용: 건물(genBld)을 다 만든 뒤 한 번(CX.afterCity, 맨해튼: 타임스스퀘어 전광판 합치기)과 명소 조각들(CX.cityParts: CX.part=f로 넣음), 조각 하나씩 한 장면에
+  if(CITYJOB)CITYJOB.q.push(function*(){const n0=new Set(SCN.children);f(XAPI);for(const o of [...SCN.children])if(!n0.has(o)&&bakeable(o))WHOLE.G.add(o)});else f(XAPI)}
 /* 경계: 밖으로 이어지는 길은 공사 바리케이드로 막고, 센트럴 파크는 돌담 */
 {
   // 주황·흰 사선 줄무늬 바리케이드 + ROAD CLOSED 표지판 + 고깔 + 노란 경고등. 차가 실제로 멈추는 자리에 세운다
@@ -1947,14 +2045,14 @@ const PL=TC.K?[]:palms;   // 이 칸의 나무
 /* 나무: 센트럴 파크 숲과 옆길 가로수 */
 {
   const nearPath=(x,z)=>{for(const p of PARKP)for(let i=1;i<p.pts.length;i++){const a=p.pts[i-1],b=p.pts[i],dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/L2;t=t<0?0:t>1?1:t;if(Math.hypot(a[0]+dx*t-x,a[1]+dz*t-z)<p.w/2+2.5)return true}return false};
-  for(let k=0,KN=TC.K?0:4500;k<KN;k++){const x=rr(PARK.x0,PARK.x1),z=rr(PARK.z0,PARK.z1);if(!inPark(x,z)||inWater(x,z)||nearPath(x,z)||inBuilding(x,z,2))continue;PL.push({x,z,h:rr(3.6,6.5),y:0,big:1})}
-  for(const e of TC.TREE){
+  for(let k=0,KN=TC.K?0:4500;k<KN;k++){if(TC.Y&&++TC.YN%500===0){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}const x=rr(PARK.x0,PARK.x1),z=rr(PARK.z0,PARK.z1);if(!inPark(x,z)||inWater(x,z)||nearPath(x,z)||inBuilding(x,z,2))continue;PL.push({x,z,h:rr(3.6,6.5),y:0,big:1})}
+  for(const e of TC.TREE){if(TC.Y&&++TC.YN%60===0){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
     for(const sd of [-1,1])for(let s=14;s<e.len-14;s+=rr(9,13)){if(R()<1-(STY.palms?.5:.32)*(STY.treeMul??1))continue;   // style.treeMul: 옆길 가로수 배율(맨해튼 .5, 2026-12-09 사용자 요청)
       const p=edgeAt(e,s),o=sd*(e.hw+1.6),x=p.x-p.dz*o,z=p.z+p.dx*o;
       if(inBuilding(x,z,1.4)||x<VIEW.x0||x>VIEW.x1)continue;PL.push({x,z,h:STY.palms?rr(6,10):rr(2.8,4),y:0})}}
 }
 
-if(TC.K){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'trees';CUR=TC.G;CURK=TC.K}
 // 칸 녹지(TC.V) 안 나무: 넓이에 따라 몇 그루
 for(const f of TC.V){const P=[];let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<f.length;i+=2){const x=f[i]/10,z=f[i+1]/10;P.push([x,z]);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
   const n=Math.min(60,Math.floor((x1-x0)*(z1-z0)/260));for(let k=0;k<n;k++){const x=rr(x0,x1),z=rr(z0,z1);if(!inPoly(P,x,z)||inBuilding(x,z,1.5)||roadDepth(ROAD_Q,x,z,_road).d>-1.5)continue;PL.push({x,z,h:rr(3.2,5.5),y:0,big:1})}}
@@ -1996,7 +2094,7 @@ for(const f of TC.V){const P=[];let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<
   for(const t of T.values()){const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(t.p,3));g2.setAttribute('uv',new THREE.Float32BufferAttribute(t.u,2));g2.computeBoundingBox();
     const m=new THREE.Mesh(g2,mat);m.renderOrder=5;scene.add(m);const bb=g2.boundingBox;addFar(m,(bb.min.x+bb.max.x)/2,(bb.min.z+bb.max.z)/2,Math.hypot(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2,true)}
 }
-if(TC.K){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
 /* 가로등 인스턴싱: 길을 따라 40m마다 양쪽 번갈아. style.lamps:false면 가로등 없음(외딴 시골길, NATURE_PLAN 7) */
 {
   const spots=[];
@@ -2022,7 +2120,7 @@ if(TC.K){CUR=SCN;yield 'lamps';CUR=TC.G;CURK=TC.K}
   }
 }
 
-if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
 /* 맨해튼 거리 소품: 실제 거리 이름 표지판, 신호등, 소화전, 맨홀 증기, 지하철 입구 */
 {
   // 거리 이름 표지판: 모든 이름을 그림 한 장에 모아 재질 하나로 (그리는 횟수 줄이기)
@@ -2044,8 +2142,8 @@ if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
   const add=(g,m,x,y,z,ry)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;scene.add(o);return o};
   const sg=new THREE.PlaneGeometry(2.3,.58),bulb=new THREE.SphereGeometry(.13,8,6);
   let q=0;
-  if(CX.props){for(const v of CX.props(TC,{add,signG,signAtlas,R,rr,edgeAt,inBuilding,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d})){if(TC.K){CUR=SCN;yield v;CUR=TC.G;CURK=TC.K}}}   // 도시 전용 거리 소품(파리)
-  else for(const N0 of TC.N){if(TC.K&&++TC.YN%25===0){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}if(N0.e.length<3)continue;q++;
+  if(CX.props){for(const v of CX.props(TC,{add,signG,signAtlas,R,rr,edgeAt,inBuilding,roadD:(x,z)=>roadDepth(ROAD_Q,x,z,_road).d})){if(TC.Y){CUR=SCN;yield v;CUR=TC.G;CURK=TC.K}}}   // 도시 전용 거리 소품(파리)
+  else for(const N0 of TC.N){if(TC.Y&&++TC.YN%25===0){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}if(N0.e.length<3)continue;q++;
     let ev=null,eh=null;for(const e of N0.e){const p=edgeAt(e,e.a===N0.id?1:e.len-1);if(Math.abs(p.dz)>Math.abs(p.dx)){if(!ev||e.hw>ev.hw)ev=e}else if(!eh||e.hw>eh.hw)eh=e}
     if(!ev||!eh)continue;
     let sx=R()<.5?1:-1,sz=R()<.5?1:-1,px,pz,ok=false;
@@ -2078,11 +2176,11 @@ if(TC.K){CUR=SCN;yield 'props';CUR=TC.G;CURK=TC.K}
   }
 }
 
-if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
+if(TC.Y){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
 /* 도시의 움직이지 않는 물체를 재질별로 한 덩어리로 합쳐 그리는 횟수를 줄인다 */
 {
   const groups=new Map(),gone=[],TILED=new Set([...(CX.tiledMats||[]),...cityMats,...brickMats,...glassMats,roofMat]),FARM=new Set([shopAtlas,palMat]);   // 건물 벽·지붕만 구역으로 나눈다
-  for(const o of [...scene.children]){if(TC.K&&++TC.YN%60===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
+  for(const o of [...scene.children]){if(TC.Y&&++TC.YN%60===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
     if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.renderOrder!==0||o.children.length)continue;
     const mats=Array.isArray(o.material)?o.material:[o.material];
     if(mats.some(m=>m.transparent||m.depthWrite===false||m.side===THREE.BackSide||m.fog===false))continue;
@@ -2090,7 +2188,7 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
     o.updateMatrix();const remap=new Map(),nm=new THREE.Matrix3().getNormalMatrix(o.matrix),idx=g.index,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,v=new THREE.Vector3();
     const parts=g.groups.length?g.groups:[{start:0,count:idx?idx.count:P.count,materialIndex:0}];
     for(const gr of parts){const m=mats[Math.min(gr.materialIndex||0,mats.length-1)];
-      for(let k=gr.start;k+2<gr.start+gr.count;k+=3){
+      for(let k=gr.start;k+2<gr.start+gr.count;k+=3){if(TC.Y&&(TC.TN=(TC.TN||0)+1)%15000===0){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}   // 도시 전체 벽처럼 아주 큰 물체도 중간에 쉰다
         // 건물은 삼각형마다 400m 칸으로 나눠 담아, 화면 밖 칸은 통째로 그리지 않게 한다
         v.fromBufferAttribute(P,idx?idx.getX(k):k).applyMatrix4(o.matrix);const key=TILED.has(m)?m.uuid+':'+Math.floor(v.x/220)+':'+Math.floor(v.z/220):'f'+m.uuid+':'+farTile(v.x,v.z,240);   // 나머지 소품(신호등 전구, 소화전, 간판 등)도 칸으로 나눠 먼 곳은 숨긴다
         let b=groups.get(key);if(!b){b={m,pos:[],nor:[],uv:needUV(m)?[]:null,idx:[],n:0};groups.set(key,b)}
@@ -2103,8 +2201,8 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
           b.idx.push(j)}}}
     gone.push(o);
   }
-  for(const o of gone)scene.remove(o);
-  for(const b of groups.values()){if(TC.K&&++TC.YN%12===0){CUR=SCN;yield 'bake2';CUR=TC.G;CURK=TC.K}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
+  {const GS=new Set(gone);for(const o of gone){o.parent=null;o.dispatchEvent({type:'removed'})}scene.children=scene.children.filter(o=>!GS.has(o))}   // 한꺼번에 빼기(하나씩 remove하면 3만 개에서 0.4초)
+  for(const b of groups.values()){if(TC.Y&&++TC.YN%12===0){CUR=SCN;yield 'bake2';CUR=TC.G;CURK=TC.K}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
     const nq=new Int16Array(b.nor.length);for(let i=0;i<nq.length;i++)nq[i]=Math.round(b.nor[i]*32767);g.setAttribute('normal',new THREE.BufferAttribute(nq,3,true));   // 법선은 16비트(-1~1)로: 화면은 같고 크기는 절반
     if(b.uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.setIndex(new THREE.BufferAttribute(b.n>65535?new Uint32Array(b.idx):new Uint16Array(b.idx),1));
     g.computeBoundingSphere();for(const a of [g.index,...Object.values(g.attributes)])a.onUpload(freeCPU);   // 그래픽 카드로 보낸 뒤엔 JS 쪽 사본을 버린다(그래픽이 초기화되면 어차피 새로 불러온다)
@@ -2116,7 +2214,7 @@ if(TC.K){CUR=SCN;yield 'bake';CUR=TC.G;CURK=TC.K}
   window.__baked=[gone.length,groups.size];
 }
 }finally{CUR=SCN;CURK=null}}
-if(!STREAM)runGen(genRest(WHOLE));
+if(CITYJOB){for(const o of [...scene.children])if(bakeable(o))WHOLE.G.add(o);CITYJOB.q.push(()=>genRest(WHOLE))}   // 지금까지 장면에 놓인 움직이지 않는 물체도 예전처럼 합치기에 넣는다
 
 /* 칸 관리 (map.js에 tile·tiles가 있는 도시만): 차 주변 1000m 안 칸 파일을 받아 두고, 560m 안 칸을 만들고, 720m 밖 칸은 지운다 */
 const TILES={data:new Map(),built:new Map(),pend:new Set(),queue:[],job:null,t:0,max:0,last:0,mmDirty:false};
@@ -2460,8 +2558,7 @@ function applyEnv(dt){
     for(const c in paintCache){const m=paintCache[c];m.color.setHex(+c).multiplyScalar(1-.55*k.day);m.specular.setScalar(1-.8*k.day)}
     if(CYBER_STEEL){CYBER_STEEL.color.setHex(CYBER_COL).multiplyScalar(1-.55*k.day);CYBER_STEEL.specular.setScalar(.6*(1-.8*k.day));CYBER_STEEL.emissive.setHex(0x34373c).multiplyScalar(1-k.day)}}   // 사이버트럭도 다른 차처럼 낮에 어둡게, 스스로 밝히기는 밤에만}
   if(LAMPS.spill)LAMPS.spill.opacity=.62*k.lamp;
-  PED_GLOW.value=.5*(1-k.day);for(const m of HERO_MATS)m.emissiveIntensity=.12+.45*(1-k.day);   // 밤에 사람 밝히기
-  kayLit(k.day);
+  kayLit(k.day);   // 밤에 사람 밝히기(행인 PED_GLOW·주인공 HERO_MATS·인물 모델, 실내 불빛 LITIN은 kayLit 안에서)
   if(LAMPS.pool){LAMPS.pool.opacity=.6*k.lamp;LAMPS.head.color.setHex(k.lamp>.3?0xffe2b8:0x8a8490)}
   const wet=ENV.wx==='rain'||ENV.wx==='storm',sn=ENV.wx==='snow';
   if(GROUND.road){GROUND.road.color.setHex(wet?0x8a8ca0:0xffffff);GROUND.road.emissive.setHex(sn?0x55586a:0);GROUND.walk.color.setHex(wet?0xa8a8bc:0xffffff);GROUND.walk.emissive.setHex(sn?0x70748a:0);GROUND.grass.emissive.setHex(sn?0x8a909c:0x061008)}   // 젖은 길은 어둡게, 눈 오면 하얗게
@@ -2898,6 +2995,11 @@ function loadCrewModels(inner,parts){
 const TOON={
   hero:{skin:0xf3c9a8,shirt:0xff6fa8,pants:0xf4f1ea,shoe:0xffffff,hair:0xf5c842,lip:0xd86a7a,female:true,h:1.0},
   man:{skin:0xdba27c,shirt:0x3f6fb0,pants:0x283044,shoe:0x2a2a30,hair:0x4a2e1c,lip:0xa8605a,female:false,h:1.06}};
+TOON.chris={skin:0xe6b48e,shirt:0x1d2a4f,pants:0x2a2a33,shoe:0x2a2018,hair:0x2a1a10,lip:0xa8605a,female:false,h:1.04};   // 학교 미션 학생(학교PO3, 실제 모델이 생기면 바꿈). 교복 네이비 블레이저
+TOON.rachel={skin:0xf3cfb0,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x2a2018,hair:0xe8c860,lip:0xd86a7a,female:true,h:.98};
+TOON.kate={skin:0xf0c8a6,shirt:0x1d2a4f,pants:0x6a2a36,shoe:0x1a1a1a,hair:0x3a2216,lip:0xc8485a,female:true,h:.97};
+TOON.kstaff={skin:0xe8bfa0,shirt:0xb8b8bc,pants:0x2a2a33,shoe:0x2a2018,hair:0xc9a46a,lip:0xc4566c,female:true,h:1.02};   // 교무실 직원 K(2026-12-15 ET2, 사용자 선택). 실제 모델(chars/kay)을 받기 전·못 받을 때 레고 모양
+TOON.hood={skin:0x9a7a66,shirt:0x111114,pants:0x1a1a20,shoe:0x111111,hair:0x111114,lip:0x6a4a44,female:false,h:1.03};
 TOON.rider={skin:0xe0b090,shirt:0xe8662c,pants:0x3a4a3a,shoe:0x5a4030,hair:0x3a2a1a,lip:0xa8605a,female:false,h:1.02};   // 손님(ride 미션) 기본: 주황 등산복
 const PED_STYLE=true;   // 주인공도 행인과 같은 모양(상자 몸통·둥근 머리)으로. 옷 색만 다르다
 const HERO_MATS=[];
@@ -4071,7 +4173,7 @@ const PED_FACE=(()=>{const [c,g]=cnv(512,512);g.lineCap='round';
 const PB={};['ON','HS','HL','CAP','BAG','PACK','COAT','SL','CUP','SR','PHONE','LSLV','SHORTS','BOB','BUN','AFRO','BUZZ','BEANIE','FEDORA','GSQ','GAV','HPH','BEARD','MUST','STRAP','CROSS','TOTE','BRIEF','SHOP','CARRY','CATBOX','SHIRTV','TIE','BELT','HOOD','PUFF','SKIRT','STRIPE','SCARF','HEM','COLLAR','PRINT','DOME','CAMO','DRESS','SPK','VARS','HERO','CAPE','MASK','EMB','HBELT','HELM','LINES','FMASK','HBAND','WING','HORN','SHIELD','TAIL','PADS','GOG','ANT','STAFF','ROBO','JET'].forEach((k,i)=>PB[k]=i);   // 조각 번호(0은 늘 켬). 번호 p → iMask[p/22|0]의 비트 p%22
 const pbS=p=>'iMask.'+'xyz'[(p/22)|0]+','+(1<<(p%22))+'.';   // 셰이더에서 조각 p의 비트를 읽는 인자
 const pbM=(...a)=>{const m=[0,0,0];for(const p of a)m[(p/22)|0]|=1<<(p%22);return m};
-pedMat.onBeforeCompile=sh=>{sh.uniforms.uGlow=PED_GLOW;sh.uniforms.uFace={value:PED_FACE};sh.fragmentShader='uniform float uGlow;\nuniform sampler2D uFace;\nvarying vec3 vFUV;\nvarying vec4 vCam;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n\t{vec4 fc=texture2D(uFace,vFUV.xy)*clamp(vFUV.z,0.,1.);diffuseColor.rgb=diffuseColor.rgb*(1.-fc.a)+fc.rgb;\n\tif(vCam.w>.5){vec3 c1=floor(vCam.xyz*34.),c2=floor(vCam.xyz*13.+4.7);float h1=fract(sin(dot(c1,vec3(12.9898,78.233,37.719)))*43758.5453),h2=fract(sin(dot(c2,vec3(39.346,11.135,83.155)))*24634.6345);diffuseColor.rgb*=h2<.3?vec3(.5,.4,.3):h1<.3?vec3(.74,.7,.58):vec3(1.);}}')   // 위장 무늬(군인): 큰 얼룩 + 작은 얼룩, 조각 좌표로 그려 몸에 붙어 다닌다.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n\ttotalEmissiveRadiance += diffuseColor.rgb * uGlow;');
+pedMat.onBeforeCompile=sh=>{sh.uniforms.uGlow=PED_GLOW;sh.uniforms.uFace={value:PED_FACE};sh.fragmentShader='uniform float uGlow;\nuniform sampler2D uFace;\nvarying vec3 vFUV;\nvarying vec4 vCam;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n\t{vec4 fc=texture2D(uFace,vFUV.xy)*clamp(vFUV.z,0.,1.);diffuseColor.rgb=diffuseColor.rgb*(1.-fc.a)+fc.rgb;\n\tif(vCam.w>.5){vec3 c1=floor(vCam.xyz*34.),c2=floor(vCam.xyz*13.+4.7);float h1=fract(sin(dot(c1,vec3(12.9898,78.233,37.719)))*43758.5453),h2=fract(sin(dot(c2,vec3(39.346,11.135,83.155)))*24634.6345);diffuseColor.rgb*=h2<.3?vec3(.5,.4,.3):h1<.3?vec3(.74,.7,.58):vec3(1.);}}').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n\ttotalEmissiveRadiance += diffuseColor.rgb * uGlow;');   // 위장 무늬(군인): 큰 얼룩 + 작은 얼룩, 조각 좌표로 그려 몸에 붙어 다닌다. 밤 밝히기 uGlow(2026-12-15 미고5: 이 replace가 주석 뒤에 붙어 있어 그동안 작동하지 않았음)
   sh.vertexShader='attribute vec3 aPS;\nattribute vec3 aUV;\nvarying vec3 vFUV;\nvarying vec4 vCam;\nattribute vec4 iCols;\nattribute vec4 iCol2;\nattribute vec3 iMask;\nvec3 pedUnp(float v){return vec3(floor(v/65536.),mod(floor(v/256.),256.),mod(v,256.))/255.;}\nfloat pedBit(float m,float b){return mod(floor(m/b),2.);}\n'+sh.vertexShader
     .replace('#include <color_vertex>',`#include <color_vertex>
 	{float ps=aPS.x;vec3 pc=instanceColor;
@@ -4242,7 +4344,7 @@ const _pco=new THREE.Object3D(),_pcc=new THREE.Object3D(),_pcm=new THREE.Matrix4
 // o.sit: 앉은 다리(무릎 꺾임), o.parent: 붙일 곳(기본 scene), o.plain: 군인·영웅 같은 특별한 차림 빼기. put(i,x,y,z,h,sc,P): 한 사람의 몸 부위 행렬을 한 번에 쓴다(P: lL lR 다리, aL aR 팔 앞뒤, zL zR 팔 옆, tilt 고개 옆, nod 고개 앞)
 function pedCrowd(n,o={}){const A=pedAttr(n),M=pedMeshes(A,n,0,o),LK=[],SL=[],hy=o.sit?.47:.86,lg=o.sit?-Math.PI/2:0,
   part=(m,i,px,py,rx,rz)=>{_pcc.position.set(px,py,0);_pcc.rotation.set(rx||0,0,rz||0);_pcc.updateMatrix();_pcm.multiplyMatrices(_pco.matrix,_pcc.matrix);m.setMatrixAt(i,_pcm)};
-  return {M,look:(i,R)=>{const L=LK[i]=pedLook(R||Math.random,{simple:1,plain:o.plain});SL[i]=i;pedApply(M,A,i,L);return L},done:()=>pedFlush(M,A),
+  return {M,look:(i,R,f)=>{const L=LK[i]=pedLook(R||Math.random,{simple:1,plain:o.plain});f&&f(L,PB);SL[i]=i;pedApply(M,A,i,L);return L},done:()=>pedFlush(M,A),
     // order(list): 그릴 사람만 추린다(멀리 있는 사람은 아예 안 그림). list는 사람 번호들. 그 뒤 put은 추려진 사람만 쓴다. slot(i)<0이면 안 그리는 사람
     order:list=>{SL.fill(-1);list.forEach((i,k)=>{SL[i]=k;pedApply(M,A,k,LK[i])});for(const k of PED_K)M[k].count=list.length;pedFlush(M,A)},slot:i=>SL[i],
     put:(i,x,y,z,h,sc,P)=>{sc=sc||1;P=P||{};i=SL[i];if(i<0)return null;_pco.position.set(x,y+(o.sit?.47*(1-sc):0),z);_pco.rotation.set(0,h,0);_pco.scale.setScalar(sc);_pco.updateMatrix();   // 앉은 사람은 줄여도 엉덩이 높이(.47)가 그대로
@@ -4715,8 +4817,11 @@ let kayMP=null;
    모양(티+반바지·오프숄더 니트·후드 원피스·칵테일·니트+와이드)을 먼저 고르고 그 안에서 색을 고른다. 옷 파일은 고른 한 벌만 받고, 못 받으면 티+반바지 그대로. 시험: ?fit=<list.json의 id> */
 // 케이 낮 밝기(2026-12-07 사용자 선택 3번, 햇빛 75%): 낮 햇빛에 흰 옷·피부가 하얗게 날아가서, 낮일수록 바탕색을 75%까지 낮추고 스스로 빛나는 값도 줄인다. 밤은 예전 그대로(바탕 100%, 발광 .204)
 const STU={mats:[]};   // 학생 조연(아래 stuCrowd)
-function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0;for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k)}
-  for(const m of STU.mats){const u=m.userData.mul;m.color.setRGB(u[0],u[1],u[2]).multiplyScalar(1-.25*k);m.emissive.setRGB(u[0],u[1],u[2]).multiplyScalar(.204-.154*k)}}   // 학생 조연 재질: 변형 색(mul)을 곱한 채 같은 낮 밝기
+/* LITIN(0~1): 불 켜진 실내(학교 등) 안에 있을 때 도시 코드가 X.litIn으로 올린다. 밤에는 해가 없어 실내 사람이 꺼멓게 보여서(2026-12-15 미고5, 사용자 "복도가 왜 이리 어둡나요") 밤일수록 사람 스스로 밝히기를 더 준다 */
+var LITIN=0;   // var: kayLit이 이 줄보다 먼저 불려도 되게
+function kayLit(d){if(d!==undefined)kayLit.d=d;const k=kayLit.d||0,n=1-k,b=(LITIN||0)*n;PED_GLOW.value=Math.max(.25*n,.6*b);   /* 길 행인은 밤에 조금(.25, 미고5 사용자 선택), 학교 안은 .6 */for(const m of HERO_MATS)m.emissiveIntensity=.12+.45*n+.7*b;
+  for(const m of kayLit.M||[]){m.color.setScalar(1-.25*k);m.emissive.setScalar(.204-.154*k+.7*b)}
+  for(const m of STU.mats){const u=m.userData.mul;m.color.setRGB(u[0],u[1],u[2]).multiplyScalar(1-.25*k);m.emissive.setRGB(u[0],u[1],u[2]).multiplyScalar(.204-.154*k+.7*b)}}   // 학생 조연 재질: 변형 색(mul)을 곱한 채 같은 밝기
 function kayFit(dir){
   let want=QS.get('fit');if(!want)try{const f=JSON.parse(localStorage.getItem('ca-fit')||'null');if(f&&f.c===kayModel.ch)want=f.id}catch(e){}   /* 관리자가 고른 옷(ca-fit {c:캐릭터,id}, 2026-12-10) */
   return fetch(dir+'outfits/list.json').then(r=>r.json()).then(Ls=>{let it=want&&Ls.find(o=>o.id===want);Ls=Ls.filter(o=>!o.casinoOnly);/* casinoOnly: 카지노에서만 입는 옷(바니걸, 2026-12-07). 무작위로는 안 나오고 시험 주소 ?fit=<id>로만 입는다 */
@@ -4732,7 +4837,7 @@ function bessFile(){const F={dress:'hero_game.json',suit:'suit_game.json',longte
 function emberPick(){if(emberPick.v!=null)return emberPick.v;let f=QS.get('fit');if(!f)try{const c=JSON.parse(localStorage.getItem('ca-fit')||'null');if(c&&c.c==='ember')f=c.id}catch(e){}   /* 세리나 새 옷(2026-12-14 댄스게임3, 사용자 "세리나는 123 3개 적용"): 제복·코트·새 옷 3벌(chars/ember/outfits/list.json, 케이 옷을 tools/fit_other.py로 옮김) 중 하나. 새 옷은 비키니 몸(bikini_game.json) 위에 입는다 */
   return emberPick.v=f||(Math.random()<.6?'mh':'')}
 function emberFile(){const f=emberPick();if(/^mh/.test(f))return 'bikini_game.json';return (f==='officer'||(f!=='coat'&&Math.random()<.5))?'officer_game.json':'ember_game.json'}
-function heroChar(){const q=QS.get('char');if(q==='jack'||q==='kay'||q==='blackred'||q==='pixie'||q==='navis'||q==='deepdark'||q==='ember'||q==='oak'||q==='bess'||q==='jamie'||q==='rachel')return q;try{return STATS.char()}catch(e){return 'kay'}}
+let NPC_CH=null;function heroChar(){if(NPC_CH)return NPC_CH;const q=QS.get('char');if(q==='jack'||q==='kay'||q==='blackred'||q==='pixie'||q==='navis'||q==='deepdark'||q==='ember'||q==='oak'||q==='bess'||q==='jamie'||q==='rachel'||q==='chris')return q;try{return STATS.char()}catch(e){return 'kay'}}
 /* 치마 깨짐 고침(2026-12-12 어려운 일 16, 룸1009호8이 넘김): 케이가 치마 옷을 입고 걷거나 달리면 앞 밑단이 톱니처럼 갈라지고 허벅지가 뚫고 나왔다.
    까닭: 옷 점의 골반·허벅지 무게가 이웃끼리 들쭉날쭉. 골반+양 허벅지 몫의 합은 두고 위치로만 다시 나눈다(Room1009 K.cover와 같은 식, .claude/skills/skirt-fix).
    걷기가 늘 돌아가므로 옷을 받을 때 한 번 바꿔 둔다. 건너뜀: 종아리 무게가 있는 옷(바지·긴 치마), 가랑이가 있는 조각(반바지·속살), 골반·허벅지 점 50개 이하(구두). 끄기 시험 ?skirt=0 */
@@ -4749,7 +4854,7 @@ function kaySkirt(M,O){if(QS.get('skirt')==='0')return;const bi=n=>M.bones.findI
       const Hq=Math.min(H,q),need=[pv,tl,tr],val=[q-Hq,Hq*shL,Hq*(1-shL)];free.slice(0,3).forEach((j,i)=>{AI[o4+j]=need[i];AW[o4+j]=val[i]})}
     if(cnt>50){m.si0=SI;m.sw0=SW;m.skinIndex=AI;m.skinWeight=AW}}}   // si0·sw0: 원래 무게. 운전석 케이는 원래 무게를 쓴다(앉은 자세에서는 원래 쪽이 허리 주름 없이 깨끗했음)
 function kayModel(){   // 모델·그림은 한 번만 받아 걷는 케이와 운전석 케이가 함께 쓴다(geometry·material 공유)
-  if(kayMP)return kayMP;emberPick.v=null;const ch=heroChar(),J=ch==='jack',PX=ch==='pixie'||ch==='deepdark',BS=ch==='bess',BR=ch==='blackred'||PX||ch==='navis'||ch==='ember'||ch==='oak'||ch==='odin'||ch==='jamie'||ch==='rachel'||BS,dir=J?'chars/jack/':BR?'chars/'+ch+'/':'chars/kay/';kayModel.ch=J?'jack':BR?ch:'kay';/* 요정(2026-12-11 요정12): 블랙레드처럼 한 벌 모델 chars/pixie/pixie_game.json, 옷 갈아입기 없음, 팔 자세는 케이 값 */try{kayModel.fk=localStorage.getItem('ca-fit')||''}catch(e){kayModel.fk=''}kayModel.force=0;   /* 블랙레드(2026-12-10, 새인물 데드풀 세션 모델): 옷 갈아입기 없음, 팔 자세는 잭 값 */
+  if(kayMP)return kayMP;emberPick.v=null;const ch=heroChar(),J=ch==='jack',PX=ch==='pixie'||ch==='deepdark',BS=ch==='bess',BR=ch==='blackred'||PX||ch==='navis'||ch==='ember'||ch==='oak'||ch==='odin'||ch==='jamie'||ch==='rachel'||ch==='chris'||BS,dir=J?'chars/jack/':BR?'chars/'+ch+'/':'chars/kay/';kayModel.ch=J?'jack':BR?ch:'kay';/* 요정(2026-12-11 요정12): 블랙레드처럼 한 벌 모델 chars/pixie/pixie_game.json, 옷 갈아입기 없음, 팔 자세는 케이 값 */try{kayModel.fk=localStorage.getItem('ca-fit')||''}catch(e){kayModel.fk=''}kayModel.force=0;   /* 블랙레드(2026-12-10, 새인물 데드풀 세션 모델): 옷 갈아입기 없음, 팔 자세는 잭 값 */
   return (kayMP=Promise.all([fetch(dir+(J?'outfits/base.json':BS?bessFile():ch==='ember'?emberFile():BR?ch+'_game.json':'hero_game.json')).then(r=>r.json()),(BR&&!(ch==='ember'&&/^mh/.test(emberPick())))?null:kayFit(dir)]).then(([M,F])=>new Promise((res,rej)=>{if(J)for(const m of M.meshes)m.tex='outfits/'+((F&&F.base&&F.base[m.name])||m.tex);   /* base: 몸 쪽 메시 그림 바꾸기(2026-12-10 잭의상3, 옷마다 신발·양말, 예: 테니스 {"shoes":"shoes_07.jpg"} 흰 운동화+흰 양말) */   /* 잭 옷 랜덤(2026-12-10 사용자 선택, "잭 의상" 세션): 옷 없는 몸 chars/jack/outfits/base.json + list.json에서 한 벌(흰 셔츠·하늘색 버튼다운). 예전 한 벌 모델 jack_game.json은 캐릭터 고르기 카드(chars/idle.js)만 씀 */if(F&&!J)kaySkirt(M,F.O);const T=THREE,L=new T.TextureLoader();let pend=1;M.G=[];window.__kayFit=F?F.id:'tee';M.heel=F&&F.O.heel||M.heel||null;   // heel {foot 발끝 세우는 각도(도), lift 몸 올림}: 하이힐 옷(casino/kay.js에서 옮김, 2026-12-08)
     const done=()=>{if(--pend===0)res(M)},MC={},MS=[];
     // 옷을 입으면: 티·반바지는 빼고, 옷 속에 가려질 몸 삼각형(hide: [시작,개수] 줄)도 빼서 뚫고 나오지 않게 한다. 옷 파일의 'skin'은 게임 몸에 없는 살(어깨·허벅지 위)이라 몸 그림을 그대로 쓴다
@@ -4770,9 +4875,12 @@ function kayModel(){   // 모델·그림은 한 번만 받아 걷는 케이와 �
         if(po){mat.polygonOffset=true;mat.polygonOffsetFactor=-4;mat.polygonOffsetUnits=-40}}   // 비치는 옷(망사 스타킹)은 살 바로 위에 붙어 있어, 굽힌 곳에서 살이 뚫고 나오지 않게 깊이를 조금 앞으로 당겨 그린다
       if(m.col){const c=[];for(const v of m.col)c.push(v,v,v);g.setAttribute('color',new T.Float32BufferAttribute(c,3))}
       M.G.push({g,mat,order:m.order||0,name:m.name,mo:m.morph})}
-    kayLit.M=Object.values(MC);kayLit();kayMouth.prep(M,J?'jack':BR?ch:'kay');done()})))}
+    kayLit.M=(kayLit.M||[]).concat(Object.values(MC));kayLit();kayMouth.prep(M,J?'jack':BR?ch:'kay');   /* concat: 학교 학생(npcChar) 모델을 받아도 주인공 재질이 밤 밝히기에서 빠지지 않게(미고5) */done()})))}
 const KSC=.11;   // 케이 크기(모델 단위→m). 2026-12-06 사용자 승인: 행인보다 작아 보여 1.1배(.1 → .11), 걷는 케이·운전석 케이 모두
 const KSC_CH={pixie:.10};   // 인물별 크기: 요정은 1.1배를 빼고 원래 크기(154cm, 2026-12-12 픽시17 사용자 선택 "전체반영")
+/* 다른 인물을 서 있는 사람(NPC)으로(2026-12-15 미고4: 학교 복도 학생). npcChar(id) → Promise {root,K}. 주인공 모델 캐시(kayMP·kayModel.ch)는 건드리지 않게 잠깐 바꿨다 되돌린다 */
+const NPCM={};function npcSwap(c,f){const s=[kayMP,kayModel.ch,kayModel.fk,kayModel.force,window.__kayFit];NPC_CH=c;kayModel.ch=c;try{return f()}finally{NPC_CH=null;[kayMP,kayModel.ch,kayModel.fk,kayModel.force,window.__kayFit]=s}}
+function npcChar(c){const P=NPCM[c]||(NPCM[c]=npcSwap(c,()=>{kayMP=null;return kayModel()}));return P.then(M=>npcSwap(c,()=>{const I=kayInst(M);kayWalk(I.K,0,0);return I}))}
 function kayInst(M,seat,ch){   // seat: 운전석이면 '<이름>_seat' 조각(베스 앉은 치마)을 원래 조각 대신 그린다. ch: 주인공이 아닌 인물(학생 조연 등, 2026-12-15 학생들2). 없으면 주인공(kayModel.ch)
     const CH=ch||kayModel.ch,T=THREE,root=new T.Group(),g2=new T.Group(),ksc=KSC_CH[CH]||KSC;g2.scale.setScalar(ksc);
     let mn=1e9;for(const m of M.meshes)for(const q of m.pos)if(q[1]<mn)mn=q[1];g2.position.y=-mn*ksc+.01+(M.heel?M.heel.lift*10*ksc:0);root.add(g2);   /* heel.lift: Room1009 단위(몸 0.1배) → 몸 단위 ×10. 굽 높이만큼 몸을 올린다 */
@@ -4815,6 +4923,16 @@ function kayInst(M,seat,ch){   // seat: 운전석이면 '<이름>_seat' 조각(�
     if(!ch)kayMouth.head(M,B.head);
     return {root,K};
 }
+/* 여러 인물 모델 함께 띄우기(2026-12-15 학교PO4): 주인공 말고 다른 인물(미션 학생 등) 모델. 주인공 kayModel()과 같은 불러오기를 인물 id마다 한 번씩(NPCM 캐시) 하고,
+   그동안만 heroChar·kayModel.ch를 그 인물로 바꿨다가 되돌린다(주인공 상태는 그대로). 만들기 npcInst(M) → {root,K}, 걷기 npcWalk(K,dt,속도). 모델 파일이 있는 인물만 NPC_MODEL에 적는다 */
+const NPC_MODEL=new Set(['jamie','rachel','chris']),NPCM2=new Map();
+function npcModel(id){if(NPCM2.has(id))return NPCM2.get(id);const hc=heroChar,sv={mp:kayMP,ch:kayModel.ch,fk:kayModel.fk,force:kayModel.force,ep:emberPick.v};let p;
+  heroChar=()=>id;kayMP=null;try{p=kayModel()}finally{heroChar=hc;kayMP=sv.mp;kayModel.ch=sv.ch;kayModel.fk=sv.fk;kayModel.force=sv.force;emberPick.v=sv.ep}
+  p=p.then(M=>{M.ch=id;if(kayMP)kayMP.then(Mh=>{kayMouth.M=Mh}).catch(()=>{});return M});NPCM2.set(id,p);return p}   // 입 움직임(kayMouth)은 주인공 것으로 되돌림
+function npcCh(ch,f){const c=kayModel.ch;kayModel.ch=ch;try{return f()}finally{kayModel.ch=c}}
+function npcInst(M){return npcCh(M.ch,()=>{const I=kayInst(M);I.K.ch=M.ch;return I})}
+function npcWalk(K,dt,sp){npcCh(K.ch,()=>kayWalk(K,dt,sp))}
+window.__npc={npcModel,npcInst,NPCM2};
 function loadKay(){
   kayModel().then(M=>{const {root,K}=kayInst(M),old=walker.P;root.visible=!!(old&&old.root.visible);scene.add(root);if(old)scene.remove(old.root);walker.P={root,K};kayWalk(K,0,0)}).catch(()=>{});
 }
@@ -4936,7 +5054,7 @@ const KW=window.__KW={A:.36,add:5,bob:.65,len:1.5,sp:2};   // 2026-12-06 사용�
 const KA=window.__KA={kay:{l:{r:-29,f:6,e:14,t:25},r:{r:-30,f:5,e:12,t:22},cl:0},jack:{l:{r:-21,f:-3,e:8,t:0},r:{r:-21,f:-3,e:8,t:0},cl:-7,fz:-18,rt:0,fzr:.5,clr:1,swr:1.25,run:{l:{r:-36,f:6,e:24},r:{r:-36,f:6,e:24}}}};   // run·clr·swr: 달릴 때만 팔을 몸에 붙이고 팔꿈치 더 굽힘·쇄골 케이처럼·흔들기 1.25배(2026-12-10 사용자 선택 4번, 시안 docs/mockups/jack_run_arm_cands.jpg)   // rt: 달릴 때 팔 비틀기 기준(케이 25). 잭은 0이라 케이 기준을 쓰면 -25도로 비틀려 팔이 옆으로 뻗쳤음(2026-12-09 사용자 "뛸 때 팔이 이상함"). fzr 1: 달릴수록 아래팔 안쪽 접기를 없앰   // fz: 아래팔을 안쪽으로 접는 각도(2026-12-08 사용자 선택 2번 "팔꿈치 안 벌어지게 일자로", 시안 docs/mockups/jack_elbow_cands.jpg)
 KA.pixie=Object.assign({},KA.kay,{nk:14,sb:6});
 KA.odin=Object.assign({},KA.jack,{r:{r:-14,f:40,e:62,t:-50},rsw:.25});KA.odin.run={l:KA.jack.run.l,r:KA.odin.r};   // 올드킹(2026-12-13 킹2): 왼팔은 잭 값, 오른팔은 지팡이를 쥐고 팔꿈치를 굽힘. rsw: 오른팔 흔들기 배율   // 요정: 목을 14도 세우고 어깨를 6도 뒤로(2026-12-12 사용자 선택 C·A, 거북목·어깨 말림 고침)
-KA.blackred=KA.jack;KA.oak=KA.jack;KA.jamie=KA.jack;KA.rachel=KA.jack;/* 레이첼(2026-12-15 캐릭터11): 잭 값(서 있는 자세 사진과 같음) *//* 제이미(2026-12-15 어려운일1): 잭 값 *//* 오크(2026-12-12): 잭 값 */KA.bess=KA.kay;   // 베스(2026-12-11 공주5) 팔 자세는 케이 값   // 블랙레드 팔 자세는 잭 값으로 시작(2026-12-10)
+KA.blackred=KA.jack;KA.oak=KA.jack;KA.jamie=KA.jack;KA.rachel=KA.jack;KA.chris=KA.jack;/* 크리스(2026-12-15 크리스1): 잭 값 *//* 레이첼(2026-12-15 캐릭터11): 잭 값(서 있는 자세 사진과 같음) *//* 제이미(2026-12-15 어려운일1): 잭 값 *//* 오크(2026-12-12): 잭 값 */KA.bess=KA.kay;   // 베스(2026-12-11 공주5) 팔 자세는 케이 값   // 블랙레드 팔 자세는 잭 값으로 시작(2026-12-10)
 function kayDust(K,dt){const d=K.dust,P=d.geometry.attributes.position,C=d.geometry.attributes.color;K.dt=(K.dt||0)+dt;
   d.userData.s.forEach((q,i)=>{const u=(K.dt*q.sp+q.ph)%1,f=Math.sin(u*Math.PI)*q.k*(.75+.25*Math.sin(K.dt*9+i));P.setXYZ(i,q.sg*(q.x+.5*u),q.y-6.5*u*u,q.z-.8*u);C.setXYZ(i,.92*f,.97*f,f)});P.needsUpdate=C.needsUpdate=true}
 function kayWalk(K,dt,sp){const OB=K.ch?0:walker.obk||0,KC=K.ch||kayModel.ch;/* K.ch: 학생 조연(주인공 아님) — 자기 팔 값, 지팡이 없음 */if(K.dust&&K.dust.visible)kayDust(K,dt);
@@ -4992,7 +5110,7 @@ function stepWalker(dt){
   const w=walker,k=keys;
   let ix=((k.KeyD||k.ArrowRight)?1:0)-((k.KeyA||k.ArrowLeft)?1:0),iy=((k.KeyW||k.ArrowUp)?1:0)-((k.KeyS||k.ArrowDown)?1:0);
   if(touchSteer!==null){ix=touchSteer;iy=-touchY}
-  if(BIRD.on)ix=iy=0;   // 버드뷰 동안 Kay는 그 자리에
+  if(BIRD.on||(window.TALK&&TALK.on))ix=iy=0;   // 버드뷰·대화 중에는 그 자리에
   let mag=Math.min(1,Math.hypot(ix,iy));if(mag<.18)mag=0;
   const run=(k.ShiftLeft||k.ShiftRight||tGas)&&mag>0;
   let sp=0;
@@ -5009,7 +5127,6 @@ function stepWalker(dt){
     const df=wrapA(w.h-w.camYaw),c2=Math.cos(df/2);w.camYaw=wrapA(w.camYaw+df*dt*1.5*c2*c2);
   }
   w.speed=sp;w.fwdSp=sp;
-  if(HALL.on){hallStep(w);return}   // 학교 복도 안: 지도 충돌 대신 복도 벽
   // 건물, 차, 도시 경계와 충돌
   const R=.36;
   for(let it=0;it<2;it++){const b=inBuilding(w.x,w.z,R,1);if(!b)break;   // 건물 벽에 막힌다
@@ -5039,7 +5156,8 @@ const PUNCH=window.__PU={dur:1.12,c:{r:[[-.16,-.8,.5],[.28,.9,.3]],l:[[.16,-.8,.
   /* 복싱 자세(2026-12-13 기술1): 시간 비율 a 가드 올리기 끝·s0 뻗기 시작·s1 뻗기 끝(맞는 순간)·h 멈춤 끝·r 거두기 끝·o 가드 내리기 시작, dip 무릎 굽힘(도)·drive 칠 때 더 낮추기·hip 골반 돌리기·wind 뒤로 감기·hunch 웅크리기·chin 턱 당기기 */
   st:{a:.2,s0:.3,s1:.42,h:.5,r:.72,o:.78,dip:12,drive:5,hip:14,wind:10,hunch:8,chin:6}};   // 사용자 선택 B(0.56초, 시안 punch_ABCD)   // 누를 때마다 잽→스트레이트→훅→어퍼컷→위빙(2026-12-11·12-13 사용자 선택)
 const _uv=new THREE.Vector3(),_uv2=new THREE.Vector3(),_uq=new THREE.Quaternion(),_uq2=new THREE.Quaternion(),_uq3=new THREE.Quaternion();
-function punch(){const w=walker;if(!onFoot||!running||paused||bustedT>0||BIRD.on)return;if(heroChar()==='navis'){laser();return}if(heroChar()==='bess'){bessShake();return}if(heroChar()==='oak'){oakSkill();return}if(heroChar()==='odin'){odinBolt();return}if(w.pu!==undefined&&w.pu<.7)return;w.oakR=0;
+function punch(){if(footSkill()==='punch')return;   // 맨손 주먹 기능 제거(2026-12-16 사용자 요청). 인물 전용 기술(레이저 등)만 남김
+  const w=walker;if(!onFoot||!running||paused||bustedT>0||BIRD.on)return;if(heroChar()==='navis'){laser();return}if(heroChar()==='bess'){bessShake();return}if(heroChar()==='oak'){oakSkill();return}if(heroChar()==='odin'){odinBolt();return}if(w.pu!==undefined&&w.pu<.7)return;w.oakR=0;
   if(heroChar()==='pixie'){w.pc=WAND;w.pu=0;w.phit=false;return}   // 요정: 요술봉 위에서 내려치기(2026-12-12 사용자 선택 A)
   w.pk=((w.pk??-1)+1)%PUNCH.list.length;w.pc=PUNCH.list[w.pk];w.pu=0;w.phit=false}
 // 요술봉 내려치기: c 머리 위로 치켜든 자세 → s 앞 아래로 내려친 자세. 맞은 행인은 어질어질 쓰러지고 머리 위에 별 3개가 돈다
@@ -5141,7 +5259,13 @@ function stepPunch(dt){const w=walker;if(w.pu===undefined||w.pu>=1)return;const 
 // 어질어질 별: 쓰러진 행인 머리 위에서 노란 별 3개가 2.5초 동안 빙글 돈다
 function dizzyFx(q){const g=new THREE.Group(),ss=[];for(let i=0;i<3;i++){const s=glowSpr(0xffe27a,1);s.scale.setScalar(.32);g.add(s);ss.push(s)}scene.add(g);let t=0;
   return {tick(dt){t+=dt;const a=t*5,k=t>2?Math.max(0,1-(t-2)/.5):1;g.position.set(q.x,q.state==='down'?.55:1.95,q.z);ss.forEach((s,i)=>{const b=a+i*2.094;s.position.set(Math.cos(b)*.35,Math.sin(b*2)*.05,Math.sin(b)*.35);s.material.opacity=k});return t<2.5},done(){scene.remove(g);ss.forEach(s=>s.material.dispose())}}}
-$('#view').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&onFoot)punch()});   // PC 왼쪽 클릭도 공격
+/* 걷기 시선 끌기(2026-12-16 사용자 요청: 휴대폰에서 터치로 시선 좌우·위아래): 걸을 때 빈 화면을 손가락으로 끌면 고개를 돌린다(버드뷰와 같은 방향, 끄는 대로 화면이 손가락을 따라감).
+   좌우는 walker.camYaw(1인칭이면 몸 방향도), 위아래는 LOOK.pit(-.6 아래 ~ .8 위). 차에 타면 위아래는 0으로. 도시 훅이 카메라를 돌리는 곳(학교 교실 문)은 끈 뒤 4초 동안 쉰다(window.__look.t) */
+const LOOK=window.__look={pit:0,t:0,P:new Map()};
+$('#view').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!onFoot||BIRD.on||(window.TALK&&TALK.on))return;try{$('#view').setPointerCapture(e.pointerId)}catch(_){};LOOK.P.set(e.pointerId,[e.clientX,e.clientY])});
+$('#view').addEventListener('pointermove',e=>{const p=LOOK.P.get(e.pointerId);if(!p)return;if(!onFoot||BIRD.on){LOOK.P.delete(e.pointerId);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
+  walker.camYaw=wrapA(walker.camYaw+dx*.005);if(fpWalk())walker.h=walker.camYaw;LOOK.pit=clamp(LOOK.pit+dy*.004,-.6,.8);LOOK.t=performance.now()});
+for(const ev of ['pointerup','pointercancel'])$('#view').addEventListener(ev,e=>LOOK.P.delete(e.pointerId));
 function pedPunched(q,fx,fz){q.state='down';q.t=0;q.fall=0;q.vx=fx*2.2;q.vz=fz*2.2;q.h=Math.atan2(-fx,-fz);q.foe=null;sfx('punch');shake=Math.max(shake,.15);
   if(!q.punched){q.punched=true;stars=Math.min(5,stars+1);escapeT=0;toast('You punched someone','Wanted +1')}}
 /* 네이비스 손바닥 레이저(2026-12-12 사용자 선택 B: 굵은 빔·한 손, 왼손 손목 받침, 시안 docs/mockups/navis_laser_ABCD.jpg). 다른 인물은 주먹 그대로.
@@ -5314,48 +5438,57 @@ function switchCar(c,list){
 }
 /* 차 없이 걷기만(2026-12-15 사용자 결정: 자동차 게임이 아님). 시작하면 바로 걷고, 다시 타지 않으며, 내 차는 숨긴다 */
 const NOCAR=true;if(NOCAR)document.documentElement.classList.add('nocar');
-function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false;hallEnter()}
-/* 학교 복도(2026-12-15 사용자 선택 A, 시안 hall A): 맨해튼 지도와 떨어진 별도 장면. 시작하면 여기서 걷고, 끝의 EXIT 문으로 나가면 실제 학교 앞(120 W 46th St)으로 나온다.
-   좌표는 지도에서 아주 먼 곳(HX,HZ)이라 지도 건물·물과 겹치지 않는다. 길이 L(앞 +z), 너비 W, 높이 H */
-const HALL={on:false,scene:null,HX:-60000,HZ:-60000,L:42,W:3.8,H:3.3};
-function hallBuild(){const S=new THREE.Scene(),T=THREE,H=HALL,X=H.HX,Z=H.HZ,w=H.W/2;S.background=new T.Color(0xe9dfc6);
-  const M=c=>new T.MeshLambertMaterial({color:c}),box=(sx,sy,sz,x,y,z,m)=>{const o=new T.Mesh(new T.BoxGeometry(sx,sy,sz),m);o.position.set(X+x,y,Z+z);S.add(o);return o};
-  S.add(new T.HemisphereLight(0xfffbea,0x8a7d66,.95));const dl=new T.DirectionalLight(0xffffff,.55);dl.position.set(X+1,6,Z-4);dl.target.position.set(X,0,Z+10);S.add(dl,dl.target);
-  // 바닥(테라조: 밝은 판 + 줄눈), 천장, 벽
-  const fl=document.createElement('canvas');fl.width=fl.height=128;{const g=fl.getContext('2d');g.fillStyle='#b9ab92';g.fillRect(0,0,128,128);for(let i=0;i<500;i++){g.fillStyle=['#cfc3ab','#9c8f78','#e2d8c4','#857a66'][i%4];g.fillRect(Math.random()*128,Math.random()*128,1.5,1.5)}g.fillStyle='#8d806a';g.fillRect(0,0,128,2);g.fillRect(0,0,2,128)}
-  const ft=new T.CanvasTexture(fl);ft.wrapS=ft.wrapT=T.RepeatWrapping;ft.repeat.set(H.W/2,H.L/2);
-  box(H.W,.1,H.L,0,-.05,H.L/2,new T.MeshLambertMaterial({map:ft}));
-  box(H.W,.1,H.L,0,H.H+.05,H.L/2,M(0xefeae0));
-  const wall=M(0xe9dfc6),tile=M(0xcdbf9c),lockA=M(0x5d7690),lockB=M(0x52697f),vent=M(0x33475a),door=M(0x7a5634),glass=new T.MeshLambertMaterial({color:0xbfe0ff,emissive:0x405060}),frame=M(0x4a3420);
-  for(const sd of[-1,1]){box(.1,H.H,H.L,sd*(w+.05),H.H/2,H.L/2,wall);box(.02,.12,H.L,sd*(w-.01),1.95,H.L/2,tile);box(.02,.25,H.L,sd*(w-.01),.12,H.L/2,M(0x6d6250));
-    for(let z=1;z<H.L-1;){const isDoor=[8,20,32].some(d=>Math.abs(z-d)<.5);
-      if(isDoor){box(.06,2.2,1.0,sd*(w-.03),1.1,z+.5,door);box(.07,.5,.3,sd*(w-.04),1.5,z+.5,glass);box(.07,2.3,.08,sd*(w-.04),1.15,z-.02,frame);box(.07,2.3,.08,sd*(w-.04),1.15,z+1.02,frame);
-        const nc=document.createElement('canvas');nc.width=64;nc.height=32;const g=nc.getContext('2d');g.fillStyle='#1c2a5e';g.fillRect(0,0,64,32);g.fillStyle='#fff';g.font='bold 20px sans-serif';g.textAlign='center';g.fillText(String(200+z+(sd>0?1:0)),32,24);
-        const pl=new T.Mesh(new T.PlaneGeometry(.32,.16),new T.MeshBasicMaterial({map:new T.CanvasTexture(nc)}));pl.position.set(X+sd*(w-.07),2.35,Z+z+.5);pl.rotation.y=-sd*Math.PI/2;S.add(pl);z+=1.4;continue}
-      for(let k=0;k<3&&z<H.L-1;k++,z+=.4){const lk=box(.45,1.8,.38,sd*(w-.23),.25+.9,z+.2,k%2?lockA:lockB);box(.02,.25,.2,sd*(w-.46),1.75,z+.2,vent)}
-      if(Math.round(z*10)%37===0){const bb=box(.04,.8,1.3,sd*(w-.02),2.6,z,M(0xb5834e));box(.05,.3,.22,sd*(w-.04),2.65,z-.3,M(0xffffff));box(.05,.32,.24,sd*(w-.04),2.55,z+.25,M(0xffe36e))}}}
-  // 형광등
-  const lm=new T.MeshBasicMaterial({color:0xfffbe8});for(let z=3;z<H.L;z+=4)box(1.2,.04,.35,0,H.H-.03,z,lm);
-  // 두 끝 벽: 뒤는 막힘, 앞은 EXIT 문
-  box(H.W,H.H,.1,0,H.H/2,-.05,wall);box(H.W,H.H,.1,0,H.H/2,H.L+.05,wall);
-  box(1.8,2.3,.06,0,1.15,H.L-.03,M(0x6b4a2a));box(.45,.6,.07,-.45,1.5,H.L-.05,glass);box(.45,.6,.07,.45,1.5,H.L-.05,glass);box(1.4,.05,.08,0,1.05,H.L-.07,M(0xcfcfcf));
-  const ec=document.createElement('canvas');ec.width=128;ec.height=48;{const g=ec.getContext('2d');g.fillStyle='#1a1a1a';g.fillRect(0,0,128,48);g.fillStyle='#ff3b30';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('EXIT',64,37)}
-  const es=new T.Mesh(new T.PlaneGeometry(.6,.22),new T.MeshBasicMaterial({map:new T.CanvasTexture(ec)}));es.position.set(X,2.6,Z+H.L-.1);es.rotation.y=Math.PI;S.add(es);
-  H.scene=S}
-function hallEnter(){const H=HALL;if(!H.scene)hallBuild();H.on=true;const w=walker;w.x=H.HX;w.z=H.HZ+2.5;w.y=0;w.h=w.camYaw=0;w.px=w.x;w.pz=w.z;
-  camPos.set(w.x,2.5,w.z-4);if(w.P)H.scene.add(w.P.root);document.documentElement.classList.add('inhall')}
-function hallLeave(){const H=HALL,w=walker;H.on=false;document.documentElement.classList.remove('inhall');if(w.P)scene.add(w.P.root);
-  // 학교 앞(120 W 46th St, 6~7번 애비뉴 사이 남쪽 보도). 46번가 남쪽 연석 바로 안쪽 보도. 몸은 7번가(타임스스퀘어) 쪽
-  const e46=EDGES.find(e=>e.name==='W 46 ST'&&Math.min(e.pts[0][0],e.pts[e.pts.length-1][0])<-100&&Math.max(e.pts[0][0],e.pts[e.pts.length-1][0])>100);   // 지도 도로선(7번가~6번가 구간)
-  let A=e46?e46.pts[0]:LL(-73.9851,40.7590),B=e46?e46.pts[e46.pts.length-1]:LL(-73.9822,40.7577);if(B[0]<A[0])[A,B]=[B,A];   // A 7번가 쪽(서쪽), B 6번가 쪽
-  const L=Math.hypot(B[0]-A[0],B[1]-A[1]),dx=(B[0]-A[0])/L,dz=(B[1]-A[1])/L;let px=-dz,pz=dx;if(pz<0){px=-px;pz=-pz}
-  let x=A[0]+(B[0]-A[0])*.75,z=A[1]+(B[1]-A[1])*.75;{const o=(e46?e46.hw:5)+1;x+=px*o;z+=pz*o}   // 도로 가장자리에서 1m 안쪽 보도(건물 앞면이 들쭉날쭉해 연석 가까이)
-  const bh=Math.atan2(-dx,-dz);   // 7번가(서쪽) 쪽을 본다
-  w.x=x;w.z=z;w.px=x;w.pz=z;w.y=0;w.h=w.camYaw=bh;camPos.set(x+dx*4.4,2.5,z+dz*4.4);toast('W 46th Street','You stepped out of school')}
-function hallStep(w){const H=HALL;if(w.P&&w.P.root.parent!==H.scene)H.scene.add(w.P.root);   // 인물 모델을 바꿔 끼우면 다시 복도 장면에 넣는다
-  const r=.36;w.x=clamp(w.x,H.HX-H.W/2+.5+r*.2,H.HX+H.W/2-.5-r*.2);w.z=clamp(w.z,H.HZ+.5,H.HZ+H.L-.3);w.px=w.x;w.pz=w.z;w.y=0;
-  if(w.z>H.HZ+H.L-.6&&Math.abs(w.x-H.HX)<1)hallLeave()}
-function hallCam(){const H=HALL,c=camera.position;c.x=clamp(c.x,H.HX-H.W/2+.15,H.HX+H.W/2-.15);c.z=clamp(c.z,H.HZ+.15,H.HZ+H.L-.15);c.y=Math.min(c.y,H.H-.25)}
+function footStart(){if(!NOCAR)return;if(!walker.P){setTimeout(footStart,200);return}if(!onFoot)toggleFoot();if(player.mesh)player.mesh.visible=false;const w=walker;if(CX.footStart&&CX.footStart(w)){w.px=w.x;w.pz=w.z;camPos.set(w.x-Math.sin(w.h)*4,2.5+(w.y||0),w.z-Math.cos(w.h)*4)}}   // 도시가 시작 자리를 주면 거기서(맨해튼: 3D 학교 1층 복도, 2026-12-15)
+/* ---------- 학교 대화 미션(2026-12-15 학교PO3): 학생이 다가와 말을 걸고 마이크 영어 대답으로 진행. 대화 창 school/talk.js, 미션 내용 school/missions.js(window.SCHOOL_MISSIONS)
+   미션 = {id, tag, start:{u,s}(이 자리 근처 학교 안에 들어오면 시작), steps:[{goal:'위 알림 글', ko, npc:{kind,who,sub,face,hair,u,s,h, come:true(다가옴)|false, r:말 거는 거리, flee:[u,s](말 끝나면 뛰어감), talk:{steps}}, end:{title,sub}}]}
+   좌표 u·s는 학교 좌표(cities/manhattan/extras.js 학교 블록: x = 21.25 - u, z = 372.03 + s). 표시: 다음에 말할 학생 머리 위에 노란 마름모 ---------- */
+const MISS={on:null,step:0,npcs:[],keep:[],talkN:null,tc:0,done:{},gem:null};
+const mU=(u,s)=>[21.25-u,372.03+s];
+function missProp(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0}),b=(w,h,dd,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);g.add(o)};   // 음향 콘솔: 받침 + 판 + 초록 화면 + 버튼
+  b(1.4,.9,.7,0,.45,0,M(0x2a2a30));b(1.4,.08,.8,0,.95,.05,M(0x3a3a44));b(.6,.32,.04,0,1.18,-.25,M(0x0a2a1a,0x1aa860));for(let i=0;i<8;i++)b(.05,.04,.22,-.5+i*.14,1.01,.12,M(i%3?0x8a8a90:0xff4d6a,i%3?0:0x601020));return {root:g,prop:true}}
+function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);if(d.mh)missMH(N);
+  if(!d.prop&&NPC_MODEL.has(d.kind))npcModel(d.kind).then(M=>{if(!MISS.npcs.includes(N))return;const I=npcInst(M),old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;
+    if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};npcWalk(I.K,0,0)}).catch(()=>{});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
+  return N}
+/* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
+function missMH(N){const go=()=>window.CharNpc(N.d.mh).then(H=>{if(!N.T.root.parent)return;N.T.root.children.forEach(o=>o.visible=false);const g=new THREE.Group(),sc=KSC_CH[N.d.mh]||KSC;g.scale.setScalar(sc);g.position.y=-H.bottom*sc+.01;g.add(H.root);N.T.root.add(g);N.mh=H}).catch(()=>{});
+  if(window.CharNpc){go();return}const sc=document.createElement('script');sc.src='chars/idle.js?v=374';sc.onload=go;document.head.appendChild(sc)}
+function missClear(){for(const N of MISS.npcs){if(N.d.stay&&N.st!=='gone'){N.st='keep';N.cool=1;MISS.keep.push(N)}else N.T.root.parent&&N.T.root.parent.remove(N.T.root)}MISS.npcs=[];MISS.talkN=null}
+/* 미션이 끝나도 남는 인물(d.stay, 2026-12-15 ET2: 교무실 K는 카운터에 계속 서 있음). 미션을 이미 했거나 건너뛰는 접속에서는 처음부터 그 자리에 세운다.
+   가까이 가면 d.again 대화(짧은 인사)를 한 번 하고, 멀어졌다가 다시 오면 또 한다 */
+function keepStep(dt){const w=walker;
+  if(!MISS.kinit&&running){MISS.kinit=1;for(const M of SCHOOL_MISSIONS)if(MISS.done[M.id]||(M.skip&&M.skip()))for(const S of M.steps)if(S.npc&&S.npc.stay){const N=missNpc(S.npc,MISS.keep);N.st='keep'}}
+  for(const N of MISS.keep){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;
+    if(d<12&&N!==MISS.talkN)N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*3));
+    if(D.again&&onFoot&&!TALK.on&&!MISS.talkN){if(N.cool){if(d>(D.r||2.6)+1.5)N.cool=0}else if(d<(D.r||2.6)&&w.y<2){N.cool=1;MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair},D.again),()=>{MISS.talkN=null})}}
+    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.h;if(N.mh)N.mh.tick(elapsed)}}
+function missStart(M){MISS.on=M;MISS.step=-1;missNext()}
+function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
+  if(!S){missClear();MISS.done[M.id]=1;TALK.goal(null);if(M.end)toast(M.end.title,M.end.sub||'');MISS.on=null;return}
+  if(S.goal)TALK.goal(M.tag,S.goal,S.ko);if(S.npc)S.N=missNpc(S.npc);if(S.toast)toast(S.toast[0],S.toast[1]||'')}
+function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;keepStep(dt);
+  if(!MISS.on){if(!onFoot||!running)return;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id]||(M.skip&&M.skip()))continue;const [x,z]=mU(M.start.u,M.start.s);if(Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2){missStart(M);break}}if(!MISS.on)return}
+  const S=MISS.on.steps[MISS.step];
+  for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
+    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
+    if(N.st==='come'){if(d>1.9){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
+    if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}
+        if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
+    else if(N.st==='talk')N.h=Math.atan2(dx,dz);
+    else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
+    N.T.root.position.set(N.x,0,N.z);N.T.root.rotation.y=N.T.prop?N.d.h:N.h;if(N.T.K)npcWalk(N.T.K,dt,sp);else if(!N.T.prop)toonWalk(N.T,dt,sp)}
+  // 다음에 말할 학생 머리 위 노란 마름모
+  if(!MISS.gem){MISS.gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshBasicMaterial({color:0xffd23a}));scene.add(MISS.gem)}
+  const G=S&&S.N&&S.N.st==='wait'?S.N:null;MISS.gem.visible=!!G;if(G){MISS.gem.position.set(G.x,2.15+Math.sin(elapsed*3)*.08,G.z);MISS.gem.rotation.y=elapsed*2}}
+/* 대화 중 카메라: 내 어깨 너머로 말하는 학생을 본다. 대화 창이 화면 아래 절반을 덮으므로 학생이 위쪽 절반에 오도록 아래를 겨눈다 */
+function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,MISS.tc+.04);
+  const dx=N.x-w.x,dz=N.z-w.z,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d,k=MISS.tc;
+  const cx=w.x-ux*1.3+uz*.45,cz=w.z-uz*1.3-ux*.45,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(1.7-c.y)*k,c.z+(cz-c.z)*k);
+  camera.lookAt(N.x,.55,N.z)}
+window.addEventListener('ns-levelup',()=>{try{toast('LEVEL UP!','영어가 한 단계 더 잘 들려요')}catch(e){}});   // 영어 레벨업 알림(숫자는 안 보임, 2026-12-15 ET2)
+window.__miss={M:MISS,start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
 
 function toggleFoot(){
   if(!running||paused||bustedT>0)return;
@@ -5395,7 +5528,6 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyR'&&running&&!onFoot)resetPlayer();
   if((e.code==='KeyF'||e.code==='KeyE'||e.code==='Enter')&&!e.repeat)toggleFoot();
   if(e.code==='KeyG'&&!e.repeat)skillBtn();   // 인물 능력(딥다크 까마귀·세리나 불 벽)
-  if(e.code==='KeyX'&&!e.repeat)punch();   // 내린 상태 공격(PC)
   if(e.code==='KeyC'&&!e.repeat&&running)takeShot();
   if(e.code==='KeyN'&&!e.repeat&&running)toggleNav();
   if(e.code==='KeyV'&&!e.repeat&&running)toggleView();
@@ -5436,7 +5568,6 @@ function hold(el,on){
   el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('lostpointercapture',off);
 }
 hold($('#t-gas'),v=>{tGas=v});
-$('#t-atk').addEventListener('pointerdown',e=>{e.preventDefault();punch()});   // 걸을 때 공격(네이비스는 레이저)
 hold($('#b-boost'),v=>{tBoost=v});
 $('#t-boost').addEventListener('pointerdown',e=>{e.preventDefault();if(boost<=.02&&nitro===0)return;boostUntil=performance.now()+3000;   // 한 번 누르면 3초
   const b=$('#t-boost');b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')});
@@ -5701,8 +5832,10 @@ const SLINES={"welcome":["Ember: New city. Let's set it on fire.","Ember: Warm u
 const BSLINES={"shake":["Bess: Royal wiggle. Applause is customary.", "Bess: Don't stare. Actually, do.", "Bess: A princess shakes hands. And other things.", "Bess: This is diplomacy, darling.", "Bess: Mother would faint. Wonderful.", "Bess: Tips accepted. Crowns preferred.", "Bess: Gather round. Culture is happening.", "Bess: One must keep the people entertained.", "Bess: Careful, boys. It's a national treasure.", "Bess: Eyes up here, darlings. Eventually."],"welcome":["Bess: A princess never rushes. Unless she's late.","Bess: Tiara on. Seatbelt on. Morals optional.","Bess: New city. New admirers. Let's be gracious.","Bess: Mother said behave. Mother isn't here.","Bess: Mind the dress. Floor it anyway.","Bess: Royal schedule: drive, earn, misbehave.","Bess: I left the palace for this. Worth it.","Bess: Darling city, do try to impress me.","Bess: Crown jewels pawned. Car's paid off.","Bess: Let the commoners stare. They always do."],"cargo":["Bess: Handle it like you'd handle me. Gently.","Bess: A mystery package. How very intimate.","Bess: Sit tight, little box. Royal escort.","Bess: Deliver this on time and I'll kiss you. Properly.","Bess: Heavy. I do like them substantial.","Bess: Fragile. Like my reputation.","Bess: Whoever packed this has lovely hands.","Bess: No peeking. A lady keeps secrets.","Bess: Strapped in. Some of us enjoy that.","Bess: To the address. Then, who knows?"],"race":["Bess: Win this, darling, and I'll forget my manners.","Bess: I don't race. I simply arrive first.","Bess: Loser buys the champagne. And the room.","Bess: Eyes on the road. Not on me.","Bess: Fast is ladylike if you do it in heels.","Bess: Oh, you want to compete? Adorable.","Bess: First place gets a royal favor. Ask nicely.","Bess: Pardon me. Coming through. Repeatedly.","Bess: I was trained in dancing. And overtaking.","Bess: Breathless already? We've barely started."],"escape":["Bess: Officer, are you chasing me or courting me?","Bess: Lose the cops and the royal suite is yours.","Bess: Uniforms. My one weakness. Well, one of them.","Bess: Diplomatic immunity! ...Probably expired.","Bess: If you catch me, be a gentleman about it.","Bess: Handcuffs? On a first date?","Bess: Sirens. How dramatic. I approve.","Bess: Catch me if you can. Do try harder.","Bess: A princess is never arrested. Only escorted.","Bess: Sorry, officers. I have a reputation to ruin."],"done":["Bess: Delivered. You may thank me later. Privately.","Bess: Flawless. Like everything I do at night.","Bess: And not a hair out of place.","Bess: Another satisfied customer. They always are.","Bess: Done. Somebody fetch me a drink. And a dancer.","Bess: Royal service. Tips appreciated.","Bess: Was it good for you too, box?","Bess: Graceful, punctual, slightly scandalous. Me.","Bess: Mother would be horrified. Wonderful.","Bess: That was lovely. Again?"],"late":["Bess: Late? A princess is never late. Others are early.","Bess: Fashionably late. Emphasis on fashion.","Bess: I was distracted. He was very tall.","Bess: Oh dear. Do forgive me.","Bess: Time is a commoner's concern.","Bess: Next time I'll skip the flirting. Probably not.","Bess: Well, that was embarrassing. Briefly.","Bess: The box will forgive me. They always do.","Bess: I blame the traffic. And the dimples.","Bess: A small scandal. I've survived bigger."],"lost":["Bess: Gone. They'll write sonnets about me.","Bess: Shame. The tall one was cute.","Bess: Never chase a princess, boys.","Bess: Escaped. And not a scratch on my tiara.","Bess: Officers, call me. Actually, don't.","Bess: Never leave the palace without a spare plug.","Bess: Too slow, gentlemen. Story of my love life.","Bess: Freedom tastes like champagne.","Bess: A lady leaves before it gets awkward.","Bess: And scene."],"goal":["Bess: Rich again. Mother will be furious.","Bess: Enough for a new tiara. And a new crush.","Bess: Fortune favors the shameless.","Bess: Pack the gowns. Next kingdom.","Bess: Wealth suits me. Everything does.","Bess: Mother found my plug collection. The car ones. Mostly.","Bess: Darling city, it's been delicious.","Bess: I'll miss the men. Not the potholes.","Bess: Champagne for everyone. Well, for me.","Bess: A royal exit. Wave, smile, accelerate."],"rain":["Bess: Rain. My hair will never forgive this city.","Bess: Wet roads. Slow hands.","Bess: Wipers on. Composure on.","Bess: Somebody hold an umbrella over my car.","Bess: Dramatic weather. Fitting.","Bess: Rain makes everyone look romantic.","Bess: A princess doesn't sweat. She glistens. In rain.","Bess: Kissing in the rain is overrated. Mostly.","Bess: Slippery. Behave, tires.","Bess: Even the sky is weeping for me."],"snow":["Bess: Snow. How very regal.","Bess: Cold outside. Warm heart. Warmer gloves.","Bess: Careful, darling. Ice is a cruel lover.","Bess: Somebody build me a snow prince.","Bess: Winter ball weather.","Bess: Always carry a spare plug. A lady is prepared.","Bess: Slow and steady. I can do slow. Occasionally.","Bess: My tiara is freezing to my head.","Bess: Brrr. Hold me. Anyone.","Bess: Frosty roads, frosty princess."],"night":["Bess: Midnight. The best decisions happen now. Not wise ones.","Bess: The palace thinks I'm asleep.","Bess: City lights and bad ideas.","Bess: Night drives are for secrets.","Bess: Who's still awake? Besides me and trouble.","Bess: The moon is watching. Let it.","Bess: A lady's reputation dies after midnight.","Bess: Quiet streets. Loud thoughts.","Bess: Plug it in, darling. Gently.","Bess: Goodnight, city. Just kidding."],"crash":["Bess: Ow. That was not graceful.","Bess: Pardon me! Terribly sorry!","Bess: My tiara! Is my tiara alright?","Bess: A loose plug ruins everything. Ask any princess.","Bess: Rough. I prefer gentle. Usually.","Bess: Who put that there?","Bess: That will leave a mark. On the wall.","Bess: Oops. Royally.","Bess: I meant to do that. Obviously.","Bess: Bump and run. Story of my romances."],"drift":["Bess: Sideways, darling. Like a waltz.","Bess: Swing those hips. The car's, I mean.","Bess: One, two, three. One, two, three.","Bess: Elegant. Utterly elegant.","Bess: A little slide never hurt anyone.","Bess: Dance lessons finally paying off.","Bess: Loose in the back. Tight in the front.","Bess: Spin me again.","Bess: Did anyone see that? Please say yes.","Bess: Grace under pressure. And over curbs."],"boost":["Bess: Plugged in, fully charged, feeling royal.","Bess: Faster, darling. Faster.","Bess: Hold on to your crowns.","Bess: Oh my. That's quite a thrust.","Bess: Royal escort, top speed.","Bess: Whee! Ahem. I mean, onward.","Bess: I do enjoy a powerful engine.","Bess: Mind the dress!","Bess: Off like a scandal.","Bess: Make way for the princess!"],"dodge":["Bess: So sorry! Lovely to meet you!","Bess: Bow, peasant! Oh, he jumped.","Bess: Careful, handsome!","Bess: Royal procession, coming through!","Bess: Pardon my driving.","Bess: Nice reflexes. Call me.","Bess: Excuse me, darling!","Bess: They always run from me at first.","Bess: Graceful leap, sir.","Bess: Oh! Not you, the other one."],"fight":["Bess: Gentlemen, please. Fight over me instead.","Bess: How barbaric. Do continue.","Bess: My money's on the shirtless one.","Bess: No dueling without a princess present.","Bess: Boys will be boys. Sadly.","Bess: Someone call a referee. Or a priest.","Bess: Not my circus. Lovely clowns, though.","Bess: Fighting for honor? Or for me?","Bess: Mother taught me to look away. I didn't learn.","Bess: Shame. The handsome one's losing."],"siren":["Bess: Firemen. My favorite kind of uniform.","Bess: Make way. Someone needs them more than I do.","Bess: Godspeed, brave ones.","Bess: Is it terrible that I'm waving?","Bess: Heroes in a hurry.","Bess: Oh, the ladder truck. Be still, my heart.","Bess: I'll pull over. A lady knows when.","Bess: Sirens make everything feel urgent. Me too.","Bess: Hope everyone's alright.","Bess: Rescue me next. Kidding. Mostly."],"cruise":["Bess: Check the plugs before a long ride. Trust me.","Bess: The mechanic asked which plug. I blushed.","Bess: Spark plugs, charging plugs... I'm not fussy.","Bess: Top down, chin up.","Bess: Every street is a ballroom if you drive it right.","Bess: New spark plugs. I do love a snug fit.","Bess: Wind in my hair. Scandal in my heart.","Bess: Lovely day for a royal drive.","Bess: Wave to the commoners. Smile. Good.","Bess: I wonder who's single in this city.", "Bess: Ninja, darling. Notice me. That's an order.", "Bess: He bows politely. I'll take it as love.", "Bess: Kay again? How rude of her to be lovely."]};
 /* 올드킹(오딘, 파일 이름 odin) 대사(2026-12-12~13 사용자 승인, docs/ODIN_LINES.md 182줄 + 기술 obolt, 목소리 Kokoro bm_daniel .78 + 할아버지 효과 → sfx/odin/<상황>_<번호>.mp3, 킹2 세션). 문 앞 외 도시별 대사 없음 */
 const ODLINES={"welcome":["Old King: The old king rides again.","Old King: A new realm. Let us see it.","Old King: My ravens told me of this city.","Old King: Morning, mortals. Mind the staff.","Old King: Even kings must work sometimes.","Old King: My kingdom is gone. This city will do.","Old King: Wheels instead of a horse. Fine.","Old King: The day is young. I am not.","Old King: Let the old king drive.","Old King: Cloak in. Beard in. We ride."],"cargo":["Old King: A gift for someone. I shall deliver it.","Old King: Lighter than a crown.","Old King: Guarded like treasure.","Old King: Loaded. The king keeps his word.","Old King: I have carried heavier burdens.","Old King: Rest easy, little parcel.","Old King: Sealed with a king's promise.","Old King: To the destination. No detours.","Old King: Safe in the royal hold.","Old King: A small quest. I accept."],"door":["Old King: The king will knock himself.","Old King: A few steps. My knees will forgive me."],"race":["Old King: A contest? I never lose those.","Old King: Old, not slow.","Old King: Let the young ones try.","Old King: Fly, like my ravens.","Old King: I raced storms before you were born.","Old King: The crown goes to the swift.","Old King: Wind in my beard. Go!","Old King: Watch an old king run.","Old King: First to the end wins glory.","Old King: Hold on to your helmets."],"escape":["Old King: Guards? How tiresome.","Old King: A king answers to no one.","Old King: They chase a legend. Good luck.","Old King: My ravens will lead the way.","Old King: No time for courts today.","Old King: I have escaped wolves. These are puppies.","Old King: Into the fog we go.","Old King: The old fox still knows the roads.","Old King: Catch me if your horses can.","Old King: Forgive me, officers. Royal business."],"done":["Old King: Delivered. As foretold.","Old King: Remember this one, city.","Old King: The king's word is kept.","Old King: Well done, old man.","Old King: Glory, and a small tip.","Old King: My ravens will spread the news.","Old King: Victory tastes like mead.","Old King: Done. Bring me a throne.","Old King: Wisdom wins again.","Old King: Another quest complete."],"late":["Old King: Even kings are sometimes late.","Old King: Time is the one foe I cannot slay.","Old King: The runes did not warn me.","Old King: Hm. My ravens were napping.","Old King: A king apologizes. Rarely. Now.","Old King: Slower than I remember.","Old King: The fates were against me.","Old King: Next time, I ride faster.","Old King: Late. But with dignity.","Old King: Old bones, slow road."],"lost":["Old King: Lost in the mist. As planned.","Old King: They chased a shadow.","Old King: The old king vanishes again.","Old King: Wisdom beats speed.","Old King: Go home, guards. Rest.","Old King: My ravens saw them coming.","Old King: Gone, like winter wind.","Old King: A good chase. I almost enjoyed it.","Old King: Not today, not ever.","Old King: Quiet again. Good."],"goal":["Old King: The treasury grows.","Old King: Gold enough for a feast.","Old King: A king's ransom. Nearly.","Old King: Rich, and still humble. Mostly.","Old King: Fill the great hall!","Old King: Coins sing sweetly today.","Old King: The realm prospers.","Old King: Enough for a new cloak.","Old King: The ravens bring good news.","Old King: Wealth, earned the old way."],"rain":["Old King: Rain. The sky remembers old wars.","Old King: My beard will be wet for days.","Old King: Careful. Wet roads, old king.","Old King: The clouds weep. I do not.","Old King: A good day for thinking.","Old King: Rain sharpens the senses.","Old King: My ravens hate this weather.","Old King: The cloak keeps me dry. Mostly.","Old King: Slow down. Even legends slip.","Old King: Let it pour. We ride on."],"snow":["Old King: Snow. Ah, home.","Old King: Winter is an old friend.","Old King: My beard matches the weather.","Old King: Cold roads. Careful hands.","Old King: The north wind greets me.","Old King: I have ridden through longer winters.","Old King: White world. Quiet world.","Old King: Snowflakes on the crown. Lovely.","Old King: Steady now. Ice bites.","Old King: Like the winters of my lost kingdom."],"night":["Old King: The night has many eyes.","Old King: Ravens rest. I do not.","Old King: Stars, old companions.","Old King: One eye open, always.","Old King: The moon lights the king's road.","Old King: Central Park sleeps. So should I.","Old King: Late hours suit old kings.","Old King: Wolves howl. Let them.","Old King: Darkness holds no fear for me.","Old King: Sleep is for younger men."],"crash":["Old King: Oof. My crown!","Old King: That was not wise.","Old King: Ah. My old back.","Old King: A king does not crash. He... lands.","Old King: Who put that there?","Old King: Forgive me, poor wall.","Old King: I have survived worse battles.","Old King: Hm. The runes said left.","Old King: My beard is tangled now.","Old King: Still standing. Barely."],"drift":["Old King: Like a longship turning!","Old King: Ha! The old king still has it.","Old King: Sideways, with style.","Old King: Cloak flying!","Old King: Smooth as a raven's wing.","Old King: I learned this on ice.","Old King: Turn, wheels. Obey your king.","Old King: A graceful curve. Naturally.","Old King: Feel that? That is wisdom.","Old King: Spin like the world tree."],"boost":["Old King: Fly, like the eight-legged steed!","Old King: Storm speed!","Old King: Feel the thunder!","Old King: Onward, to glory!","Old King: The wind obeys me now.","Old King: Hold my staff. Faster!","Old King: Like a falling star!","Old King: The ravens cannot keep up!","Old King: Ride the storm!","Old King: Old king, new speed!"],"dodge":["Old King: Make way for the king!","Old King: Step aside, good people.","Old King: Sorry! Royal hurry!","Old King: Wise choice. Move.","Old King: Bow later. Run now!","Old King: Careful, my children.","Old King: The king passes. Kindly.","Old King: Mind the staff!","Old King: Look up from your phone, child!","Old King: Forgive me. Long beard, short temper."],"fight":["Old King: You challenge a king?","Old King: I have fought giants, boy.","Old King: Old, but not weak.","Old King: My staff is bored.","Old King: Kneel, and I may forgive you.","Old King: The wisdom of a thousand battles.","Old King: Come. Learn something.","Old King: You fight like a young wolf. Badly.","Old King: Enough. Go home.","Old King: A king never backs down."],"siren":["Old King: Healers in a hurry. Make way.","Old King: Let them pass. Lives matter more.","Old King: Brave ones. I salute them.","Old King: Even a king gives way.","Old King: Fire riders. Go swiftly.","Old King: A worthy cause. Pass.","Old King: Someone needs help. Hurry, friends.","Old King: The kingdom's true heroes.","Old King: I yield. Gladly.","Old King: May the gods speed them."],"cruise":["Old King: A fine road for an old king.","Old King: My ravens circle above.","Old King: Oak and I should play chess again.","Old King: They forgot my kingdom. I have not.","Old King: Every road is a story.","Old King: Humming an old war song.","Old King: Navis asked me what love is. Hm.","Old King: Bess calls me grandfather. I allow it.","Old King: The runes say: keep going.","Old King: Just an old man, out for a ride."],"obolt":["Old King: Strike from the sky!"]};
-function heroLines(){const c0=heroChar(),c=c0==='jamie'?'jack':c0/* 제이미(2026-12-15): 대사·목소리가 아직 없어 잭 것을 임시로 씀 */,J=c==='jack',BK=c==='blackred',PX=c==='pixie',NV=c==='navis',DD=c==='deepdark',SR=c==='ember',BS=c==='bess',OK=c==='oak',OD=c==='odin',RC=c==='rachel';if(heroLines.ch===(J||BK||PX||NV||DD||SR||BS||OK||OD||RC?c:'kay'))return;heroLines.ch=J||BK||PX||NV||DD||SR||BS||OK||OD||RC?c:'kay';
-  for(const k of Object.keys(LINES))delete LINES[k];Object.assign(LINES,RC?RLINES:OD?ODLINES:OK?OLINES:BS?BSLINES:SR?SLINES:DD?DLINES:J?JLINES:BK?BLINES:NV?NLINES:PX?PLINES:KLINES);   /* 블랙레드 임시: 잭 대사에 이름만 바꿈(목소리·자막 없음) */
+/* 크리스 대사(2026-12-16 크리스1, docs/CHRIS_LINES.md 126줄, 척 베이스 느낌의 자신만만한 말투 + 영어 학습용 쉬운 문장). 목소리는 아직 없음(sfx/chris/ 없음 → 조용히 건너뜀). 없는 상황은 cruise로 */
+const CLINES_D={"welcome": ["Chris: I'm Chris Hartman. And this is my school.", "Chris: New day. Same me. Lucky school.", "Chris: Smile, everyone. I'm here.", "Chris: Good morning, Ellis Hartman. Did you miss me?", "Chris: Bow tie on. Let's begin.", "Chris: Rule one: never be boring.", "Chris: I don't walk into a room. I arrive.", "Chris: Let's make today interesting."], "cargo": ["Chris: A package for me? Of course it is.", "Chris: I don't carry things. But I'll make an exception.", "Chris: Careful. This is worth more than your car.", "Chris: Don't worry. I never drop anything important.", "Chris: Special delivery. Very special.", "Chris: I'll take it. Hartmans finish what they start.", "Chris: Is it a gift? It's always a gift.", "Chris: Light as a feather. Heavy as a secret."], "door": ["Chris: Wait here. I won't be long.", "Chris: Knock, knock. It's me."], "race": ["Chris: The bell is ringing. Fine. I'll run. Elegantly.", "Chris: Late? Hartmans are never late.", "Chris: Watch me. This is how you win.", "Chris: First place is the only place.", "Chris: Let's go. I hate waiting.", "Chris: Ready, set... too slow. I already left.", "Chris: Run fast. Look good. Repeat.", "Chris: Nobody beats me in my own hallway."], "escape": ["Chris: A hall monitor? How cute.", "Chris: Catch me if you can.", "Chris: I have a pass. Somewhere.", "Chris: Not today, Mr. Monitor.", "Chris: Skip class? I call it a study break.", "Chris: Walk fast. Don't look back.", "Chris: They can chase. They can't catch.", "Chris: Rules are more like suggestions."], "done": ["Chris: Done. Was there ever a doubt?", "Chris: Perfect. As usual.", "Chris: Mission complete. You're welcome.", "Chris: Easy. Next, please.", "Chris: That's how a Hartman does it.", "Chris: Another win. I'm not even tired.", "Chris: Too easy. Give me something harder.", "Chris: Nailed it. Again."], "late": ["Chris: Late? I prefer 'fashionably late'.", "Chris: Okay. That one got away.", "Chris: Even I can't be perfect. Almost.", "Chris: Next time, I start earlier. Maybe.", "Chris: The clock was against me. Rude.", "Chris: Fine. Nobody saw that.", "Chris: A small mistake. A big lesson.", "Chris: Note to self: walk faster."], "lost": ["Chris: Well. That was not my best day.", "Chris: It's gone. Let's not talk about it.", "Chris: Every king loses a battle sometimes.", "Chris: Bad luck. Not bad style.", "Chris: I'll get it back. I always do.", "Chris: Okay. Deep breath. Try again.", "Chris: That's life. Next one is mine.", "Chris: Lost one. Not the war."], "goal": ["Chris: The trip fund is full. Pack your bags.", "Chris: We did it. I mean, I did it.", "Chris: Field trip, here we come.", "Chris: Money talks. Ours says 'let's go'.", "Chris: Goal reached. Time to celebrate.", "Chris: Book the best hotel. Trust me.", "Chris: Everyone's coming. Thanks to me.", "Chris: That's what I call a school project."], "rain": ["Chris: Rain? My shoes are Italian.", "Chris: Umbrella, please. Anyone?", "Chris: Wet hair. Still perfect.", "Chris: I don't like rain. Rain likes me.", "Chris: Careful. The floor is wet."], "snow": ["Chris: Snow. Time for my good scarf.", "Chris: It's cold. Walk faster.", "Chris: Snowball fight? Not in this jacket.", "Chris: White streets. Very elegant.", "Chris: Winter suits me."], "night": ["Chris: The city looks better at night.", "Chris: Night is my favorite time.", "Chris: Everyone's asleep. More fun for me.", "Chris: The lights are on. So am I.", "Chris: Late night. Big ideas."], "crash": ["Chris: Ow. That was not elegant.", "Chris: Who put that there?", "Chris: My jacket! Is it okay?", "Chris: Fine. I meant to do that.", "Chris: Ouch. Don't tell anyone."], "drift": ["Chris: Smooth. Like me.", "Chris: Style points. Lots of them.", "Chris: Did you see that? Of course you did."], "boost": ["Chris: Watch this.", "Chris: Full speed. Hold my bow tie.", "Chris: Faster. Always faster."], "dodge": ["Chris: Excuse me. Coming through.", "Chris: Sorry! My fault. Kind of.", "Chris: Make way, please.", "Chris: Oops. Nice shoes, by the way.", "Chris: Pardon me."], "fight": ["Chris: Not my problem. Not my fight.", "Chris: Calm down, gentlemen.", "Chris: Use your words, not your hands.", "Chris: I'll just walk around this.", "Chris: Drama. I love drama. From far away."], "siren": ["Chris: Sirens. Not for me, I hope.", "Chris: Let them pass. Stay calm.", "Chris: Someone's in trouble. Not me. Today.", "Chris: Step aside. Big city things."], "cruise": ["Chris: Nice day for a walk.", "Chris: Look at this school. Not bad.", "Chris: Hello. Yes, it's me.", "Chris: Smile. Someone is always watching.", "Chris: I know everyone here. Everyone knows me.", "Chris: Good hair day. Every day.", "Chris: What's next on my list?", "Chris: Be nice. It's free.", "Chris: I like this hallway. It likes me.", "Chris: Who wants to hear a secret? Not you.", "Chris: Take your time. Life is short. Shoes are expensive.", "Chris: Keep walking. Look important.", "Chris: Big plans today.", "Chris: Every hallway is a runway.", "Chris: Stay classy, Manhattan."], "city_manhattan": ["Chris: Manhattan. My home. My city.", "Chris: New York. The only place to be.", "Chris: Yellow cabs. Tall towers. Me.", "Chris: This city never sleeps. Neither do I.", "Chris: Forty-sixth Street. My street."]};const CLINES=()=>CLINES_D;
+function heroLines(){const c0=heroChar(),c=(c0==='jamie')?'jack':c0/* 제이미(2026-12-15): 대사·목소리가 아직 없어 잭 것을 임시로 씀 */,J=c==='jack',BK=c==='blackred',PX=c==='pixie',NV=c==='navis',DD=c==='deepdark',SR=c==='ember',BS=c==='bess',OK=c==='oak',OD=c==='odin',RC=c==='rachel',CR=c==='chris';if(heroLines.ch===(J||BK||PX||NV||DD||SR||BS||OK||OD||RC||CR?c:'kay'))return;heroLines.ch=J||BK||PX||NV||DD||SR||BS||OK||OD||RC||CR?c:'kay';
+  for(const k of Object.keys(LINES))delete LINES[k];Object.assign(LINES,CR?CLINES():RC?RLINES:OD?ODLINES:OK?OLINES:BS?BSLINES:SR?SLINES:DD?DLINES:J?JLINES:BK?BLINES:NV?NLINES:PX?PLINES:KLINES);   /* 블랙레드 임시: 잭 대사에 이름만 바꿈(목소리·자막 없음) */
   for(const k in lineBag)delete lineBag[k];for(const k in kayBuf)delete kayBuf[k]}
 let lastLine='',lastKey='';
 /* 같은 상황 대사는 한 바퀴 다 나오기 전엔 다시 안 나온다(섞은 순서대로 꺼냄). 새로 섞을 때 방금 한 말이 맨 앞에 오지 않게 한다 */
@@ -5719,14 +5852,17 @@ const heroVol=ch=>ch==='rachel'?.74/* 레이첼 녹음이 케이보다 약 3.5dB
 function kaySay(key){
   if(!AC||muted)return;
   const b=kayBuf[key];
-  if(!b){if(b!==null){kayBuf[key]=null;const t0=performance.now();fetch((heroLines.ch==='jack'?'sfx/jack/':heroLines.ch==='navis'?'sfx/navis/':heroLines.ch==='pixie'?'sfx/pixie/':heroLines.ch==='blackred'?'sfx/blackred/':heroLines.ch==='deepdark'?'sfx/deepdark/':heroLines.ch==='ember'?'sfx/ember/':heroLines.ch==='bess'?'sfx/bess/':heroLines.ch==='oak'?'sfx/oak/':heroLines.ch==='odin'?'sfx/odin/':heroLines.ch==='rachel'?'sfx/rachel/':'sfx/kay/')+key+'.mp3').then(r=>r.arrayBuffer()).then(x=>AC.decodeAudioData(x)).then(x=>{kayBuf[key]=x;if(running&&lastKey===key&&performance.now()-t0<1500)kaySay(key)}).catch(()=>{delete kayBuf[key]})}return}
+  if(!b){if(b!==null){kayBuf[key]=null;const t0=performance.now();fetch((heroLines.ch==='jack'?'sfx/jack/':heroLines.ch==='chris'?'sfx/chris/':heroLines.ch==='navis'?'sfx/navis/':heroLines.ch==='pixie'?'sfx/pixie/':heroLines.ch==='blackred'?'sfx/blackred/':heroLines.ch==='deepdark'?'sfx/deepdark/':heroLines.ch==='ember'?'sfx/ember/':heroLines.ch==='bess'?'sfx/bess/':heroLines.ch==='oak'?'sfx/oak/':heroLines.ch==='odin'?'sfx/odin/':heroLines.ch==='rachel'?'sfx/rachel/':'sfx/kay/')+key+'.mp3').then(r=>r.arrayBuffer()).then(x=>AC.decodeAudioData(x)).then(x=>{kayBuf[key]=x;if(running&&lastKey===key&&performance.now()-t0<1500)kaySay(key)}).catch(()=>{delete kayBuf[key]})}return}
   kayT=performance.now();
   try{if(kaySrc)kaySrc.stop()}catch(e){}
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=heroVol(heroLines.ch);   /* 네이비스 녹음이 잭보다 약 3.5dB 커서 줄임 */s.connect(g);g.connect(master);s.start();kaySrc=s;kayMouth.say(b)}
 /* 말할 때 입 벌리기(2026-12-12 입벌림개선1 사용자 선택, tools/characters/mouth.js): 목소리 소리로 음절마다 입을 열고 닫는다.
    걷는 인물·운전석 인물이 몸 geometry를 함께 써서 한 번 움직이면 둘 다 바뀐다. 입 자리 찾기(PC 약 30ms)는 모델을 받은 뒤 한가할 때 한 번. 입 모양은 대사마다 처음 틀 때 한 번 계산(약 10ms) */
+/* 학교 학생 NPC가 말할 때 입(2026-12-15 미고5): npcSay(id, AudioBuffer) → 그 모델(NPCM)의 입을 소리에 맞춰 연다. 매 프레임 npcMouthTick */
+const NPCTALK={};function npcSay(c,b){const P=NPCM[c];if(!P||!window.Mouth||!AC)return;P.then(M=>{if(!M.mo)return;try{if(!b.__mt)b.__mt=Mouth.track(Mouth.feats(b.getChannelData(0),b.sampleRate,60),60,.8);NPCTALK[c]={M,tr:b.__mt,t0:AC.currentTime}}catch(e){}})}
+function npcMouthTick(){for(const c in NPCTALK){const q=NPCTALK[c],i=Math.floor((AC.currentTime-q.t0)*60);if(muted||i>=q.tr.open.length){q.M.mo.set(0,0);delete NPCTALK[c]}else if(i>=0)q.M.mo.set(q.tr.open[i],q.tr.round[i])}}
 const kayMouth={M:null,tr:null,t0:0,on:0,
-  prep(M,id){M.heads=M.heads||[];this.M=M;M.fid=id;if(!window.Mouth)return;const go=()=>{try{const b=M.G.find(o=>o.name==='body');M.mo=b?Mouth.setup(M,b.g,null,{id}):null;if(M.mo)for(const h of M.heads)M.mo.attach(h)}catch(e){M.mo=null;window.__mouthErr=e.message}};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:3000});else setTimeout(go,300)},
+  prep(M,id){M.heads=M.heads||[];if(id===kayModel.ch)this.M=M;M.fid=id;   /* 학생 NPC 모델(npcChar)은 주인공 입(this.M)을 빼앗지 않게: 받을 때 kayModel.ch는 이미 주인공으로 돌아와 있음(미고5) */if(!window.Mouth)return;const go=()=>{try{const b=M.G.find(o=>o.name==='body');M.mo=b?Mouth.setup(M,b.g,null,{id}):null;if(M.mo)for(const h of M.heads)M.mo.attach(h)}catch(e){M.mo=null;window.__mouthErr=e.message}};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:3000});else setTimeout(go,300)},
   head(M,h){(M.heads||(M.heads=[])).push(h);if(M.mo)M.mo.attach(h)},
   say(b){const M=this.M;if(!M||!M.mo)return;try{if(!b.__mt)b.__mt=Mouth.track(Mouth.feats(b.getChannelData(0),b.sampleRate,60),60,.8);this.tr=b.__mt;this.t0=AC.currentTime;this.on=1}catch(e){this.on=0}},
   tick(){const M=this.M;if(!this.on||!M||!M.mo)return;const tr=this.tr,i=Math.floor((AC.currentTime-this.t0)*60),eo=kayFace.op||0;if(muted||!tr||i>=tr.open.length){this.cur=this.cr=0;M.mo.set(eo,0);this.on=0;return}if(i>=0){this.cur=tr.open[i];this.cr=tr.round[i];M.mo.set(Math.max(this.cur,eo),this.cr)}}};   /* eo: 상황 표정의 입 벌림(kayFace.op)보다 덜 닫히게 *//* 케이 표정(2026-12-14 케이표정개선1 사용자 선택: 말할 때 눈·눈썹 B, 깜빡임 B). 게임 모델 json의 morph(MakeHuman 표정)를 몸·눈썹·속눈썹 점에 직접 더한다.
@@ -5779,13 +5915,13 @@ function kayAmbient(dt){   // 날씨·깊은 밤·일 없이 달리기, 부스�
 const GOAL=CITY.goal;let goalDone=!!(trip&&trip.goal);
 {const r=document.createElement('div');r.className='trRow';const f=$('#b-foot');f.insertAdjacentHTML('afterbegin','<i class="knob"></i><i class="ic car"></i><i class="ic ped"></i>');f.setAttribute('aria-label','Get out / Get in');
  const n=document.createElement('button');n.id='b-nav';n.type='button';n.setAttribute('aria-label','Navigation on / off');n.innerHTML='<i></i>';n.classList.toggle('off',navOff());n.addEventListener('click',toggleNav);   // 네비 끄고 켜기(2026-12-04 사용자 요청): 끄면 미니맵 가이드선 없음, PC는 N키
- const c=document.createElement('button');c.id='b-shot';c.type='button';c.setAttribute('aria-label','Screenshot');c.innerHTML='<i></i>';r.append(n,f,c);$('.tr').prepend(r,$('#wx'));c.addEventListener('click',takeShot)}
+ const c=document.createElement('button');c.id='b-shot';c.type='button';c.setAttribute('aria-label','Screenshot');c.innerHTML='<i></i>';n.style.display='none';/* 네비 버튼 삭제(2026-12-15 사용자 요청): 화면에서만 뺌, 네비는 켜진 채 */r.append(n,f,c);$('.tr').prepend(r,$('#wx'));c.addEventListener('click',takeShot)}
 {const g=document.createElement('button');g.id='b-set';g.type='button';g.setAttribute('aria-label','Settings');g.innerHTML='<i></i>';
  g.style.setProperty('--gear','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>')+'")');
  const v=document.createElement('button');v.id='b-view';v.type='button';v.setAttribute('aria-label','Driver view on / off');v.textContent='1P';v.classList.toggle('on',fpv());v.addEventListener('click',toggleView);$('#wx').after(g);g.after(v);/* 1인칭 버튼은 톱니 아래(윗줄에 넣으면 좁은 휴대폰에서 돈 상자와 겹침) */g.addEventListener('click',()=>{if(!paused)togglePause()})}$('#hud').append($('#mpill'));   // 오른쪽 위: 내리기 아이콘, 날씨 / 맨 위 가운데: 미션 한 줄
 // 화면 캡처: 누르는 순간 한 번 더 그려서 바로 읽는다(버퍼 보존 옵션 없이). 안드로이드·PC는 PNG를 바로 내려받아 저장(안드로이드는 사진첩에 보임), 아이폰만 공유 창.
 function takeShot(){
-  try{renderer.render(HALL.on?HALL.scene:scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
+  try{renderer.render(scene,camera);const v=renderer.domElement,W=v.width,H=v.height;
    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(v,0,0);
    const k=Math.min(W,H)/390,p=Math.round(14*k);g.font=`700 ${Math.round(13*k)}px Bungee, sans-serif`;g.textBaseline='bottom';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=6*k;g.fillStyle='#fff';
    g.fillText('갑자기 미국고등학생이 되었다 · '+String(CITY.name).toUpperCase(),p,H-p);
@@ -5832,6 +5968,7 @@ function fpSet(on){const P=player.parts;if(on&&P.inner)fpCockpit(P);
 let fpCar=null,fpWk=false;
 /* 걷기 1인칭(2026-12-08 사용자 승인 1안): 1P가 켜진 채 걸으면 눈높이 시점. 버드 모드·전망 카메라 동안은 3인칭으로 돌아가고 몸도 다시 보인다 */
 function fpWalk(){return onFoot&&!!walker.P&&fpv()&&!VP.k&&!BIRD.on}
+window.__fpWalk=fpWalk;
 function fpFoot(on){if(onFoot&&walker.P)walker.P.root.visible=!on;if(on===fpWk)return;fpWk=on;camera.near=on||fpOn?.05:.5;camera.updateProjectionMatrix()}
 function fpGloss(P,on){let r=P.inner;while(r.parent&&!r.parent.isScene)r=r.parent;r.traverse(o=>{if(!o.isMesh||!o.material)return;if(on){if(o.__fm)return;o.__fm=o.material;const cl=m=>{if(!m.specular&&m.roughness===undefined)return m;const c=m.clone();c.__fp=1;if(Object.prototype.hasOwnProperty.call(m,"onBeforeCompile")){c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey}if(c.specular)c.specular.setRGB(0,0,0);if(c.roughness!==undefined){c.roughness=1;c.metalness=0}return c};o.material=Array.isArray(o.material)?o.material.map(cl):cl(o.material)}else if(o.__fm){for(const m of [].concat(o.material))if(m.__fp)m.dispose();o.material=o.__fm;delete o.__fm}})}   // 1인칭 동안 내 차 재질만 복사해 반사를 끈다(보닛 하얀 번짐). 같은 색 다른 차와 2초마다 도는 낮밤 광택 조정은 원본 재질이라 영향 없음
 function fpHide(P,on){const m=P.models&&P.models[0];if(m&&m.KD){m.KD.K.g2.visible=!on;return}if(!m||!m.T)return;m.T.neck.visible=!on;for(const o of m.T.torso.children)if(o.isMesh)o.visible=!on;m.T.la.sh.visible=m.T.ra.sh.visible=!on}   // 몸통·팔은 숨기고 핸들에 붙인 손만 보인다
@@ -5917,7 +6054,7 @@ const MMZ={z:0};try{MMZ.z=Math.min(2,Math.max(0,+(localStorage.getItem('ca-mmzoo
 document.querySelectorAll('#mmZoom button').forEach(b=>{b.classList.toggle('on',+b.dataset.z===MMZ.z);b.addEventListener('click',e=>{e.stopPropagation();MMZ.z=+b.dataset.z;document.querySelectorAll('#mmZoom button').forEach(x=>x.classList.toggle('on',x===b));try{localStorage.setItem('ca-mmzoom',MMZ.z)}catch(e){}});b.addEventListener('pointerdown',e=>e.stopPropagation())});
 let hudT=0,locT=0;const _lq={d:0,nx:0,nz:0,e:null};
 function updateHUD(dt){
-  hudT-=dt;if(toastT>0){toastT-=dt;if(toastT<=0)el.toast.classList.remove('show')}if(ksubT>0){ksubT-=dt;if(ksubT<=0)$('#ksub').classList.remove('show','hi')}kayMouth.tick();kayFace.tick(dt);
+  hudT-=dt;if(toastT>0){toastT-=dt;if(toastT<=0)el.toast.classList.remove('show')}if(ksubT>0){ksubT-=dt;if(ksubT<=0)$('#ksub').classList.remove('show','hi')}kayMouth.tick();npcMouthTick();kayFace.tick(dt);
   el.boost.style.width=(boost*100).toFixed(1)+'%';
   if(el.nitroN!==nitro){el.nitroN=nitro;$('#nitro').textContent='×'+nitro}
   const emp=boost<=.02&&nitro===0;if(el.emp!==emp){el.emp=emp;$('#b-boost').classList.toggle('empty',emp);$('#t-boost').classList.toggle('empty',emp)}
@@ -6049,7 +6186,7 @@ function abilityTick(dt){const k=abilityKind();if(AB.look>0)AB.look-=dt;
   if(AB.wall&&!wallTick(AB.wall,dt))wallDone(AB.wall);
   for(let i=AB.fx.length-1;i>=0;i--)if(!AB.fx[i].tick(dt)){AB.fx[i].done();AB.fx.splice(i,1)}
   if(AB.fogT>0||AB.fogEl){if(!AB.fogEl){AB.fogEl=document.createElement('div');AB.fogEl.id='ab-fog';document.body.appendChild(AB.fogEl)}if(AB.fogT>0&&(stars===0||!running))AB.fogT=0;AB.fogT=Math.max(0,AB.fogT-dt);AB.fogEl.style.opacity=AB.fogT>0?1:0}
-  let b=AB.el;if(!b){b=AB.el=document.getElementById('b-ab');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skillBtn()})}const bird=typeof BIRD!=='undefined'&&BIRD.on,show=running&&!bird&&(onFoot||(!!k&&stars>0)),bk=onFoot?footSkill():k;
+  let b=AB.el;if(!b){b=AB.el=document.getElementById('b-ab');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skillBtn()})}const bird=typeof BIRD!=='undefined'&&BIRD.on,bk=onFoot?footSkill():k,show=running&&!bird&&(onFoot?bk!=='punch':(!!k&&stars>0));   // 펀치 버튼은 아예 안 띄움(2026-12-16 사용자 요청)
   if(b.hidden===show)b.hidden=!show;if(!show)return;if(b.dataset.k!==bk){b.dataset.k=bk;b.className=bk+(onFoot?' foot':'')}if(onFoot){b.style.setProperty('--p','360deg');return}
   b.style.setProperty('--p',AB.ready/AB.READY*360+'deg');b.classList.toggle('wait',!(AB.ready>0))}   // 켜진 동안 흰 테두리가 줄어든다(남은 시간)
 /* ---------- 메인 루프 ---------- */
@@ -6144,7 +6281,7 @@ function update(dt){
   else boost=Math.min(1,boost+dt*.04);   // 쓰지 않을 때는 천천히 저절로 찬다 (가득 차는 데 약 25초)
   if(!NOCAR)updatePickups(dt);
   const hit=stepVehicle(player,onFoot?IDLE_INP:inp,dt,player.parts===myParts?PLAYER_P:OTHER_P);
-  if(onFoot)stepWalker(dt);stepPunch(dt);stepLaser(dt);stepShake(dt);stepOak(dt);
+  if(onFoot)stepWalker(dt);try{missStep(dt)}catch(err){console.error(err)}stepPunch(dt);stepLaser(dt);stepShake(dt);stepOak(dt);
   if(CX.tick)CX.tick(dt,TICK);   // 도시 전용 매 프레임 일(파리: 알마 지하차도 순간 이동)
   if(VPTS.length)stepViewpoint(dt);
   if(STY.windPush)stepWind(dt);
@@ -6210,7 +6347,8 @@ function update(dt){
 
   // 카메라
   const fp=fpv()&&!onFoot&&player.parts.inner&&!VP.k&&!BIRD.on;fpSet(fp);const fw=fpWalk();fpFoot(fw);
-  const cyaw=onFoot?walker.camYaw:player.h,fx=Math.sin(cyaw),fz=Math.cos(cyaw),sp=onFoot?0:player.speed;
+  let cyaw=onFoot?walker.camYaw:player.h;if(onFoot&&!fw&&CX.camYaw){const v=CX.camYaw(walker);if(v!=null)cyaw=v}   // 도시 훅 CX.camYaw(걷는사람): 걷기 카메라 방향 바꾸기(2026-12-15 학교 교실 문·교실 안)
+  const fx=Math.sin(cyaw),fz=Math.cos(cyaw),sp=onFoot?0:player.speed;
   let back=onFoot?4.4:8.6+sp*.06,up=onFoot?2.5+walker.y:3.5+sp*.025;if(onFoot&&walker.og>0){const os=oakScale();back*=os;up=walker.y+2.5*os}   // OAK 쑥 자라기: 커진 만큼 카메라를 물린다
   /* 좁은 골목 카메라(2026-12-05, 카트만두 타멜·방콕 소이): 차가 벽 쪽에 붙어 달리면 바로 뒤 카메라도 벽에 붙어 벽이 화면 절반을 가렸다.
      카메라 자리 양옆 3.2m 안의 건물을 살펴 두 벽의 가운데로 옮기고(최대 2.2m), 좁을수록 조금 당긴다. 돌 때 늦게 따라온 카메라가 건물 안이면 차 쪽으로 당긴다. 넓은 길에서는 예전과 같다 */
@@ -6226,9 +6364,9 @@ function update(dt){
    if(onFoot&&WALKIN.length)k=Math.min(k,wiCam(act.x,act.z,camPos.x,camPos.z,walker.y));   // 걸어 들어가는 곳 안: 옆방 벽 너머로 카메라가 가지 않게
     camK+=(k-camK)*Math.min(1,dt*(k<camK?14:2.5))}
   camera.position.set(act.x+(camPos.x-act.x)*camK,camPos.y,act.z+(camPos.z-act.z)*camK);
-  if(HALL.on)hallCam();
   if(shake>0){camera.position.x+=rf(-1,1)*shake*.6;camera.position.y+=rf(-1,1)*shake*.4;shake=Math.max(0,shake-dt*2.5)}
   camLook.set(act.x+fx*(onFoot?2:5),onFoot?1.45+walker.y:1.2,act.z+fz*(onFoot?2:5));
+  if(!onFoot)LOOK.pit=0;else if(!fw&&LOOK.pit)camLook.y+=LOOK.pit*3;   // 걷기 시선 위아래(손가락 끌기)
   if(VP.k>0){const v=VP.on||VP.last,e=VP.k*VP.k*(3-2*VP.k);if(VP.on)VP.last=VP.on;   // 전망 카메라: 차 뒤 위쪽에서 바라볼 곳으로
     if(v){tmp.set(player.x-v.dx*22,v.h,player.z-v.dz*22);camera.position.lerp(tmp,e);
       camLook.lerp(tmp.set(player.x+v.dx*70,2,player.z+v.dz*70),e)}}
@@ -6239,13 +6377,13 @@ function update(dt){
   if(fw){const ey=walker.y+FP_EYE[1]+Math.sin((walker.bob||0)*4.4)*.012;   // 걷기 1인칭: 몸은 숨기고 눈높이에서 몸이 향한 쪽을 본다(시안 docs/mockups/walk_fpv.png 1안)
     camera.position.set(walker.x+fx*.1,ey,walker.z+fz*.1);camPos.copy(camera.position);
     if(shake>0){camera.position.y+=rf(-1,1)*shake*.08;shake=Math.max(0,shake-dt*2.5)}
-    camLook.set(walker.x+fx*12,ey-.7,walker.z+fz*12)}
+    camLook.set(walker.x+fx*12,ey-.7+LOOK.pit*12,walker.z+fz*12)}
   {const want=(keys.KeyQ||AB.look>0)&&running&&!paused&&!onFoot&&!BIRD.on&&!(VP.k>0)?1:0;LB.k=want?Math.min(1,LB.k+dt/.15):Math.max(0,LB.k-dt/.15)}
   if(LB.k>0&&!onFoot){const e=LB.k*LB.k*(3-2*LB.k);
     if(fp){const I=player.parts.inner;camera.position.lerp(I.localToWorld(tmp.set(FP_EYE[0]*.5,1.55,-2.7)),e);camLook.lerp(I.localToWorld(tmp.set(FP_EYE[0]*.5,1.1,-16)),e)}   // 1인칭: 차 안에서 보면 트렁크가 하얗게 번져 가려서, 뒤 범퍼 위로 옮겨 뒤 길을 본다
     else{let d=5.5;while(d>2&&inBuilding(act.x+fx*d,act.z+fz*d,.3))d-=1;   // 차 앞 5.5m(건물이면 당김), 높이 2.6m에서 뒤로 20m 앞을 본다
       camera.position.lerp(tmp.set(act.x+fx*d,2.6+sp*.01,act.z+fz*d),e);camLook.lerp(tmp.set(act.x-fx*20,1.2,act.z-fz*20),e)}}
-  camera.lookAt(camLook);
+  camera.lookAt(camLook);if(MISS.talkN)missCam();
   const fov=(fp||fw?70:62)+sp*(fp?.12:.22)+(inp.boost?8:0);if(Math.abs(camera.fov-fov)>.05){camera.fov+=(fov-camera.fov)*Math.min(1,dt*4);camera.updateProjectionMatrix()}
   if(BIRD.on)birdCam(dt);
   window.__sky.position.copy(camera.position);
@@ -6277,16 +6415,17 @@ function frame(now){
   requestAnimationFrame(frame);
   let dt=Math.min(.05,(now-last)/1000);last=now;
   applyEnv(dt);
+  if(CITYJOB&&!CITYJOB.done&&(running||!document.getElementById('splash'))){const need=running&&(BIRD.on||!(CX.cityWait&&CX.cityWait()));cityJobStep(need?1e9:!$('#loading').hidden?40:running?8:14)}   // 미룬 도시 만들기: 회사 로고가 떠 있는 동안은 쉬고(로고가 빨리 걷히게), 첫 화면 14ms, 로딩 화면(가려짐) 40ms, 학교 안 8ms씩. 학교 밖·버드뷰면 한 번에 끝낸다
   if(running&&!paused){const steps=dt>.025?2:1;try{for(let s=0;s<steps;s++)update(dt/steps)}catch(err){console.error(err)}}   // 한 곳에서 오류가 나도 화면은 계속 그린다
   else if(!running){ // 타이틀 화면: 천천히 도는 카메라
-    elapsed+=dt;if(NOCAR){if(!HALL.scene)hallBuild();const H=HALL,t=elapsed*.08,zz=H.HZ+4+(1-Math.cos(t))*11;camera.position.set(H.HX+Math.sin(t*1.7)*.5,1.75,zz);camera.lookAt(H.HX+Math.sin(t*1.3)*.8,1.5,zz+10)}else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
+    elapsed+=dt;if(NOCAR&&CX.titleCam)CX.titleCam(elapsed,camera);else{   // 첫 화면 배경: 학교 복도를 천천히 걷는 카메라(2026-12-15 사용자 요청)
     const a=elapsed*.06;const TR=CITY.titleR||150;camera.position.set(TITLE_C[0]+Math.sin(a)*TR,CITY.titleH||70,TITLE_C[1]+Math.cos(a)*TR);camera.lookAt(TITLE_C[0],10,TITLE_C[1])}   // titleR·titleH: 도시별 시작 화면 카메라 거리·높이(잠실 2026-12-09)window.__sky.position.copy(camera.position);
     for(const t of traffic){updateTraffic(t,dt);syncMesh(t,false)}
   }
   if(running){try{updateHUD(dt);drawMini()}catch(err){console.error(err)}}
   if(STREAM){const fly=running&&!BIRD.on,c=fly?act:camera.position;TILES.t-=dt;if(TILES.t<=0){TILES.t=.25;fly?streamCity(c.x,c.z):streamCity(c.x,c.z,player.x,player.z)}pumpCity(fly?TKEY(c.x,c.z):null)}   // 버드뷰: 새 아래 지도를 불러온다(차 둘레도 남김)
   camera.updateMatrixWorld();cullFar(camera);carLOD(traffic,camera.position);carLOD(police,camera.position);carLOD(parked,camera.position);
-  renderer.render(HALL.on||(NOCAR&&!running)?HALL.scene:scene,camera);
+  renderer.render(scene,camera);
 }
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
@@ -6326,7 +6465,7 @@ function startGame(){
   NOCAR?toast('School hallway','Walk to the EXIT at the end of the hall'):toast('Welcome to '+CITY.name,'Drive to the dot on the minimap to start a mission',line(LINES['city_'+CITY.id]&&Math.random()<.4?'city_'+CITY.id:'welcome'));
 }
 // 시작 버튼: 전체화면으로 바꾸고, 잠깐 로딩 화면을 보여 준 뒤 시작한다
-window.__hallLeave=()=>hallLeave();window.__nocar=()=>({running,onFoot,hall:HALL.on,mk:marker.g.visible,pk:pickups.length,stars,tr:traffic.length});   // 시험용
+window.__nocar=()=>({running,onFoot,mk:marker.g.visible,pk:pickups.length,stars,tr:traffic.length});   // 시험용
 const TIPS=NOCAR?['Walk to the EXIT at the end of the school hallway','Out on W 46th St you can walk anywhere in Midtown','Cars stop for you at crosswalks. Mostly']:['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
 /* 주소 옮기기·다시 불러오기는 모두 여기로(2026-12-08 사용자 요청: Tap에서 켠 전체 화면이 끝까지 유지되게, 어떤 경로로도 맨 위 페이지를 새로 열지 않기).
    url: 갈 주소('/?city=paris&go=1'), 없으면 지금 도시 다시 불러오기. top: 주소창에 보일 주소('/?city=paris')
@@ -6374,38 +6513,38 @@ const HOWTO=(()=>{
     ja:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>',
     es:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>'};
   const L={
-  ko:{n:'한국어',sub:'게임하는법',tabs:['기본 사용법','미션','내리기·다른 차'],ok:'확인',
-    goal:g=>`미니맵의 점으로 가면 임무가 시작돼요. ${g}을 모으면 수학여행 경비가 채워져요.`,ph:'📱 휴대폰',pc:'⌨️ PC 키보드',
-    touch:[['핸들','왼쪽·오른쪽 절반을 누르고 있으면 그쪽으로 돌아요'],['페달','누르면 앞으로 가요'],['기어 D·R','누를 때마다 D↔R. R에서 페달은 브레이크, 멈추면 후진'],['BOOSTER','페달을 누른 채 한 번 누르면 3초 부스트'],['톱니','일시정지·버드뷰·소리'],['📷 · 🧭 · 1P','사진 · 내비 · 1인칭 시점']],
-    keys:[['W A S D · ←↑→↓','가속 · 브레이크/후진 · 방향'],['Space','사이드 브레이크(드리프트)'],['Shift','부스트'],['R','차가 끼었을 때 위치 초기화'],['Q (누르고 있기)','뒤돌아보기'],['X','내렸을 때 주먹 공격(마우스 왼쪽 클릭도)'],['B','버드뷰 (WASD 이동, E·Space 위, Q 아래, B·Esc 돌아가기)'],['N · V · C','내비 · 시점 · 사진'],['P·Esc·Tab · M','메뉴 열기(일시정지) · 소리'],['↑↓ · Enter (메뉴)','메뉴에서 고르기 · 누르기'],['F · E · Enter','차에서 내리기 · 타기 (걸을 땐 Shift 달리기)'],['Z · 1 · 2 · 3','미니맵 배율 (Z 차례로 / 1 300m · 2 1km · 3 전체)'],['O','전체 화면 켜기·끄기'],['H · ?','게임하는법 열기·닫기'],['Enter (첫 화면)','다음·출발 버튼 누르기']],
-    mIntro:'미니맵에 뜬 색 점으로 가면 임무가 시작돼요. 여러 임무가 번갈아 나와요.',
-    ms:[['🚗','등교 카풀','길가의 친구를 태워 종이 치기 전에 학교까지'],['🎒','친구 심부름','친구가 부탁한 물건을 싣고 목적지까지'],['📄','걸어서 전해 주기','가까이 세운 뒤 차에서 내려 걸어서 직접 전달'],['🔔','쉬는 시간 달리기','시간 안에 체크포인트를 차례로 통과'],['🚨','무단결석 단속 피하기','단속 순찰차와 60m 넘게 떨어져 있으면 별이 하나씩 사라져요. 잡히면 벌금']],
-    tipH:'팁',tip:'파란 부스터 통을 주우면 여분이 최대 3개 쌓여요. 옆으로 미끄러지는 드리프트는 보너스 돈!',
-    f:['차에서 내리기','📱 오른쪽 위 동그란 버튼 / ⌨️ F·E·Enter','걸을 땐 📱 왼쪽 패드 / ⌨️ 방향키·WASD로 움직여요. Shift를 누르고 있으면 달려요','다시 타기','내 차 옆에서 같은 버튼을 누르면 다시 타요','다른 차 타기','길에 있는 아무 차 옆에서 버튼을 누르면 그 차를 타고 달릴 수 있어요','⚠️ 남의 차를 타면 도난 신고가 들어가 경찰 별이 하나 늘어요']},
-  en:{n:'English',sub:'How to play',tabs:['Basics','Missions','Get out · Other cars'],ok:'Got it',
-    goal:g=>`Drive to the dot on the minimap to start a mission. Earn ${g} to fill the school trip fund.`,ph:'📱 Phone',pc:'⌨️ PC keyboard',
-    touch:[['Wheel','Hold the left or right half to turn that way'],['Pedal','Hold to drive forward'],['Gear D·R','Tap to switch D↔R. In R the pedal brakes, then reverses'],['BOOSTER','Tap once while on the pedal for 3 seconds of boost'],['Gear icon','Pause · Bird view · Sound'],['📷 · 🧭 · 1P','Photo · Navigation · Driver view']],
-    keys:[['W A S D · ←↑→↓','Accelerate · Brake/Reverse · Steer'],['Space','Handbrake (drift)'],['Shift','Boost'],['R','Reset the car when stuck'],['Q (hold)','Look back'],['X','Punch on foot (or left click). NAVIS fires a palm laser'],['B','Bird view (WASD move, E·Space up, Q down, B·Esc back)'],['N · V · C','Navigation · View · Photo'],['P·Esc·Tab · M','Open menu (pause) · Sound'],['↑↓ · Enter (menu)','Choose · Select in the menu'],['F · E · Enter','Get out · Get in (on foot, hold Shift to run)'],['Z · 1 · 2 · 3','Minimap zoom (Z cycles / 1 300m · 2 1km · 3 ALL)'],['O','Fullscreen on/off'],['H · ?','Open/close How to play'],['Enter (start screen)','Next · Start']],
-    mIntro:'Drive to a colored dot on the minimap to start a mission. Missions take turns.',
-    ms:[['🚗','Carpool to school','Pick up a classmate and reach school before the bell'],['🎒','Favor for a friend','Carry what a friend asked for to the destination'],['📄','Hand it over','Park close, get out and walk it over yourself'],['🔔','Bell dash','Pass the checkpoints in order before time runs out'],['🚨','Truancy patrol','Stay more than 60 m from the patrol and your stars drop one by one. Get caught and you pay a fine']],
-    tipH:'Tips',tip:'Pick up blue booster canisters to store up to 3 spares. Sliding sideways in a drift earns bonus cash!',
-    f:['Get out','📱 Round button, top right / ⌨️ F·E·Enter','On foot, move with 📱 the left pad / ⌨️ arrow keys or WASD. Hold Shift to run','Get back in','Press the same button next to your car','Take another car','Press the button next to any car on the road to drive it away','⚠️ Taking someone else\'s car reports it stolen and adds a wanted star']},
-  ja:{n:'日本語',sub:'遊び方',tabs:['基本操作','ミッション','降りる・他の車'],ok:'OK',
-    goal:g=>`ミニマップの点へ行くとミッション開始。${g}を稼ぐと修学旅行の資金がたまります。`,ph:'📱 スマホ',pc:'⌨️ PCキーボード',
-    touch:[['ハンドル','左半分・右半分を押し続けるとその方向へ曲がります'],['ペダル','押すと前進'],['ギア D·R','押すたびに D↔R。R ではペダルがブレーキ、止まるとバック'],['BOOSTER','ペダルを押しながら1回押すと3秒ブースト'],['歯車','一時停止・バードビュー・サウンド'],['📷 · 🧭 · 1P','写真 · ナビ · 1人称視点']],
-    keys:[['W A S D · ←↑→↓','加速 · ブレーキ/バック · ハンドル'],['Space','サイドブレーキ（ドリフト）'],['Shift','ブースト'],['R','車が動けない時に位置リセット'],['Q（押し続ける）','後ろを見る'],['X','降りている時にパンチ（左クリックも可）'],['B','バードビュー（WASD 移動、E·Space 上昇、Q 下降、B·Esc 戻る）'],['N · V · C','ナビ · 視点 · 写真'],['P·Esc·Tab · M','メニューを開く（一時停止） · サウンド'],['↑↓ · Enter（メニュー）','メニューで選ぶ · 決定'],['F · E · Enter','車を降りる · 乗る（歩く時は Shift で走る）'],['Z · 1 · 2 · 3','ミニマップ倍率（Z 順番に / 1 300m · 2 1km · 3 全体）'],['O','全画面 オン・オフ'],['H · ?','遊び方を開く・閉じる'],['Enter（最初の画面）','次へ · スタート']],
-    mIntro:'ミニマップの色の点へ行くとミッション開始。いろいろなミッションが順番に出ます。',
-    ms:[['🚗','相乗りで登校','道ばたの友だちを乗せて、ベルが鳴る前に学校へ'],['🎒','友だちのおつかい','友だちに頼まれた物を目的地まで'],['📄','歩いて手渡し','近くに停めて車を降り、歩いて直接届けます'],['🔔','休み時間ダッシュ','時間内にチェックポイントを順番に通過'],['🚨','サボり取り締まりから逃げる','パトロールから60m以上離れていると星がひとつずつ消えます。捕まると罰金']],
-    tipH:'ヒント',tip:'青いブースター缶を拾うと予備が最大3個たまります。横滑りのドリフトでボーナス！',
-    f:['車を降りる','📱 右上の丸いボタン / ⌨️ F·E·Enter','歩く時は 📱 左のパッド / ⌨️ 矢印キー·WASD で移動。Shift を押し続けると走ります','また乗る','自分の車の横で同じボタンを押すと乗れます','他の車に乗る','道にあるどの車でも、横でボタンを押せば乗って走れます','⚠️ 他人の車に乗ると盗難届が出て、手配の星がひとつ増えます']},
-  es:{n:'Español',sub:'Cómo jugar',tabs:['Básico','Misiones','Bajar · Otros coches'],ok:'Entendido',
-    goal:g=>`Ve al punto del minimapa para empezar una misión. Gana ${g} para completar el fondo del viaje escolar.`,ph:'📱 Móvil',pc:'⌨️ Teclado de PC',
-    touch:[['Volante','Mantén pulsada la mitad izquierda o derecha para girar'],['Pedal','Mantén pulsado para avanzar'],['Marcha D·R','Toca para cambiar D↔R. En R el pedal frena y luego va marcha atrás'],['BOOSTER','Tócalo una vez con el pedal pulsado: 3 segundos de turbo'],['Engranaje','Pausa · Vista aérea · Sonido'],['📷 · 🧭 · 1P','Foto · Navegación · Vista del conductor']],
-    keys:[['W A S D · ←↑→↓','Acelerar · Frenar/Atrás · Girar'],['Space','Freno de mano (derrape)'],['Shift','Turbo'],['R','Recolocar el coche si se atasca'],['Q (mantener)','Mirar atrás'],['X','Golpear a pie (o clic izquierdo)'],['B','Vista aérea (WASD mover, E·Space subir, Q bajar, B·Esc volver)'],['N · V · C','Navegación · Vista · Foto'],['P·Esc·Tab · M','Abrir menú (pausa) · Sonido'],['↑↓ · Enter (menú)','Elegir · Pulsar en el menú'],['F · E · Enter','Bajar · Subir (a pie, Shift para correr)'],['Z · 1 · 2 · 3','Zoom del minimapa (Z alterna / 1 300m · 2 1km · 3 todo)'],['O','Pantalla completa sí/no'],['H · ?','Abrir/cerrar Cómo jugar'],['Enter (pantalla inicial)','Siguiente · Empezar']],
-    mIntro:'Ve a un punto de color del minimapa para empezar una misión. Las misiones se van turnando.',
-    ms:[['🚗','Compartir coche al instituto','Recoge a un compañero y llega al instituto antes del timbre'],['🎒','Favor a un amigo','Lleva lo que te pidió un amigo al destino'],['📄','Entrega en mano','Aparca cerca, bájate y entrégalo a pie'],['🔔','Carrera del timbre','Pasa los puntos de control en orden antes de que acabe el tiempo'],['🚨','Patrulla de absentismo','Aléjate más de 60 m de la patrulla y las estrellas bajan una a una. Si te pillan, pagas una multa']],
-    tipH:'Consejos',tip:'Recoge las latas azules de turbo para guardar hasta 3 de reserva. ¡Derrapar de lado da dinero extra!',
-    f:['Bajar del coche','📱 Botón redondo arriba a la derecha / ⌨️ F·E·Enter','A pie, muévete con 📱 el pad izquierdo / ⌨️ flechas o WASD. Mantén Shift para correr','Volver a subir','Pulsa el mismo botón junto a tu coche','Coger otro coche','Pulsa el botón junto a cualquier coche de la calle y llévatelo','⚠️ Coger el coche de otro lo denuncia como robado y suma una estrella de búsqueda']}};
+  ko:{n:"한국어",sub:"게임하는법",tabs:["기본 사용법", "학교 생활", "학교 밖"],ok:"확인",
+    goal:g=>"복도 끝 EXIT로 나가면 맨해튼 46번가예요. 걸어서 학교와 거리를 돌아다녀요.",ph:"📱 휴대폰",pc:"⌨️ PC 키보드",
+    touch:[["왼쪽 패드", "누른 채 미는 쪽으로 걸어요"], ["달리기 버튼", "누르고 있으면 달려요"], ["톱니", "일시정지 · 버드뷰 · 소리"], ["📷 · 1P", "사진 · 시점 바꾸기"]],
+    keys:[["W A S D · ←↑→↓", "걷기"], ["Shift", "달리기"], ["B", "버드뷰 (WASD 이동, E·Space 위, Q 아래, B·Esc 돌아가기)"], ["V · C", "시점 · 사진"], ["P·Esc·Tab · M", "메뉴(일시정지) · 소리"], ["↑↓ · Enter (메뉴)", "메뉴에서 고르기"], ["Z · 1 · 2 · 3", "미니맵 확대 (Z 돌려가며 / 1 300m · 2 1km · 3 전체)"], ["O", "전체 화면 켜기·끄기"], ["H · ?", "게임하는법 열기·닫기"], ["Enter (첫 화면)", "다음 · 시작"]],
+    mIntro:"학교 안은 실제 건물처럼 걸어 들어가요.",
+    ms:[["🏫", "학교 안 걷기", "로비 · 사물함 복도 · 교실 101 · 카페테리아 · 강당. 화면 위 표시창에 층·방 이름과 수업 남은 시간이 나와요"], ["🔓", "사물함 열기", "사물함 앞에 서면 나오는 \"사물함 열기\" 버튼을 눌러요"], ["🪜", "2층 가기", "계단으로 올라가면 도서관과 교실이 더 있어요"], ["🧑‍🎓", "학교 친구들", "복도를 걷는 학생들 사이를 지나가 보세요"]],
+    tipH:"팁",tip:"미니맵의 학교 이름표(엘리스 하트먼 고등학교)를 보고 찾아가요.",
+    f:["복도에서 거리로", "시작은 학교 복도예요. 끝의 EXIT까지 걸어가요", "EXIT를 지나면 W 46th St로 나와요", "학교에 들어가기", "46번가 남쪽의 엘리스 하트먼 고등학교 정문으로 걸어 들어가요", "거리 걷기", "차가 횡단보도에서는 서 줘요. 그래도 길을 건널 땐 주변을 잘 보세요", "⚠️ 차가 많은 길에서는 조심해서 걸어요"]},
+  en:{n:"English",sub:"How to play",tabs:["Basics", "School life", "Outside"],ok:"Got it",
+    goal:g=>"Walk to the EXIT at the end of the hallway and you are on W 46th St in Manhattan. Explore the school and the streets on foot.",ph:"📱 Phone",pc:"⌨️ PC keyboard",
+    touch:[["Left pad", "Hold and push to walk that way"], ["Run button", "Hold to run"], ["Gear icon", "Pause · Bird view · Sound"], ["📷 · 1P", "Photo · Change view"]],
+    keys:[["W A S D · ←↑→↓", "Walk"], ["Shift", "Run"], ["B", "Bird view (WASD move, E·Space up, Q down, B·Esc back)"], ["V · C", "View · Photo"], ["P·Esc·Tab · M", "Open menu (pause) · Sound"], ["↑↓ · Enter (menu)", "Choose · Select in the menu"], ["Z · 1 · 2 · 3", "Minimap zoom (Z cycles / 1 300m · 2 1km · 3 ALL)"], ["O", "Fullscreen on/off"], ["H · ?", "Open/close How to play"], ["Enter (start screen)", "Next · Start"]],
+    mIntro:"Inside the school you walk through the building like a real one.",
+    ms:[["🏫", "Walk the school", "Lobby · locker hall · room 101 · cafeteria · auditorium. The panel at the top shows the floor, the room and the time left in class"], ["🔓", "Open a locker", "Stand at a locker and tap the \"Open locker\" button"], ["🪜", "Go upstairs", "Take the stairs for the library and more classrooms"], ["🧑‍🎓", "Your schoolmates", "Make your way through the students in the hall"]],
+    tipH:"Tips",tip:"Find the school on the minimap by its label, Ellis Hartman High School.",
+    f:["From hallway to street", "You start in the school hallway. Walk to the EXIT at the end", "Past the EXIT you come out on W 46th St", "Enter the school", "Walk in through the front doors of Ellis Hartman High School, south of 46th St", "Walking the streets", "Cars stop for you at crosswalks. Still, look around before you cross", "⚠️ Be careful on busy roads"]},
+  ja:{n:"日本語",sub:"遊び方",tabs:["基本操作", "学校生活", "学校の外"],ok:"OK",
+    goal:g=>"廊下の突き当たりのEXITから出ると、マンハッタンの46番街です。歩いて学校や街を探検しよう。",ph:"📱 スマホ",pc:"⌨️ PCキーボード",
+    touch:[["左のパッド", "押したまま倒した方向へ歩きます"], ["ダッシュボタン", "押し続けると走ります"], ["歯車", "一時停止・バードビュー・サウンド"], ["📷 · 1P", "写真 · 視点切り替え"]],
+    keys:[["W A S D · ←↑→↓", "歩く"], ["Shift", "走る"], ["B", "バードビュー（WASDで移動、E·Spaceで上、Qで下、B·Escで戻る）"], ["V · C", "視点 · 写真"], ["P·Esc·Tab · M", "メニュー（一時停止）· サウンド"], ["↑↓ · Enter（メニュー）", "メニューで選ぶ"], ["Z · 1 · 2 · 3", "ミニマップの拡大（Zで切り替え / 1 300m · 2 1km · 3 全体）"], ["O", "全画面 オン/オフ"], ["H · ?", "遊び方を開く/閉じる"], ["Enter（スタート画面）", "次へ · スタート"]],
+    mIntro:"学校の中は本物の建物のように歩いて入れます。",
+    ms:[["🏫", "学校の中を歩く", "ロビー · ロッカーの廊下 · 教室101 · カフェテリア · 講堂。画面上の表示で階・部屋の名前と授業の残り時間がわかります"], ["🔓", "ロッカーを開ける", "ロッカーの前に立つと出る「ロッカーを開ける」ボタンを押します"], ["🪜", "2階へ", "階段を上ると図書館や教室があります"], ["🧑‍🎓", "学校の友だち", "廊下を歩く生徒たちの間を進んでみましょう"]],
+    tipH:"ヒント",tip:"ミニマップのラベル（エリス・ハートマン高校）で学校を探そう。",
+    f:["廊下から街へ", "スタートは学校の廊下。突き当たりのEXITまで歩きます", "EXITを出るとW 46th Stに出ます", "学校に入る", "46番街の南にあるエリス・ハートマン高校の正面玄関から入ります", "街を歩く", "横断歩道では車が止まってくれます。それでも渡る前に周りを見ましょう", "⚠️ 車の多い道では気をつけて歩こう"]},
+  es:{n:"Español",sub:"Cómo jugar",tabs:["Básico", "Vida escolar", "Fuera"],ok:"Entendido",
+    goal:g=>"Camina hasta la salida EXIT al final del pasillo y saldrás a la calle W 46th, en Manhattan. Explora el instituto y las calles a pie.",ph:"📱 Móvil",pc:"⌨️ Teclado de PC",
+    touch:[["Pad izquierdo", "Mantén y empuja para caminar hacia allí"], ["Botón de correr", "Mantén pulsado para correr"], ["Engranaje", "Pausa · Vista aérea · Sonido"], ["📷 · 1P", "Foto · Cambiar vista"]],
+    keys:[["W A S D · ←↑→↓", "Caminar"], ["Shift", "Correr"], ["B", "Vista aérea (WASD mover, E·Space subir, Q bajar, B·Esc volver)"], ["V · C", "Vista · Foto"], ["P·Esc·Tab · M", "Menú (pausa) · Sonido"], ["↑↓ · Enter (menú)", "Elegir en el menú"], ["Z · 1 · 2 · 3", "Zoom del minimapa (Z alterna / 1 300m · 2 1km · 3 TODO)"], ["O", "Pantalla completa sí/no"], ["H · ?", "Abrir/cerrar Cómo jugar"], ["Enter (pantalla inicial)", "Siguiente · Empezar"]],
+    mIntro:"Dentro del instituto caminas por el edificio como en uno real.",
+    ms:[["🏫", "Recorre el instituto", "Vestíbulo · pasillo de taquillas · aula 101 · cafetería · auditorio. El panel de arriba muestra la planta, la sala y el tiempo que queda de clase"], ["🔓", "Abrir una taquilla", "Ponte frente a una taquilla y pulsa el botón «Abrir taquilla»"], ["🪜", "Subir al piso 2", "Por las escaleras hay biblioteca y más aulas"], ["🧑‍🎓", "Tus compañeros", "Abre paso entre los estudiantes del pasillo"]],
+    tipH:"Consejos",tip:"Encuentra el instituto en el minimapa por su etiqueta, Ellis Hartman High School.",
+    f:["Del pasillo a la calle", "Empiezas en el pasillo del instituto. Camina hasta la salida EXIT", "Al pasar el EXIT sales a la calle W 46th", "Entrar al instituto", "Entra por la puerta principal del Ellis Hartman High School, al sur de la calle 46", "Caminar por la calle", "Los coches paran en los pasos de peatones. Aun así, mira antes de cruzar", "⚠️ Ten cuidado en las calles con mucho tráfico"]}};
   const COL=['#ffb02e','#7dff8a','#5ad8ff','#ff4fa3','#ff3b55'],esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   let lang='en',tab=0;
   try{const s=localStorage.getItem('cx-howlang');if(L[s])lang=s;else{const n=(navigator.language||'').slice(0,2);if(L[n])lang=n}}catch(e){}
@@ -6519,24 +6658,24 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
       if(me&&!me.char&&!edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 예전 플레이어: 정보는 있으니 캐릭터만 받는다
       $('#idErr').textContent='';$('#idPanel').hidden=false;setTimeout(()=>{if(!isTouch)$('#idName').focus()},50)})};
   // 잭이 먼저·처음 골라진 값(2026-12-08 사용자 요청). 이미 정보를 넣은 예전 플레이어(char 없음)는 그대로 케이
-  const CHARS=[{id:'jamie',name:'JAMIE',tag:'Old money, new start'},{id:'rachel',name:'RACHEL',tag:'Sunshine with a secret'}];/* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
+  const CHARS=[{id:'jamie',name:'JAMIE',tag:'Old money, new start'},{id:'rachel',name:'RACHEL',tag:'Sunshine with a secret'},{id:'chris',name:'CHRIS',tag:"I'm Chris Hartman."}];/* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
   /* 예전 인물은 고르기에서 뺌(2026-12-15 사용자 선택, docs/WORLD.md: 선생님·교직원으로 나올 예정). 모델·대사·목소리 코드는 그대로 둠. ?char=jack 처럼 주소로는 아직 볼 수 있음 */const CHARS_OLD=[{id:'jack',name:'JACK',tag:'Knows every shortcut'},{id:'kay',name:'KAY',tag:'Loves the open road'},{id:'blackred',name:'BLACKRAY',tag:'Never shuts up'},{id:'pixie',name:'PIXIE',tag:'Small but trouble'},{id:'navis',name:'NAVIS',tag:'Half machine'},{id:'deepdark',name:'DEEPDARK',tag:'Nyx is watching'},{id:'ember',name:'EMBER',tag:'Fire in her hands'},{id:'oak',name:'OAK',tag:'Grows on you.'},{id:'bess',name:'BESS',tag:'Royalty at the wheel'}];   // 올드킹(2026-12-13 킹2, 파일 이름 odin): 10번째, 문구 사용자 선택 A   // 오크(2026-12-12 사용자 결정: 8번째 오크, 9번째 베스. 새인물가오갤나무 세션 모델)   // 베스(2026-12-11 공주5): 소개 문구 2026-12-12 사용자 선택 1번   // 세리나(2026-12-11 세리나4, 파일 이름 ember): 대사·목소리 미정이라 케이 대사에 이름만(요정과 같은 묶음), 팔 자세는 케이 값   /* 딥다크(2026-12-11 마녀5): 사용자 지정 6번째, 대사 DLINES·목소리 sfx/deepdark/ */   // 네이비스(2026-12-11 새인물 네뷸라 세션, 대사·목소리는 미정: 케이 대사에 이름만). 순서는 docs/decisions.md '인물 순서'   // 블랙레드 소개 문구는 임시(데드풀대사1 세션)
   let char='jamie',edit=false;
   // 카드 대기 동작(2026-12-08 사용자 선택: 잭 목 풀기, 케이 허리 돌리기): 고르기 창을 처음 열 때 chars/idle.js와 두 모델을 받아 카드 사진 자리에 직접 그린다. 못 받으면 사진 그대로. 움직임 줄이기 설정이면 하지 않는다
-  let idleOn=0;const chIdle=()=>{if(idleOn||matchMedia('(prefers-reduced-motion:reduce)').matches)return;idleOn=1;const sc=document.createElement('script');sc.src='chars/idle.js?v=373';
+  let idleOn=0;const chIdle=()=>{if(idleOn||matchMedia('(prefers-reduced-motion:reduce)').matches)return;idleOn=1;const sc=document.createElement('script');sc.src='chars/idle.js?v=375';
     sc.onload=chLive;document.head.appendChild(sc)};
   /* 카드를 누르면 그 인물이 인사 한 줄(sfx/<id>/welcome_n.mp3)을 말하고 카드 속 입이 소리에 맞춰 움직인다(2026-12-12 입벌림개선1 사용자 선택). 소리를 꺼 두면 하지 않는다 */
   let chSrc=null,chN=0;const chSay=(id,box)=>{if(muted||!window.Mouth||!window.CharIdleTalk||!box)return;if(!AC)initAudio();else if(AC.state==='suspended')AC.resume();if(!AC)return;try{if(chSrc)chSrc.stop()}catch(e){}chSrc=null;const k=++chN;
     fetch('sfx/'+(id==='jamie'?'jack':id)+'/welcome_'+(Math.random()*(id==='blackred'?6:10)|0)+'.mp3').then(r=>r.arrayBuffer()).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==chN||char!==id||$('#chPanel').hidden)return;
       const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=heroVol(id);s.connect(g);g.connect(master);const t0=AC.currentTime;s.start();chSrc=s;
       CharIdleTalk(box,Mouth.track(Mouth.feats(b.getChannelData(0),b.sampleRate,60),60,.8),()=>AC.currentTime-t0)}).catch(()=>{})};
-  let chPg=0,chMv=0;const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/3));n=Math.max(0,Math.min(N-1,n));
+  const CHPP=4;let chPg=0,chMv=0;   /* 한 쪽 4명: 좁은 화면 2×2, 가로로 넓은 화면 4×1(2026-12-16 사용자 요청 반응형) */const chPage=(n,an)=>{const cl=$('#chList'),L=[...cl.children],N=Math.max(1,Math.ceil(L.length/CHPP));$('#chPanel').classList.toggle('one',N===1);n=Math.max(0,Math.min(N-1,n));
     if(an&&n!==chPg&&!matchMedia('(prefers-reduced-motion:reduce)').matches){if(chMv)return;chMv=1;const d=n>chPg?1:-1,w=$('#chWrap');w.classList.add('mv');cl.style.transition='transform .17s ease-in';cl.style.transform='translateX('+(-d*112)+'%)';   // 옆으로 밀려 나가고, 새 쪽이 반대편에서 들어온다
       setTimeout(()=>{chPage(n);cl.style.transition='none';cl.style.transform='translateX('+(d*112)+'%)';cl.offsetWidth;cl.style.transition='transform .22s ease-out';cl.style.transform='';setTimeout(()=>{w.classList.remove('mv');cl.style.transition='';chMv=0},230)},170);return}
-    chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/3|0)!==chPg));
+    chPg=n;L.forEach((x,i)=>x.classList.toggle('off',(i/CHPP|0)!==chPg));
     $('#chPrev').disabled=$('#chPgL').disabled=chPg===0;$('#chNext').disabled=$('#chPgR').disabled=chPg===N-1;$('#chPgN').textContent=(chPg+1)+' / '+N;chLive()};
   const chLive=()=>{if(!window.CharIdle)return;for(const x of $('#chList').children){const f=x.querySelector('.chF');if(!f)continue;if(!x.classList.contains('off'))CharIdle(f,x.dataset.id);else CharIdleStop(f)}};   // 보이는 3명만 3D, 나머지는 끔(2026-12-11 사용자 선택 B)
-  const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=e?'Done ✓':'Next ▶';for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터
+  const showCh=()=>{char=(me&&me.char)||char;const e=!!(edit&&me);$('#chBack').hidden=!e;$('#chStep').style.visibility=e?'hidden':'';$('#chGo').textContent=e?'Done ✓':'Enroll ▶';for(const x of $('#chList').children)if(x.dataset.id)x.setAttribute('aria-checked',String(x.dataset.id===char));$('#chPanel').hidden=false;$('#title').hidden=false;chIdle();{const i=[...$('#chList').children].findIndex(x=>x.dataset.id===char);chPage(i<0?0:i/3|0)}};   // 고른 인물이 있는 쪽부터
   // 관리자(2026-12-10 사용자 요청): 관리자 페이지에서 지정한 플레이어에게만 옷 변경 메뉴가 보인다. 서버에 참/거짓만 묻는다(Code.gs act=me)
   let adm=false;const chkAdm=()=>{if(!URL_||!me)return;fetch(URL_+'?act=me&pid='+encodeURIComponent(me.pid),{cache:'no-store'}).then(r=>r.json()).then(j=>{adm=adm||!!(j&&j.admin);dispatchEvent(new Event('ca-admin'))}).catch(()=>{})};
   // 저장소 파일 방식(2026-12-10 사용자 선택 2번): admin-pids.json의 pids에 들어 있으면 Apps Script 없이도 관리자. 서버 방식과 둘 중 하나만 맞아도 관리자
@@ -6598,7 +6737,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
    const ic=k===0?(day?'☀️':'🌙'):k<=2?(day?'⛅':'☁️'):k===3?'☁️':k<=48?'🌫️':k>=95?'⛈️':snow?'🌨️':'🌧️',q=CPW[ty];
    return `<span class="cpW" style="--wb:${q[2]};--wc:${q[1]}" title="${day?'Day':'Night'}"><i>${ic}</i><b>${w.t}°</b><span>${q[0]}</span></span>`}
  setInterval(()=>{if(!$('#cityPanel').hidden&&WX.d)draw()},30000);   // 열려 있으면 30초마다 시각 새로
- const open=()=>{try{window.__logoSfx&&window.__logoSfx()}catch(e){}goFullscreen();if(!STATS.has()){STATS.ask(open);return}sel=CITY.id;$('#start').click()};   // 도시가 맨해튼 하나라 고르기 창 없이 바로 출발(2026-12-15 사용자 요청)
+ const open=()=>{try{window.__logoSfx&&window.__logoSfx()}catch(e){}goFullscreen();if(!STATS.has()){STATS.ask(open);return}LEVEL.ensure(()=>{sel=CITY.id;$('#start').click()})};   // 플레이어 정보 뒤 영어 미니테스트로 레벨 1~10 정함(vocab/level.js)   // 도시가 맨해튼 하나라 고르기 창 없이 바로 출발(2026-12-15 사용자 요청)
  //   // 1열 탑승권이라 고른 도시가 아래에 있으면 그 자리로   // 플레이어 정보가 없으면 먼저 받는다. 도시 고르기부터 전체 화면(2026-12-04 사용자 요청)
  $('#tapStart').addEventListener('click',open);
  $('#cpBack').addEventListener('click',()=>{$('#cityPanel').hidden=true});
