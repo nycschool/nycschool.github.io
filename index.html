@@ -5163,7 +5163,8 @@ const PUNCH=window.__PU={dur:1.12,c:{r:[[-.16,-.8,.5],[.28,.9,.3]],l:[[.16,-.8,.
   /* 복싱 자세(2026-12-13 기술1): 시간 비율 a 가드 올리기 끝·s0 뻗기 시작·s1 뻗기 끝(맞는 순간)·h 멈춤 끝·r 거두기 끝·o 가드 내리기 시작, dip 무릎 굽힘(도)·drive 칠 때 더 낮추기·hip 골반 돌리기·wind 뒤로 감기·hunch 웅크리기·chin 턱 당기기 */
   st:{a:.2,s0:.3,s1:.42,h:.5,r:.72,o:.78,dip:12,drive:5,hip:14,wind:10,hunch:8,chin:6}};   // 사용자 선택 B(0.56초, 시안 punch_ABCD)   // 누를 때마다 잽→스트레이트→훅→어퍼컷→위빙(2026-12-11·12-13 사용자 선택)
 const _uv=new THREE.Vector3(),_uv2=new THREE.Vector3(),_uq=new THREE.Quaternion(),_uq2=new THREE.Quaternion(),_uq3=new THREE.Quaternion();
-function punch(){const w=walker;if(!onFoot||!running||paused||bustedT>0||BIRD.on)return;if(heroChar()==='navis'){laser();return}if(heroChar()==='bess'){bessShake();return}if(heroChar()==='oak'){oakSkill();return}if(heroChar()==='odin'){odinBolt();return}if(w.pu!==undefined&&w.pu<.7)return;w.oakR=0;
+function punch(){if(footSkill()==='punch')return;   // 맨손 주먹 기능 제거(2026-12-16 사용자 요청). 인물 전용 기술(레이저 등)만 남김
+  const w=walker;if(!onFoot||!running||paused||bustedT>0||BIRD.on)return;if(heroChar()==='navis'){laser();return}if(heroChar()==='bess'){bessShake();return}if(heroChar()==='oak'){oakSkill();return}if(heroChar()==='odin'){odinBolt();return}if(w.pu!==undefined&&w.pu<.7)return;w.oakR=0;
   if(heroChar()==='pixie'){w.pc=WAND;w.pu=0;w.phit=false;return}   // 요정: 요술봉 위에서 내려치기(2026-12-12 사용자 선택 A)
   w.pk=((w.pk??-1)+1)%PUNCH.list.length;w.pc=PUNCH.list[w.pk];w.pu=0;w.phit=false}
 // 요술봉 내려치기: c 머리 위로 치켜든 자세 → s 앞 아래로 내려친 자세. 맞은 행인은 어질어질 쓰러지고 머리 위에 별 3개가 돈다
@@ -5265,14 +5266,13 @@ function stepPunch(dt){const w=walker;if(w.pu===undefined||w.pu>=1)return;const 
 // 어질어질 별: 쓰러진 행인 머리 위에서 노란 별 3개가 2.5초 동안 빙글 돈다
 function dizzyFx(q){const g=new THREE.Group(),ss=[];for(let i=0;i<3;i++){const s=glowSpr(0xffe27a,1);s.scale.setScalar(.32);g.add(s);ss.push(s)}scene.add(g);let t=0;
   return {tick(dt){t+=dt;const a=t*5,k=t>2?Math.max(0,1-(t-2)/.5):1;g.position.set(q.x,q.state==='down'?.55:1.95,q.z);ss.forEach((s,i)=>{const b=a+i*2.094;s.position.set(Math.cos(b)*.35,Math.sin(b*2)*.05,Math.sin(b)*.35);s.material.opacity=k});return t<2.5},done(){scene.remove(g);ss.forEach(s=>s.material.dispose())}}}
-$('#view').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&onFoot)punch()});
 /* 걷기 시선 끌기(2026-12-16 사용자 요청: 휴대폰에서 터치로 시선 좌우·위아래): 걸을 때 빈 화면을 손가락으로 끌면 고개를 돌린다(버드뷰와 같은 방향, 끄는 대로 화면이 손가락을 따라감).
    좌우는 walker.camYaw(1인칭이면 몸 방향도), 위아래는 LOOK.pit(-.6 아래 ~ .8 위). 차에 타면 위아래는 0으로. 도시 훅이 카메라를 돌리는 곳(학교 교실 문)은 끈 뒤 4초 동안 쉰다(window.__look.t) */
 const LOOK=window.__look={pit:0,t:0,P:new Map()};
 $('#view').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!onFoot||BIRD.on||(window.TALK&&TALK.on))return;try{$('#view').setPointerCapture(e.pointerId)}catch(_){};LOOK.P.set(e.pointerId,[e.clientX,e.clientY])});
 $('#view').addEventListener('pointermove',e=>{const p=LOOK.P.get(e.pointerId);if(!p)return;if(!onFoot||BIRD.on){LOOK.P.delete(e.pointerId);return}const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
   walker.camYaw=wrapA(walker.camYaw+dx*.005);if(fpWalk())walker.h=walker.camYaw;LOOK.pit=clamp(LOOK.pit+dy*.004,-.6,.8);LOOK.t=performance.now()});
-for(const ev of ['pointerup','pointercancel'])$('#view').addEventListener(ev,e=>LOOK.P.delete(e.pointerId));   // PC 왼쪽 클릭도 공격
+for(const ev of ['pointerup','pointercancel'])$('#view').addEventListener(ev,e=>LOOK.P.delete(e.pointerId));
 function pedPunched(q,fx,fz){q.state='down';q.t=0;q.fall=0;q.vx=fx*2.2;q.vz=fz*2.2;q.h=Math.atan2(-fx,-fz);q.foe=null;sfx('punch');shake=Math.max(shake,.15);
   if(!q.punched){q.punched=true;stars=Math.min(5,stars+1);escapeT=0;toast('You punched someone','Wanted +1')}}
 /* 네이비스 손바닥 레이저(2026-12-12 사용자 선택 B: 굵은 빔·한 손, 왼손 손목 받침, 시안 docs/mockups/navis_laser_ABCD.jpg). 다른 인물은 주먹 그대로.
@@ -5535,7 +5535,6 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyR'&&running&&!onFoot)resetPlayer();
   if((e.code==='KeyF'||e.code==='KeyE'||e.code==='Enter')&&!e.repeat)toggleFoot();
   if(e.code==='KeyG'&&!e.repeat)skillBtn();   // 인물 능력(딥다크 까마귀·세리나 불 벽)
-  if(e.code==='KeyX'&&!e.repeat)punch();   // 내린 상태 공격(PC)
   if(e.code==='KeyC'&&!e.repeat&&running)takeShot();
   if(e.code==='KeyN'&&!e.repeat&&running)toggleNav();
   if(e.code==='KeyV'&&!e.repeat&&running)toggleView();
@@ -5576,7 +5575,6 @@ function hold(el,on){
   el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('lostpointercapture',off);
 }
 hold($('#t-gas'),v=>{tGas=v});
-$('#t-atk').addEventListener('pointerdown',e=>{e.preventDefault();punch()});   // 걸을 때 공격(네이비스는 레이저)
 hold($('#b-boost'),v=>{tBoost=v});
 $('#t-boost').addEventListener('pointerdown',e=>{e.preventDefault();if(boost<=.02&&nitro===0)return;boostUntil=performance.now()+3000;   // 한 번 누르면 3초
   const b=$('#t-boost');b.classList.remove('fire');void b.offsetWidth;b.classList.add('fire')});
@@ -6195,7 +6193,7 @@ function abilityTick(dt){const k=abilityKind();if(AB.look>0)AB.look-=dt;
   if(AB.wall&&!wallTick(AB.wall,dt))wallDone(AB.wall);
   for(let i=AB.fx.length-1;i>=0;i--)if(!AB.fx[i].tick(dt)){AB.fx[i].done();AB.fx.splice(i,1)}
   if(AB.fogT>0||AB.fogEl){if(!AB.fogEl){AB.fogEl=document.createElement('div');AB.fogEl.id='ab-fog';document.body.appendChild(AB.fogEl)}if(AB.fogT>0&&(stars===0||!running))AB.fogT=0;AB.fogT=Math.max(0,AB.fogT-dt);AB.fogEl.style.opacity=AB.fogT>0?1:0}
-  let b=AB.el;if(!b){b=AB.el=document.getElementById('b-ab');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skillBtn()})}const bird=typeof BIRD!=='undefined'&&BIRD.on,show=running&&!bird&&(onFoot||(!!k&&stars>0)),bk=onFoot?footSkill():k;
+  let b=AB.el;if(!b){b=AB.el=document.getElementById('b-ab');if(!b)return;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skillBtn()})}const bird=typeof BIRD!=='undefined'&&BIRD.on,bk=onFoot?footSkill():k,show=running&&!bird&&(onFoot?bk!=='punch':(!!k&&stars>0));   // 펀치 버튼은 아예 안 띄움(2026-12-16 사용자 요청)
   if(b.hidden===show)b.hidden=!show;if(!show)return;if(b.dataset.k!==bk){b.dataset.k=bk;b.className=bk+(onFoot?' foot':'')}if(onFoot){b.style.setProperty('--p','360deg');return}
   b.style.setProperty('--p',AB.ready/AB.READY*360+'deg');b.classList.toggle('wait',!(AB.ready>0))}   // 켜진 동안 흰 테두리가 줄어든다(남은 시간)
 /* ---------- 메인 루프 ---------- */
@@ -6524,32 +6522,32 @@ const HOWTO=(()=>{
   const L={
   ko:{n:"한국어",sub:"게임하는법",tabs:["기본 사용법", "학교 생활", "학교 밖"],ok:"확인",
     goal:g=>"복도 끝 EXIT로 나가면 맨해튼 46번가예요. 걸어서 학교와 거리를 돌아다녀요.",ph:"📱 휴대폰",pc:"⌨️ PC 키보드",
-    touch:[["왼쪽 패드", "누른 채 미는 쪽으로 걸어요"], ["달리기 버튼", "누르고 있으면 달려요"], ["오른쪽 둥근 버튼", "주먹"], ["톱니", "일시정지 · 버드뷰 · 소리"], ["📷 · 1P", "사진 · 시점 바꾸기"]],
-    keys:[["W A S D · ←↑→↓", "걷기"], ["Shift", "달리기"], ["X", "주먹(마우스 왼쪽 클릭도)"], ["B", "버드뷰 (WASD 이동, E·Space 위, Q 아래, B·Esc 돌아가기)"], ["V · C", "시점 · 사진"], ["P·Esc·Tab · M", "메뉴(일시정지) · 소리"], ["↑↓ · Enter (메뉴)", "메뉴에서 고르기"], ["Z · 1 · 2 · 3", "미니맵 확대 (Z 돌려가며 / 1 300m · 2 1km · 3 전체)"], ["O", "전체 화면 켜기·끄기"], ["H · ?", "게임하는법 열기·닫기"], ["Enter (첫 화면)", "다음 · 시작"]],
+    touch:[["왼쪽 패드", "누른 채 미는 쪽으로 걸어요"], ["달리기 버튼", "누르고 있으면 달려요"], ["톱니", "일시정지 · 버드뷰 · 소리"], ["📷 · 1P", "사진 · 시점 바꾸기"]],
+    keys:[["W A S D · ←↑→↓", "걷기"], ["Shift", "달리기"], ["B", "버드뷰 (WASD 이동, E·Space 위, Q 아래, B·Esc 돌아가기)"], ["V · C", "시점 · 사진"], ["P·Esc·Tab · M", "메뉴(일시정지) · 소리"], ["↑↓ · Enter (메뉴)", "메뉴에서 고르기"], ["Z · 1 · 2 · 3", "미니맵 확대 (Z 돌려가며 / 1 300m · 2 1km · 3 전체)"], ["O", "전체 화면 켜기·끄기"], ["H · ?", "게임하는법 열기·닫기"], ["Enter (첫 화면)", "다음 · 시작"]],
     mIntro:"학교 안은 실제 건물처럼 걸어 들어가요.",
     ms:[["🏫", "학교 안 걷기", "로비 · 사물함 복도 · 교실 101 · 카페테리아 · 강당. 화면 위 표시창에 층·방 이름과 수업 남은 시간이 나와요"], ["🔓", "사물함 열기", "사물함 앞에 서면 나오는 \"사물함 열기\" 버튼을 눌러요"], ["🪜", "2층 가기", "계단으로 올라가면 도서관과 교실이 더 있어요"], ["🧑‍🎓", "학교 친구들", "복도를 걷는 학생들 사이를 지나가 보세요"]],
     tipH:"팁",tip:"미니맵의 학교 이름표(엘리스 하트먼 고등학교)를 보고 찾아가요.",
     f:["복도에서 거리로", "시작은 학교 복도예요. 끝의 EXIT까지 걸어가요", "EXIT를 지나면 W 46th St로 나와요", "학교에 들어가기", "46번가 남쪽의 엘리스 하트먼 고등학교 정문으로 걸어 들어가요", "거리 걷기", "차가 횡단보도에서는 서 줘요. 그래도 길을 건널 땐 주변을 잘 보세요", "⚠️ 차가 많은 길에서는 조심해서 걸어요"]},
   en:{n:"English",sub:"How to play",tabs:["Basics", "School life", "Outside"],ok:"Got it",
     goal:g=>"Walk to the EXIT at the end of the hallway and you are on W 46th St in Manhattan. Explore the school and the streets on foot.",ph:"📱 Phone",pc:"⌨️ PC keyboard",
-    touch:[["Left pad", "Hold and push to walk that way"], ["Run button", "Hold to run"], ["Round button, right", "Punch"], ["Gear icon", "Pause · Bird view · Sound"], ["📷 · 1P", "Photo · Change view"]],
-    keys:[["W A S D · ←↑→↓", "Walk"], ["Shift", "Run"], ["X", "Punch (or left click)"], ["B", "Bird view (WASD move, E·Space up, Q down, B·Esc back)"], ["V · C", "View · Photo"], ["P·Esc·Tab · M", "Open menu (pause) · Sound"], ["↑↓ · Enter (menu)", "Choose · Select in the menu"], ["Z · 1 · 2 · 3", "Minimap zoom (Z cycles / 1 300m · 2 1km · 3 ALL)"], ["O", "Fullscreen on/off"], ["H · ?", "Open/close How to play"], ["Enter (start screen)", "Next · Start"]],
+    touch:[["Left pad", "Hold and push to walk that way"], ["Run button", "Hold to run"], ["Gear icon", "Pause · Bird view · Sound"], ["📷 · 1P", "Photo · Change view"]],
+    keys:[["W A S D · ←↑→↓", "Walk"], ["Shift", "Run"], ["B", "Bird view (WASD move, E·Space up, Q down, B·Esc back)"], ["V · C", "View · Photo"], ["P·Esc·Tab · M", "Open menu (pause) · Sound"], ["↑↓ · Enter (menu)", "Choose · Select in the menu"], ["Z · 1 · 2 · 3", "Minimap zoom (Z cycles / 1 300m · 2 1km · 3 ALL)"], ["O", "Fullscreen on/off"], ["H · ?", "Open/close How to play"], ["Enter (start screen)", "Next · Start"]],
     mIntro:"Inside the school you walk through the building like a real one.",
     ms:[["🏫", "Walk the school", "Lobby · locker hall · room 101 · cafeteria · auditorium. The panel at the top shows the floor, the room and the time left in class"], ["🔓", "Open a locker", "Stand at a locker and tap the \"Open locker\" button"], ["🪜", "Go upstairs", "Take the stairs for the library and more classrooms"], ["🧑‍🎓", "Your schoolmates", "Make your way through the students in the hall"]],
     tipH:"Tips",tip:"Find the school on the minimap by its label, Ellis Hartman High School.",
     f:["From hallway to street", "You start in the school hallway. Walk to the EXIT at the end", "Past the EXIT you come out on W 46th St", "Enter the school", "Walk in through the front doors of Ellis Hartman High School, south of 46th St", "Walking the streets", "Cars stop for you at crosswalks. Still, look around before you cross", "⚠️ Be careful on busy roads"]},
   ja:{n:"日本語",sub:"遊び方",tabs:["基本操作", "学校生活", "学校の外"],ok:"OK",
     goal:g=>"廊下の突き当たりのEXITから出ると、マンハッタンの46番街です。歩いて学校や街を探検しよう。",ph:"📱 スマホ",pc:"⌨️ PCキーボード",
-    touch:[["左のパッド", "押したまま倒した方向へ歩きます"], ["ダッシュボタン", "押し続けると走ります"], ["右の丸いボタン", "パンチ"], ["歯車", "一時停止・バードビュー・サウンド"], ["📷 · 1P", "写真 · 視点切り替え"]],
-    keys:[["W A S D · ←↑→↓", "歩く"], ["Shift", "走る"], ["X", "パンチ（左クリックでも）"], ["B", "バードビュー（WASDで移動、E·Spaceで上、Qで下、B·Escで戻る）"], ["V · C", "視点 · 写真"], ["P·Esc·Tab · M", "メニュー（一時停止）· サウンド"], ["↑↓ · Enter（メニュー）", "メニューで選ぶ"], ["Z · 1 · 2 · 3", "ミニマップの拡大（Zで切り替え / 1 300m · 2 1km · 3 全体）"], ["O", "全画面 オン/オフ"], ["H · ?", "遊び方を開く/閉じる"], ["Enter（スタート画面）", "次へ · スタート"]],
+    touch:[["左のパッド", "押したまま倒した方向へ歩きます"], ["ダッシュボタン", "押し続けると走ります"], ["歯車", "一時停止・バードビュー・サウンド"], ["📷 · 1P", "写真 · 視点切り替え"]],
+    keys:[["W A S D · ←↑→↓", "歩く"], ["Shift", "走る"], ["B", "バードビュー（WASDで移動、E·Spaceで上、Qで下、B·Escで戻る）"], ["V · C", "視点 · 写真"], ["P·Esc·Tab · M", "メニュー（一時停止）· サウンド"], ["↑↓ · Enter（メニュー）", "メニューで選ぶ"], ["Z · 1 · 2 · 3", "ミニマップの拡大（Zで切り替え / 1 300m · 2 1km · 3 全体）"], ["O", "全画面 オン/オフ"], ["H · ?", "遊び方を開く/閉じる"], ["Enter（スタート画面）", "次へ · スタート"]],
     mIntro:"学校の中は本物の建物のように歩いて入れます。",
     ms:[["🏫", "学校の中を歩く", "ロビー · ロッカーの廊下 · 教室101 · カフェテリア · 講堂。画面上の表示で階・部屋の名前と授業の残り時間がわかります"], ["🔓", "ロッカーを開ける", "ロッカーの前に立つと出る「ロッカーを開ける」ボタンを押します"], ["🪜", "2階へ", "階段を上ると図書館や教室があります"], ["🧑‍🎓", "学校の友だち", "廊下を歩く生徒たちの間を進んでみましょう"]],
     tipH:"ヒント",tip:"ミニマップのラベル（エリス・ハートマン高校）で学校を探そう。",
     f:["廊下から街へ", "スタートは学校の廊下。突き当たりのEXITまで歩きます", "EXITを出るとW 46th Stに出ます", "学校に入る", "46番街の南にあるエリス・ハートマン高校の正面玄関から入ります", "街を歩く", "横断歩道では車が止まってくれます。それでも渡る前に周りを見ましょう", "⚠️ 車の多い道では気をつけて歩こう"]},
   es:{n:"Español",sub:"Cómo jugar",tabs:["Básico", "Vida escolar", "Fuera"],ok:"Entendido",
     goal:g=>"Camina hasta la salida EXIT al final del pasillo y saldrás a la calle W 46th, en Manhattan. Explora el instituto y las calles a pie.",ph:"📱 Móvil",pc:"⌨️ Teclado de PC",
-    touch:[["Pad izquierdo", "Mantén y empuja para caminar hacia allí"], ["Botón de correr", "Mantén pulsado para correr"], ["Botón redondo derecho", "Puñetazo"], ["Engranaje", "Pausa · Vista aérea · Sonido"], ["📷 · 1P", "Foto · Cambiar vista"]],
-    keys:[["W A S D · ←↑→↓", "Caminar"], ["Shift", "Correr"], ["X", "Puñetazo (o clic izquierdo)"], ["B", "Vista aérea (WASD mover, E·Space subir, Q bajar, B·Esc volver)"], ["V · C", "Vista · Foto"], ["P·Esc·Tab · M", "Menú (pausa) · Sonido"], ["↑↓ · Enter (menú)", "Elegir en el menú"], ["Z · 1 · 2 · 3", "Zoom del minimapa (Z alterna / 1 300m · 2 1km · 3 TODO)"], ["O", "Pantalla completa sí/no"], ["H · ?", "Abrir/cerrar Cómo jugar"], ["Enter (pantalla inicial)", "Siguiente · Empezar"]],
+    touch:[["Pad izquierdo", "Mantén y empuja para caminar hacia allí"], ["Botón de correr", "Mantén pulsado para correr"], ["Engranaje", "Pausa · Vista aérea · Sonido"], ["📷 · 1P", "Foto · Cambiar vista"]],
+    keys:[["W A S D · ←↑→↓", "Caminar"], ["Shift", "Correr"], ["B", "Vista aérea (WASD mover, E·Space subir, Q bajar, B·Esc volver)"], ["V · C", "Vista · Foto"], ["P·Esc·Tab · M", "Menú (pausa) · Sonido"], ["↑↓ · Enter (menú)", "Elegir en el menú"], ["Z · 1 · 2 · 3", "Zoom del minimapa (Z alterna / 1 300m · 2 1km · 3 TODO)"], ["O", "Pantalla completa sí/no"], ["H · ?", "Abrir/cerrar Cómo jugar"], ["Enter (pantalla inicial)", "Siguiente · Empezar"]],
     mIntro:"Dentro del instituto caminas por el edificio como en uno real.",
     ms:[["🏫", "Recorre el instituto", "Vestíbulo · pasillo de taquillas · aula 101 · cafetería · auditorio. El panel de arriba muestra la planta, la sala y el tiempo que queda de clase"], ["🔓", "Abrir una taquilla", "Ponte frente a una taquilla y pulsa el botón «Abrir taquilla»"], ["🪜", "Subir al piso 2", "Por las escaleras hay biblioteca y más aulas"], ["🧑‍🎓", "Tus compañeros", "Abre paso entre los estudiantes del pasillo"]],
     tipH:"Consejos",tip:"Encuentra el instituto en el minimapa por su etiqueta, Ellis Hartman High School.",
