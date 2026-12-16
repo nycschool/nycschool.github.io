@@ -218,3 +218,12 @@
 - 방식 안: 위치·방향·이름만 주고받는 작은 중계 서버(Cloudflare, 무료 범위), 다른 사람 위치는 사이를 부드럽게 이어 그림. 대화·미션은 각자, 같이 미션은 그 다음 단계
 - 주의: 8명이 한 층에 모이면 오래된 휴대폰이 버벅일 수 있음 → 같이 있을 때 학생 조연 줄이기·먼 친구 가볍게 그리기
 - TR2(2026-12-16): 할 일 1~9 전부 끝냄(사용자 '전부 다 하기' + '시스템메뉴화면도'). 자세한 것은 CHANGELOG 맨 아래 TR2 줄. 일시정지 메뉴는 영어 큰 글 + 작은 번역 방식(How to play와 같은 모양). 학교 나가는 길은 복도 끝 EXIT가 아니라 로비 정문
+
+## PL2 → PL3 인수인계 (2026-12-16, 미션진행 담당)
+- 작업 브랜치 `claude/tender-fermat-30niyz`(main은 배포 세션 전담). 배포 요청 보냄: ce43fe0 → '미고배포' 세션
+- PL2가 한 일: ① 학교 게임(NOCAR)에서 시티 아케이드 돌발 이벤트 끔(폭주차·길거리 싸움·케이 혼잣말, index.html `PL2)` 주석으로 grep). 소방차·푸드트럭은 거리 풍경으로 남김 ② LOCKDOWN 후드티(???)를 학생 모델 F(`student_f_0`) + 검은 후드티로: 미션 npc 값 `stu`(학생 변형 id)·`hoodie`(색), 엔진 `stuHoodie`(옷 그림 검게 다시 칠함·머리카락 숨김·머리뼈 후드 껍데기+정수리 덮개·목 밑자락·가슴 끈), missNpc의 `d.stu` 분기 ③ `school/missions.js?v=4`
+- 크리스·레이첼·케이트는 이미 실제 모델로 미션에 나옴(다른 세션 작업, main)
+- 후드티 남은 모양: 몸은 블레이저 모양에 색만 바꿔 앞깃이 보임. 정면만 확인(인물이 플레이어를 보고 돌아서 옆·뒤는 못 찍음)
+- 미션은 11개(FIRST DAY, LOCKDOWN, ENGLISH·WORLD HISTORY·KOREAN 1~3). 이야기 미션은 2개
+- 사용자에게 물어둔 것(아직 안 고름): 1 후속 이야기 미션(A Missing Exam·B Blackout Night·C Election Scandal·D Met Gala) 2 LOCKDOWN 길게 3 후드 깊게 눌러쓰기 4 전부
+- 시험: 서버 8765, localStorage ca-player {char:'jamie',name:'ClaudeTest'}, #start를 코드로 click(), `window.__miss.start('lockdown')`. 특정 단계부터 보려면 SCHOOL_MISSIONS에 steps를 잘라 넣은 미션을 push해서 start. 인물 앞에 서려면 window.__walker x·z·h·camYaw를 바꿈(좌표 x=21.25-u, z=372.03+s)
