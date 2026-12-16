@@ -9,7 +9,7 @@
 (function(){
 'use strict';
 const css=`
-#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
+#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;min-height:min(300px,50vh);max-height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
 #talk.on{transform:none}
 #talk .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #dde}
 #talk .av{width:38px;height:38px;border-radius:50%;border:3px solid #3a2516;flex:none}
@@ -61,7 +61,7 @@ const css=`
 #tgoal small{display:none;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#c8cde0;margin-top:2px}
 /* 남색+금색 (PD3, 시안 A, 2026-12-16 사용자 선택) */
 #talk{background:linear-gradient(#17224a,#0d1533);border-top:2px solid #c9a64a;color:#f1ead6}
-@media (min-width:700px){#talk{max-width:520px;margin:0 auto;border-left:2px solid #c9a64a;border-right:2px solid #c9a64a}}   /* PC·넓은 화면: 대화 창을 가로 전체가 아니라 가운데 적당한 폭으로(2026-12-16 미고PO5 사용자 요청) */
+@media (min-width:700px){#talk{max-width:560px;margin:0 auto 16px;border-radius:22px;border-bottom:2px solid #c9a64a;max-height:min(520px,70vh);border-left:2px solid #c9a64a;border-right:2px solid #c9a64a}}   /* PC·넓은 화면: 대화 창을 가로 전체가 아니라 가운데 적당한 폭으로(2026-12-16 미고PO5 사용자 요청) */
 #talk .hd{border-bottom:1px solid rgba(201,166,74,.35)}
 #talk .av{border-color:#c9a64a}
 #talk .hd b{color:#f1ead6}#talk .hd small{color:rgba(241,234,214,.7)}
