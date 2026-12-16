@@ -4,7 +4,7 @@
    - landmark(lm,b,X): 명소 건물에 붙이는 모양 (새해 공, 다코타 지붕·탑, 성당 첨탑·장미창, 메트라이프 타워, 헬름슬리 지붕, 그랜드 센트럴 정면, 월도프 쌍둥이 지붕, 세인트 바트 돔, 콜럼버스 서클 쌍둥이 유리 탑, 크라이슬러 왕관, 공공도서관 정면·사자·분수). city.js landmarks의 ball·dakota·cathedral·metlife·helmsley·gct
    - afterLandmarks(X): 명소를 다 만든 뒤 한 번 (링컨센터 광장 분수, 애플 큐브, 퓰리처 분수, 록펠러 스케이트장, 콜럼버스 서클 기념탑·지구본·메인 기념비. landmarks의 fountain·apple·pulitzer·rink·ccircle·ccGlobe·maine) */
 window.CITY_X=(()=>{
-const CX={};
+const CX={};Object.defineProperty(CX,'part',{set(f){(CX.cityParts||(CX.cityParts=[])).push(f)}});   // CX.part=f: 엔진이 첫 화면 뒤 도시 만들기 줄에서 하나씩 부르는 명소 조각(2026-12-16 FD2, 학교·실내 걷기는 afterLandmarks로 바로)
 // 다코타: 노란 벽돌에 창이 촘촘한 벽
 let _dak=null;const dakotaMat=X=>_dak||(_dak=(()=>{const m=X.windowMat('#b89a62',X.WARM,.45,31);m.color.setHex(0xe2cfa4);return m})());
 let _gct=null;const gctMat=()=>_gct||(_gct=new THREE.MeshLambertMaterial({color:0xcdb98c,emissive:0x2a2418}));   // 그랜드 센트럴 크림색 돌
@@ -177,7 +177,7 @@ CX.landmark=(lm,b,X)=>{
         add(new THREE.ConeGeometry(.7,4.5,8),jet,qx,3.2,qz)}}
 };
 // 링컨센터 광장 분수
-CX.afterLandmarks=X=>{
+CX.part=X=>{
 for(const lm of X.LANDMARKS){
     if(lm.ccircle){const cx=lm.x,cz=lm.z,stone=new THREE.MeshLambertMaterial({color:0xd9d1c0,emissive:0x2a2620}),wt=new THREE.MeshPhongMaterial({color:0x6fb8ff,emissive:0x1a4a80,specular:0xffffff,shininess:120});   // 콜럼버스 서클 한가운데: 화강암 기둥 + 하얀 조각상 + 둥근 분수 + 벤치·나무
       const ring=new THREE.Mesh(new THREE.RingGeometry(9,17,40).rotateX(-Math.PI/2),wt);ring.position.set(cx,.35,cz);X.scene.add(ring);
@@ -361,12 +361,13 @@ function drawStrip(x,W,H,d,k){const cc=d[3]?['#0a0618','#0a0618']:TSC[(k+3)%TSC.
   [...t].forEach((ch,i)=>x.fillText(ch,W/2,H*.07+s*.5+i*(H*.86/t.length)));x.shadowBlur=0}
 function drawTick(x,W,H){x.shadowBlur=0;x.fillStyle='#06070d';x.fillRect(0,0,W,H);x.textBaseline='middle';x.textAlign='left';const parts=[['▸ ',OS,'#ffd23f'],['LIVE NOW  ',OS,'#ffd23f'],['▸ ',OS,'#ff4fd8'],['Broadway tonight  ',PF,'#fff'],['▸ ',OS,'#36c8ff'],['NYC 24H  ',BB,'#36c8ff'],['▸ ',OS,'#ffd23f'],['Jazz Night  ',PC,'#ffd23f'],['▸ ',OS,'#ff6a3a'],['BREAKING NEWS  ',MS9,'#ff6a3a']];
   let px=0;while(px<W)for(const [t,f,c] of parts){x.font=fontOf(f,H*.62);x.fillStyle=c;x.fillText(t,px,H*.54);px+=x.measureText(t).width}}
-let _ads=null;const tsAds=X=>_ads||(_ads=(()=>{const all=[],mk=(w,h,fn,d,k,ar)=>{const [c,x]=X.cnv(w,h);fn(x,w,h,d,k);const t=new THREE.CanvasTexture(c);t.anisotropy=X.aniso;const m=new THREE.MeshBasicMaterial({map:t});if(ar)m.userData.ar=ar;all.push([x,w,h,fn,d,k,t]);return m};
+let _ads=null;const tsAds=X=>_ads||(_ads=(()=>{const all=[],mk=(w,h,fn,d,k,ar)=>{const [c,x]=X.cnv(w,h);x.fillStyle='#0a0618';x.fillRect(0,0,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=X.aniso;const m=new THREE.MeshBasicMaterial({map:t});if(ar)m.userData.ar=ar;all.push([x,w,h,fn,d,k,t]);return m};
   const big=TSD.map((d,k)=>mk(512,320,drawCard,d,k,1.6)),tall=TSD.slice(0,8).map((d,k)=>mk(320,480,drawCard,TSD[(k+3)%TSD.length],k+3,320/480));
   const strip=TSS.map((d,k)=>{const m=mk(128,512,drawStrip,d,k);m.map.wrapT=THREE.RepeatWrapping;m.userData.vr=.25;return m});
   const tick=mk(2048,64,drawTick);tick.map.wrapS=THREE.RepeatWrapping;
-  try{const go=()=>Promise.all(TSF_LOAD.map(f=>document.fonts.load(f,'ABCabc').then(r=>r.length).catch(()=>0))).then(n=>{for(const [x,w,h,fn,d,k,t] of all){fn(x,w,h,d,k);t.needsUpdate=true}window.__tsqFonts=n.filter(v=>v>0).length});   // 글꼴 목록(CSS)을 받은 뒤에 글꼴을 불러야 실제로 받음
-    const l=document.createElement('link');l.rel='stylesheet';l.href=TSF_URL;l.onload=go;l.onerror=()=>{window.__tsqFonts=0};document.head.appendChild(l)}catch(e){}
+  try{const draw=n=>{let i=0;const step=()=>{const t0=performance.now();while(i<all.length&&performance.now()-t0<6){const [x,w,h,fn,d,k,t]=all[i++];fn(x,w,h,d,k);t.needsUpdate=true}if(i<all.length)setTimeout(step,16);else window.__tsqFonts=n}; step()},   // 처음엔 바탕만 칠해 두고, 글꼴이 오면(못 받으면 기본 글꼴로) 한 장면에 6ms씩 나눠 그림(2026-12-16 FD2: 예전엔 두 번 그려 0.12초+0.12초 멈칫)
+      go=()=>Promise.all(TSF_LOAD.map(f=>document.fonts.load(f,'ABCabc').then(r=>r.length).catch(()=>0))).then(n=>draw(n.filter(v=>v>0).length));   // 글꼴 목록(CSS)을 받은 뒤에 글꼴을 불러야 실제로 받음
+    const l=document.createElement('link');l.rel='stylesheet';l.href=TSF_URL;l.onload=go;l.onerror=()=>draw(0);document.head.appendChild(l)}catch(e){for(const [x,w,h,fn,d,k,t] of all){fn(x,w,h,d,k);t.needsUpdate=true}}
   return {big,tall,strip,tick,tt:tick.map}})());
 const adFor=(A,w,h)=>{const a=w/h;return a<1.05?A.tall[Math.floor(Math.random()*A.tall.length)]:A.big[Math.floor(Math.random()*A.big.length)]};   // 화면 비율에 맞는 그림
 const crop=(g,m,a)=>{const ta=m.userData.ar,uv=g.attributes.uv;if(m.userData.vr){const r=Math.max(1,Math.round(m.userData.vr/a));for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*r);return}if(!ta)return;   // 그림이 늘어나지 않게 가운데를 잘라 씀
@@ -461,7 +462,7 @@ let _fade=null;const fadeTex=X=>_fade||(_fade=(()=>{const [c,x]=X.cnv(16,128),g=
 
 /* ---- 2026-12-09 LOVE 조각(시안 docs/mockups/ny_love.png, 사용자 선택: 3안 밤 조명 + 사진 찍는 사람, 4안 1.3배 크기) ----
    실제: 로버트 인디애나 LOVE, 6번가·55번가 남동 모퉁이(2000~2019), 3.66×3.66×0.9m, 앞면 빨강·안쪽 파랑, 검은 받침. 여기선 1.3배(4.76m). 6번가(서쪽)를 봄 */
-{const A2=CX.afterLandmarks;CX.afterLandmarks=X=>{A2&&A2(X);
+{const A2=null;CX.part=X=>{A2&&A2(X);
   let fx=134,fz=-336;const ok=(x,z)=>!X.inBuilding(x,z,3.6)&&X.roadD(x,z)<-2.9;
   if(!ok(fx,fz)){let bd=1e9;for(let a=0;a<24;a++)for(const r of [2,4,6,8,10,13,16]){const x=134+Math.cos(a/24*6.28)*r,z=-336+Math.sin(a/24*6.28)*r;if(ok(x,z)&&r<bd){bd=r;fx=x;fz=z}}}
   window.__love={x:fx,z:fz};
@@ -533,7 +534,7 @@ const UNF={flags:null};window.__unf=UNF;
   if(BPK.sk){BPK.t+=dt;for(const s of BPK.sk){const a=s.a0+BPK.t*s.v;s.o.position.set(BPK.rx+Math.cos(a)*s.r*1.6,0,BPK.rz+Math.sin(a)*s.r);s.o.rotation.y=-a+(s.v>0?Math.PI:0)}}
 }}
 const BPK={car:null,sk:null,t:0};
-{const A3=CX.afterLandmarks;CX.afterLandmarks=X=>{A3&&A3(X);
+{const A3=null;CX.part=X=>{A3&&A3(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   for(const lm of X.LANDMARKS){
   /* ① 엠파이어 스테이트 */
@@ -654,7 +655,7 @@ CX.walkX1=z=>z>RV.z0&&z<RV.z1?RV.x1-.6:null;
   if(RV.tram){RV.tramT+=dt;const P=RV.tram.path,L=RV.tram.len,per=L/7,u=(RV.tramT%(per*2+40))-20;let d=Math.max(0,Math.min(per,u<per+20?u:per*2+20-u))/per*L;   // 양 끝에서 20초 쉼
     for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);if(d<=l||i===P.length-2){const f=Math.min(1,d/l);RV.tram.car.position.set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f-4,a[2]+(b[2]-a[2])*f);break}d-=l}}
 }}
-{const A4=CX.afterLandmarks;CX.afterLandmarks=X=>{A4&&A4(X);
+{const A4=null;CX.part=X=>{A4&&A4(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   const far=(col,f,extra)=>{const m=new THREE.MeshLambertMaterial(Object.assign({color:col,fog:false},extra||{}));HAZE.push([m,new THREE.Color(col),f]);return m};
   const B=(w,h,d,x,y,z,ry)=>[new THREE.BoxGeometry(w,h,d),M4(x,y,z,ry)];
@@ -765,7 +766,7 @@ const momaPedDraw=T=>{const C=MOMA.ped;MOMA.q.forEach((q,i)=>{const w=Math.sin(T
   C.put(i,q.x,.12,q.z,q.h+w,q.sc,{nod:q.phone?.35:0,lL:.04,lR:-.04,aL:q.phone?-.55:0,zL:q.phone?.38:.06,aR:q.phone?-.55:q.hand?-.2:0,zR:q.phone?-.38:q.hand?-.12:-.06})});C.flush()};
 {const T0=CX.tick;CX.tick=(dt,T)=>{T0&&T0(dt,T);if(MOMA.q&&!MOMA.ped)momaPeds();if(MOMA.ped)momaPedDraw(MOMA.t=(MOMA.t||0)+(dt||0));if(MOMA.av)MOMA.av.material.opacity=MOMA.av.userData.on?(Math.sin(T*3)>0?.95:.15):0}}
 {const E1=CX.env;CX.env=(k,h)=>{E1&&E1(k,h);if(MOMA.av)MOMA.av.userData.on=k.win>.35}}
-{const A5=CX.afterLandmarks;CX.afterLandmarks=X=>{A5&&A5(X);
+{const A5=null;CX.part=X=>{A5&&A5(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   const L=k=>X.LANDMARKS.find(l=>l[k]&&l.b);const mo=L('moma'),gw=L('gws'),w5=L('w53');window.__moma={moma:!!mo,gws:!!gw,w53:!!w5,mtw:!!L('mtw')};
   const g=new THREE.Group(),FZ=-201.95;
@@ -804,7 +805,7 @@ const riMat=()=>RI.m||(RI.m=momaTex((x,y,W,H)=>{x.fillStyle='#a8927c';x.fillRect
   for(let r=0;r<15;r++)for(let c=0;c<8;c++){const px=c*32+10,py=r*fh+3;x.fillStyle='#4f79a8';x.fillRect(px,py,13,fh*.62);x.fillStyle='#8e4a34';x.fillRect(px,py+fh*.62,13,fh*.3);x.fillStyle='#9c7a5c';x.fillRect(px+13,py,2,fh);
     if(Math.random()<.38){y.fillStyle='#ffd890';y.fillRect(px,py,13,fh*.62)}}}));
 {const w1=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.resinn){if(lm.b)lm.b.noShop=1;return riMat()}return w1(lm,X)}}
-{const A6=CX.afterLandmarks;CX.afterLandmarks=X=>{A6&&A6(X);
+{const A6=null;CX.part=X=>{A6&&A6(X);
   const lm=X.LANDMARKS.find(l=>l.resinn&&l.b);window.__resinn=!!lm;if(!lm)return;
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   const [x0,z0,x1,z1]=lm.b.bb,h=lm.b.h,cx=(x0+x1)/2,cz=(z0+z1)/2,D=z1-z0,FX=x1,g=new THREE.Group();
@@ -842,7 +843,7 @@ const nytCorner=()=>BN.c||(BN.c=momaTex((x,y,W,H)=>{x.fillStyle='#7f95a8';x.fill
   x.strokeStyle='#5c6672';x.lineWidth=4;x.beginPath();for(let r=0;r<H;r+=64)for(let c=0;c<W;c+=48){x.moveTo(c,r);x.lineTo(c+48,r+64);x.moveTo(c+48,r);x.lineTo(c,r+64);x.moveTo(c,r);x.lineTo(c+48,r)}x.stroke();},0xffe3a8));
 const facePlane=(w,h,mat,u0)=>{const g=new THREE.PlaneGeometry(w,h),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(u0||0)+uv.getX(i)*w/32,uv.getY(i)*h/48);return new THREE.Mesh(g,mat)};
 {const w2=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.boa||lm.nyt){if(lm.b)lm.b.noShop=1;return lm.boa?boaMat():nytMat()}return w2(lm,X)}}
-{const A7=CX.afterLandmarks;CX.afterLandmarks=X=>{A7&&A7(X);
+{const A7=null;CX.part=X=>{A7&&A7(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   // ---------- 뱅크 오브 아메리카 타워 ----------
   {const lm=X.LANDMARKS.find(l=>l.boa&&l.b);window.__boa=!!lm;if(lm){
@@ -896,7 +897,7 @@ const rockMat=()=>BN.r||(BN.r=momaTex((x,y,W,H)=>{x.fillStyle='#ddd5c4';x.fillRe
   for(let c=0;c<W;c+=13){x.fillStyle='#5c6470';x.fillRect(c+4,0,5,H);x.fillStyle='#ece6d8';x.fillRect(c+1,0,2,H);
     for(let r=0;r<H;r+=30){x.fillStyle='#cfc6b2';x.fillRect(c+4,r+22,5,8);if(Math.random()<.3){y.fillStyle='#ffe0a0';y.fillRect(c+4,r+2,5,19)}}}},0xffe0a8));
 {const w3=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.rock30){if(lm.b)lm.b.noShop=1;return rockMat()}return w3(lm,X)}}
-{const A8=CX.afterLandmarks;CX.afterLandmarks=X=>{A8&&A8(X);
+{const A8=null;CX.part=X=>{A8&&A8(X);
   const lm=X.LANDMARKS.find(l=>l.rock30&&l.b);window.__rock30=!!lm;if(!lm)return;
   const g=new THREE.Group(),P0=lm.b.h,add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
   const [bx0,bz0,bx1,bz1]=lm.b.bb,CZ=(bz0+bz1)/2,XE=bx1-5;
@@ -928,7 +929,7 @@ const rockMat=()=>BN.r||(BN.r=momaTex((x,y,W,H)=>{x.fillStyle='#ddd5c4';x.fillRe
    6번 애비뉴 서쪽 37~38번가 모퉁이(실제 버거 체인 자리, 이름은 지어냄). 지도 남쪽 끝 38번가 바로 밖 4층 건물(지도 2446번 등) 북쪽 면(38번가 쪽)과
    동쪽 면(6번 애비뉴 쪽) 1층에: 어두운 간판 띠 + 빨간 FIVE LADIES, 통유리 안 빨강·흰 체크무늬·OPEN 네온, 문 위 빨간 차양.
    밤: 간판·가게 안이 빛나고 보도에 불빛. 가게 앞 줄 선 손님 4명(MoMA 줄과 같은 사람 모양), 한 명은 체크무늬 종이봉투 */
-{const A9=CX.afterLandmarks;CX.afterLandmarks=X=>{A9&&A9(X);
+{const A9=null;CX.part=X=>{A9&&A9(X);
   const XE=103,ZN=1017,X0=85.5,g=new THREE.Group(),add=(geo,m,x,y,z,ry)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.y=ry||0;g.add(o);return o};
   if(!X.inBuilding(94,1020,.1)){window.__fl=0;return}window.__fl=1;
   // 간판
@@ -963,7 +964,7 @@ const rockMat=()=>BN.r||(BN.r=momaTex((x,y,W,H)=>{x.fillStyle='#ddd5c4';x.fillRe
 const ovMat=()=>BN.v||(BN.v=momaTex((x,y,W,H)=>{const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#7c8798');g.addColorStop(.5,'#9aa6b6');g.addColorStop(1,'#76808f');x.fillStyle=g;x.fillRect(0,0,W,H);
   for(let r=0;r<H;r+=32){x.fillStyle='#d6bfa2';x.fillRect(0,r,W,5);for(let c=0;c<W;c+=16){x.fillStyle='rgba(40,48,62,.35)';x.fillRect(c,r+5,1.5,27);if(Math.random()<.45){y.fillStyle=Math.random()<.3?'#fff2cc':'#f0c070';y.fillRect(c+2,r+7,12,22)}}}},0xffe0a8));
 {const w4=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.ov){if(lm.b)lm.b.noShop=1;return ovMat()}return w4(lm,X)}}
-{const A11=CX.afterLandmarks;CX.afterLandmarks=X=>{A11&&A11(X);
+{const A11=null;CX.part=X=>{A11&&A11(X);
   const lm=X.LANDMARKS.find(l=>l.ov&&l.b);window.__ov=!!lm;if(!lm)return;
   const [x0,z0,x1,z1]=lm.b.bb,P0=lm.b.h,cx=(x0+x1)/2,cz=(z0+z1)/2,g=new THREE.Group(),wm=ovMat(),
     add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o},roof=new THREE.MeshLambertMaterial({color:0x8a919c});
@@ -993,7 +994,7 @@ const ovMat=()=>BN.v||(BN.v=momaTex((x,y,W,H)=>{const g=x.createLinearGradient(0
 /* ---- 2026-12-10 42가–브라이언트 파크역 입구(맨해튼12, 사용자 선택 2 "실제 위치에 역 입구") ----
    실제: 6번 애비뉴·40번가 네 모퉁이 계단(북서는 건물 안이라 뺌) + 6번 애비뉴 서쪽 39~40번가 사이 엘리베이터(레지던스 인 바로 북쪽).
    모양은 엔진 지하철 입구와 같은 초록 난간·초록 둥근 등. 엘리베이터는 같은 초록 틀의 유리 상자 */
-{const A10=CX.afterLandmarks;CX.afterLandmarks=X=>{A10&&A10(X);
+{const A10=null;CX.part=X=>{A10&&A10(X);
   const g=new THREE.Group(),add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
   const sub=new THREE.MeshLambertMaterial({color:0x1f6b45,emissive:0x06180f}),globe=new THREE.MeshBasicMaterial({color:0xa8ffc0}),hole=new THREE.MeshLambertMaterial({color:0x0c0a10});
   let n=0;

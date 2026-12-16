@@ -143,5 +143,8 @@
   - 건물(genBld) 결과가 필요한 도시 코드는 `CX.afterCity`(맨해튼: 타임스스퀘어 전광판 TSF·TKB·TSG 합치기, 예전 afterLandmarks A1)
   - 같이 고침: flatMesh 꼭짓점 열쇠를 숫자 3단 Map으로, 합치기 뒤 3만 개 빼기를 한꺼번에(0.4초→0)
   - 측정(이 컨테이너): 엔진 준비 4.3→1.9초, 로고 끝 6.5→3.8초. 나눠 만들 때 한 장면 최대 약 0.06~0.1초 멈칫
-  - 남은 싼 방법(안 함): jamie_game.json 1MB 압축, afterLandmarks(명소·학교 0.8초쯤) 나누기, `chars/kate/kate_game.json` 404(main에도 있음)
+  - 2차(같은 날): 엔진 '주요 건물 간판'+`CX.landmark` 묶음(`lmSigns`)도 줄로. 맨해튼 extras는 `CX.part=f`(setter, `CX.cityParts`에 쌓임)로 명소 조각 11개를 줄에 세움. 첫 화면에 필요한 학교·실내 걷기(1031·1134·1346줄)만 `CX.afterLandmarks`로 바로. 줄 순서: 바닥→건물→간판·명소→afterCity→조각들→소품·합치기
+  - 타임스스퀘어 전광판 카드(tsAds): 처음엔 바탕만, 글꼴 받은 뒤 6ms씩 나눠 그림. 합치기는 삼각형 15000개마다 쉼. jamie_game.json 소수 5자리로(gzip 308→219KB)
+  - 최종 측정(이 컨테이너): 엔진 준비 4.3→1.6~1.8초, 로고 끝 6.5→3.4~4.0초(잴 때마다 흔들림), 나눠 만들 때 한 장면 최대 약 0.05초(부하 때 0.09초)
+  - 남은 것: `chars/kate/kate_game.json` 404(main에도 있음). 다른 인물 json도 소수 줄이기 가능(다른 세션이 고치는 중이라 안 건드림)
 - 캐릭터 고르기 화면 확인: 첫 화면에서 화면 가운데를 누르면 열림(390×844). 상반신은 `#chPanel #chList .chF canvas` 확대·이동 CSS
