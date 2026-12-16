@@ -35,7 +35,7 @@
   /* ---------- 창 ---------- */
   var css='#acPanel{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,10,28,.45);font-family:var(--f-body,sans-serif)}#acPanel[hidden]{display:none}'
    +'#acPanel .ac{width:100%;max-width:520px;box-sizing:border-box;background:#0f1a40;border-top:2px solid #c9a64a;border-radius:24px 24px 0 0;padding:14px 22px calc(env(safe-area-inset-bottom,0px) + 26px);color:#fff;text-align:left;box-shadow:0 -10px 34px rgba(0,0,0,.45);animation:acUp .28s ease-out}@keyframes acUp{from{transform:translateY(100%)}}#acPanel .grab{width:44px;height:5px;border-radius:3px;background:#3a4a86;margin:0 auto 16px}#acPanel .lk{display:block;margin:10px auto 0;text-align:center}#acPanel .code{margin:4px 0}'
-   +'#acPanel h3{margin:0 0 6px;font:800 22px system-ui,'Noto Sans KR',sans-serif;color:#fff}#acPanel .s{margin:0 0 18px;font-size:14px;color:#c9cfe6;line-height:1.45}'
+   +'#acPanel h3{margin:0 0 6px;font:800 22px system-ui,"Noto Sans KR",sans-serif;color:#fff}#acPanel .s{margin:0 0 18px;font-size:14px;color:#c9cfe6;line-height:1.45}'
    +'#acPanel input{width:100%;box-sizing:border-box;height:50px;border-radius:12px;border:1.5px solid #3a4a86;background:#0a1130;color:#fff;font-size:17px;padding:0 14px;outline:none}#acPanel input:focus{border-color:#c9a64a}'
    +'#acPanel .code{display:flex;gap:10px;justify-content:center}#acPanel .code input{width:58px;height:66px;padding:0;text-align:center;font:700 30px var(--f-num,monospace)}'
    +'#acPanel .go{width:100%;height:52px;margin-top:14px;border:0;border-radius:12px;background:#c9a64a;color:#0d1533;font:800 17px var(--f-body,sans-serif)}#acPanel .go:disabled{opacity:.5}'

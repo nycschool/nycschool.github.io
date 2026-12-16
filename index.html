@@ -793,7 +793,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="busted" class="over" hidden><div class="card"><h2>BUSTED</h2><p id="bustmsg">You paid a fine.</p></div></div>
 <div id="nogl" class="over" hidden><div class="card"><h2 style="font:32px var(--f-display)">3D graphics are unavailable</h2><p class="tag">WebGL is turned off in this browser. Please open the game in a recent version of Chrome or Safari.</p></div></div>
 
-<script src="lang.js?v=4"></script>
+<script src="lang.js?v=5"></script>
 <script src="stats-config.js?v=3"></script>
 <script src="vocab/words.js?v=1"></script>
 <script src="vocab/level.js?v=3"></script>
@@ -801,10 +801,10 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=12"></script>
-<script src="school/missions.js?v=4"></script>
+<script src="school/talk.js?v=13"></script>
+<script src="school/missions.js?v=5"></script>
 <script src="school/level_ui.js?v=2"></script>
-<script src="school/account.js?v=3"></script>
+<script src="school/account.js?v=4"></script>
 <!--CITY-LOAD-->
 <script>
 /* 도시 목록은 여기 한 곳(window.CITY_LIST). 새 도시는 cities/<id>/에 city.js·map.js(·extras.js)를 두고 아래에 한 줄만 넣으면 된다.
@@ -1067,7 +1067,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.466';
+const VERSION='0.469';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -4188,7 +4188,7 @@ let fireT=45,raceT=30;
 function updateSpecials(dt){
   fireT-=dt;raceT-=dt;
   if(fireT<=0){fireT=rf(60,95);const [x,z]=roadPoint(40,140);spawnSpecial('fire',[x,z])}
-  if(raceT<=0&&STY.racers===false)raceT=1e9;   // style.racers:false 폭주차 없음(엘 찰텐)
+  if(raceT<=0&&(STY.racers===false||NOCAR))raceT=1e9;   // 걷는 학교 게임: 폭주차 없음(2026-12-16 PL2)   // style.racers:false 폭주차 없음(엘 찰텐)
   if(raceT<=0){raceT=rf(45,80);const n=2+(Math.random()<.4?1:0),lead=spawnSpecial('racer');
     for(let i=1;i<n;i++){const r=spawnSpecial('racer');r.e=lead.e;r.dir=lead.dir;r.s=Math.max(0,lead.s-8*i);r.k=lead.k+i;trafficLogical(r);r.x=r.lx;r.z=r.lz;r.h=r.lh}
     toast('Street racers!','Somebody is tearing through '+CITY.area)}
@@ -4457,7 +4457,7 @@ function startFight(){
   toast('Street fight!','Two people are going at it on the sidewalk');kayMurmur('fight',60)}
 function updatePeds(dt){
   const cars=[];if(!onFoot)cars.push([player,true]);for(const t of traffic)cars.push([t,false]);for(const p of police)cars.push([p,false]);
-  fightT-=dt;if(fightT<=0){fightT=rf(35,65);startFight()}
+  fightT-=dt;if(fightT<=0){fightT=rf(35,65);if(!NOCAR)startFight()}   // 걷는 학교 게임: 길거리 싸움 없음(2026-12-16 PL2)
   for(const q of peds){
     if(q.state==='flee'){q.t+=dt;const k=Math.min(1,q.t/.25),sp=5.2*(q.t<1.6?1:Math.max(0,1-(q.t-1.6)*2));   // 비명 지르며 옆으로 뛰어 도망
       const nx=q.x+q.fx*sp*dt,nz=q.z+q.fz*sp*dt;if(!inBuilding(nx,nz,.35)){q.x=nx;q.z=nz}q.h=wrapA(q.h+wrapA(Math.atan2(q.fx,q.fz)-q.h)*Math.min(1,dt*14));q.ph+=dt*sp*3.2;
@@ -5104,6 +5104,21 @@ function stuInst(M,v){   // 변형 한 명: 재질만 바꾼 모델 보기 → k
   if(!window.__KA[v.base])window.__KA[v.base]=window.__KA.jack;   // 팔 자세는 제이미처럼 잭 값
   const HP=v.hairId?stuHairPiece(M,v.hairId):null,MV=Object.assign({},M,{G:M.G.map(o=>HP&&o.name==='hair'?{g:HP.g,mat:stuMat(M,HP,v),order:3,name:'hair'}:{g:o.g,mat:stuMat(M,o,v),order:o.order,name:o.name})}),I=kayInst(MV,0,v.base),K=I.K,h=v.height||1,w=v.width||1;
   I.root.scale.set(w,h,1+(w-1)*.7);K.hs=h;if(v.glasses)stuGlasses(M,K,v.glasses);if(v.prop)stuProp(M,K,v.prop,HP);I.v=v;kayLit();return I}
+/* 검은 후드티(2026-12-16 PL2 사용자 선택 1: 있는 학생 모델에 입힘): 이 인스턴스만 옷 그림을 검게 다시 칠하고(같은 기본 모델 학생들과 재질을 나누지 않게 복제), 머리뼈에 후드 껍데기, 목에 후드 밑자락, 가슴에 끈 두 줄 */
+function stuHoodie(M,I,col){const T=THREE,K=I.K,B=K.B,S=stuMeasure(M,null),C=new T.Color(col||'#1a1a1e'),cr=[C.r*255,C.g*255,C.b*255];
+  I.root.traverse(o=>{if(!o.isMesh||!o.material||!o.material.map)return;const nm=o.name||(o.userData&&o.userData.name)||'';const mt=o.material,im=mt.map.image;if(!im||!/suit/.test(mt.map.image.src||nm))return;
+    const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const x=cv.getContext('2d');x.drawImage(im,0,0);const D=x.getImageData(0,0,cv.width,cv.height),d=D.data;let sl=0,n=0;
+    for(let i=0;i<d.length;i+=4){sl+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;n++}const av=sl/n||128;
+    for(let i=0;i<d.length;i+=4){const f=Math.min(1.6,(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/av)*.5+.5;d[i]=cr[0]*f;d[i+1]=cr[1]*f;d[i+2]=cr[2]*f}
+    x.putImageData(D,0,0);const t=new T.CanvasTexture(cv);t.flipY=mt.map.flipY;const m2=mt.clone();m2.map=t;m2.emissiveMap=t;o.material=m2});
+  I.root.traverse(o=>{if(o.isMesh&&o.material&&o.material.map&&/hair\.png|stuhair/.test(o.material.map.image&&o.material.map.image.src||''))o.visible=false});   // 머리카락은 후드 밖으로 삐져나와 숨김
+  const mat=new T.MeshLambertMaterial({color:C.clone().multiplyScalar(1.35),emissive:0x0c0c0e,side:T.DoubleSide}),gr=new T.Group(),hd=M.bones.find(b=>b.name==='head').head;
+  const cy=S.ey-.1,rx=S.hear+.26,ry=S.htop+.3-cy,rz=rx*1.18,sh=new T.Mesh(new T.SphereGeometry(1,28,18,Math.PI/2+.78,Math.PI*2-1.56,0,2.2),mat);   // 앞(+z)만 얼굴 자리로 비운 껍데기
+  sh.scale.set(rx,ry,rz);sh.position.set(0,cy,S.hz-.02);sh.rotation.x=.12;sh.frustumCulled=false;gr.add(sh);const cap=new T.Mesh(new T.SphereGeometry(1,28,8,0,Math.PI*2,0,1.02),mat);cap.scale.copy(sh.scale);cap.position.copy(sh.position);cap.rotation.copy(sh.rotation);cap.frustumCulled=false;gr.add(cap);   // 정수리 틈 막기
+  gr.position.set(-hd[0],-hd[1],-hd[2]);const g=new T.Group();g.add(gr);B.head.add(g);(K.props||(K.props=[])).push(g);
+  const nk=new T.Group(),col2=new T.Mesh(new T.CylinderGeometry(S.nr+.34,S.nr+.62,.9,24,1,true),mat);col2.position.set(0,S.nm-.45,S.nz-.05);col2.scale.z=1.15;col2.frustumCulled=false;nk.add(col2);   // 목 둘레에 접힌 후드 밑자락
+  const wh=new T.MeshLambertMaterial({color:0xd8d8d2,emissive:0x222222});for(const sx of[-1,1]){const y=S.nm-1.25,st=new T.Mesh(new T.CylinderGeometry(.035,.035,1.1,6),wh);st.position.set(sx*.3,y,S.fr(y)+.14);st.frustumCulled=false;nk.add(st)}   // 가슴 끈 두 줄
+  const bn=B.spine_03?'spine_03':'neck_01',bh=M.bones.find(b=>b.name===bn).head;nk.position.set(-bh[0],-bh[1],-bh[2]);const g2=new T.Group();g2.add(nk);B[bn].add(g2);K.props.push(g2);return I}
 function stuSit(K,M){kayWalk(K,0,0);const B=K.B,q=_kq;   // 의자에 앉기: 허벅지 앞으로 90도, 종아리 아래로, 손은 무릎 위
   for(const s of['l','r']){const sg=s==='l'?1:-1;B['thigh_'+s].quaternion.setFromAxisAngle(_kX,-90*DEG).multiply(q.setFromAxisAngle(_kZ,-sg*4*DEG));B['calf_'+s].quaternion.setFromAxisAngle(_kX,88*DEG);B['foot_'+s].quaternion.setFromAxisAngle(_kX,-4*DEG);
     B['upperarm_'+s].quaternion.premultiply(q.setFromAxisAngle(_kX,-32*DEG));B['lowerarm_'+s].quaternion.multiply(q.setFromAxisAngle(K.arm[s].E,-38*DEG))}}
@@ -5556,8 +5571,10 @@ function nameBadge(name){const c=document.createElement('canvas');c.width=256;c.
   const t=new THREE.CanvasTexture(c);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.064),new THREE.MeshBasicMaterial({map:t}));m.position.set(.1,1.12,.17);return m}
 function missBadge(N){if(N.d.prop||!N.d.who)return;if(N.bd&&N.bd.parent)N.bd.parent.remove(N.bd);N.bd=nameBadge(N.d.who);N.T.root.add(N.bd)}
 function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);missBadge(N);
-  const real=!d.prop&&(d.mh||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게, 로딩되기 전엔 화면에 안 나타남). 모델을 못 받을 때만 블록이 보임
+  const real=!d.prop&&(d.mh||d.stu||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게, 로딩되기 전엔 화면에 안 나타남). 모델을 못 받을 때만 블록이 보임
   if(d.mh)missMH(N);
+  if(d.stu)stuData().then(vs=>{const v0=vs.find(v=>v.id===d.stu)||vs.find(v=>v.sex==='m'),v=Object.assign({},v0,{prop:null,glasses:null});return stuLoad(v).then(M=>{N.pend=0;if(!MISS.npcs.includes(N)){missHide(N,0);return}const I=stuInst(M,v);if(d.hoodie)stuHoodie(M,I,d.hoodie);   // 학생 모델로 나오는 미션 인물(d.stu: 변형 id, d.hoodie: 후드티 색, 2026-12-16 PL2)
+    const old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)})}).catch(e=>{console.warn('miss stu',e);N.pend=0;missHide(N,0)});
   if(!d.prop&&!d.mh&&NPC_MODEL.has(d.kind))npcModel(d.kind).then(M=>{N.pend=0;if(!MISS.npcs.includes(N)){missHide(N,0);return}const I=npcInst(M),old=N.T.root;I.root.visible=old.visible;I.root.position.copy(old.position);I.root.rotation.y=old.rotation.y;
     if(old.parent)old.parent.add(I.root);old.parent&&old.parent.remove(old);N.T={root:I.root,K:I.K};missBadge(N);npcWalk(I.K,0,0)}).catch(()=>{N.pend=0;missHide(N,0)});   // 모델을 받는 동안·못 받으면 단순 모형 그대로(2026-12-15 학교PO4)
   return N}
@@ -6018,7 +6035,7 @@ window.__mouth={kayMouth,kayFace,kaySeat,say:k=>kaySay(k),ac:()=>AC};   // 시�
 let ksubT=0;
 function kaySub(c){const e=$('#ksub'),i=c.indexOf(': '),w=document.createElement('b');w.textContent=(i<0?(heroLines.ch==='jack'?'Jack':'Kay'):c.slice(0,i))+':';e.innerHTML='';e.append(w,i<0?c:c.slice(i+2));e.classList.add('show');ksubT=3.2}
 function kayMurmur(k,cd=120){
-  if(!running||!LINES[k])return;const now=performance.now();
+  if(NOCAR||!running||!LINES[k])return;const now=performance.now();   // 걷는 학교 게임: 케이 혼잣말 없음(2026-12-16 PL2)
   if(now-kayT<20000||now-(kayKeyT[k]||-1e9)<cd*1000)return;kayKeyT[k]=now;
   if(Math.random()>=KAY_VOICE_P)return;kayT=now;kaySub(line(k));if(AC&&!muted)kaySay(lastKey)}
 let kayAmbT=0,kayIdleT=0,kayBoostWas=false;
@@ -6587,7 +6604,7 @@ function startGame(){
 }
 // 시작 버튼: 전체화면으로 바꾸고, 잠깐 로딩 화면을 보여 준 뒤 시작한다
 window.__nocar=()=>({running,onFoot,mk:marker.g.visible,pk:pickups.length,stars,tr:traffic.length});   // 시험용
-const TIPS=NOCAR?['Walk out the front doors in the school lobby','Out on W 46th St you can walk anywhere in Midtown','Cars stop for you at crosswalks. Mostly']:['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
+const TIPS=NOCAR?['학교 로비 정문으로 나가요','W 46th St로 나가면 미드타운 어디든 걸어갈 수 있어요','횡단보도에서는 차가 멈춰 줘요. 대개는요']   /* TX 키(lang.js), 로딩 화면 팁도 기기 언어로(2026-12-16 TR2 사용자 요청) */:['Tap the gear stick to switch between D and R','Tap BOOSTER once for 3 seconds of speed',CITY.walkTip||'Get out with the button at the top right and walk into Central Park','Lose the police to drop your wanted stars','Earn $20,000 to move on to the next city'];
 /* 주소 옮기기·다시 불러오기는 모두 여기로(2026-12-08 사용자 요청: Tap에서 켠 전체 화면이 끝까지 유지되게, 어떤 경로로도 맨 위 페이지를 새로 열지 않기).
    url: 갈 주소('/?city=paris&go=1'), 없으면 지금 도시 다시 불러오기. top: 주소창에 보일 주소('/?city=paris')
    틀 안(EMB)이면 틀만 바꾼다(맨 위 문서는 그대로라 전체 화면 유지). 맨 위 문서이고 전체 화면이면 toShell로 껍데기가 된다. 전체 화면이 아니면(아이폰·PC 창) 예전처럼 주소를 연다 */
@@ -6625,7 +6642,7 @@ function loadChime(){if(!AC||muted)return;try{const t0=AC.currentTime+.05,out=AC
   for(const fr of [261.63,329.63,392,523.25])for(const dt of [-4,4]){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=fr;o.detune.value=dt;
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.025,t0+1.2);g.gain.linearRampToValueAtTime(0,t0+2.9);o.connect(g);g.connect(f);o.start(t0);o.stop(t0+3)}
   setTimeout(()=>{try{out.disconnect();fb.disconnect()}catch(e){}},4500)}catch(e){}}
-function showLoading(then){loadChime();const L=$('#loading');if(window.ldPhoto)ldPhoto(CITY.id);$('#ldCity').textContent=String(CITY.name||'').toUpperCase();$('#ldTip').textContent='Tip: '+pick(TIPS,Math.random);L.hidden=false;L.classList.remove('go');void L.offsetWidth;L.classList.add('go');
+function showLoading(then){loadChime();const L=$('#loading');if(window.ldPhoto)ldPhoto(CITY.id);$('#ldCity').textContent=String(CITY.name||'').toUpperCase();$('#ldTip').textContent=TX('팁: ')+TX(pick(TIPS,Math.random));L.hidden=false;L.classList.remove('go');void L.offsetWidth;L.classList.add('go');
   setTimeout(()=>{then&&then();L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','go')},450)},1600)}
 // 게임하는법 창(2026-12-09 사용자 승인, 시안 docs/mockups/how_to_play/sian2 + 언어 상자에 국기): 언어 4개(오른쪽 위 상자), 탭 3개(기본 사용법·미션·내리기·다른 차)
 const HOWTO=(()=>{

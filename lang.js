@@ -58,6 +58,11 @@
     '시작하기':["Let's go",'はじめる','¡Vamos!'],
     '플레이 통계에만 쓰고 공유하지 않아요.':['Used only for play statistics. Not shared.','プレイ統計にだけ使い、共有しません。','Solo para estadísticas de juego. No se comparte.'],
     '로비 정문으로 나가면 46번가예요':['Go out the lobby front doors to reach W 46th St','ロビーの正面玄関を出ると46番街です','Sal por la puerta del vestíbulo a la calle W 46th'],
+    // 로딩 화면 팁
+    '팁: ':['Tip: ','ヒント: ','Consejo: '],
+    '학교 로비 정문으로 나가요':['Walk out the front doors in the school lobby','学校のロビーの正面玄関から外に出よう','Sal por la puerta principal del vestíbulo'],
+    'W 46th St로 나가면 미드타운 어디든 걸어갈 수 있어요':['Out on W 46th St you can walk anywhere in Midtown','W 46th Stに出れば、ミッドタウンのどこへでも歩いて行けます','En la calle W 46th puedes caminar por todo Midtown'],
+    '횡단보도에서는 차가 멈춰 줘요. 대개는요':['Cars stop for you at crosswalks. Mostly','横断歩道では車が止まってくれます。たいていは','En los cruces los coches se detienen. Casi siempre'],
     // 알림
     '영어가 한 단계 더 잘 들려요':['Your English listening just leveled up','英語が一段とよく聞こえるようになりました','Tu oído para el inglés subió un nivel'],
     // 학교 방 이름
