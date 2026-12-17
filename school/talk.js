@@ -141,7 +141,7 @@ function build(){if(el)return;const st=document.createElement('style');st.textCo
   for(const e of['pointerdown','touchstart','keydown','wheel'])el.addEventListener(e,ev=>ev.stopPropagation());   // 대화 창을 누를 때 게임 조작으로 넘어가지 않게
   mic.addEventListener('click',()=>listening?stopRec():startRec());
   hintEl.addEventListener('click',()=>{if(hintEl.classList.contains('tap'))answer(cur.step.me.hint,true)});
-  el.querySelector('.x').addEventListener('click',()=>close(false))}
+  el.querySelector('.x').addEventListener('click',()=>{if(!cur){el.classList.remove('on');return}close(false)});setInterval(()=>{if(!cur&&el.classList.contains('on'))el.classList.remove('on')},1000)}   /* 대화가 없는데 창이 남아 있으면 X로 끄고, 늦어도 1초 뒤 저절로 사라짐(2026-12-17 사용자) */
 let spkId=0;   // 말하는 중(TALK.speaking): 인물 입 움직임용. 음성이 시작되면 끝날 때까지, 음성이 없으면 글자 수로 어림
 function speak(t,rate){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).length*65;try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);let st=0;const L=String(t).length,est=()=>(st||performance.now())+300+L*65;u.onstart=()=>{if(id===spkId){st=performance.now();TALK.spkEnd=1e15}};u.onend=()=>{if(id===spkId)TALK.spkEnd=performance.now()-st<L*25?est():0};u.onerror=()=>{if(id===spkId)TALK.spkEnd=est()};   // 음성이 소리 없이 바로 끝나거나 실패하면 글자 수 어림으로 입을 움직임u.lang='en-US';u.rate=rate||[.8,.95,1.05][band()];
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
@@ -203,7 +203,7 @@ function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.fail
   el.querySelector('.av').style.background=D.face||'#e9b994';el.querySelector('.av').style.borderColor=D.hair||'#3a2516';
   el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=(window.TX?TX(D.sub||''):D.sub||'');
   const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag?tagL(D.tag):'';
-  requestAnimationFrame(()=>el.classList.add('on'));setTimeout(next,450)}
+  requestAnimationFrame(()=>{if(cur)el.classList.add('on')});setTimeout(next,450)}   /* 열자마자(같은 순간) 방향키로 닫히면 빈 창이 다시 켜져 X로도 안 꺼지던 것(2026-12-17 사용자) */
 function close(fin){if(!cur)return;stopRec();TALK.spkEnd=0;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
   const c=cur;cur=null;TALK.on=false;try{if(el.contains(document.activeElement))document.activeElement.blur()}catch(e){}   /* 닫은 뒤 X 버튼에 포커스가 남으면 창의 keydown 막기에 걸려 방향키가 안 먹었음(2026-12-17 미고PO6) */if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(fin&&c.D.after)try{c.D.after(TALK.picks)}catch(e){console.warn(e)}if(c.done)c.done(!!fin)}   // 대화를 끝까지 마치면 after(picks)(2026-12-16 FD3: 불리지 않아 교무실 레벨·ACCOUNT.seen이 안 되던 것)
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */

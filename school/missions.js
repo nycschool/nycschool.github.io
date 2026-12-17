@@ -64,7 +64,7 @@ window.SCHOOL_MISSIONS=[
 {id:'lockdown',tag:'LOCKDOWN',start:{u:-10,s:8,r:7},
  steps:[
   {goal:'Someone is running toward you',ko:'누가 이쪽으로 뛰어와요',
-   npc:{kind:'chris',who:'Chris',sub:'10학년 · Jamie 절친',face:'#e6b48e',hair:'#2a1a10',u:-1,s:8,h:Math.PI/2,come:true,r:10,
+   npc:{kind:'chris',who:'Chris',sub:'10학년 · Jamie 절친',face:'#e6b48e',hair:'#2a1a10',u:-1,s:8,h:Math.PI/2,come:true,r:10,csp:1.0,/* 뛰지 말고 천천히 걸어옴(2026-12-17 사용자) */
     talk:{steps:[
      {npc:"Dude! Every door in the school just locked. Nobody can get out.",ko:"야! 학교 문이 전부 방금 잠겼어. 아무도 못 나가.",easy:{npc:"Hey! All the doors are locked. We can't go out.",ko:"야! 문이 다 잠겼어. 나갈 수가 없어."},hard:{npc:"Dude, the whole building just went into lockdown. Every single exit is sealed shut.",ko:"야, 건물 전체가 방금 봉쇄됐어. 출구가 하나도 빠짐없이 꽉 막혔어."}},
      {me:{hint:"What? Who did it?",ko:"뭐? 누가 그랬어?",ok:["What? Who did it?","Who did it?","What happened?","Who did that?","Who locked the doors?"]},easy:{me:{hint:"Who did it?",ko:"누가 그랬어?",ok:["Who did it?"]}},hard:{me:{hint:"Wait, seriously? Who's behind this?",ko:"잠깐, 진짜? 누가 이런 거야?",ok:["Who's behind this?", "Who is behind this?"]}}},
