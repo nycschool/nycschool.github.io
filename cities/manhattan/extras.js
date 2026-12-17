@@ -1306,13 +1306,15 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     WIN.scStand=[];for(const [i,u,s,h,sit] of [[0,3.4,3.2,H(-1,0),0],[1,-8,6.95,H(0,-1),0],[2,-7.3,7.4,H(-1,0),0],[3,13,9.1,H(0,1),0],[4,-16.55,14.3,H(1,0),1],[5,-15.25,15.6,H(-1,0),1],[6,-11.05,21.2,H(-1,0),1],[7,10.4,14.35,H(0,1),1],[8,14,12.75,H(0,1),1],[9,12.2,16.0,H(0,1),1]]){const [x,z]=wiLW(e,u,s);P.put(i,x,z,h,0,sit);if(i>=1&&i<=3&&P.S)WIN.scStand.push({i,u,s,h,st:0})}P.flush();   // 복도에 서 있는 1~3번은 모델을 받으면 교실 문에서 걸어 나와 자리에 섬(아래 걷는 학생 tick)
     WIN.scW=[];for(let i=10;i<20;i++){const ln=7.1+P.rnd()*1.9;WIN.scW.push({i,u:-15+P.rnd()*30,s:ln,ln,ls:ln,t:-16+P.rnd()*32,sp:.75+P.rnd()*.7,v:0,wait:P.rnd()*2,h:wiLH(e,P.rnd()<.5?1:-1,0),lh:null,blk:0,nx:2+P.rnd()*6})}   // 복도를 걷는 학생 최대 10(각자 속도·줄이 다름). 몇 명이 나와 있을지는 아래 WIN.scDen
     const P2=wiStu(X,5,47);if(P2){WIN.scP2=P2;for(const [i,u,s,h,sit] of [[0,-3.4,2.25,H(1,0),1],[1,1.4,3.75,H(1,0),1],[2,10.6,12.3,H(0,1),0],[3,14.2,15.5,H(0,1),0],[4,-15.3,18.0,H(0,1),0]]){const [x,z]=wiLW(e,u,s);P2.put(i,x,z,h,0,sit,4.6)}P2.flush()}
+    WIN.scH=[];for(const [fl,sd,doors] of [[2,71,[[0,6],[12,6],[-12,6],[8,10],[-13.8,10]]],[3,83,[[0,6],[12,6],[-12,6],[8,10]]]]){const Q=wiStu(X,3,sd);if(!Q)continue;   // 2·3층 복도 걷는 학생 1~3명(2026-12-17 PD4)
+      const F={fl,P:Q,y0:(fl-1)*4.6,doors,t:0,n:0,q:[0,1,2].map(i=>({i,st:0,u:0,s:8,sp:.8+Q.rnd()*.5,ln:7.2+Q.rnd()*1.6,h:0,wait:0}))};for(const q of F.q){const [x,z]=wiLW(e,0,8);Q.put(q.i,x,z,0,0,0,-60)}Q.flush();WIN.scH.push(F)}
     const P3=wiStu(X,4,59);if(P3){WIN.scP3=P3;for(const [i,u,s,h] of [[0,-1.75,2.7,H(1,0)],[1,2.25,4.1,H(1,0)],[2,8.65,2.7,H(1,0)],[3,12.6,13.15,H(0,1)]]){const [x,z]=wiLW(e,u,s);P3.put(i,x,z,h,0,1,9.2)}P3.flush()}/* 3층(PD4): 305 2·301 1·303 1(앉음) */};   // 2층: 도서관 2(앉음)·과학실 2·미술실 1
 }}
 {const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!X.camera)return;if(WIN.scMk){const f=WIN.scMk;WIN.scMk=null;try{f()}catch(err){console.warn('school crowd',err)}}
   if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||1)*(2.1-.6*d)}   // 밤일수록 형광등을 세게. WIN.schMul 배율(미고5: 3배로 올렸다가, 어두운 건 복도가 아니라 학생이었어서 1로 되돌림)
-  if(WIN.scP){const e=WIN.sc,cp=X.camera.position,w=window.__walker,u=e.x-w.x,ss=w.z-e.z,nr=WIN.scP.S?!!(T&&T.onFoot)&&u>-20&&u<20&&ss>-.6&&ss<37:Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr);WIN.scP3&&WIN.scP3.show(nr)}}}
+  if(WIN.scP){const e=WIN.sc,cp=X.camera.position,w=window.__walker,u=e.x-w.x,ss=w.z-e.z,nr=WIN.scP.S?!!(T&&T.onFoot)&&u>-20&&u<20&&ss>-.6&&ss<37:Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr);WIN.scP3&&WIN.scP3.show(nr);if(WIN.scH)for(const F of WIN.scH)F.P.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
-{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get walk(){return WIN.scW},get den(){return WIN.scDen},get stand(){return WIN.scStand},set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>SCH.fl<3&&s>13.25&&s<15.55&&u<-.4&&u>-6.5,lane2=(u,s)=>SCH.fl>1&&s>10.3&&s<12.95&&u<-.4&&u>-6.5;   // lane 1↔2층, lane2 2↔3층(2026-12-17 PD4)
+{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get walk(){return WIN.scW},get den(){return WIN.scDen},get stand(){return WIN.scStand},get hall(){return WIN.scH},set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>SCH.fl<3&&s>13.25&&s<15.55&&u<-.4&&u>-6.5,lane2=(u,s)=>SCH.fl>1&&s>10.3&&s<12.95&&u<-.4&&u>-6.5;   // lane 1↔2층, lane2 2↔3층(2026-12-17 PD4)
   {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(-.4-u)/6.1));if(lane2(u,s))return 4.6+4.6*Math.min(1,Math.max(0,(u+6.5)/6.1));return SCH.fl>1?(SCH.fl-1)*4.6:g}}
   /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
   CX.cityWait=()=>{const w=window.__walker;if(!w)return false;const u=21.25-w.x,s=w.z-372.03;return u>-19&&u<19&&s>2.5&&s<36};   // 학교 안 깊숙이(정문 2.5m 안쪽)면 도시를 아직 다 안 만들어도 된다(2026-12-16)
@@ -1347,6 +1349,18 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     /* 복도를 걷는 학생(1층 6명). 2026-12-16 미고PO5 사용자 요청: 뚫고 지나가지 않고 피하기, 속도 각자 다르게, 가끔 멈춰 다른 곳 보기, 최대한 자연스럽게.
        앞 1.8m 안(옆 0.65m 폭)에 사람(플레이어·다른 학생·서 있는 학생·이름 있는 학생·미션 인물)이 있으면 넓은 쪽으로 비켜 지나가고, 양쪽 다 막히면 속도를 줄여 섰다 감.
        속도는 천천히 오르내리고, 걷다가 가끔(또는 목적지에서) 서서 사물함·지나가는 사람·반대쪽을 1.5~5초 봄 */
+    /* 2·3층 복도 학생(PD4): 70~160초마다 1~3명으로 다시 정함. 나올 땐 교실 문에서 나와 복도를 오가고, 줄면 가까운 문으로 들어가 숨음. 앞 1.2m에 플레이어가 있으면 섬 */
+    if(WIN.scH&&WIN.sc){const e=WIN.sc,ddt=Math.min(dt||.016,.1);for(const F of WIN.scH){const Q=F.P,R=Q.rnd;if((F.t-=ddt)<=0){F.t=70+R()*90;F.n=1+Math.floor(R()*3)}
+      const near=(a,b)=>{let best=F.doors[0];for(const d of F.doors)if(Math.hypot(d[0]-a,d[1]-b)<Math.hypot(best[0]-a,best[1]-b))best=d;return best};
+      F.q.forEach((q,k)=>{const want=k<F.n;
+        if(q.st===0){if(!want)return;const d=F.doors[Math.floor(R()*F.doors.length)];q.u=d[0];q.s=d[1]+(d[1]<8?-.6:.6);q.path=[[d[0],q.ln],[-16+R()*32,q.ln]];q.st=1}
+        else if(q.st===1&&!want){const d=near(q.u,q.s);q.path=[[d[0],q.ln],[d[0],d[1]+(d[1]<8?-.6:.6)]];q.st=2}
+        const hold=()=>{const [x,z]=wiLW(e,q.u,q.s);Q.put(q.i,x,z,q.h,0,0,F.y0)};   // 선 자리에서도 넣어 줘야 걷는 동작이 멈춤
+        if(q.wait>0){q.wait-=ddt;hold();return}
+        const [tu,ts]=q.path[0],a=tu-q.u,c=ts-q.s,dd=Math.hypot(a,c);
+        if(dd<.08){q.path.shift();if(!q.path.length){if(q.st===2){q.st=0;const [x,z]=wiLW(e,q.u,q.s);Q.put(q.i,x,z,q.h,0,0,-60);return}q.path=[[-16+R()*32,q.ln]];if(R()<.35)q.wait=1.5+R()*3.5}hold();return}
+        const pu=21.25-w.x,ps=w.z-372.03,md=Math.hypot(pu-q.u,ps-q.s);if(on&&SCH.fl===F.fl&&md<1.2&&((pu-q.u)*a+(ps-q.s)*c)>0){q.wait=.4;hold();return}   // 플레이어가 앞에 있으면 잠깐 섬
+        const m=Math.min(1,q.sp*ddt/dd);q.u+=a*m;q.s+=c*m;q.h=wiLH(e,a,c);const [x,z]=wiLW(e,q.u,q.s);Q.put(q.i,x,z,q.h,0,0,F.y0)});Q.flush()}}
     const P=WIN.scP,e=WIN.sc;if(P&&WIN.scW){dt=Math.min(dt||.016,.1);const R=P.rnd,W=WIN.scW,toU=(x,z)=>{const dx=x-e.x,dz=z-e.z;return [dx*e.nz-dz*e.nx,-dx*e.nx-dz*e.nz]};
       const ob=[];for(const q of W)ob.push([q.u,q.s,q]);
       for(const k of [1,2,3]){const q=P.S&&P.S[k];if(q&&q.set){const [a,c]=toU(q.x,q.z);ob.push([a,c,null])}}
@@ -1358,7 +1372,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       /* 복도 사람 수는 그때그때 다름(2026-12-16 미고PO5 사용자 요청: 항상 많지 않고 랜덤으로 없거나 많거나). 70~160초마다 다시 정함:
          없음 20%(걷는 0·서 있는 0) / 조금 30%(2~3·1) / 보통 30%(5~6·3) / 많음 20%(9~10·3). 줄면 교실 문으로 들어가고, 늘면 문에서 나옴 */
       const D=WIN.scDen||(WIN.scDen={t:0,n:0,st:0});if((D.t-=dt)<=0){const r=R();D.t=70+R()*90;
-        if(r<.2){D.n=0;D.st=0}else if(r<.5){D.n=2+(R()<.5?1:0);D.st=1}else if(r<.8){D.n=5+(R()<.5?1:0);D.st=3}else{D.n=9+(R()<.5?1:0);D.st=3}}
+        const tot=1+Math.floor(r*3);D.st=Math.floor(R()*(tot+1));D.n=tot-D.st}   // 2026-12-17 PD4 사용자 선택: 복도 익명 학생은 걷는·서 있는 학생 합쳐 1~3명(무작위)
       const hideAt=(i,du)=>{const [x,z]=wiLW(e,du,10.5);P.put(i,x,z,wiLH(e,0,-1),0,0,-60)};
       // 서 있는 학생 1~3: 모델 받기 전엔 문 안에 숨어 있다가, 받으면 문→복도→자리로 걸어 나옴
       if(WIN.scStand)WIN.scStand.forEach((g,k)=>{const R=P.S[g.i];if(!R)return;g.du=g.du??dU(g.u);const want=k<D.st;   // st 0 문 안·1 나오는 중·2 자리에 섬·3 들어가는 중·4 들어감(숨김)
