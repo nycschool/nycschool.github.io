@@ -91,6 +91,7 @@ const MIC='<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* 마이크 확인(2026-12-16 미고PO5 사용자 요청): 마이크가 연결돼 있고 영어 듣기가 될 때만 마이크 버튼을 보인다. 없으면 버튼을 숨기고 노란 문장을 누르면 넘어감(사용자 선택 1).
    enumerateDevices로 audioinput이 하나라도 있으면 있음(허락 전이라 이름은 비어도 개수는 보임). 마이크를 꽂거나 빼면(devicechange) 다시 확인. 확인을 못 하는 브라우저는 있다고 봄 */
+let MICON=(()=>{try{return localStorage.getItem('ns-mic')==='1'}catch(e){return false}})();   // 시스템 메뉴 마이크 켜기·끄기, 처음은 끔(2026-12-17 FD5 사용자)
 let HASMIC=false;   // 확인이 끝나기 전에는 없다고 보고 숨김(2026-12-16 미고PO5: 버튼이 나왔다가 사라지지 않게 처음부터 안 보이게)
 const micSet=v=>{const was=HASMIC;HASMIC=v;if(was===v||!mic)return;if(cur&&cur.step&&cur.step.me)micUI(cur.step);else mic.style.display='none'};
 const micCheck=()=>{if(!SR){HASMIC=false;return}const md=navigator.mediaDevices;if(!md||!md.enumerateDevices){micSet(true);return}
@@ -158,7 +159,7 @@ function next(){const c=cur;if(!c)return;while(c.D.steps[c.i]&&c.D.steps[c.i].if
   if(s.npc){c.lastQ=s;mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
     d.querySelector('.sp').addEventListener('click',()=>speak(s.npc));speak(s.npc);setTimeout(next,Math.min(4200,900+s.npc.length*38));return}
   tries=0;mic.disabled=false;micUI(s)}
-function micUI(s){const on=SR&&HASMIC;mic.style.display=on?'':'none';
+function micUI(s){const on=SR&&HASMIC&&MICON;mic.style.display=on?'':'none';
   if(band()===2&&on&&!tries){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
   if(!on){hintEl.classList.add('tap');status('노란 문장을 소리 내 읽고 눌러 주세요')}
   else{hintEl.classList.remove('tap');status('마이크를 누르고 영어로 대답하세요')}}
@@ -244,5 +245,5 @@ const MF={cur:null,f:null,pn:null,
   pn.innerHTML=h;for(const t of pn.querySelectorAll('.mft span'))t.addEventListener('click',()=>this.list(t.dataset.t));
   const n=pn.querySelector('[data-now]');if(n)n.addEventListener('click',()=>{pn.hidden=true;if(gEl){gEl.classList.remove('docked');gEl.animate([{transform:'translateX(-50%) scale(.3)',opacity:0},{transform:'translateX(-50%)',opacity:1}],{duration:300})}})}};
 setTimeout(()=>MF.build(),0);
-const TALK=window.TALK={on:false,picks:[],spkEnd:0,get speaking(){return performance.now()<this.spkEnd},trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
+const TALK=window.TALK={get mic(){return MICON},setMic(v){MICON=!!v;try{localStorage.setItem('ns-mic',v?'1':'0')}catch(e){}if(!v)stopRec();if(cur&&cur.step&&cur.step.me)micUI(cur.step)},on:false,picks:[],spkEnd:0,get speaking(){return performance.now()<this.spkEnd},trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
 })();
