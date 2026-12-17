@@ -1644,3 +1644,4 @@
 - ET4(2026-12-17): 승급전 난이도를 티어 기준에 맞춤(사용자: 플래티넘까지 고등학생·에메랄드 대학생·다이아몬드 영어 잘하는 일반인). 브론즈 3·실버 5·골드 7·플래티넘 9 고교 단어, 에메랄드 대학생 학술 단어 150개, 다이아몬드 관용 표현 150개(tools/leveltest/promo_*.json → vocab/promo.js v1, level.js v6)
 - ET4(2026-12-17): 레벨 테스트만 하는 페이지 /leveltest/ (leveltest/index.html): K와 대화로 6문제(게임과 같은 600개·같은 판정 16단계), 끝나면 K가 레벨을 말해 줌, 로그인 없음, 게임 저장 레벨은 안 바꿈
 - ET4(2026-12-17): /leveltest/ 위에 3D K(기본 의상 hero_game, chars/idle.js CharIdle, 숨쉬기·가끔 손 흔들기·목 풀기), 대화는 아래에서 스크롤
+- ET4(2026-12-17): /leveltest/ K를 가슴까지만 보이게(#kbox 크게), '질문이 이해가 안 돼요' 버튼·안내 뺌. 레벨 테스트 질문 중 물건이 있어야 답할 수 있는 'What is this?'·'What's this color?'를 다른 질문으로(leveltest.js v2)

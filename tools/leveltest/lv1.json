@@ -374,19 +374,19 @@
   ]
  },
  {
-  "q": "What is this?",
-  "ko": "이게 뭐야?",
-  "a": "It's a book.",
+  "q": "What's in your bag?",
+  "ko": "가방에 뭐 있어?",
+  "a": "Books and a pen.",
   "w": [
    {
-    "t": "Yes, it is.",
-    "re": "What is not yes or no!",
-    "ko": "what은 예/아니오가 아냐!"
+    "t": "It's Monday today.",
+    "re": "Monday is in your bag? Heavy!",
+    "ko": "가방에 월요일이 들었어? 무겁겠네!"
    },
    {
-    "t": "It's nine o'clock.",
-    "re": "A nine o'clock thing? Odd.",
-    "ko": "9시짜리 물건? 이상하네."
+    "t": "Yes, I am here.",
+    "re": "I asked what's inside, not where you are.",
+    "ko": "안에 뭐가 있냐고 물었지, 어디 있냐고 안 했어."
    }
   ]
  },
@@ -765,19 +765,19 @@
   ]
  },
  {
-  "q": "What's this color?",
-  "ko": "이건 무슨 색이야?",
-  "a": "It's yellow.",
+  "q": "Do you have a pencil?",
+  "ko": "연필 있어?",
+  "a": "Yes, I have one.",
   "w": [
    {
-    "t": "Yes, it's nice.",
-    "re": "What is not yes or no.",
-    "ko": "what은 예/아니오가 아냐."
+    "t": "It's very blue.",
+    "re": "I asked if you have one, not its color.",
+    "ko": "있냐고 물었지, 색깔 안 물었어."
    },
    {
-    "t": "It's my bag.",
-    "re": "Bag is not a color.",
-    "ko": "가방은 색이 아냐."
+    "t": "I'm fine, thanks.",
+    "re": "Glad you're fine. But the pencil?",
+    "ko": "괜찮다니 다행인데, 연필은?"
    }
   ]
  },
