@@ -1,0 +1,1702 @@
+[
+ {
+  "q": "I wouldn't say the cafeteria pizza is bad, exactly. Let's just say people bring lunch.",
+  "ko": "솔직히 급식 피자가 나쁘다고는 못 하겠어. 그냥 다들 도시락을 싸 온다고만 해 두자.",
+  "a": "So the pizza is bad enough that most people avoid it.",
+  "w": [
+   {
+    "t": "So most people love it and bring extra lunch.",
+    "re": "Love it? You missed the hint entirely, kid.",
+    "ko": "좋아한다고? 힌트를 완전히 놓쳤네, 꼬마야."
+   },
+   {
+    "t": "So you're saying the cafeteria doesn't sell any food.",
+    "re": "I said pizza. Don't stretch the point that far.",
+    "ko": "난 피자라고 했어. 그렇게까지 부풀리지 마."
+   }
+  ]
+ },
+ {
+  "q": "Seldom does anyone finish the hall pass form without a typo, so don't feel bad.",
+  "ko": "복도 출입증 양식을 오타 없이 끝내는 사람은 거의 없으니까 기죽지 마.",
+  "a": "So almost everybody makes a mistake on it at some point.",
+  "w": [
+   {
+    "t": "So nearly everyone fills it out perfectly the first time.",
+    "re": "Perfectly? 'Seldom' means the opposite. Try again.",
+    "ko": "완벽하게? '거의 없다'는 반대 뜻이야. 다시 해 봐."
+   },
+   {
+    "t": "So I'm the only person who has ever made a typo.",
+    "re": "Only you? I said nobody's perfect. Relax.",
+    "ko": "너만? 완벽한 사람은 없다고 했잖아. 진정해."
+   }
+  ]
+ },
+ {
+  "q": "It's not that I dislike the subway; it's that it dislikes me, especially in July.",
+  "ko": "지하철이 싫은 게 아니라, 지하철이 나를 싫어하는 거야, 특히 7월엔.",
+  "a": "So the subway gives you trouble in the summer heat.",
+  "w": [
+   {
+    "t": "So you refuse to ride the subway in any season.",
+    "re": "Any season? I said July. Details, please.",
+    "ko": "모든 계절? 난 7월이라고 했어. 디테일 좀."
+   },
+   {
+    "t": "So you hate the subway for no particular reason.",
+    "re": "There's a reason: July. Keep up.",
+    "ko": "이유가 있어, 7월. 따라와."
+   }
+  ]
+ },
+ {
+  "q": "Were the elevator ever to work, I'd faint from shock.",
+  "ko": "엘리베이터가 정말 작동하기라도 하면 나 놀라서 기절할 거야.",
+  "a": "So the elevator is almost always broken.",
+  "w": [
+   {
+    "t": "So the elevator works perfectly and surprises you.",
+    "re": "If it worked perfectly, I wouldn't faint. Think again.",
+    "ko": "완벽하게 작동하면 기절 안 하지. 다시 생각해 봐."
+   },
+   {
+    "t": "So you want me to fix the elevator for you.",
+    "re": "Nobody asked you to. I'm just complaining.",
+    "ko": "아무도 그러라고 안 했어. 그냥 투덜대는 거야."
+   }
+  ]
+ },
+ {
+  "q": "The principal said the new schedule is \"an opportunity.\" That's administration for \"brace yourselves.\"",
+  "ko": "교장 선생님이 새 시간표가 '기회'래. 그건 행정 용어로 '각오해'라는 뜻이야.",
+  "a": "So the new schedule will probably be a hassle.",
+  "w": [
+   {
+    "t": "So the schedule is a gift we should celebrate.",
+    "re": "A gift? You took the official wording literally.",
+    "ko": "선물? 공식적인 표현을 그대로 믿었구나."
+   },
+   {
+    "t": "So the principal is giving us a brand-new opportunity.",
+    "re": "That's the polite wording. Read the subtext.",
+    "ko": "그건 공손한 표현일 뿐이야. 속뜻을 읽어."
+   }
+  ]
+ },
+ {
+  "q": "Not once have I seen the line at the bagel shop shorter than ten people.",
+  "ko": "베이글 가게 줄이 열 명 미만인 걸 한 번도 본 적이 없어.",
+  "a": "So it's always crowded there, whatever the time.",
+  "w": [
+   {
+    "t": "So the line is usually short and quick.",
+    "re": "Short? I just said it's never under ten.",
+    "ko": "짧다고? 방금 열 명 아래인 적 없다고 했잖아."
+   },
+   {
+    "t": "So the shop has been closed every time you went.",
+    "re": "Closed? Then there'd be no line at all.",
+    "ko": "닫았으면 줄이 아예 없었겠지."
+   }
+  ]
+ },
+ {
+  "q": "Whoever designed this building clearly never had to find the library in a hurry.",
+  "ko": "이 건물을 설계한 사람은 서둘러 도서관을 찾아야 했던 적이 분명 없어.",
+  "a": "So the library is hard to find in this building.",
+  "w": [
+   {
+    "t": "So the designer used the library every day.",
+    "re": "Used it daily? Then it'd be easy to find.",
+    "ko": "매일 썼다면 찾기 쉬웠겠지."
+   },
+   {
+    "t": "So the library isn't in this building at all.",
+    "re": "It is. It's just hidden. That's the joke.",
+    "ko": "있어. 그냥 숨어 있는 거야. 그게 농담이야."
+   }
+  ]
+ },
+ {
+  "q": "I'd tell you the scholarship deadline, but you'd only panic. It's Friday.",
+  "ko": "장학금 마감일을 알려 주고 싶지만 겁만 먹을 거야. 금요일이야.",
+  "a": "So the deadline is close and I should hurry.",
+  "w": [
+   {
+    "t": "So the deadline is next month and I can relax.",
+    "re": "Relax? Why would I mention panic then?",
+    "ko": "그럼 내가 왜 겁먹는다고 했겠어?"
+   },
+   {
+    "t": "So you refuse to tell me the deadline.",
+    "re": "I told you. Friday. Weren't you listening?",
+    "ko": "말해 줬잖아. 금요일. 안 듣고 있었어?"
+   }
+  ]
+ },
+ {
+  "q": "It's hardly a secret that the juniors run this school.",
+  "ko": "3학년 생이 이 학교를 쥐락펴락한다는 건 비밀도 아니야.",
+  "a": "So everyone already knows the juniors have the power.",
+  "w": [
+   {
+    "t": "So it's a big secret that the juniors rule.",
+    "re": "Secret? 'Hardly a secret' means everyone knows.",
+    "ko": "비밀? '비밀도 아니다'는 다 안다는 뜻이야."
+   },
+   {
+    "t": "So the juniors don't have any power here.",
+    "re": "The opposite. Do try to follow along.",
+    "ko": "정반대야. 좀 따라와 봐."
+   }
+  ]
+ },
+ {
+  "q": "Had the bus not been late, I'd have missed the whole thing. Lucky, I suppose.",
+  "ko": "버스가 안 늦었으면 난 그걸 통째로 놓쳤을 거야. 운이 좋은 거겠지.",
+  "a": "So the bus being late actually helped you.",
+  "w": [
+   {
+    "t": "So the bus was on time and you made it.",
+    "re": "On time? I said it was late. Careful.",
+    "ko": "제시간? 늦었다고 했잖아. 조심해."
+   },
+   {
+    "t": "So you missed the event because the bus was late.",
+    "re": "Backwards. The delay saved me. Logic, kid.",
+    "ko": "거꾸로야. 지연 덕분에 살았어. 논리, 꼬마야."
+   }
+  ]
+ },
+ {
+  "q": "Between us, the vending machine on the third floor eats more dollars than it gives snacks.",
+  "ko": "우리끼리 얘긴데, 3층 자판기는 과자를 주는 것보다 돈을 더 많이 먹어.",
+  "a": "So I should avoid putting money into that machine.",
+  "w": [
+   {
+    "t": "So that machine is the best place to buy snacks.",
+    "re": "Best? It eats money. Read the room.",
+    "ko": "최고? 돈을 먹는다고. 분위기 파악해."
+   },
+   {
+    "t": "So the machine gives out free snacks all day.",
+    "re": "Free? It does the opposite. Try again.",
+    "ko": "공짜? 정반대야. 다시 해 봐."
+   }
+  ]
+ },
+ {
+  "q": "It's one thing to be late once, quite another to make it a hobby.",
+  "ko": "한 번 지각하는 거야 그렇다 쳐도, 취미로 삼는 건 얘기가 달라.",
+  "a": "So being late repeatedly is the real problem.",
+  "w": [
+   {
+    "t": "So being late once is worse than being late often.",
+    "re": "Worse? That flips the sentence upside down.",
+    "ko": "더 나쁘다고? 문장을 거꾸로 읽었네."
+   },
+   {
+    "t": "So you think being late is a fun hobby.",
+    "re": "Not quite. It's a warning wrapped in a joke.",
+    "ko": "아니야. 농담에 싸인 경고야."
+   }
+  ]
+ },
+ {
+  "q": "Only after the bell rings are you allowed to use your phone in the hall.",
+  "ko": "복도에서는 종이 울린 뒤에야 폰을 쓸 수 있어.",
+  "a": "So I can't use my phone there until the bell rings.",
+  "w": [
+   {
+    "t": "So I can use my phone there before the bell rings.",
+    "re": "Before? 'Only after' rules that out.",
+    "ko": "'뒤에야'는 그걸 배제해."
+   },
+   {
+    "t": "So phones are banned in the hall all day long.",
+    "re": "All day? No, the bell changes the rules.",
+    "ko": "하루 종일? 아니, 종이 규칙을 바꿔."
+   }
+  ]
+ },
+ {
+  "q": "I'm not saying you cheated; I'm saying the odds of two identical essays are astonishing.",
+  "ko": "네가 베꼈다는 게 아니라, 똑같은 에세이가 둘 나올 확률이 놀랍다는 거야.",
+  "a": "So you suspect something fishy but won't accuse me directly.",
+  "w": [
+   {
+    "t": "So you're certain that I never cheated.",
+    "re": "Certain? Then why raise the odds at all?",
+    "ko": "확신한다면 왜 확률 얘기를 꺼내겠어?"
+   },
+   {
+    "t": "So you're formally accusing me of cheating right now.",
+    "re": "Formally? I said I'm not saying that. Hedging, remember?",
+    "ko": "공식적으로? 그렇게 말 안 한다고 했잖아. 돌려 말하기 몰라?"
+   }
+  ]
+ },
+ {
+  "q": "The museum's free on Fridays, which explains why it feels like a stadium.",
+  "ko": "박물관이 금요일엔 무료라서 경기장처럼 북적이는 거야.",
+  "a": "So the free admission draws huge crowds on Fridays.",
+  "w": [
+   {
+    "t": "So the museum is empty because it's free.",
+    "re": "Empty? Stadium implies the opposite.",
+    "ko": "비어 있다고? 경기장이라는 건 정반대야."
+   },
+   {
+    "t": "So the museum charges extra on Fridays.",
+    "re": "Extra? I said free. Slow down.",
+    "ko": "추가 요금? 무료라고 했어. 천천히 읽어."
+   }
+  ]
+ },
+ {
+  "q": "She might as well have written the answer on the board for how obvious it was.",
+  "ko": "그건 칠판에 답을 써 놓은 거나 다름없을 만큼 뻔했어.",
+  "a": "So the answer was very easy to guess.",
+  "w": [
+   {
+    "t": "So she actually wrote the answer on the board.",
+    "re": "Literally? It's an expression, kid.",
+    "ko": "글자 그대로? 표현일 뿐이야, 꼬마야."
+   },
+   {
+    "t": "So the answer was extremely hard to find.",
+    "re": "Hard? 'Obvious' means the opposite.",
+    "ko": "'뻔했다'는 반대 뜻이야."
+   }
+  ]
+ },
+ {
+  "q": "Nobody expected the rain, least of all the weather app that promised sunshine.",
+  "ko": "아무도 비를 예상 못 했어, 해가 난다고 장담한 날씨 앱은 특히.",
+  "a": "So the app's forecast turned out to be wrong.",
+  "w": [
+   {
+    "t": "So the app correctly predicted the rain.",
+    "re": "Correctly? It promised sunshine. Pay attention.",
+    "ko": "해가 난다고 했잖아. 집중해."
+   },
+   {
+    "t": "So the app expected the rain more than anyone.",
+    "re": "'Least of all' flips that. Reread it.",
+    "ko": "'특히 못 했다'는 그걸 뒤집어. 다시 읽어 봐."
+   }
+  ]
+ },
+ {
+  "q": "It's not the homework that bothers me, but the sheer number of times we're told it's \"optional.\"",
+  "ko": "내가 짜증나는 건 숙제가 아니라 그게 '선택'이라는 말을 듣는 횟수야.",
+  "a": "So the so-called optional work isn't really optional.",
+  "w": [
+   {
+    "t": "So optional work is the thing that bothers me most.",
+    "re": "Backwards. The homework itself is fine.",
+    "ko": "거꾸로야. 숙제 자체는 괜찮아."
+   },
+   {
+    "t": "So I should skip every assignment called optional.",
+    "re": "I never said that. Don't put words in my mouth.",
+    "ko": "그런 말 안 했어. 내 말 지어내지 마."
+   }
+  ]
+ },
+ {
+  "q": "Should you need extra time on the exam, ask before Monday, not during it.",
+  "ko": "시험에 시간이 더 필요하면 시험 중 말고 월요일 전에 물어봐.",
+  "a": "So I must request extra time ahead of the exam.",
+  "w": [
+   {
+    "t": "So I can ask for extra time during the exam.",
+    "re": "During? I said 'not during it.'",
+    "ko": "'시험 중 말고'라고 했잖아."
+   },
+   {
+    "t": "So I'm not allowed extra time on the exam.",
+    "re": "I said ask early, not never.",
+    "ko": "일찍 물어보라고 했지, 안 된다고 안 했어."
+   }
+  ]
+ },
+ {
+  "q": "He's the kind of guy who says \"no offense\" right before offending you.",
+  "ko": "그 사람은 '악의 없어'라고 말하고 바로 기분 나쁘게 하는 부류야.",
+  "a": "So his \"no offense\" is usually a warning sign.",
+  "w": [
+   {
+    "t": "So he's careful never to offend anyone.",
+    "re": "Careful? He does the opposite of careful.",
+    "ko": "조심한다고? 정반대인데."
+   },
+   {
+    "t": "So he apologizes sincerely after insulting people.",
+    "re": "Apologizes? He just announces it first. Big difference.",
+    "ko": "사과? 먼저 선언하는 것뿐이야. 큰 차이지."
+   }
+  ]
+ },
+ {
+  "q": "You'd think four years of math would make tipping easier. It doesn't.",
+  "ko": "수학을 4년 했으면 팁 계산이 쉬울 줄 알았지. 안 그래.",
+  "a": "So studying math didn't actually help with tipping.",
+  "w": [
+   {
+    "t": "So math made tipping very easy for everyone.",
+    "re": "Easy? 'It doesn't' says otherwise.",
+    "ko": "쉽다고? '안 그래'라고 했잖아."
+   },
+   {
+    "t": "So I should study math for another four years.",
+    "re": "That's not the point. It's a complaint.",
+    "ko": "요점이 아니야. 불평일 뿐이야."
+   }
+  ]
+ },
+ {
+  "q": "Rarely does a Monday go by without someone losing their locker key.",
+  "ko": "월요일에 누군가 사물함 열쇠를 잃어버리지 않고 지나가는 일은 드물어.",
+  "a": "So someone nearly always loses a key on Mondays.",
+  "w": [
+   {
+    "t": "So nobody ever loses their key on Mondays.",
+    "re": "Never? 'Rarely does a Monday go by without' means usually.",
+    "ko": "'드물다'는 보통은 잃어버린다는 뜻이야."
+   },
+   {
+    "t": "So locker keys only get lost on Tuesdays.",
+    "re": "Tuesdays? I said Monday. Read slower.",
+    "ko": "화요일? 월요일이라고 했어. 천천히 읽어."
+   }
+  ]
+ },
+ {
+  "q": "If I were you, I'd rather ask now than guess later.",
+  "ko": "내가 너라면 나중에 짐작하느니 지금 물어보겠어.",
+  "a": "So you're advising me to ask the question right away.",
+  "w": [
+   {
+    "t": "So you're telling me guessing is the better choice.",
+    "re": "Better? 'I'd rather ask' says the opposite.",
+    "ko": "'차라리 묻겠다'는 반대 뜻이야."
+   },
+   {
+    "t": "So you want to be me and ask later.",
+    "re": "'If I were you' is just advice, not a swap.",
+    "ko": "'내가 너라면'은 충고일 뿐이야."
+   }
+  ]
+ },
+ {
+  "q": "Technically, the rule says \"no food,\" but nobody counts a granola bar as food.",
+  "ko": "엄밀히 말하면 규칙은 '음식 금지'인데, 시리얼 바를 음식으로 치는 사람은 없어.",
+  "a": "So the rule is rarely enforced for small snacks.",
+  "w": [
+   {
+    "t": "So granola bars are officially banned and punished.",
+    "re": "Punished? 'Nobody counts it' says no.",
+    "ko": "처벌? '아무도 안 쳐'라고 했잖아."
+   },
+   {
+    "t": "So the school has no rule about food at all.",
+    "re": "There is one. It's just loosely applied.",
+    "ko": "규칙은 있어. 느슨하게 적용될 뿐이야."
+   }
+  ]
+ },
+ {
+  "q": "Not to brag, but I once parallel parked a car in a spot meant for a scooter.",
+  "ko": "자랑은 아니지만, 스쿠터용 자리에 차를 평행주차한 적 있어.",
+  "a": "So you're proud of an impressive parking feat.",
+  "w": [
+   {
+    "t": "So you're embarrassed about a terrible parking job.",
+    "re": "Embarrassed? 'Not to brag' means I'm bragging.",
+    "ko": "부끄러워? '자랑은 아니지만'은 자랑한다는 뜻이야."
+   },
+   {
+    "t": "So you've never parked a car in your life.",
+    "re": "I just told you I did. Pay attention.",
+    "ko": "방금 했다고 말했잖아. 집중해."
+   }
+  ]
+ },
+ {
+  "q": "The test wasn't hard; it was just long enough to make you question your life choices.",
+  "ko": "시험이 어렵진 않았어. 인생의 선택을 의심할 만큼 길었을 뿐이야.",
+  "a": "So the exam was easy but exhausting because of its length.",
+  "w": [
+   {
+    "t": "So the exam was short but extremely difficult.",
+    "re": "Short? I just called it long. Focus.",
+    "ko": "짧다고? 길다고 했잖아. 집중해."
+   },
+   {
+    "t": "So you regret every choice you made on the test.",
+    "re": "Dramatic, but no. It's a joke about length.",
+    "ko": "과장이지만 아니야. 길이에 대한 농담이야."
+   }
+  ]
+ },
+ {
+  "q": "Barely a week into the semester, and the group chat's already a disaster.",
+  "ko": "학기가 시작된 지 일주일도 안 됐는데 단톡방이 벌써 난장판이야.",
+  "a": "So the group chat got chaotic very early.",
+  "w": [
+   {
+    "t": "So the group chat has been calm for weeks.",
+    "re": "Calm? 'Disaster' says otherwise.",
+    "ko": "잔잔하다고? '난장판'이라고 했잖아."
+   },
+   {
+    "t": "So the semester has been going on for months.",
+    "re": "'Barely a week.' Count again.",
+    "ko": "'겨우 일주일.' 다시 세어 봐."
+   }
+  ]
+ },
+ {
+  "q": "Whether or not you join the club, the free pizza is still on the table.",
+  "ko": "동아리에 들든 말든 공짜 피자는 그대로 있어.",
+  "a": "So I can get pizza even if I don't join.",
+  "w": [
+   {
+    "t": "So I get pizza only if I join the club.",
+    "re": "Only if? 'Whether or not' says it doesn't matter.",
+    "ko": "'들든 말든'은 상관없다는 뜻이야."
+   },
+   {
+    "t": "So the pizza is for club members and nobody else.",
+    "re": "That contradicts what I said.",
+    "ko": "내가 한 말과 모순이야."
+   }
+  ]
+ },
+ {
+  "q": "He apologized, which, for him, is basically a parade.",
+  "ko": "그가 사과했어. 걔한테는 그게 거의 퍼레이드야.",
+  "a": "So an apology from him is a rare, big event.",
+  "w": [
+   {
+    "t": "So he apologizes constantly with a big show.",
+    "re": "Constantly? A parade means it's rare.",
+    "ko": "자주? 퍼레이드는 드문 일이라는 뜻이야."
+   },
+   {
+    "t": "So he organized an actual parade to apologize.",
+    "re": "Literally? It's a metaphor, kid.",
+    "ko": "글자 그대로? 비유야, 꼬마야."
+   }
+  ]
+ },
+ {
+  "q": "I'm fairly sure the Wi-Fi password is \"password,\" which tells you everything about our IT department.",
+  "ko": "와이파이 비밀번호가 'password'인 것 같은데, 우리 IT 부서에 대해 모든 걸 말해 주지.",
+  "a": "So the IT department doesn't seem very security-conscious.",
+  "w": [
+   {
+    "t": "So the IT department is very careful about security.",
+    "re": "Careful? A password like that says otherwise.",
+    "ko": "조심한다고? 그런 비밀번호가 반대를 말해 주지."
+   },
+   {
+    "t": "So the Wi-Fi has no password at all.",
+    "re": "There is one. It's just a ridiculous one.",
+    "ko": "있어. 터무니없을 뿐이야."
+   }
+  ]
+ },
+ {
+  "q": "It's not like I wanted the front desk job. It just kind of happened.",
+  "ko": "내가 접수 업무를 원한 건 아니야. 그냥 그렇게 된 거지.",
+  "a": "So you ended up with this job without really planning it.",
+  "w": [
+   {
+    "t": "So you fought hard to get this job.",
+    "re": "Fought? 'It just happened' means no fight.",
+    "ko": "싸웠다고? '그냥 됐다'는 싸움이 없었다는 뜻이야."
+   },
+   {
+    "t": "So you hate this job and plan to quit.",
+    "re": "I never said hate. Don't jump ahead.",
+    "ko": "싫다고 안 했어. 앞서가지 마."
+   }
+  ]
+ },
+ {
+  "q": "The city's new bike lanes are lovely, assuming you enjoy dodging taxis.",
+  "ko": "시의 새 자전거 도로는 택시 피하는 걸 즐긴다면 멋지지.",
+  "a": "So the bike lanes are actually pretty dangerous.",
+  "w": [
+   {
+    "t": "So the bike lanes are completely safe and relaxing.",
+    "re": "Safe? 'Assuming you enjoy dodging taxis' means no.",
+    "ko": "안전하다고? '택시 피하는 걸 즐긴다면'은 아니라는 뜻이야."
+   },
+   {
+    "t": "So taxis are banned from the city now.",
+    "re": "Banned? You'd still be dodging them. Think.",
+    "ko": "금지? 그럼 피할 일이 없겠지. 생각해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Seeing is believing, but the cafeteria menu is believing without seeing.",
+  "ko": "보는 게 믿는 거지만, 급식 메뉴는 보지도 않고 믿는 거야.",
+  "a": "So you have to trust the menu without evidence.",
+  "w": [
+   {
+    "t": "So the menu is always clear and trustworthy.",
+    "re": "Trustworthy? That would need proof you can see.",
+    "ko": "믿을 만하다고? 그럼 눈에 보이는 증거가 필요하지."
+   },
+   {
+    "t": "So you can only believe things you've seen.",
+    "re": "That's the first half. The joke flips it.",
+    "ko": "그건 앞부분이야. 농담은 그걸 뒤집어."
+   }
+  ]
+ },
+ {
+  "q": "The play was fine, if you like watching people forget their lines in real time.",
+  "ko": "연극은 괜찮았어, 사람들이 실시간으로 대사를 까먹는 걸 보는 게 좋다면.",
+  "a": "So the play had a lot of mistakes.",
+  "w": [
+   {
+    "t": "So the play was flawless and polished.",
+    "re": "Flawless? 'Forget their lines' says otherwise.",
+    "ko": "흠 없다고? '대사를 까먹는다'가 정반대야."
+   },
+   {
+    "t": "So the play was cancelled before it started.",
+    "re": "Cancelled? They performed. Badly.",
+    "ko": "취소? 공연은 했어. 형편없이."
+   }
+  ]
+ },
+ {
+  "q": "Not until the third try did the printer decide to cooperate.",
+  "ko": "세 번째 시도에서야 프린터가 협조하기로 했어.",
+  "a": "So the first two tries failed and the third worked.",
+  "w": [
+   {
+    "t": "So the printer worked right on the first try.",
+    "re": "First? 'Not until the third' says no.",
+    "ko": "첫 번째? '세 번째에서야'라고 했잖아."
+   },
+   {
+    "t": "So the printer refused to work all three times.",
+    "re": "All three? It finally worked on the last.",
+    "ko": "세 번 다? 마지막에 결국 됐어."
+   }
+  ]
+ },
+ {
+  "q": "Whatever you do, don't ask the lunch aide how the soup is made.",
+  "ko": "뭘 하든 급식 도우미한테 수프를 어떻게 만드는지는 묻지 마.",
+  "a": "So knowing the recipe might ruin my appetite.",
+  "w": [
+   {
+    "t": "So the aide loves explaining the soup recipe.",
+    "re": "Loves it? Why warn you then?",
+    "ko": "좋아한다면 왜 경고하겠어?"
+   },
+   {
+    "t": "So I should ask a different aide for the recipe.",
+    "re": "Different aide? The warning is about the soup.",
+    "ko": "다른 도우미? 경고는 수프에 대한 거야."
+   }
+  ]
+ },
+ {
+  "q": "Few students realize the gym has a free weight room, and fewer still use it.",
+  "ko": "체육관에 무료 웨이트실이 있다는 걸 아는 학생은 적고, 쓰는 학생은 더 적어.",
+  "a": "So even fewer students use it than know about it.",
+  "w": [
+   {
+    "t": "So lots of students use it without knowing.",
+    "re": "Without knowing? That doesn't even make sense.",
+    "ko": "모르고 쓴다고? 말도 안 돼."
+   },
+   {
+    "t": "So most students use the weight room every day.",
+    "re": "Most? I said few and fewer. Count again.",
+    "ko": "대부분? 적고 더 적다고 했어. 다시 세어 봐."
+   }
+  ]
+ },
+ {
+  "q": "He didn't so much answer the question as walk around it politely.",
+  "ko": "그는 질문에 답했다기보다 공손하게 빙 돌아서 갔어.",
+  "a": "So he avoided giving a real answer.",
+  "w": [
+   {
+    "t": "So he gave a clear and direct answer.",
+    "re": "Direct? 'Walk around it' means the opposite.",
+    "ko": "직접적? '빙 돌아서'는 정반대야."
+   },
+   {
+    "t": "So he walked out of the room while answering.",
+    "re": "Literally? It's a figure of speech.",
+    "ko": "글자 그대로? 비유 표현이야."
+   }
+  ]
+ },
+ {
+  "q": "If the fire drill is a surprise, why does everyone know it's at ten?",
+  "ko": "소방 훈련이 깜짝이라면 왜 다들 열 시인 줄 알지?",
+  "a": "So the drill isn't really a surprise to anyone.",
+  "w": [
+   {
+    "t": "So the drill is a real surprise at ten.",
+    "re": "Real surprise? The question exposes it isn't.",
+    "ko": "진짜 깜짝? 질문이 아니라는 걸 보여 주잖아."
+   },
+   {
+    "t": "So the drill is actually at a different time.",
+    "re": "Different? Everyone says ten. That's the point.",
+    "ko": "다르다고? 다들 열 시라고 해. 그게 요점이야."
+   }
+  ]
+ },
+ {
+  "q": "Oh, great, another assembly. Because my day clearly needed more speeches.",
+  "ko": "와, 좋네, 또 조회야. 내 하루엔 연설이 더 필요했거든.",
+  "a": "So you're annoyed about having another assembly.",
+  "w": [
+   {
+    "t": "So you're thrilled about another assembly.",
+    "re": "Thrilled? That was sarcasm, kid.",
+    "ko": "신난다고? 그건 빈정거림이었어, 꼬마야."
+   },
+   {
+    "t": "So you want even more speeches in your day.",
+    "re": "Want? 'Clearly' is the sarcastic hint.",
+    "ko": "원한다고? '분명히'가 빈정대는 신호야."
+   }
+  ]
+ },
+ {
+  "q": "It's easy to be brave when you're not the one holding the microphone.",
+  "ko": "마이크를 잡은 사람이 아닐 땐 용감해지기 쉬워.",
+  "a": "So speaking in front of people is harder than it looks.",
+  "w": [
+   {
+    "t": "So holding a microphone makes everyone brave.",
+    "re": "Brave? The sentence says the reverse.",
+    "ko": "용감해진다고? 문장은 반대로 말해."
+   },
+   {
+    "t": "So you're calling me a coward for not speaking.",
+    "re": "I'm not calling you anything. It's a general point.",
+    "ko": "널 뭐라 하는 게 아니야. 일반론이야."
+   }
+  ]
+ },
+ {
+  "q": "All's well that ends well, provided nobody checks the grade book.",
+  "ko": "끝이 좋으면 다 좋은 거지, 아무도 성적표를 안 본다면.",
+  "a": "So the good ending depends on nobody looking closely.",
+  "w": [
+   {
+    "t": "So the grade book proves everything ended well.",
+    "re": "Proves? 'Provided nobody checks' implies it doesn't.",
+    "ko": "증명한다고? '아무도 안 본다면'은 아니라는 암시야."
+   },
+   {
+    "t": "So everyone should check the grade book immediately.",
+    "re": "That's backwards. The joke is about not checking.",
+    "ko": "거꾸로야. 안 보는 게 농담이야."
+   }
+  ]
+ },
+ {
+  "q": "She's not unkind; she just has a talent for saying the worst thing first.",
+  "ko": "그 애는 불친절한 게 아니야. 최악의 말을 먼저 하는 재능이 있을 뿐이지.",
+  "a": "So she means well but speaks bluntly.",
+  "w": [
+   {
+    "t": "So she's deliberately cruel to everybody.",
+    "re": "Cruel? 'Not unkind' means she isn't.",
+    "ko": "잔인하다고? '불친절하지 않다'는 아니라는 뜻이야."
+   },
+   {
+    "t": "So she never says anything negative at all.",
+    "re": "Never? She says the worst thing first.",
+    "ko": "전혀? 최악을 먼저 말한다니까."
+   }
+  ]
+ },
+ {
+  "q": "Nothing says \"welcome back\" like a pop quiz on the first day.",
+  "ko": "첫날 쪽지시험만큼 '다시 온 걸 환영해'를 잘 말해 주는 게 없지.",
+  "a": "So the pop quiz is an unfriendly welcome.",
+  "w": [
+   {
+    "t": "So the pop quiz is a warm, friendly welcome.",
+    "re": "Warm? That's sarcasm. Try again.",
+    "ko": "따뜻하다고? 그건 빈정거림이야. 다시 해 봐."
+   },
+   {
+    "t": "So pop quizzes are how the school says welcome.",
+    "re": "Literally? It's irony, kid.",
+    "ko": "글자 그대로? 반어법이야, 꼬마야."
+   }
+  ]
+ },
+ {
+  "q": "Were it not for the snow day, I'd still be grading these.",
+  "ko": "눈 오는 휴교일이 아니었다면 난 아직도 이걸 채점하고 있을 거야.",
+  "a": "So the snow day gave me time to finish.",
+  "w": [
+   {
+    "t": "So the snow day stopped me from finishing.",
+    "re": "Stopped? Without it I'd still be grading.",
+    "ko": "방해했다고? 그게 없었으면 아직 채점 중이겠지."
+   },
+   {
+    "t": "So I'm still grading papers right now.",
+    "re": "Still? The snow day let me finish. Read again.",
+    "ko": "아직도? 휴교일 덕에 끝냈어. 다시 읽어."
+   }
+  ]
+ },
+ {
+  "q": "I'd call it a coincidence, but three times starts to look like a plan.",
+  "ko": "우연이라고 부르고 싶지만, 세 번이면 계획처럼 보이기 시작해.",
+  "a": "So I suspect it was done on purpose.",
+  "w": [
+   {
+    "t": "So I believe it was pure chance.",
+    "re": "Pure chance? 'Looks like a plan' says otherwise.",
+    "ko": "순전한 우연? '계획처럼 보인다'가 반대야."
+   },
+   {
+    "t": "So the plan was announced three times.",
+    "re": "Announced? No, the repetition looks suspicious.",
+    "ko": "발표? 아니, 반복이 수상하다는 거야."
+   }
+  ]
+ },
+ {
+  "q": "Surely you don't think the elevator ride is faster than the stairs.",
+  "ko": "설마 엘리베이터가 계단보다 빠르다고 생각하는 건 아니겠지.",
+  "a": "I'd say the stairs are faster, honestly.",
+  "w": [
+   {
+    "t": "I'd say the elevator is clearly faster.",
+    "re": "Faster? 'Surely you don't think so' suggests no.",
+    "ko": "더 빠르다고? '설마'는 아니라는 암시야."
+   },
+   {
+    "t": "I think neither one is useful at all.",
+    "re": "Neither? The question only compares the two.",
+    "ko": "둘 다? 질문은 둘을 비교할 뿐이야."
+   }
+  ]
+ },
+ {
+  "q": "Hardly anyone reads the syllabus, which is why it hides the best news in paragraph nine.",
+  "ko": "아무도 수업 계획서를 안 읽어서 제일 좋은 소식은 아홉 번째 문단에 숨겨 놔.",
+  "a": "So reading carefully might reveal good news.",
+  "w": [
+   {
+    "t": "So good news is always on the first page.",
+    "re": "First page? I said paragraph nine.",
+    "ko": "첫 페이지? 아홉 번째 문단이라고 했어."
+   },
+   {
+    "t": "So the syllabus has no good news at all.",
+    "re": "None? It's hidden, not absent.",
+    "ko": "없다고? 없는 게 아니라 숨겨 놓은 거야."
+   }
+  ]
+ },
+ {
+  "q": "It's only a small donation, but small donations add up, you know.",
+  "ko": "작은 기부일 뿐이지만, 작은 기부도 모이면 크잖아.",
+  "a": "So even tiny amounts can make a difference together.",
+  "w": [
+   {
+    "t": "So small donations are pointless and add nothing.",
+    "re": "Pointless? 'Add up' says the reverse.",
+    "ko": "의미 없다고? '모인다'는 반대야."
+   },
+   {
+    "t": "So I should donate only large amounts.",
+    "re": "I'd never say that. Every bit counts.",
+    "ko": "그런 말 안 해. 조금도 소중해."
+   }
+  ]
+ },
+ {
+  "q": "Don't get me wrong, I love the new curriculum. I just love sleep more.",
+  "ko": "오해는 마, 새 교과 과정은 좋아해. 그냥 잠을 더 좋아할 뿐이야.",
+  "a": "So you like it, but it costs you sleep.",
+  "w": [
+   {
+    "t": "So you hate the new curriculum completely.",
+    "re": "Hate? 'I love it' was the first half.",
+    "ko": "싫다고? '좋아한다'가 앞부분이야."
+   },
+   {
+    "t": "So you've replaced sleep with the curriculum.",
+    "re": "Replaced? I prefer sleep. Different thing.",
+    "ko": "대체? 난 잠이 더 좋아. 다른 얘기야."
+   }
+  ]
+ },
+ {
+  "q": "He talks as if every meeting were his own birthday party.",
+  "ko": "그는 모든 회의가 자기 생일 파티인 것처럼 말해.",
+  "a": "So he loves being the center of attention.",
+  "w": [
+   {
+    "t": "So he dislikes talking during meetings.",
+    "re": "Dislikes? Birthday boy energy says otherwise.",
+    "ko": "싫어한다고? 생일 주인공 기운이 반대야."
+   },
+   {
+    "t": "So meetings there are celebrated with cake.",
+    "re": "Cake? It's a simile, kid.",
+    "ko": "케이크? 직유야, 꼬마야."
+   }
+  ]
+ },
+ {
+  "q": "I won't say who stole my lunch, but they have excellent taste.",
+  "ko": "누가 내 점심을 훔쳤는지는 말 안 하겠지만, 취향은 훌륭해.",
+  "a": "So someone took my lunch, and I'm half-joking about it.",
+  "w": [
+   {
+    "t": "So I definitely know who stole it.",
+    "re": "Definitely? I said I won't say, not that I know.",
+    "ko": "확실히? 안 말한다고 했지, 안다고 안 했어."
+   },
+   {
+    "t": "So the thief returned it and apologized.",
+    "re": "Returned? Nobody said that. Don't invent facts.",
+    "ko": "돌려줬다고? 아무도 그런 말 안 했어. 지어내지 마."
+   }
+  ]
+ },
+ {
+  "q": "Only if the weather clears will the field trip go ahead.",
+  "ko": "날씨가 개야만 현장학습이 진행될 거야.",
+  "a": "So the trip depends entirely on the weather.",
+  "w": [
+   {
+    "t": "So the trip goes ahead whatever the weather.",
+    "re": "Whatever? 'Only if' sets a condition.",
+    "ko": "상관없다고? '야만'은 조건을 걸어."
+   },
+   {
+    "t": "So the trip was cancelled because of the weather.",
+    "re": "Cancelled? It might still happen. Read again.",
+    "ko": "취소? 아직 할 수도 있어. 다시 읽어."
+   }
+  ]
+ },
+ {
+  "q": "He's got the confidence of a man who's never read the instructions.",
+  "ko": "그는 설명서를 한 번도 안 읽어 본 사람의 자신감이 있어.",
+  "a": "So his confidence isn't based on knowledge.",
+  "w": [
+   {
+    "t": "So he has read every instruction carefully.",
+    "re": "Carefully? 'Never read' says the opposite.",
+    "ko": "꼼꼼히? '안 읽어 본'이 반대야."
+   },
+   {
+    "t": "So he is nervous and unsure of himself.",
+    "re": "Nervous? 'Confidence' is the whole point.",
+    "ko": "긴장? '자신감'이 핵심이야."
+   }
+  ]
+ },
+ {
+  "q": "It's the quiet ones you have to watch; they're usually planning something.",
+  "ko": "조심해야 할 건 조용한 애들이야. 보통 뭔가 꾸미고 있거든.",
+  "a": "So quiet people may be up to something.",
+  "w": [
+   {
+    "t": "So loud people are always the dangerous ones.",
+    "re": "Loud? I said the quiet ones, remember?",
+    "ko": "시끄러운 애? 조용한 애들이라고 했잖아."
+   },
+   {
+    "t": "So quiet students should be sent to the office.",
+    "re": "Whoa. It's a joke, not a policy.",
+    "ko": "이런. 농담이지 방침이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "No sooner had I sat down than the fire alarm went off.",
+  "ko": "앉자마자 화재 경보가 울렸어.",
+  "a": "So the alarm rang right after I sat.",
+  "w": [
+   {
+    "t": "So the alarm rang long before I sat.",
+    "re": "Before? 'No sooner... than' means right after.",
+    "ko": "전에? '~하자마자'는 직후라는 뜻이야."
+   },
+   {
+    "t": "So I never sat down because of the alarm.",
+    "re": "I did sit. It rang immediately after.",
+    "ko": "앉았어. 그 직후에 울린 거야."
+   }
+  ]
+ },
+ {
+  "q": "I'd lend you my umbrella if I could find it, which I can't, so good luck.",
+  "ko": "찾을 수 있다면 우산을 빌려줄 텐데, 못 찾으니 행운을 빌어.",
+  "a": "So I won't get an umbrella from you today.",
+  "w": [
+   {
+    "t": "So I'm getting your umbrella right now.",
+    "re": "Right now? 'Which I can't' means no.",
+    "ko": "지금 당장? '못 찾으니'는 아니라는 뜻이야."
+   },
+   {
+    "t": "So you refuse to lend me your umbrella.",
+    "re": "Refuse? I'd lend it if I could find it.",
+    "ko": "거절? 찾으면 빌려줄 거야."
+   }
+  ]
+ },
+ {
+  "q": "The deadline's flexible, in the same way a brick wall is flexible.",
+  "ko": "마감은 유연해. 벽돌 벽이 유연한 것과 같은 방식으로.",
+  "a": "So the deadline is actually not flexible at all.",
+  "w": [
+   {
+    "t": "So the deadline can move as much as I like.",
+    "re": "As I like? Bricks don't bend. Think.",
+    "ko": "마음대로? 벽돌은 안 휘어. 생각해 봐."
+   },
+   {
+    "t": "So the deadline is a physical wall in school.",
+    "re": "Literally? Irony, kid.",
+    "ko": "글자 그대로? 반어법이야, 꼬마야."
+   }
+  ]
+ },
+ {
+  "q": "The movie's not boring. It's just that nothing happens for two hours.",
+  "ko": "영화가 지루한 건 아니야. 두 시간 동안 아무 일도 안 일어날 뿐이지.",
+  "a": "So it's slow, even if you don't call it boring.",
+  "w": [
+   {
+    "t": "So it's fast-paced with a lot of action.",
+    "re": "Action? 'Nothing happens' says no.",
+    "ko": "액션? '아무 일도 안 일어난다'가 아니라고 하잖아."
+   },
+   {
+    "t": "So the movie is only two hours of nothing, so skip it.",
+    "re": "I never said skip. I'm describing it.",
+    "ko": "보지 말라고 안 했어. 묘사하는 거야."
+   }
+  ]
+ },
+ {
+  "q": "It would be a shame to waste a perfectly good excuse on a Tuesday.",
+  "ko": "화요일 같은 날에 멀쩡한 핑계를 낭비하면 아깝지.",
+  "a": "So you're telling me to save my excuse for later.",
+  "w": [
+   {
+    "t": "So you're telling me to use it right away.",
+    "re": "Right away? A Tuesday is a waste, I said.",
+    "ko": "당장? 화요일은 낭비라고 했어."
+   },
+   {
+    "t": "So I don't need to have an excuse at all.",
+    "re": "I didn't say that. Keep it, just save it.",
+    "ko": "그런 말 안 했어. 아껴 두라는 거야."
+   }
+  ]
+ },
+ {
+  "q": "It's not rocket science, but it's not nothing either.",
+  "ko": "로켓 과학은 아니지만 별것 아닌 것도 아니야.",
+  "a": "So it's moderately hard, neither trivial nor extreme.",
+  "w": [
+   {
+    "t": "So it's incredibly difficult for everyone.",
+    "re": "Incredibly? 'Not rocket science' says otherwise.",
+    "ko": "엄청 어렵다고? '로켓 과학은 아니다'가 반대야."
+   },
+   {
+    "t": "So it's so easy that nobody needs to bother.",
+    "re": "Easy? 'Not nothing' means some effort is needed.",
+    "ko": "쉽다고? '별것 아닌 건 아니다'는 노력이 필요하다는 뜻이야."
+   }
+  ]
+ },
+ {
+  "q": "Of all the people I know, you're the least likely to lose a phone, which is why I'm worried.",
+  "ko": "내가 아는 사람 중 네가 폰을 제일 안 잃어버릴 사람인데, 그래서 걱정돼.",
+  "a": "So you're worried because losing it would be out of character.",
+  "w": [
+   {
+    "t": "So you're worried since I lose phones all the time.",
+    "re": "All the time? 'Least likely' says the opposite.",
+    "ko": "항상? '가장 안 그럴 사람'이 반대야."
+   },
+   {
+    "t": "So you're not worried about my phone at all.",
+    "re": "Not worried? I literally said I am.",
+    "ko": "걱정 안 해? 걱정된다고 했잖아."
+   }
+  ]
+ },
+ {
+  "q": "What she lacks in height she makes up for in volume.",
+  "ko": "키가 부족한 만큼 목소리 크기로 채워.",
+  "a": "So she's short but very loud.",
+  "w": [
+   {
+    "t": "So she's tall and very quiet.",
+    "re": "Tall and quiet? It's the exact reverse.",
+    "ko": "키 크고 조용하다고? 정반대야."
+   },
+   {
+    "t": "So she's average in both height and volume.",
+    "re": "Average? Both traits are exaggerated.",
+    "ko": "보통? 두 특징 다 과장된 거야."
+   }
+  ]
+ },
+ {
+  "q": "Not that I'm counting, but that's the fourth time you've asked me today.",
+  "ko": "세고 있는 건 아니지만, 오늘 네가 나한테 묻는 게 벌써 네 번째야.",
+  "a": "So you've noticed my repeated questions.",
+  "w": [
+   {
+    "t": "So you've lost count of my questions.",
+    "re": "Lost count? I said it's the fourth.",
+    "ko": "세기를 잊었다고? 네 번째라고 했어."
+   },
+   {
+    "t": "So you wish I'd ask even more questions.",
+    "re": "More? That's a gentle hint to stop.",
+    "ko": "더? 그건 그만하라는 완곡한 힌트야."
+   }
+  ]
+ },
+ {
+  "q": "The lecture was riveting, assuming you enjoy staring at a clock.",
+  "ko": "강의는 시계를 쳐다보는 걸 즐긴다면 흥미진진했지.",
+  "a": "So the lecture was dull and the clock was more interesting.",
+  "w": [
+   {
+    "t": "So the lecture was exciting and kept everyone awake.",
+    "re": "Awake? That's sarcasm, kid.",
+    "ko": "깨어 있었다고? 그건 빈정거림이야, 꼬마야."
+   },
+   {
+    "t": "So the clock was part of the lecture itself.",
+    "re": "Part of it? It was a joke about boredom.",
+    "ko": "일부? 지루함에 대한 농담이야."
+   }
+  ]
+ },
+ {
+  "q": "Say what you will about the lunch line, but it builds character.",
+  "ko": "급식 줄에 대해 뭐라 하든, 인격은 길러 줘.",
+  "a": "So the line is annoying, though it may have a side benefit.",
+  "w": [
+   {
+    "t": "So the lunch line is the best part of my day.",
+    "re": "Best part? 'Say what you will' admits it's bad.",
+    "ko": "제일 좋은 부분? '뭐라 하든'은 나쁘다고 인정하는 거야."
+   },
+   {
+    "t": "So the line is strictly designed to teach lessons.",
+    "re": "Designed? It's a dry joke about patience.",
+    "ko": "설계? 인내심에 대한 건조한 농담이야."
+   }
+  ]
+ },
+ {
+  "q": "Having lived here ten years, I can tell you tourists never look up.",
+  "ko": "여기서 십 년 살아 보니, 관광객은 절대 위를 안 쳐다봐.",
+  "a": "So tourists tend to miss what's above them.",
+  "w": [
+   {
+    "t": "So tourists spend most of their time looking up.",
+    "re": "Looking up? 'Never look up' means the opposite.",
+    "ko": "위를 본다고? '안 쳐다본다'가 반대야."
+   },
+   {
+    "t": "So I'm a tourist who never looks up.",
+    "re": "I didn't call you one. It's a general remark.",
+    "ko": "너한테 한 말 아니야. 일반적인 얘기야."
+   }
+  ]
+ },
+ {
+  "q": "As soon as the sun sets, the park becomes someone else's neighborhood.",
+  "ko": "해가 지자마자 그 공원은 다른 사람들의 동네가 돼.",
+  "a": "So the park feels very different and less safe at night.",
+  "w": [
+   {
+    "t": "So the park is the same all day and night.",
+    "re": "Same? 'Someone else's neighborhood' says different.",
+    "ko": "같다고? '다른 사람들의 동네'는 다르다는 뜻이야."
+   },
+   {
+    "t": "So the park actually changes owners at sunset.",
+    "re": "Literally? It's a figure of speech.",
+    "ko": "글자 그대로? 비유 표현이야."
+   }
+  ]
+ },
+ {
+  "q": "She'd never admit it, but she's the one who cleaned up after the party.",
+  "ko": "그 애는 절대 인정 안 하겠지만, 파티 뒤에 치운 건 걔야.",
+  "a": "So she did the cleaning but doesn't take credit.",
+  "w": [
+   {
+    "t": "So she refused to clean up after the party.",
+    "re": "Refused? 'She's the one who' says she did it.",
+    "ko": "거부했다고? '치운 건 걔야'는 했다는 뜻이야."
+   },
+   {
+    "t": "So she admitted that she cleaned up.",
+    "re": "Admitted? I said she'd never admit it.",
+    "ko": "인정했다고? 절대 인정 안 한다고 했어."
+   }
+  ]
+ },
+ {
+  "q": "The more you rehearse, the less you panic on stage.",
+  "ko": "리허설을 많이 할수록 무대에서 덜 당황해.",
+  "a": "So practicing more helps reduce stage fright.",
+  "w": [
+   {
+    "t": "So practicing more makes you panic more.",
+    "re": "More? The structure says 'the less.'",
+    "ko": "더? 구조상 '덜'이야."
+   },
+   {
+    "t": "So panic is completely gone once you rehearse.",
+    "re": "Completely? 'Less' isn't the same as 'none.'",
+    "ko": "완전히? '덜'은 '없음'이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "It's an open secret that the teachers' lounge has better coffee.",
+  "ko": "교무실 라운지 커피가 더 좋다는 건 공공연한 비밀이야.",
+  "a": "So many people know it even though it's not official.",
+  "w": [
+   {
+    "t": "So it's a secret that nobody has noticed.",
+    "re": "Nobody? An 'open secret' means many know.",
+    "ko": "아무도? '공공연한 비밀'은 많이 안다는 뜻이야."
+   },
+   {
+    "t": "So the coffee there is free for all students.",
+    "re": "Free? That's not what I said.",
+    "ko": "공짜? 그런 말 안 했어."
+   }
+  ]
+ },
+ {
+  "q": "Let's not pretend the group project was a team effort.",
+  "ko": "그 조별 과제가 팀워크였던 척은 하지 말자.",
+  "a": "So most of the work was done by one or two people.",
+  "w": [
+   {
+    "t": "So everyone contributed equally to the project.",
+    "re": "Equally? 'Let's not pretend' says it wasn't.",
+    "ko": "똑같이? '척하지 말자'는 아니었다는 뜻이야."
+   },
+   {
+    "t": "So the project was never actually completed.",
+    "re": "Never? It got done, just not as a team.",
+    "ko": "전혀? 끝나긴 했어, 팀으로는 아니었을 뿐."
+   }
+  ]
+ },
+ {
+  "q": "I could say I'm disappointed, but I'm honestly just tired.",
+  "ko": "실망했다고 할 수도 있겠지만, 솔직히 그냥 지쳤어.",
+  "a": "So you feel more exhausted than let down.",
+  "w": [
+   {
+    "t": "So you feel more let down than exhausted.",
+    "re": "Backwards. 'Just tired' is the real feeling.",
+    "ko": "거꾸로야. '그냥 지쳤어'가 진짜 감정이야."
+   },
+   {
+    "t": "So you're neither disappointed nor tired.",
+    "re": "Neither? I said I'm tired. Keep up.",
+    "ko": "둘 다 아니라고? 지쳤다고 했잖아. 따라와."
+   }
+  ]
+ },
+ {
+  "q": "Were I a betting person, I'd put money on the bus being late again.",
+  "ko": "내가 내기 좋아하는 사람이라면 버스가 또 늦는 데 돈을 걸겠어.",
+  "a": "So I expect the bus to be late once more.",
+  "w": [
+   {
+    "t": "So I think the bus will arrive early.",
+    "re": "Early? I said I'd bet on late.",
+    "ko": "일찍? 늦는다에 걸겠다고 했어."
+   },
+   {
+    "t": "So you've actually placed a bet on the bus.",
+    "re": "Placed? 'Were I' means hypothetically. Grammar, kid.",
+    "ko": "걸었다고? 'Were I'는 가정이야. 문법, 꼬마야."
+   }
+  ]
+ },
+ {
+  "q": "His excuse was creative, I'll give him that. Believable, no.",
+  "ko": "그의 변명은 창의적이었어, 그건 인정해. 믿을 만하진 않았지만.",
+  "a": "So the excuse was imaginative but not convincing.",
+  "w": [
+   {
+    "t": "So the excuse was both creative and believable.",
+    "re": "Believable? 'No' ends that discussion.",
+    "ko": "믿을 만하다고? '아니'가 그 얘기를 끝내."
+   },
+   {
+    "t": "So the excuse was neither creative nor believable.",
+    "re": "Not creative? I just gave him that point.",
+    "ko": "창의적이지 않다고? 방금 인정했잖아."
+   }
+  ]
+ },
+ {
+  "q": "It's not for me to say, but the decision seems rushed.",
+  "ko": "내가 말할 처지는 아니지만, 결정이 서두른 것 같아.",
+  "a": "So you're politely hinting the decision was hasty.",
+  "w": [
+   {
+    "t": "So you're sure the decision was well considered.",
+    "re": "Well considered? 'Rushed' is the opposite.",
+    "ko": "신중했다고? '서두른'은 반대야."
+   },
+   {
+    "t": "So you'd refuse to comment on the decision.",
+    "re": "Refuse? I gave my opinion, softly.",
+    "ko": "거부? 부드럽게 의견을 줬잖아."
+   }
+  ]
+ },
+ {
+  "q": "Few things are as satisfying as a perfectly timed \"I told you so.\"",
+  "ko": "딱 맞는 타이밍의 '내가 뭐랬어'만큼 시원한 건 별로 없어.",
+  "a": "So being proven right can feel really good.",
+  "w": [
+   {
+    "t": "So 'I told you so' is generally hated by everyone.",
+    "re": "Hated? 'Satisfying' tells you it isn't.",
+    "ko": "싫어한다고? '시원하다'가 아니라고 하잖아."
+   },
+   {
+    "t": "So few people like feeling satisfied at all.",
+    "re": "Reread it. 'Few things' compares to this.",
+    "ko": "다시 읽어 봐. '별로 없다'는 이것과 비교야."
+   }
+  ]
+ },
+ {
+  "q": "You'd have been fine if you'd read the second page, which, to be fair, nobody does.",
+  "ko": "두 번째 페이지를 읽었으면 괜찮았을 텐데, 솔직히 아무도 안 읽긴 해.",
+  "a": "So I'd have avoided the problem by reading it.",
+  "w": [
+   {
+    "t": "So I read the second page and still had problems.",
+    "re": "Read it? 'If you'd read' means you didn't.",
+    "ko": "읽었다고? '읽었으면'은 안 읽었다는 뜻이야."
+   },
+   {
+    "t": "So only I fail to read the second page.",
+    "re": "'Nobody does.' It's everyone.",
+    "ko": "'아무도 안 읽어.' 모두야."
+   }
+  ]
+ },
+ {
+  "q": "Anyone who claims to enjoy mornings is lying or has coffee. Probably both.",
+  "ko": "아침을 즐긴다고 주장하는 사람은 거짓말하거나 커피를 마신 거야. 아마 둘 다.",
+  "a": "So you think nobody honestly likes mornings.",
+  "w": [
+   {
+    "t": "So you think everyone sincerely loves mornings.",
+    "re": "Loves? That's the opposite of the joke.",
+    "ko": "사랑한다고? 농담과 정반대야."
+   },
+   {
+    "t": "So you want me to bring coffee every morning.",
+    "re": "Not quite. It's a joke, not an order.",
+    "ko": "그건 아니야. 농담이지 주문이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "The app is free, in the sense that it costs you your data.",
+  "ko": "그 앱은 무료야, 네 데이터를 내는 의미에서.",
+  "a": "So it's free in money but not in privacy.",
+  "w": [
+   {
+    "t": "So it's totally free with no hidden costs.",
+    "re": "No hidden costs? 'In the sense that' warns of one.",
+    "ko": "숨은 비용이 없다고? '의미에서'가 경고하는 거야."
+   },
+   {
+    "t": "So the app charges money for your data.",
+    "re": "Reverse. They take your data instead of money.",
+    "ko": "거꾸로야. 돈 대신 데이터를 가져가."
+   }
+  ]
+ },
+ {
+  "q": "Not a single soul showed up, yet somehow the event was \"a success.\"",
+  "ko": "한 명도 안 왔는데 어쨌든 그 행사는 '성공'이래.",
+  "a": "So the success claim doesn't match what happened.",
+  "w": [
+   {
+    "t": "So the event had a great turnout.",
+    "re": "Great? 'Not a single soul' says none.",
+    "ko": "많았다고? '한 명도 없다'야."
+   },
+   {
+    "t": "So the event was successful because nobody came.",
+    "re": "That's the irony. They still call it that.",
+    "ko": "그게 아이러니야. 그래도 그렇게 불러."
+   }
+  ]
+ },
+ {
+  "q": "He's not wrong, he's just wrong at length.",
+  "ko": "그가 틀린 건 아니야, 그냥 길게 틀릴 뿐이야.",
+  "a": "So his argument is poor and way too long.",
+  "w": [
+   {
+    "t": "So his argument is brief and mostly correct.",
+    "re": "Correct? The joke says he's wrong.",
+    "ko": "맞다고? 농담은 틀렸다는 거야."
+   },
+   {
+    "t": "So his argument is right but boring.",
+    "re": "Right? 'Wrong at length' says wrong.",
+    "ko": "맞다고? '길게 틀린다'는 틀렸다는 거야."
+   }
+  ]
+ },
+ {
+  "q": "Once the paperwork is signed, you can't take it back, so read first.",
+  "ko": "서류에 서명하고 나면 되돌릴 수 없으니까 먼저 읽어.",
+  "a": "So I should read before signing since it's final.",
+  "w": [
+   {
+    "t": "So I can sign now and change my mind later.",
+    "re": "Change it? 'You can't take it back.'",
+    "ko": "바꾼다고? '되돌릴 수 없다'잖아."
+   },
+   {
+    "t": "So I'm not allowed to read the paperwork.",
+    "re": "Backwards. I told you to read it first.",
+    "ko": "거꾸로야. 먼저 읽으라고 했잖아."
+   }
+  ]
+ },
+ {
+  "q": "Had they asked, I'd have said yes; they didn't, so I didn't.",
+  "ko": "그들이 물었다면 승낙했을 텐데, 안 물어서 안 했어.",
+  "a": "So they never asked, so I never agreed.",
+  "w": [
+   {
+    "t": "So they asked, and I refused.",
+    "re": "Refused? 'They didn't ask' contradicts that.",
+    "ko": "거절? '안 물었다'와 모순이야."
+   },
+   {
+    "t": "So I said yes after they asked me.",
+    "re": "Yes? The conditional didn't happen.",
+    "ko": "승낙? 조건이 일어나지 않았어."
+   }
+  ]
+ },
+ {
+  "q": "The longer you wait, the harder the apology gets.",
+  "ko": "오래 기다릴수록 사과하기가 더 어려워져.",
+  "a": "So I should apologize quickly rather than delay.",
+  "w": [
+   {
+    "t": "So waiting makes an apology much easier.",
+    "re": "Easier? 'The harder' says otherwise.",
+    "ko": "쉬워진다고? '더 어려워진다'야."
+   },
+   {
+    "t": "So apologizing is impossible after some time.",
+    "re": "Impossible? 'Harder' isn't 'impossible.'",
+    "ko": "불가능? '더 어렵다'는 불가능이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "It was only by chance that I noticed the typo on the sign.",
+  "ko": "표지판의 오타를 알아챈 건 순전히 우연이었어.",
+  "a": "So I wasn't searching for the typo; I spotted it by luck.",
+  "w": [
+   {
+    "t": "So I carefully searched for every mistake.",
+    "re": "Searched? 'By chance' means no searching.",
+    "ko": "찾았다고? '우연히'는 안 찾았다는 뜻이야."
+   },
+   {
+    "t": "So the typo was put there on purpose.",
+    "re": "On purpose? 'By chance' is about my noticing.",
+    "ko": "일부러? '우연히'는 내가 알아챈 거야."
+   }
+  ]
+ },
+ {
+  "q": "There's a fine line between confident and clueless, and he lives on it.",
+  "ko": "자신감과 눈치 없음은 종이 한 장 차이인데, 그는 거기서 살아.",
+  "a": "So he's hard to tell apart as confident or clueless.",
+  "w": [
+   {
+    "t": "So he is clearly and always confident.",
+    "re": "Always? 'Fine line' shows doubt.",
+    "ko": "항상? '종이 한 장 차이'는 의심을 보여."
+   },
+   {
+    "t": "So he lives on a road with that name.",
+    "re": "Literally? It's a metaphor, kid.",
+    "ko": "글자 그대로? 비유야, 꼬마야."
+   }
+  ]
+ },
+ {
+  "q": "It goes without saying that the cafeteria closes early on half days.",
+  "ko": "반일 수업 날 급식실이 일찍 닫는 건 말할 필요도 없어.",
+  "a": "So it's so obvious that it needs no explanation.",
+  "w": [
+   {
+    "t": "So it's a secret that I shouldn't mention.",
+    "re": "Secret? 'Goes without saying' means obvious.",
+    "ko": "비밀? '말할 필요도 없다'는 뻔하다는 뜻이야."
+   },
+   {
+    "t": "So the cafeteria never says anything about it.",
+    "re": "Not literal. It just means 'obviously.'",
+    "ko": "글자 그대로가 아니야. '당연히'라는 뜻이야."
+   }
+  ]
+ },
+ {
+  "q": "The thing about New York is, you're never really alone, even when you want to be.",
+  "ko": "뉴욕이 그래. 혼자이고 싶을 때조차 진짜 혼자는 아니야.",
+  "a": "So the city is so crowded that solitude is rare.",
+  "w": [
+   {
+    "t": "So New York makes you feel lonely all the time.",
+    "re": "Lonely? I said the opposite, really.",
+    "ko": "외롭다고? 사실 반대로 말했어."
+   },
+   {
+    "t": "So New Yorkers never want to be alone.",
+    "re": "Never? 'Even when you want to be.'",
+    "ko": "절대? '혼자이고 싶을 때조차'라고 했잖아."
+   }
+  ]
+ },
+ {
+  "q": "Little did I know, the \"quick favor\" would take the whole afternoon.",
+  "ko": "'간단한 부탁'이 오후 내내 걸릴 줄은 몰랐어.",
+  "a": "So the favor was much bigger than I expected.",
+  "w": [
+   {
+    "t": "So the favor was actually as quick as promised.",
+    "re": "Quick? 'Whole afternoon' says no.",
+    "ko": "빠르다고? '오후 내내'야."
+   },
+   {
+    "t": "So I knew exactly how long the favor would take.",
+    "re": "Knew? 'Little did I know' means I didn't.",
+    "ko": "알았다고? '몰랐다'는 모른다는 뜻이야."
+   }
+  ]
+ },
+ {
+  "q": "It isn't the size of the city that gets you, but the speed of it.",
+  "ko": "사람을 지치게 하는 건 도시의 크기가 아니라 속도야.",
+  "a": "So the pace is what overwhelms people.",
+  "w": [
+   {
+    "t": "So the size of the city is what overwhelms people.",
+    "re": "Backwards. 'Isn't the size' rules that out.",
+    "ko": "거꾸로야. '크기가 아니다'가 배제해."
+   },
+   {
+    "t": "So the city is smaller than it seems.",
+    "re": "Smaller? I said nothing about size being small.",
+    "ko": "작다고? 크기가 작다는 말은 안 했어."
+   }
+  ]
+ },
+ {
+  "q": "Even if you win, the prize is a parking spot, so keep expectations low.",
+  "ko": "이겨도 상품은 주차 자리니까 기대는 낮춰.",
+  "a": "So the prize isn't very exciting, even for the winner.",
+  "w": [
+   {
+    "t": "So the winner gets an amazing prize.",
+    "re": "Amazing? 'Keep expectations low' says no.",
+    "ko": "굉장하다고? '기대 낮춰'가 아니라는 거야."
+   },
+   {
+    "t": "So winning doesn't matter because nobody gets a prize.",
+    "re": "Nobody? The winner gets a parking spot.",
+    "ko": "아무도? 우승자는 주차 자리를 받아."
+   }
+  ]
+ },
+ {
+  "q": "She's smarter than she lets on, which is saying something.",
+  "ko": "그 애는 겉으로 보이는 것보다 똑똑해, 그건 대단한 거야.",
+  "a": "So she hides how clever she really is.",
+  "w": [
+   {
+    "t": "So she pretends to be smarter than she is.",
+    "re": "Pretends smart? 'Than she lets on' is the reverse.",
+    "ko": "똑똑한 척? '내색하는 것보다'는 반대야."
+   },
+   {
+    "t": "So she's not smart and doesn't show it.",
+    "re": "Not smart? That contradicts 'smarter.'",
+    "ko": "안 똑똑하다고? '더 똑똑하다'와 모순이야."
+   }
+  ]
+ },
+ {
+  "q": "By the time you read this note, the meeting will have ended.",
+  "ko": "네가 이 쪽지를 읽을 때쯤이면 회의는 끝나 있을 거야.",
+  "a": "So the meeting will be over before I read it.",
+  "w": [
+   {
+    "t": "So the meeting hasn't started when I read it.",
+    "re": "Started? 'Will have ended' means finished.",
+    "ko": "시작 안 했다고? '끝나 있을 것'은 끝났다는 뜻이야."
+   },
+   {
+    "t": "So the meeting ended because I read the note.",
+    "re": "Cause and effect? No, it's about timing.",
+    "ko": "인과? 아니, 시점 얘기야."
+   }
+  ]
+ },
+ {
+  "q": "Funny how the \"short\" line always seems to be the slowest one.",
+  "ko": "'짧은' 줄이 항상 제일 느린 것 같은 게 웃겨.",
+  "a": "So the line that looks quick tends to move slowly.",
+  "w": [
+   {
+    "t": "So the shortest line is always the fastest.",
+    "re": "Fastest? 'Funny how' signals the opposite.",
+    "ko": "제일 빠르다고? '웃겨'는 반대를 나타내."
+   },
+   {
+    "t": "So I should only pick lines with many people.",
+    "re": "Not my advice. It's just an observation.",
+    "ko": "내 충고가 아니야. 관찰일 뿐이야."
+   }
+  ]
+ },
+ {
+  "q": "Between you and me, nobody has read the handbook cover to cover.",
+  "ko": "우리끼리 얘긴데, 학생 수첩을 처음부터 끝까지 읽은 사람은 없어.",
+  "a": "So I'm not the only one who skipped parts.",
+  "w": [
+   {
+    "t": "So everybody has read it completely.",
+    "re": "Completely? 'Nobody' says otherwise.",
+    "ko": "전부? '아무도'라고 했잖아."
+   },
+   {
+    "t": "So the handbook is too short to read.",
+    "re": "Short? That's not the point at all.",
+    "ko": "짧다고? 요점이 전혀 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Had I known the quiz was today, I would have studied. I didn't, so I didn't.",
+  "ko": "퀴즈가 오늘인 걸 알았다면 공부했을 텐데. 몰랐으니 안 했어.",
+  "a": "So I didn't study because I wasn't aware of the quiz.",
+  "w": [
+   {
+    "t": "So I studied hard because I knew about the quiz.",
+    "re": "Studied? 'Had I known' means I didn't know.",
+    "ko": "공부했다고? '알았다면'은 몰랐다는 뜻이야."
+   },
+   {
+    "t": "So I knew about the quiz but skipped studying.",
+    "re": "Knew? The whole point is that I didn't.",
+    "ko": "알았다고? 핵심은 몰랐다는 거야."
+   }
+  ]
+ },
+ {
+  "q": "She's not the type to complain, so when she does, listen.",
+  "ko": "그 애는 불평하는 타입이 아니라서, 불평하면 귀 기울여야 해.",
+  "a": "So her complaints are probably serious.",
+  "w": [
+   {
+    "t": "So her complaints are probably trivial.",
+    "re": "Trivial? Rare complaints usually matter.",
+    "ko": "사소하다고? 드문 불평은 보통 중요해."
+   },
+   {
+    "t": "So she complains all the time, so ignore her.",
+    "re": "All the time? I said she's not the type.",
+    "ko": "항상? 그런 타입 아니라고 했어."
+   }
+  ]
+ },
+ {
+  "q": "The library isn't quiet so much as strategically ignored.",
+  "ko": "도서관은 조용하다기보다 전략적으로 무시당해.",
+  "a": "So people there mostly just ignore the noise.",
+  "w": [
+   {
+    "t": "So the library is silent as a tomb.",
+    "re": "Silent? 'Not quiet' says otherwise.",
+    "ko": "고요하다고? '조용하지 않다'야."
+   },
+   {
+    "t": "So the library staff ignore students on purpose.",
+    "re": "Staff? I said people ignore the noise.",
+    "ko": "직원? 소음을 무시한다고 했어."
+   }
+  ]
+ },
+ {
+  "q": "Given the traffic, I'd say we're lucky the field trip left on time at all.",
+  "ko": "교통 상황을 보면 현장학습이 제시간에 출발한 것만 해도 운이 좋은 거야.",
+  "a": "So leaving at the planned time was a pleasant surprise.",
+  "w": [
+   {
+    "t": "So the trip left very late, which is unlucky.",
+    "re": "Late? 'Lucky... on time' means it wasn't.",
+    "ko": "늦게? '운이 좋다... 제시간'이라고 했어."
+   },
+   {
+    "t": "So the traffic wasn't a problem at all.",
+    "re": "Not a problem? That's why we were lucky.",
+    "ko": "문제 아니라고? 그래서 운이 좋았다는 거야."
+   }
+  ]
+ }
+]

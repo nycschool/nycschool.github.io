@@ -1,0 +1,1702 @@
+[
+ {
+  "q": "Ice cream sales and drownings both spike in summer, but one obviously doesn't cause the other.",
+  "ko": "아이스크림 판매랑 익사 사고는 둘 다 여름에 늘지만, 하나가 다른 하나의 원인은 분명 아니지.",
+  "a": "Right, hot weather is probably the hidden factor behind both.",
+  "w": [
+   {
+    "t": "So ice cream must be making people drown.",
+    "re": "Wow. Please never become a policy advisor.",
+    "ko": "와. 제발 정책 자문은 되지 마."
+   },
+   {
+    "t": "So drowning makes people want ice cream.",
+    "re": "You've reversed it and still missed the point.",
+    "ko": "거꾸로 뒤집고도 요점은 놓쳤네."
+   }
+  ]
+ },
+ {
+  "q": "Correlation isn't causation, yet headlines keep treating the two as the same thing.",
+  "ko": "상관관계는 인과관계가 아닌데도, 헤드라인은 계속 둘을 똑같이 취급해.",
+  "a": "Two things moving together doesn't prove one produces the other.",
+  "w": [
+   {
+    "t": "If two things move together, one always causes the other.",
+    "re": "That's literally the mistake I just described.",
+    "ko": "내가 방금 말한 바로 그 실수야."
+   },
+   {
+    "t": "Causation is just another word for correlation.",
+    "re": "Then the whole distinction would be pointless.",
+    "ko": "그럼 구분 자체가 쓸모없어지잖아."
+   }
+  ]
+ },
+ {
+  "q": "Her survey suffers from selection bias; only enthusiastic students bothered to reply.",
+  "ko": "그 애 설문은 선택 편향이 있어. 열성적인 학생들만 답했거든.",
+  "a": "So the results lean toward people who already liked the course.",
+  "w": [
+   {
+    "t": "So the results are perfectly balanced across all students.",
+    "re": "Balanced? Only fans replied. Think again.",
+    "ko": "균형? 팬들만 답했어. 다시 생각해."
+   },
+   {
+    "t": "So only the unhappy students are in the data.",
+    "re": "Opposite group. Same level of confusion.",
+    "ko": "반대 집단이네. 헷갈리는 정도는 똑같고."
+   }
+  ]
+ },
+ {
+  "q": "One dramatic story is merely anecdotal; it can't substantiate a broad claim by itself.",
+  "ko": "극적인 이야기 하나는 일화일 뿐이야. 그것만으로는 폭넓은 주장을 뒷받침 못 해.",
+  "a": "Agreed, a single story isn't enough evidence for a general conclusion.",
+  "w": [
+   {
+    "t": "Agreed, one great story is the strongest proof possible.",
+    "re": "Strongest? It's the weakest kind, honestly.",
+    "ko": "제일 강력? 솔직히 제일 약한 거야."
+   },
+   {
+    "t": "Agreed, anecdotes are as good as controlled experiments.",
+    "re": "Tell that to every scientist alive.",
+    "ko": "살아 있는 모든 과학자한테 가서 말해 봐."
+   }
+  ]
+ },
+ {
+  "q": "The result wasn't statistically significant, so we can't rule out plain chance.",
+  "ko": "결과가 통계적으로 유의하지 않아서, 그냥 우연일 가능성을 배제할 수 없어.",
+  "a": "So the difference might just be random luck.",
+  "w": [
+   {
+    "t": "So the difference is definitely real and large.",
+    "re": "'Can't rule out chance' doesn't mean 'definitely real.'",
+    "ko": "'우연 배제 불가'가 '확실히 진짜'는 아니야."
+   },
+   {
+    "t": "So chance has been completely eliminated as an explanation.",
+    "re": "Eliminated? I said the exact opposite.",
+    "ko": "배제됐다고? 난 정반대로 말했어."
+   }
+  ]
+ },
+ {
+  "q": "One extreme outlier is dragging the average way up, so the mean is misleading here.",
+  "ko": "극단적인 이상치 하나가 평균을 확 끌어올려서, 여기선 평균이 오해를 불러.",
+  "a": "So the typical value is lower than the average suggests.",
+  "w": [
+   {
+    "t": "So the typical value is higher than the average suggests.",
+    "re": "Wrong direction. The outlier pulled it up, remember?",
+    "ko": "방향이 틀렸어. 이상치가 끌어올렸다니까."
+   },
+   {
+    "t": "So the outlier makes the average more accurate.",
+    "re": "If it did, I wouldn't call it misleading.",
+    "ko": "그랬으면 오해 불러온다고 안 했지."
+   }
+  ]
+ },
+ {
+  "q": "Median income says more than the mean, because a few billionaires skew the average.",
+  "ko": "중앙값 소득이 평균보다 더 많은 걸 말해 줘. 억만장자 몇 명이 평균을 왜곡하거든.",
+  "a": "So the middle value better represents an ordinary person.",
+  "w": [
+   {
+    "t": "So the average is more honest because billionaires are included.",
+    "re": "Included is exactly the problem. Try again.",
+    "ko": "포함된 게 바로 문제야. 다시 해 봐."
+   },
+   {
+    "t": "So the median is simply the highest income recorded.",
+    "re": "That's the maximum. Median means the middle.",
+    "ko": "그건 최댓값이야. 중앙값은 한가운데고."
+   }
+  ]
+ },
+ {
+  "q": "A test that's 95 percent accurate can still mislead when the condition is extremely rare.",
+  "ko": "정확도 95퍼센트인 검사도 그 증상이 극히 드물면 오해를 줄 수 있어.",
+  "a": "So most positive results could actually be false alarms.",
+  "w": [
+   {
+    "t": "So every positive result must be correct.",
+    "re": "Not when the condition is rare. That's the whole point.",
+    "ko": "드문 경우엔 아니야. 그게 핵심이고."
+   },
+   {
+    "t": "So rare conditions are always detected perfectly.",
+    "re": "Perfect detection? That's not what accurate means.",
+    "ko": "완벽한 탐지? 정확하다는 게 그 뜻이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "The poll shows a two-point lead, but the margin of error is three points.",
+  "ko": "여론조사에선 2포인트 앞서는데, 오차 범위가 3포인트야.",
+  "a": "So the lead is too small to call a real advantage.",
+  "w": [
+   {
+    "t": "So the lead is big enough to be certain.",
+    "re": "Two is smaller than three. Do the math.",
+    "ko": "2가 3보다 작잖아. 계산해 봐."
+   },
+   {
+    "t": "So the poll has no uncertainty at all.",
+    "re": "A margin of error is literally uncertainty.",
+    "ko": "오차 범위가 말 그대로 불확실성이야."
+   }
+  ]
+ },
+ {
+  "q": "Cherry-picking data makes almost any argument look stronger than it really is.",
+  "ko": "데이터를 골라 쓰면 어떤 주장이든 실제보다 강해 보이게 만들 수 있어.",
+  "a": "Right, you show only the numbers that support your side.",
+  "w": [
+   {
+    "t": "Right, you carefully show every number, including the bad ones.",
+    "re": "That's the honest way. I described the dishonest one.",
+    "ko": "그건 정직한 방식이지. 난 부정직한 걸 말했어."
+   },
+   {
+    "t": "Right, you let the data choose the argument for you.",
+    "re": "That's honest research. Cherry-picking is the opposite.",
+    "ko": "그건 정직한 연구야. 체리피킹은 반대고."
+   }
+  ]
+ },
+ {
+  "q": "Your sample size is tiny, so I'd hesitate to generalize from those findings.",
+  "ko": "표본 크기가 너무 작아서, 그 결과를 일반화하는 건 망설여져.",
+  "a": "Fair point. Twelve participants can't represent a whole population.",
+  "w": [
+   {
+    "t": "Great, so twelve people proves it for everyone.",
+    "re": "That's the opposite of my hesitation.",
+    "ko": "내가 망설인 이유랑 정반대야."
+   },
+   {
+    "t": "Right, a smaller sample makes the results more reliable.",
+    "re": "Smaller means more reliable? Reread your textbook.",
+    "ko": "적을수록 신뢰도가 높다고? 교재 다시 읽어."
+   }
+  ]
+ },
+ {
+  "q": "A control group gives researchers a baseline to isolate the effect of the treatment.",
+  "ko": "대조군은 연구자에게 치료 효과를 따로 떼어 볼 기준선을 줘.",
+  "a": "Right, it shows what happens when nothing is changed, for comparison.",
+  "w": [
+   {
+    "t": "Right, it's the group that gets the strongest treatment.",
+    "re": "That's the opposite of a control group.",
+    "ko": "그건 대조군이랑 정반대야."
+   },
+   {
+    "t": "Right, it's the group that controls the researchers' decisions.",
+    "re": "Nope. The researchers control the setup, not the group.",
+    "ko": "아니. 설정은 연구자가 통제하지, 집단이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Replication matters: a finding nobody else can reproduce isn't worth much.",
+  "ko": "재현이 중요해. 아무도 재현 못 하는 발견은 별 가치가 없어.",
+  "a": "True, other labs need to get the same result for it to count.",
+  "w": [
+   {
+    "t": "True, one lab's published result is enough on its own.",
+    "re": "One lab proves nothing until others confirm it.",
+    "ko": "한 연구실로는 다른 곳에서 확인되기 전까진 증명 못 해."
+   },
+   {
+    "t": "True, repeating a study is just a waste of money.",
+    "re": "Then no result would ever be trusted.",
+    "ko": "그럼 어떤 결과도 못 믿게 되겠네."
+   }
+  ]
+ },
+ {
+  "q": "Her hypothesis is falsifiable, which is exactly what makes it genuinely scientific.",
+  "ko": "그 애 가설은 반증 가능해서, 그게 바로 진짜 과학적인 거야.",
+  "a": "So some evidence could in principle show that she's wrong.",
+  "w": [
+   {
+    "t": "So no evidence could ever prove it wrong.",
+    "re": "That'd make it unscientific, not scientific.",
+    "ko": "그럼 과학적이 아니라 비과학적이게."
+   },
+   {
+    "t": "So she already knows her theory is false.",
+    "re": "Falsifiable isn't the same as false.",
+    "ko": "반증 가능하다고 거짓인 건 아니야."
+   }
+  ]
+ },
+ {
+  "q": "The authors admitted a confounding variable they couldn't control for.",
+  "ko": "저자들은 통제하지 못한 교란 변수가 있었다고 인정했어.",
+  "a": "So some other factor might be distorting their results.",
+  "w": [
+   {
+    "t": "So they proved nothing else affected the results.",
+    "re": "Admitting a confound means the opposite of that.",
+    "ko": "교란 변수를 인정한 건 정반대 뜻이야."
+   },
+   {
+    "t": "So they confused the participants on purpose.",
+    "re": "It's a statistical issue, not a prank.",
+    "ko": "통계 문제지 장난이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "In a double-blind trial, neither patients nor doctors know who gets the real drug.",
+  "ko": "이중맹검 시험에서는 환자도 의사도 누가 진짜 약을 받는지 몰라.",
+  "a": "So nobody's expectations can influence the results.",
+  "w": [
+   {
+    "t": "So everyone knows who received the real drug.",
+    "re": "Then it wouldn't be blind at all.",
+    "ko": "그럼 맹검이 전혀 아니잖아."
+   },
+   {
+    "t": "So only the patients stay uninformed, never the doctors.",
+    "re": "That's single-blind. Double means both.",
+    "ko": "그건 단일맹검이야. 이중은 둘 다고."
+   }
+  ]
+ },
+ {
+  "q": "A longitudinal study follows the same participants for years instead of surveying once.",
+  "ko": "종단 연구는 한 번 조사하는 대신 같은 참가자를 몇 년씩 추적해.",
+  "a": "So it can show how people change over time.",
+  "w": [
+   {
+    "t": "So it captures everyone's opinion in a single afternoon.",
+    "re": "That's a snapshot, the opposite of longitudinal.",
+    "ko": "그건 스냅샷이야. 종단의 반대고."
+   },
+   {
+    "t": "So it compares different people at one moment.",
+    "re": "Different people, one moment: cross-sectional, not this.",
+    "ko": "다른 사람, 한 시점: 횡단 연구지 이게 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Interviews yield qualitative data: rich in detail, but hard to reduce to numbers.",
+  "ko": "인터뷰는 질적 자료를 줘. 내용은 풍부하지만 숫자로 줄이기는 어려워.",
+  "a": "So it captures depth and meaning rather than statistics.",
+  "w": [
+   {
+    "t": "So it produces precise numbers needing no interpretation.",
+    "re": "Hard to reduce to numbers, I said.",
+    "ko": "숫자로 줄이기 어렵다고 했잖아."
+   },
+   {
+    "t": "So it's always less informative than a simple rating.",
+    "re": "Less detail than a rating? Hardly.",
+    "ko": "별점보다 정보가 적다고? 설마."
+   }
+  ]
+ },
+ {
+  "q": "The test is reliable but not valid; it consistently measures the wrong thing.",
+  "ko": "그 검사는 신뢰할 수 있지만 타당하진 않아. 꾸준히 엉뚱한 걸 재거든.",
+  "a": "So it gives steady results, just about the wrong thing.",
+  "w": [
+   {
+    "t": "So it measures the right thing but gives erratic results.",
+    "re": "That's the reverse: valid but unreliable.",
+    "ko": "그건 반대야. 타당하지만 신뢰도 낮은 경우고."
+   },
+   {
+    "t": "So it measures the right thing, consistently.",
+    "re": "Then I wouldn't call it invalid.",
+    "ko": "그럼 타당하지 않다고 안 했지."
+   }
+  ]
+ },
+ {
+  "q": "We ran a pilot study first to catch design problems before the full experiment.",
+  "ko": "본 실험 전에 설계 문제를 잡으려고 먼저 예비 연구를 돌렸어.",
+  "a": "So a small trial run exposed the flaws early.",
+  "w": [
+   {
+    "t": "So the full experiment came before the small trial.",
+    "re": "Pilot means first. Check the word again.",
+    "ko": "파일럿은 먼저라는 뜻이야. 단어 다시 확인해."
+   },
+   {
+    "t": "So the pilot replaced the full experiment entirely.",
+    "re": "It's a rehearsal, not a replacement.",
+    "ko": "리허설이지 대체가 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Inflation erodes purchasing power, so a raise below inflation is effectively a pay cut.",
+  "ko": "인플레이션은 구매력을 깎으니까, 물가상승률보다 낮은 인상은 사실상 임금 삭감이야.",
+  "a": "Right, my salary buys less even though the number went up.",
+  "w": [
+   {
+    "t": "Right, my salary buys more because prices rose.",
+    "re": "Higher prices mean you buy less. Think again.",
+    "ko": "물가가 오르면 덜 사지. 다시 생각해."
+   },
+   {
+    "t": "Right, a pay cut means inflation has gone down.",
+    "re": "Different things entirely. Try again.",
+    "ko": "완전히 다른 얘기야. 다시 해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Supply outpaced demand, so sellers had to cut prices to move their stock.",
+  "ko": "공급이 수요를 앞질러서, 판매자들이 재고를 팔려면 값을 내려야 했어.",
+  "a": "So there was more product than people wanted to buy.",
+  "w": [
+   {
+    "t": "So everyone wanted it, but nobody could make any.",
+    "re": "That's a shortage, the opposite situation.",
+    "ko": "그건 품귀야. 반대 상황이고."
+   },
+   {
+    "t": "So prices fell because the product became scarce.",
+    "re": "Scarcity raises prices. Backwards again.",
+    "ko": "희소하면 가격이 올라. 또 거꾸로네."
+   }
+  ]
+ },
+ {
+  "q": "Subsidies can distort a market by shielding firms from genuine competition.",
+  "ko": "보조금은 기업을 진짜 경쟁으로부터 보호해서 시장을 왜곡할 수 있어.",
+  "a": "Right, propped-up companies feel less pressure to improve.",
+  "w": [
+   {
+    "t": "Right, subsidies force every firm to compete harder.",
+    "re": "They shield firms from competition. Reread.",
+    "ko": "경쟁에서 보호한다고 했어. 다시 읽어."
+   },
+   {
+    "t": "Right, subsidies always make markets perfectly efficient.",
+    "re": "'Distort' is not a compliment.",
+    "ko": "'왜곡'은 칭찬이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Every choice carries an opportunity cost; studying tonight means skipping my shift.",
+  "ko": "모든 선택엔 기회비용이 따라. 오늘 밤 공부하면 근무를 빠지는 거지.",
+  "a": "So the cost is the next best thing I give up.",
+  "w": [
+   {
+    "t": "So the cost is the money I spend on textbooks.",
+    "re": "That's a direct cost. Opportunity cost is what you forgo.",
+    "ko": "그건 직접 비용이야. 기회비용은 포기하는 거고."
+   },
+   {
+    "t": "So opportunity cost only counts when I lose money.",
+    "re": "It's about alternatives forgone, not just cash.",
+    "ko": "현금만이 아니라 포기한 대안 얘기야."
+   }
+  ]
+ },
+ {
+  "q": "A tariff is essentially a tax on imports, and it often gets passed on to consumers.",
+  "ko": "관세는 본질적으로 수입품에 매기는 세금이고, 소비자에게 전가되는 경우가 많아.",
+  "a": "So shoppers might end up paying more for foreign goods.",
+  "w": [
+   {
+    "t": "So foreign goods become cheaper for local shoppers.",
+    "re": "A tax makes things pricier, not cheaper.",
+    "ko": "세금은 값을 올리지 내리지 않아."
+   },
+   {
+    "t": "So the exporting country pays it directly, nobody else.",
+    "re": "I said it's passed on to consumers.",
+    "ko": "소비자에게 전가된다고 했잖아."
+   }
+  ]
+ },
+ {
+  "q": "A monopoly has no rivals, so it can set prices with very little restraint.",
+  "ko": "독점 기업은 경쟁자가 없어서 거의 제약 없이 가격을 정할 수 있어.",
+  "a": "Right, customers have nowhere else to go if prices climb.",
+  "w": [
+   {
+    "t": "Right, many rivals force it to cut prices constantly.",
+    "re": "'No rivals' was the first half of my sentence.",
+    "ko": "'경쟁자 없음'이 내 문장 앞부분이었어."
+   },
+   {
+    "t": "Right, monopolies are banned, so they can't exist.",
+    "re": "Banned or not, I described how they behave.",
+    "ko": "금지 여부와 별개로 행동 방식을 말한 거야."
+   }
+  ]
+ },
+ {
+  "q": "Economists distinguish a recession from a mere slowdown in growth.",
+  "ko": "경제학자들은 침체와 단순한 성장 둔화를 구분해.",
+  "a": "So growth can slow without the economy actually shrinking.",
+  "w": [
+   {
+    "t": "So a slowdown and a recession mean the same thing.",
+    "re": "If they did, no one would 'distinguish' them.",
+    "ko": "같았다면 '구분'할 일이 없겠지."
+   },
+   {
+    "t": "So the economy must shrink whenever growth slows.",
+    "re": "Slower growth is still growth.",
+    "ko": "느린 성장도 성장이야."
+   }
+  ]
+ },
+ {
+  "q": "The gig economy offers flexibility but sacrifices job security and benefits.",
+  "ko": "긴 경제는 유연성을 주지만 고용 안정성과 복지를 희생시켜.",
+  "a": "So workers gain freedom but lose a stable safety net.",
+  "w": [
+   {
+    "t": "So workers gain stability but lose their freedom.",
+    "re": "Reversed. Gigs are flexible, not stable.",
+    "ko": "뒤집었네. 긱은 유연하지 안정적이지 않아."
+   },
+   {
+    "t": "So workers get guaranteed benefits in return for flexibility.",
+    "re": "'Sacrifices benefits.' Read that part again.",
+    "ko": "'복지를 희생'이라고 했어. 그 부분 다시 읽어."
+   }
+  ]
+ },
+ {
+  "q": "Income inequality isn't just poverty; it measures the gap between the top and bottom.",
+  "ko": "소득 불평등은 단순한 빈곤이 아니라, 상위와 하위 사이의 격차를 재는 거야.",
+  "a": "So the distance between rich and poor is what's measured.",
+  "w": [
+   {
+    "t": "So only the poorest people's income gets measured.",
+    "re": "Then it'd be a poverty measure. I said otherwise.",
+    "ko": "그럼 빈곤 척도가 되지. 난 아니라고 했어."
+   },
+   {
+    "t": "So it measures how much money the average person has.",
+    "re": "That's average income, a different thing.",
+    "ko": "그건 평균 소득이야. 다른 거고."
+   }
+  ]
+ },
+ {
+  "q": "Diminishing returns mean each extra hour of cramming helps less than the one before.",
+  "ko": "수확 체감이란, 벼락치기를 한 시간 더 할수록 이전 시간보다 도움이 덜 된다는 거야.",
+  "a": "So at some point extra studying barely improves my score.",
+  "w": [
+   {
+    "t": "So every extra hour helps more than the previous one.",
+    "re": "That's increasing returns. Opposite of what I said.",
+    "ko": "그건 수확 체증이야. 내 말과 반대고."
+   },
+   {
+    "t": "So studying longer eventually drops my score to zero.",
+    "re": "Less benefit isn't negative benefit.",
+    "ko": "이득이 줄어드는 거지 마이너스는 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Confirmation bias makes us notice evidence that supports what we already believe.",
+  "ko": "확증 편향 때문에 우리는 이미 믿는 바를 뒷받침하는 증거만 눈에 띄어.",
+  "a": "So we tend to overlook facts that contradict our views.",
+  "w": [
+   {
+    "t": "So we actively search for evidence that proves us wrong.",
+    "re": "If only. That would be the cure, not the bias.",
+    "ko": "그러면 좋게. 그건 편향이 아니라 치료법이야."
+   },
+   {
+    "t": "So we believe whatever the newest evidence says.",
+    "re": "Bias means we don't update that easily.",
+    "ko": "편향이면 그렇게 쉽게 안 바뀌어."
+   }
+  ]
+ },
+ {
+  "q": "The placebo effect shows that expectation alone can produce real improvement.",
+  "ko": "플라세보 효과는 기대만으로도 실제 호전이 일어날 수 있음을 보여 줘.",
+  "a": "So a sugar pill can help just because I believe in it.",
+  "w": [
+   {
+    "t": "So a sugar pill secretly contains an active medicine.",
+    "re": "Placebo means it doesn't. That's the point.",
+    "ko": "플라세보는 안 들어 있다는 뜻이야. 그게 핵심이고."
+   },
+   {
+    "t": "So believing in a treatment makes it completely useless.",
+    "re": "Belief helps here, remember?",
+    "ko": "여기선 믿음이 도움이 된다니까."
+   }
+  ]
+ },
+ {
+  "q": "Cognitive dissonance is the discomfort of holding two conflicting beliefs at once.",
+  "ko": "인지 부조화는 상충하는 두 믿음을 동시에 품을 때 느끼는 불편함이야.",
+  "a": "So people often change one belief just to feel comfortable again.",
+  "w": [
+   {
+    "t": "So people enjoy holding contradictory beliefs together.",
+    "re": "'Discomfort' was in my definition.",
+    "ko": "'불편함'이 내 정의에 들어 있었어."
+   },
+   {
+    "t": "So it's the comfort of agreeing with everyone around you.",
+    "re": "That's conformity, not dissonance.",
+    "ko": "그건 동조지 부조화가 아니야."
+   }
+  ]
+ },
+ {
+  "q": "The bystander effect means people are less likely to help when others are present.",
+  "ko": "방관자 효과는 주변에 사람이 있을수록 도우려는 경향이 줄어든다는 뜻이야.",
+  "a": "Everyone assumes someone else will step in.",
+  "w": [
+   {
+    "t": "Everyone rushes in because the crowd gives them courage.",
+    "re": "If so, there'd be no effect to name.",
+    "ko": "그러면 이름 붙일 효과도 없겠지."
+   },
+   {
+    "t": "Everyone helps more because they're being watched closely.",
+    "re": "Less likely, I said. Not more.",
+    "ko": "덜 돕는다고 했어. 더 돕는 게 아니라."
+   }
+  ]
+ },
+ {
+  "q": "Introversion isn't shyness; it's about where you recharge, not fear of people.",
+  "ko": "내향성은 수줍음이 아니야. 사람이 무서운 게 아니라 어디서 에너지를 채우느냐의 문제지.",
+  "a": "So an introvert can be confident yet still need quiet time.",
+  "w": [
+   {
+    "t": "So introverts are simply people who fear others.",
+    "re": "That's social anxiety. I said it's different.",
+    "ko": "그건 사회 불안이야. 다르다고 했잖아."
+   },
+   {
+    "t": "So introverts never enjoy any social event at all.",
+    "re": "Nobody said never. Recharging isn't hating.",
+    "ko": "아무도 never라고 안 했어. 충전은 싫어하는 게 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Nature versus nurture asks how much of our behavior is inherited versus learned.",
+  "ko": "선천 대 후천은 우리 행동 중 얼마나 타고나고 얼마나 학습되는지를 묻는 거야.",
+  "a": "So genes and environment might both shape who we become.",
+  "w": [
+   {
+    "t": "So only inherited genes can shape our behavior.",
+    "re": "Then 'nurture' wouldn't be part of the debate.",
+    "ko": "그럼 '후천'이 논쟁에 낄 이유가 없지."
+   },
+   {
+    "t": "So learning plays no role once someone is born.",
+    "re": "Learning is literally half the question.",
+    "ko": "학습이 말 그대로 질문의 절반이야."
+   }
+  ]
+ },
+ {
+  "q": "Habituation explains why you eventually stop noticing a constant background hum.",
+  "ko": "습관화는 일정한 배경 소음을 결국 알아차리지 못하게 되는 이유를 설명해.",
+  "a": "So the brain gradually tunes out stimuli that never change.",
+  "w": [
+   {
+    "t": "So the brain gets more sensitive the longer it lasts.",
+    "re": "That's sensitization, the opposite.",
+    "ko": "그건 민감화야. 반대고."
+   },
+   {
+    "t": "So the hum actually gets quieter over time.",
+    "re": "The sound stays. Your attention drops.",
+    "ko": "소리는 그대로야. 주의가 떨어지는 거고."
+   }
+  ]
+ },
+ {
+  "q": "Sleep deprivation impairs memory consolidation, so all-nighters often backfire.",
+  "ko": "수면 부족은 기억 공고화를 해쳐서, 밤샘은 종종 역효과를 내.",
+  "a": "So cramming overnight can make me retain less, not more.",
+  "w": [
+   {
+    "t": "So skipping sleep helps the brain store more facts.",
+    "re": "'Impairs' means the opposite of helps.",
+    "ko": "'해친다'는 '돕는다'의 반대야."
+   },
+   {
+    "t": "So memory improves whenever I stay awake longer.",
+    "re": "Awake longer, remember less. Try again.",
+    "ko": "오래 깨 있을수록 덜 기억해. 다시."
+   }
+  ]
+ },
+ {
+  "q": "The Dunning-Kruger effect: people with little skill often overestimate their ability.",
+  "ko": "더닝-크루거 효과: 실력이 낮은 사람이 종종 자기 능력을 과대평가한다는 거야.",
+  "a": "So the least competent can be the most overconfident.",
+  "w": [
+   {
+    "t": "So experts always overestimate their skills the most.",
+    "re": "Low skill, I said. Not experts.",
+    "ko": "낮은 실력이라고 했어. 전문가가 아니라."
+   },
+   {
+    "t": "So beginners tend to underestimate themselves most of all.",
+    "re": "That's the reverse of the effect.",
+    "ko": "그건 효과의 반대야."
+   }
+  ]
+ },
+ {
+  "q": "Intrinsic motivation comes from genuine interest, not from rewards or punishments.",
+  "ko": "내적 동기는 보상이나 처벌이 아니라 진짜 흥미에서 나와.",
+  "a": "So I'd study because I enjoy it, not for a prize.",
+  "w": [
+   {
+    "t": "So I'd study mainly to receive money or praise.",
+    "re": "Money and praise are external rewards.",
+    "ko": "돈이랑 칭찬은 외적 보상이야."
+   },
+   {
+    "t": "So I'd study only because a teacher forced me.",
+    "re": "Force is external too. Opposite again.",
+    "ko": "강요도 외적인 거야. 또 반대네."
+   }
+  ]
+ },
+ {
+  "q": "Whistleblowers often face retaliation, even when they expose wrongdoing that serves the public interest.",
+  "ko": "내부 고발자는 공익에 도움 되는 비리를 폭로해도 보복당하는 경우가 많아.",
+  "a": "So doing the right thing can cost them their careers.",
+  "w": [
+   {
+    "t": "So they're always rewarded and promoted for speaking up.",
+    "re": "'Retaliation' isn't a promotion.",
+    "ko": "'보복'은 승진이 아니야."
+   },
+   {
+    "t": "So they usually expose wrongdoing just to protect themselves.",
+    "re": "'Serves the public interest' was in my sentence.",
+    "ko": "'공익'이 내 문장에 있었어."
+   }
+  ]
+ },
+ {
+  "q": "A utilitarian judges an action by its outcomes, not by the intention behind it.",
+  "ko": "공리주의자는 행동 뒤의 의도가 아니라 결과로 그 행동을 판단해.",
+  "a": "So the best choice is whatever produces the greatest overall good.",
+  "w": [
+   {
+    "t": "So the best choice is whatever the person intended.",
+    "re": "I said 'not by the intention.'",
+    "ko": "'의도가 아니라'고 했어."
+   },
+   {
+    "t": "So the best choice is whatever the rules say, whatever happens.",
+    "re": "That's rule-following, a different philosophy.",
+    "ko": "그건 규칙주의야. 다른 철학이고."
+   }
+  ]
+ },
+ {
+  "q": "Plagiarism isn't only copying; paraphrasing someone's idea without credit counts too.",
+  "ko": "표절은 베끼기만이 아니야. 누군가의 아이디어를 출처 없이 바꿔 쓰는 것도 해당돼.",
+  "a": "So reworded ideas still need a citation.",
+  "w": [
+   {
+    "t": "So changing the words means I don't need a citation.",
+    "re": "Wrong. Reworded still means borrowed.",
+    "ko": "틀렸어. 바꿔 써도 빌린 거야."
+   },
+   {
+    "t": "So only copying whole paragraphs counts as plagiarism.",
+    "re": "'Isn't only copying' was my first clause.",
+    "ko": "'베끼기만이 아니야'가 내 첫 절이었어."
+   }
+  ]
+ },
+ {
+  "q": "Informed consent means participants understand the risks before agreeing to join a study.",
+  "ko": "사전 동의란 참가자가 연구 참여에 동의하기 전에 위험을 이해한다는 뜻이야.",
+  "a": "So they must know what they're signing up for.",
+  "w": [
+   {
+    "t": "So they agree first and learn the risks afterward.",
+    "re": "'Before agreeing' was in the definition.",
+    "ko": "'동의하기 전'이 정의에 있었어."
+   },
+   {
+    "t": "So the researchers decide what participants may know.",
+    "re": "That's the opposite of informed.",
+    "ko": "그건 '충분한 정보'의 반대야."
+   }
+  ]
+ },
+ {
+  "q": "A conflict of interest arises when personal gain could cloud professional judgment.",
+  "ko": "개인적 이익이 직업적 판단을 흐릴 수 있을 때 이해 충돌이 생겨.",
+  "a": "So a judge shouldn't rule on a case involving a relative.",
+  "w": [
+   {
+    "t": "So a judge should only rule on cases involving relatives.",
+    "re": "Backwards. That's exactly the conflict.",
+    "ko": "거꾸로야. 그게 바로 충돌이야."
+   },
+   {
+    "t": "So personal gain is irrelevant to professional decisions.",
+    "re": "If so, there'd be nothing to call a conflict.",
+    "ko": "그러면 충돌이라 부를 게 없겠지."
+   }
+  ]
+ },
+ {
+  "q": "Moral relativism holds that right and wrong depend on culture and context.",
+  "ko": "도덕 상대주의는 옳고 그름이 문화와 맥락에 따라 달라진다고 봐.",
+  "a": "So there's no single universal standard that applies everywhere.",
+  "w": [
+   {
+    "t": "So one universal standard applies to every culture.",
+    "re": "That's universalism. Relativism is the opposite.",
+    "ko": "그건 보편주의야. 상대주의는 반대고."
+   },
+   {
+    "t": "So morality is decided only by the strongest country.",
+    "re": "Power isn't what relativism is about.",
+    "ko": "상대주의는 힘 얘기가 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Transparency builds trust; organizations that hide their methods tend to invite suspicion.",
+  "ko": "투명성은 신뢰를 쌓아. 방법을 숨기는 조직은 의심을 사기 쉽고.",
+  "a": "So being open about the process makes people believe you more.",
+  "w": [
+   {
+    "t": "So hiding the process makes people trust you more.",
+    "re": "Hiding invites suspicion. I literally said so.",
+    "ko": "숨기면 의심을 산다고 내가 말했잖아."
+   },
+   {
+    "t": "So suspicion is what builds trust inside organizations.",
+    "re": "That's the reverse of my sentence.",
+    "ko": "내 문장이랑 반대야."
+   }
+  ]
+ },
+ {
+  "q": "Is it ethical to test cosmetics on animals when reliable alternatives already exist?",
+  "ko": "믿을 만한 대안이 이미 있는데 화장품을 동물에게 시험하는 게 윤리적일까?",
+  "a": "Hard to defend, since other methods can give reliable results.",
+  "w": [
+   {
+    "t": "Perfectly fine, since alternatives make animal testing necessary.",
+    "re": "Alternatives make it less necessary, not more.",
+    "ko": "대안은 필요성을 줄이지 늘리지 않아."
+   },
+   {
+    "t": "Hard to defend, since animals are the only available option.",
+    "re": "Then the question wouldn't mention alternatives.",
+    "ko": "그럼 질문에 대안이 안 나왔겠지."
+   }
+  ]
+ },
+ {
+  "q": "Privacy and security often trade off: more surveillance can mean fewer personal freedoms.",
+  "ko": "프라이버시와 안보는 흔히 맞바꿔야 해. 감시가 늘면 개인의 자유가 줄 수 있어.",
+  "a": "So gaining safety can cost us some personal liberty.",
+  "w": [
+   {
+    "t": "So more surveillance always gives us more freedom too.",
+    "re": "A trade-off means one rises, one falls.",
+    "ko": "상충이란 하나 오르면 하나 내리는 거야."
+   },
+   {
+    "t": "So privacy and security are exactly the same thing.",
+    "re": "If so, there'd be nothing to trade off.",
+    "ko": "같다면 맞바꿀 것도 없겠지."
+   }
+  ]
+ },
+ {
+  "q": "The ends don't always justify the means, even when the goal itself is admirable.",
+  "ko": "목적이 훌륭하다고 해서 수단이 언제나 정당화되는 건 아니야.",
+  "a": "So a good goal doesn't excuse a harmful method.",
+  "w": [
+   {
+    "t": "So any harmful method is excused by a good goal.",
+    "re": "That's precisely what I said it isn't.",
+    "ko": "그게 정확히 내가 아니라고 한 거야."
+   },
+   {
+    "t": "So a harmful method is fine as long as nobody notices.",
+    "re": "Noticing has nothing to do with ethics.",
+    "ko": "들키느냐는 윤리랑 상관없어."
+   }
+  ]
+ },
+ {
+  "q": "Historians treat primary sources, like letters from the time, as firsthand evidence.",
+  "ko": "역사학자들은 당시 편지 같은 1차 사료를 직접 증거로 취급해.",
+  "a": "So a soldier's diary counts as more direct than a textbook.",
+  "w": [
+   {
+    "t": "So a modern textbook counts as the primary source.",
+    "re": "A textbook is secondary by definition.",
+    "ko": "교과서는 정의상 2차 자료야."
+   },
+   {
+    "t": "So firsthand evidence is anything written after the event.",
+    "re": "Later writing is secondhand. Opposite.",
+    "ko": "나중에 쓴 건 간접 자료야. 반대고."
+   }
+  ]
+ },
+ {
+  "q": "The Industrial Revolution shifted economies from agrarian to manufacturing-based.",
+  "ko": "산업혁명은 경제를 농업 중심에서 제조업 중심으로 바꿔 놓았어.",
+  "a": "So most people moved from farming toward factory work.",
+  "w": [
+   {
+    "t": "So most people moved from factories back to farming.",
+    "re": "You reversed the direction of the shift.",
+    "ko": "변화 방향을 거꾸로 말했어."
+   },
+   {
+    "t": "So manufacturing vanished and farming took over everything.",
+    "re": "That's the opposite of what changed.",
+    "ko": "그건 바뀐 것과 정반대야."
+   }
+  ]
+ },
+ {
+  "q": "The Cold War was a rivalry fought largely through proxies, not direct combat.",
+  "ko": "냉전은 직접 전투가 아니라 주로 대리 세력을 통해 벌인 경쟁이었어.",
+  "a": "So the superpowers clashed indirectly, through other countries.",
+  "w": [
+   {
+    "t": "So the two superpowers fought directly on open battlefields.",
+    "re": "'Not direct combat.' That was my point.",
+    "ko": "'직접 전투가 아니'라는 게 요점이었어."
+   },
+   {
+    "t": "So the superpowers were close allies sharing proxies.",
+    "re": "Rivals, not allies. Read again.",
+    "ko": "동맹이 아니라 경쟁자야. 다시 읽어."
+   }
+  ]
+ },
+ {
+  "q": "Hindsight bias makes past events seem more predictable than they actually were.",
+  "ko": "사후 확신 편향 때문에 과거 사건이 실제보다 더 예측 가능했던 것처럼 보여.",
+  "a": "So people claim they saw it coming when they really didn't.",
+  "w": [
+   {
+    "t": "So events seem less predictable once we know the outcome.",
+    "re": "Reversed. Knowing the outcome makes them seem obvious.",
+    "ko": "뒤집혔어. 결과를 알면 뻔해 보이는 거야."
+   },
+   {
+    "t": "So people always foresee events before they happen.",
+    "re": "If so, bias wouldn't be the issue.",
+    "ko": "그럼 편향이 문제가 아니겠지."
+   }
+  ]
+ },
+ {
+  "q": "The Enlightenment prized reason and individual rights over inherited authority.",
+  "ko": "계몽주의는 세습된 권위보다 이성과 개인의 권리를 높이 샀어.",
+  "a": "So thinkers questioned kings and tradition instead of just obeying.",
+  "w": [
+   {
+    "t": "So thinkers insisted that kings and tradition be obeyed.",
+    "re": "'Over inherited authority.' Not under it.",
+    "ko": "'세습된 권위보다'라고 했어. 아래가 아니라."
+   },
+   {
+    "t": "So thinkers valued superstition over scientific reasoning.",
+    "re": "That's the Dark Ages cliché, not this.",
+    "ko": "그건 암흑기 클리셰지 이게 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Historical revisionism isn't always bad; new evidence can legitimately overturn older accounts.",
+  "ko": "역사 수정주의가 늘 나쁜 건 아니야. 새 증거가 옛 기록을 정당하게 뒤집을 수 있거든.",
+  "a": "So updating history based on fresh evidence can be acceptable.",
+  "w": [
+   {
+    "t": "So changing history to hide the facts is acceptable.",
+    "re": "I said evidence, not cover-ups.",
+    "ko": "난 증거라고 했지 은폐라고 안 했어."
+   },
+   {
+    "t": "So old accounts must never be questioned for any reason.",
+    "re": "That's not scholarship, that's dogma.",
+    "ko": "그건 학문이 아니라 교조야."
+   }
+  ]
+ },
+ {
+  "q": "The Treaty of Versailles imposed harsh terms, which many argue fueled later resentment.",
+  "ko": "베르사유 조약은 가혹한 조건을 부과했고, 많은 이들이 이게 훗날 원한을 키웠다고 봐.",
+  "a": "So the punishment may have helped set up future conflict.",
+  "w": [
+   {
+    "t": "So the generous terms were praised by all sides afterward.",
+    "re": "'Harsh' and 'generous' don't match.",
+    "ko": "'가혹'과 '관대'는 안 맞아."
+   },
+   {
+    "t": "So the treaty had no effect on anything that followed.",
+    "re": "'Fueled later resentment' says otherwise.",
+    "ko": "'훗날 원한을 키웠다'가 다르게 말해."
+   }
+  ]
+ },
+ {
+  "q": "Colonialism's legacy still shapes borders and economies in many regions today.",
+  "ko": "식민주의의 유산은 오늘날에도 많은 지역의 국경과 경제를 좌우해.",
+  "a": "So decisions made centuries ago still affect those places now.",
+  "w": [
+   {
+    "t": "So colonial decisions were forgotten once the empires ended.",
+    "re": "'Still shapes' contradicts 'forgotten.'",
+    "ko": "'여전히 좌우'는 '잊혔다'와 모순이야."
+   },
+   {
+    "t": "So those borders were drawn only by local communities.",
+    "re": "Colonial powers drew many of them.",
+    "ko": "식민 세력이 많이 그었어."
+   }
+  ]
+ },
+ {
+  "q": "The Civil Rights Movement combined court challenges with mass nonviolent protest.",
+  "ko": "민권 운동은 법정 투쟁과 대규모 비폭력 시위를 결합했어.",
+  "a": "So activists used both courtrooms and peaceful demonstrations.",
+  "w": [
+   {
+    "t": "So activists relied solely on armed uprisings.",
+    "re": "'Nonviolent' was right there in my sentence.",
+    "ko": "'비폭력'이 내 문장에 있었잖아."
+   },
+   {
+    "t": "So activists avoided courts and ignored public protest.",
+    "re": "They did both. Reread.",
+    "ko": "둘 다 했어. 다시 읽어."
+   }
+  ]
+ },
+ {
+  "q": "Periodization is arbitrary: historians draw lines between eras that people at the time never noticed.",
+  "ko": "시대 구분은 임의적이야. 역사가들은 당대 사람들은 못 느낀 경계를 시대 사이에 그어.",
+  "a": "So labels like the Middle Ages are constructs made later.",
+  "w": [
+   {
+    "t": "So people at the time carefully named every era themselves.",
+    "re": "'Never noticed' says they didn't.",
+    "ko": "'못 느꼈다'는 안 그랬다는 뜻이야."
+   },
+   {
+    "t": "So eras began and ended on dates everyone agreed on.",
+    "re": "Arbitrary means no such agreement.",
+    "ko": "임의적이라는 건 합의가 없다는 뜻이야."
+   }
+  ]
+ },
+ {
+  "q": "That outlet's headline is clickbait; the article itself says something far milder.",
+  "ko": "그 매체 제목은 낚시야. 기사 본문은 훨씬 온건한 얘기를 하거든.",
+  "a": "So the title exaggerates just to get people to click.",
+  "w": [
+   {
+    "t": "So the title understates the story to avoid attention.",
+    "re": "Clickbait wants attention. Opposite again.",
+    "ko": "낚시는 관심을 원해. 또 반대네."
+   },
+   {
+    "t": "So the article is more dramatic than its headline.",
+    "re": "I said the article is milder.",
+    "ko": "기사가 더 온건하다고 했어."
+   }
+  ]
+ },
+ {
+  "q": "Check the source: a viral post with no citation is just an assertion.",
+  "ko": "출처를 확인해. 인용이 없는 화제 글은 그냥 주장일 뿐이야.",
+  "a": "So it's a claim with no evidence behind it.",
+  "w": [
+   {
+    "t": "So it's reliable because so many people shared it.",
+    "re": "Popularity isn't proof.",
+    "ko": "인기는 증거가 아니야."
+   },
+   {
+    "t": "So it's proven true once it goes viral.",
+    "re": "Viral spreads fast. It doesn't verify.",
+    "ko": "퍼지는 거지 검증되는 게 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Algorithms create echo chambers, feeding people only views they already agree with.",
+  "ko": "알고리즘은 이미 동의하는 의견만 보여 줘서 반향실을 만들어.",
+  "a": "So users rarely encounter opposing perspectives online.",
+  "w": [
+   {
+    "t": "So users constantly encounter opposing perspectives online.",
+    "re": "'Only views they agree with.' Reread.",
+    "ko": "'동의하는 의견만'이라고 했어. 다시 읽어."
+   },
+   {
+    "t": "So algorithms push every user toward the opposite opinion.",
+    "re": "An echo repeats. It doesn't contradict.",
+    "ko": "메아리는 반복하지 반박하지 않아."
+   }
+  ]
+ },
+ {
+  "q": "Journalistic objectivity is debatable; even choosing which story to cover reflects a judgment.",
+  "ko": "언론의 객관성은 논란이 있어. 어떤 기사를 다룰지 고르는 것부터 판단이 들어가거든.",
+  "a": "So selecting a topic already involves some bias.",
+  "w": [
+   {
+    "t": "So journalists never make any choices about coverage.",
+    "re": "They choose constantly. That was my point.",
+    "ko": "끊임없이 골라. 그게 요점이었어."
+   },
+   {
+    "t": "So objectivity becomes easy once you choose a story.",
+    "re": "Choosing was the problem, not the cure.",
+    "ko": "고르는 게 문제였지 해결책이 아니었어."
+   }
+  ]
+ },
+ {
+  "q": "Disinformation is spread deliberately; misinformation is merely mistaken.",
+  "ko": "허위 조작 정보는 고의로 퍼뜨리는 거고, 오정보는 단지 잘못된 거야.",
+  "a": "So one is spread on purpose, the other by accident.",
+  "w": [
+   {
+    "t": "So both are always spread on purpose.",
+    "re": "'Merely mistaken' means not on purpose.",
+    "ko": "'단지 잘못'은 고의가 아니라는 뜻이야."
+   },
+   {
+    "t": "So misinformation is spread on purpose, disinformation by accident.",
+    "re": "You swapped the two terms.",
+    "ko": "두 용어를 바꿔 말했어."
+   }
+  ]
+ },
+ {
+  "q": "Native advertising blurs the line between editorial content and paid promotion.",
+  "ko": "네이티브 광고는 편집 콘텐츠와 유료 홍보의 경계를 흐려.",
+  "a": "So readers might not realize an article is actually an ad.",
+  "w": [
+   {
+    "t": "So readers always know an article is an ad.",
+    "re": "'Blurs the line.' They often don't.",
+    "ko": "'경계를 흐린다'고 했어. 모를 때가 많아."
+   },
+   {
+    "t": "So editors never accept money for any content.",
+    "re": "Then nothing would be blurred.",
+    "ko": "그럼 흐려질 게 없겠지."
+   }
+  ]
+ },
+ {
+  "q": "Framing matters: 'tax relief' and 'tax cut' evoke different reactions to the same policy.",
+  "ko": "프레이밍이 중요해. '세금 경감'과 '세금 삭감'은 같은 정책에 다른 반응을 불러일으켜.",
+  "a": "So word choice can shape how people feel about it.",
+  "w": [
+   {
+    "t": "So word choice has no influence on how people feel.",
+    "re": "Then framing wouldn't matter. It does.",
+    "ko": "그럼 프레이밍이 안 중요하겠지. 중요해."
+   },
+   {
+    "t": "So the two phrases describe two entirely different policies.",
+    "re": "Same policy. Different words. That's the point.",
+    "ko": "같은 정책, 다른 단어. 그게 요점이야."
+   }
+  ]
+ },
+ {
+  "q": "Deepfakes erode trust, because seeing something no longer guarantees it really happened.",
+  "ko": "딥페이크는 신뢰를 갉아먹어. 눈으로 본 게 더는 실제로 일어났다는 보장이 아니거든.",
+  "a": "So video evidence can't be taken at face value anymore.",
+  "w": [
+   {
+    "t": "So video evidence has become more trustworthy than ever.",
+    "re": "'Erode trust.' Not boost it.",
+    "ko": "'신뢰를 갉아먹는다'야. 높이는 게 아니라."
+   },
+   {
+    "t": "So people trust videos more because they can be edited.",
+    "re": "Editable means less trustworthy.",
+    "ko": "편집 가능하면 덜 믿을 만해."
+   }
+  ]
+ },
+ {
+  "q": "A paywall limits access, yet it funds the reporting that readers expect.",
+  "ko": "유료 장벽은 접근을 제한하지만, 독자가 기대하는 취재 비용을 대 줘.",
+  "a": "So charging readers helps pay for the journalism itself.",
+  "w": [
+   {
+    "t": "So charging readers leaves no money for journalism.",
+    "re": "It funds reporting. Check my sentence.",
+    "ko": "취재 비용을 댄다고 했어. 문장 다시 봐."
+   },
+   {
+    "t": "So paywalls exist to make reporting free for everyone.",
+    "re": "They do the opposite of free.",
+    "ko": "무료랑은 정반대로 해."
+   }
+  ]
+ },
+ {
+  "q": "Media literacy means evaluating who produced a message and why, not just what it says.",
+  "ko": "미디어 리터러시는 메시지 내용뿐 아니라 누가 왜 만들었는지도 따져 보는 거야.",
+  "a": "So I should question the creator's motives too.",
+  "w": [
+   {
+    "t": "So I should read only the message and ignore its creator.",
+    "re": "'Not just what it says.' That's the point.",
+    "ko": "'내용만이 아니라'가 요점이야."
+   },
+   {
+    "t": "So I should trust a message more if it's popular.",
+    "re": "Popularity isn't evaluation.",
+    "ko": "인기는 평가가 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Your thesis should be arguable, not just a fact everyone already accepts.",
+  "ko": "논지는 모두가 이미 받아들이는 사실이 아니라 논쟁의 여지가 있어야 해.",
+  "a": "So a reasonable person should be able to disagree with it.",
+  "w": [
+   {
+    "t": "So everyone should agree with it immediately.",
+    "re": "Then there'd be nothing to argue.",
+    "ko": "그럼 논할 게 없겠지."
+   },
+   {
+    "t": "So it should list facts without taking any position.",
+    "re": "A thesis takes a position. That's its job.",
+    "ko": "논지는 입장을 취해. 그게 역할이야."
+   }
+  ]
+ },
+ {
+  "q": "Always cite your sources; failing to do so counts as academic dishonesty.",
+  "ko": "출처는 항상 밝혀. 안 밝히면 학문적 부정행위야.",
+  "a": "Okay, I'll credit every idea that isn't originally mine.",
+  "w": [
+   {
+    "t": "Okay, I'll credit only the direct quotations.",
+    "re": "Borrowed ideas need credit too.",
+    "ko": "빌린 아이디어도 출처가 필요해."
+   },
+   {
+    "t": "Okay, I'll skip citations when the ideas seem common.",
+    "re": "'Seem common' is how people get caught.",
+    "ko": "'흔해 보인다'가 걸리는 방식이야."
+   }
+  ]
+ },
+ {
+  "q": "Your argument is circular; the conclusion just restates the premise in different words.",
+  "ko": "네 논증은 순환적이야. 결론이 전제를 다른 말로 반복할 뿐이거든.",
+  "a": "So I'm assuming the very thing I'm supposed to prove.",
+  "w": [
+   {
+    "t": "So I've proven the point with independent evidence.",
+    "re": "Independent? It's the same claim twice.",
+    "ko": "독립적? 같은 주장을 두 번 한 거야."
+   },
+   {
+    "t": "So my conclusion contradicts my premise.",
+    "re": "It repeats it, not contradicts it.",
+    "ko": "반박이 아니라 반복이야."
+   }
+  ]
+ },
+ {
+  "q": "An abstract summarizes the whole paper in a couple hundred words.",
+  "ko": "초록은 논문 전체를 이백 단어 안팎으로 요약한 거야.",
+  "a": "So it's a short overview of the question, method, and findings.",
+  "w": [
+   {
+    "t": "So it's a detailed chapter that replaces the paper itself.",
+    "re": "Replace the paper? In a couple hundred words?",
+    "ko": "논문을 대체해? 이백 단어로?"
+   },
+   {
+    "t": "So it's a list of every source I read.",
+    "re": "That's a bibliography. Different section.",
+    "ko": "그건 참고문헌이야. 다른 부분이고."
+   }
+  ]
+ },
+ {
+  "q": "A counterargument section strengthens your essay by showing you've considered opposing views.",
+  "ko": "반론 부분은 반대 견해를 고려했음을 보여 줘서 에세이를 강화해.",
+  "a": "So addressing objections makes my own case more convincing.",
+  "w": [
+   {
+    "t": "So ignoring objections makes my case more convincing.",
+    "re": "Ignoring them makes you look careless.",
+    "ko": "무시하면 부주의해 보여."
+   },
+   {
+    "t": "So my essay should abandon its own thesis.",
+    "re": "Address objections. Don't surrender.",
+    "ko": "반론을 다루라는 거지 항복하라는 게 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Your claim is too sweeping; hedge it with words like 'tends to' or 'often.'",
+  "ko": "네 주장은 너무 포괄적이야. '경향이 있다'나 '자주' 같은 말로 완화해.",
+  "a": "So I should qualify it, since it isn't true in every case.",
+  "w": [
+   {
+    "t": "So I should state it as an absolute rule.",
+    "re": "Sweeping is the problem. Absolutes make it worse.",
+    "ko": "포괄적인 게 문제야. 단정하면 더 나빠져."
+   },
+   {
+    "t": "So I should delete it, because hedging weakens everything.",
+    "re": "Hedging is precision, not weakness.",
+    "ko": "완화는 약함이 아니라 정확함이야."
+   }
+  ]
+ },
+ {
+  "q": "Peer review means other experts scrutinize a paper before it gets published.",
+  "ko": "동료 심사란 다른 전문가들이 논문을 출판 전에 면밀히 검토하는 거야.",
+  "a": "So specialists check the work for flaws first.",
+  "w": [
+   {
+    "t": "So the author reviews their own work before publishing.",
+    "re": "That's called proofreading. Not peer review.",
+    "ko": "그건 교정이야. 동료 심사가 아니라."
+   },
+   {
+    "t": "So the general public votes on whether it's published.",
+    "re": "'Experts.' Not a popular vote.",
+    "ko": "'전문가'라고 했어. 투표가 아니라."
+   }
+  ]
+ },
+ {
+  "q": "That paragraph lacks cohesion; the sentences don't connect logically to each other.",
+  "ko": "그 문단은 응집성이 부족해. 문장들이 논리적으로 서로 이어지지 않거든.",
+  "a": "So I need transitions linking one idea to the next.",
+  "w": [
+   {
+    "t": "So I need to add more unrelated sentences.",
+    "re": "Unrelated is the problem already.",
+    "ko": "관련 없는 게 이미 문제야."
+   },
+   {
+    "t": "So I should remove every transition I've written.",
+    "re": "Transitions are the cure, not the disease.",
+    "ko": "연결어는 병이 아니라 약이야."
+   }
+  ]
+ },
+ {
+  "q": "A literature review maps what scholars have already said about your topic.",
+  "ko": "문헌 검토는 네 주제에 대해 학자들이 이미 말한 바를 정리해 보여 주는 거야.",
+  "a": "So it shows existing research and where my work fits in.",
+  "w": [
+   {
+    "t": "So it's a book report on a single novel.",
+    "re": "That's a book report. Not a literature review.",
+    "ko": "그건 독후감이야. 문헌 검토가 아니라."
+   },
+   {
+    "t": "So it's where I present only my own new data.",
+    "re": "'Already said' means other people's work.",
+    "ko": "'이미 말한'은 다른 사람의 연구야."
+   }
+  ]
+ },
+ {
+  "q": "Ambiguous phrasing weakens an essay; readers shouldn't have to guess what you mean.",
+  "ko": "모호한 표현은 에세이를 약하게 해. 독자가 네 뜻을 짐작하게 하면 안 돼.",
+  "a": "So I should rewrite vague sentences until they're clear.",
+  "w": [
+   {
+    "t": "So I should make my sentences deliberately vague.",
+    "re": "That's the exact opposite of what I said.",
+    "ko": "내가 한 말과 정확히 반대야."
+   },
+   {
+    "t": "So readers should guess my meaning from context.",
+    "re": "'Shouldn't have to guess.' Reread.",
+    "ko": "'짐작하게 하면 안 돼'야. 다시 읽어."
+   }
+  ]
+ },
+ {
+  "q": "The internship is unpaid, but it offers valuable networking opportunities.",
+  "ko": "그 인턴십은 무급이지만, 값진 인맥 쌓을 기회를 줘.",
+  "a": "So I'd earn no salary, but I'd meet useful contacts.",
+  "w": [
+   {
+    "t": "So I'd earn a high salary but meet nobody.",
+    "re": "Unpaid means no salary. Try again.",
+    "ko": "무급이면 월급이 없어. 다시."
+   },
+   {
+    "t": "So I'd earn no salary and gain no contacts.",
+    "re": "Then why would I call it valuable?",
+    "ko": "그럼 왜 값지다고 했겠어."
+   }
+  ]
+ },
+ {
+  "q": "A cover letter should tailor your experience to the specific role, not recycle generic claims.",
+  "ko": "자기소개서는 뻔한 주장을 재활용하지 말고 지원하는 직무에 맞춰 경험을 풀어야 해.",
+  "a": "So I should customize it for each position I apply to.",
+  "w": [
+   {
+    "t": "So I should send an identical letter to every company.",
+    "re": "Identical is exactly 'recycled.'",
+    "ko": "동일하면 바로 '재활용'이야."
+   },
+   {
+    "t": "So I should avoid mentioning any experience at all.",
+    "re": "Experience is the content. Tailor it.",
+    "ko": "경험이 내용이야. 맞추라는 거지."
+   }
+  ]
+ },
+ {
+  "q": "She negotiated her starting salary instead of accepting the first offer.",
+  "ko": "그 애는 첫 제안을 그냥 받지 않고 초봉을 협상했어.",
+  "a": "So she pushed for better pay before agreeing to anything.",
+  "w": [
+   {
+    "t": "So she accepted the first offer without any discussion.",
+    "re": "'Instead of accepting.' She didn't.",
+    "ko": "'받는 대신'이라고 했어. 안 받았어."
+   },
+   {
+    "t": "So she refused to discuss pay at all.",
+    "re": "Negotiating means discussing it. A lot.",
+    "ko": "협상은 얘기한다는 거야. 많이."
+   }
+  ]
+ },
+ {
+  "q": "Our department is downsizing, so a few positions will be eliminated next quarter.",
+  "ko": "우리 부서는 규모를 줄여서 다음 분기에 몇 개 자리가 없어질 거야.",
+  "a": "So some people are likely to lose their jobs.",
+  "w": [
+   {
+    "t": "So the department will hire many more people.",
+    "re": "Downsizing is the opposite of hiring.",
+    "ko": "규모 축소는 채용의 반대야."
+   },
+   {
+    "t": "So everyone will receive a promotion.",
+    "re": "Positions are being eliminated, not upgraded.",
+    "ko": "자리가 없어지는 거지 승진이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "He's overqualified for that role; they worried he'd get bored and leave quickly.",
+  "ko": "그 사람은 그 직무엔 과하게 자격이 넘쳐서, 금방 지루해져 떠날까 걱정했대.",
+  "a": "So his skills exceed what the job actually requires.",
+  "w": [
+   {
+    "t": "So his skills fall well short of the requirements.",
+    "re": "That's underqualified. You flipped it.",
+    "ko": "그건 자격 미달이야. 뒤집었네."
+   },
+   {
+    "t": "So he lacks the experience the role demands.",
+    "re": "Then they'd worry he'd stay, not leave.",
+    "ko": "그럼 떠날까가 아니라 남을까 걱정했겠지."
+   }
+  ]
+ },
+ {
+  "q": "Her résumé emphasizes transferable skills, since she's switching careers.",
+  "ko": "그 애는 진로를 바꾸는 중이라, 이력서에 이직 가능한 기술을 강조했어.",
+  "a": "So she highlights abilities that apply across different fields.",
+  "w": [
+   {
+    "t": "So she lists only skills from her previous field.",
+    "re": "Transferable means usable elsewhere.",
+    "ko": "이직 가능이란 다른 곳에서도 쓴다는 뜻이야."
+   },
+   {
+    "t": "So she hides every skill she has ever learned.",
+    "re": "Emphasizes means the opposite of hides.",
+    "ko": "강조는 숨김의 반대야."
+   }
+  ]
+ },
+ {
+  "q": "Work-life balance is hard when your supervisor expects replies at midnight.",
+  "ko": "상사가 한밤중에도 답장을 기대하면 일과 삶의 균형을 맞추기 어려워.",
+  "a": "So the job keeps intruding on personal time.",
+  "w": [
+   {
+    "t": "So the job leaves plenty of personal time.",
+    "re": "Midnight replies? That's the opposite.",
+    "ko": "한밤중 답장? 정반대야."
+   },
+   {
+    "t": "So work and personal time stay completely separate.",
+    "re": "Then midnight replies wouldn't be a problem.",
+    "ko": "그럼 한밤중 답장은 문제가 아니겠지."
+   }
+  ]
+ },
+ {
+  "q": "A reference letter carries weight only when the writer actually knows your work well.",
+  "ko": "추천서는 쓰는 사람이 네 작업을 정말 잘 알 때만 무게가 실려.",
+  "a": "So a detailed letter from a close mentor beats a generic one.",
+  "w": [
+   {
+    "t": "So a generic letter from a famous stranger works best.",
+    "re": "A stranger can't speak to your work.",
+    "ko": "낯선 사람은 네 작업을 말할 수 없어."
+   },
+   {
+    "t": "So the writer's opinion matters less than their fame.",
+    "re": "I said 'knows your work.' Not fame.",
+    "ko": "'작업을 안다'고 했지 명성이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "She delegated tasks so the team could focus on what it does best.",
+  "ko": "그 애는 팀이 가장 잘하는 일에 집중하도록 업무를 위임했어.",
+  "a": "So she assigned work to others according to their strengths.",
+  "w": [
+   {
+    "t": "So she did all the work herself.",
+    "re": "Delegating is exactly not that.",
+    "ko": "위임은 정확히 그게 아니야."
+   },
+   {
+    "t": "So she refused to assign tasks to anybody.",
+    "re": "That's the opposite of delegating.",
+    "ko": "위임의 반대야."
+   }
+  ]
+ },
+ {
+  "q": "The posting asks for proficiency in data analysis, not just basic familiarity.",
+  "ko": "그 공고는 데이터 분석에 단순한 친숙함이 아니라 숙련도를 요구해.",
+  "a": "So they want real skill, not merely a passing acquaintance.",
+  "w": [
+   {
+    "t": "So they'll accept it if I've never used it.",
+    "re": "'Not just basic familiarity.' Reread.",
+    "ko": "'기본적 친숙함만이 아니라'야. 다시 읽어."
+   },
+   {
+    "t": "So they want only a passing acquaintance with it.",
+    "re": "That's the 'basic familiarity' they rejected.",
+    "ko": "그게 그들이 거부한 '기본적 친숙함'이야."
+   }
+  ]
+ },
+ {
+  "q": "Tenure protects professors from being fired for pursuing controversial research.",
+  "ko": "종신 재직권은 교수가 논쟁적인 연구를 한다고 해고당하지 않게 보호해.",
+  "a": "So they can pursue unpopular ideas without fearing for their jobs.",
+  "w": [
+   {
+    "t": "So they can be fired whenever their research is controversial.",
+    "re": "'Protects.' Not 'threatens.'",
+    "ko": "'보호'야. '위협'이 아니라."
+   },
+   {
+    "t": "So they must avoid controversial topics to keep their jobs.",
+    "re": "The whole point is they needn't.",
+    "ko": "그럴 필요 없게 하는 게 핵심이야."
+   }
+  ]
+ },
+ {
+  "q": "The seminar is discussion-based; nobody gets to sit through it passively.",
+  "ko": "그 세미나는 토론 중심이라, 아무도 수동적으로 앉아만 있을 순 없어.",
+  "a": "So I'll need to speak up and contribute regularly.",
+  "w": [
+   {
+    "t": "So I can quietly listen without ever speaking.",
+    "re": "'Nobody gets to sit passively.' Obviously not.",
+    "ko": "'수동적으로 앉아 있을 수 없다'잖아."
+   },
+   {
+    "t": "So the professor will lecture the whole time.",
+    "re": "Discussion-based means students talk.",
+    "ko": "토론 중심이면 학생들이 말해."
+   }
+  ]
+ },
+ {
+  "q": "Office hours are optional, but students who attend tend to perform better.",
+  "ko": "면담 시간은 선택이지만, 참석한 학생들이 대체로 성적이 더 좋아.",
+  "a": "So going isn't required, yet it seems to help.",
+  "w": [
+   {
+    "t": "So going is required, and it hurts performance.",
+    "re": "'Optional.' And 'better.' Both missed.",
+    "ko": "'선택'과 '더 좋아' 둘 다 놓쳤네."
+   },
+   {
+    "t": "So going is pointless since attendance never matters.",
+    "re": "'Perform better' says it does matter.",
+    "ko": "'더 좋아'는 중요하다는 뜻이야."
+   }
+  ]
+ },
+ {
+  "q": "My roommate and I keep incompatible schedules; she's a night owl, I'm an early riser.",
+  "ko": "룸메이트랑 나는 생활 패턴이 안 맞아. 걔는 올빼미고 나는 일찍 일어나.",
+  "a": "So we're awake at completely different times.",
+  "w": [
+   {
+    "t": "So we're always awake at exactly the same time.",
+    "re": "Then they wouldn't be incompatible.",
+    "ko": "그럼 안 맞는다고 안 했겠지."
+   },
+   {
+    "t": "So we both go to bed at dawn.",
+    "re": "Early riser. Not dawn sleeper.",
+    "ko": "나는 일찍 일어나. 새벽에 안 자."
+   }
+  ]
+ },
+ {
+  "q": "The prerequisite for that course is Statistics, so you can't enroll without it.",
+  "ko": "그 과목의 선수과목은 통계학이라, 그걸 안 들으면 수강 신청이 안 돼.",
+  "a": "So I must complete Statistics before I can sign up.",
+  "w": [
+   {
+    "t": "So I can take Statistics after finishing that course.",
+    "re": "Prerequisite means first. Not after.",
+    "ko": "선수과목은 먼저야. 나중이 아니라."
+   },
+   {
+    "t": "So I can sign up for it freely anytime.",
+    "re": "'Can't enroll without it.' Read the end.",
+    "ko": "'없으면 신청 안 돼'야. 끝을 읽어."
+   }
+  ]
+ },
+ {
+  "q": "Financial aid depends on maintaining a minimum GPA each semester.",
+  "ko": "학자금 지원은 매 학기 최소 학점 평균을 유지하는 데 달려 있어.",
+  "a": "So I must keep my grades above a certain level.",
+  "w": [
+   {
+    "t": "So my grades don't matter for my funding.",
+    "re": "'Depends on' means they matter a lot.",
+    "ko": "'달려 있다'는 아주 중요하단 뜻이야."
+   },
+   {
+    "t": "So I lose funding if my grades get too high.",
+    "re": "'Minimum.' Higher is fine.",
+    "ko": "'최소'야. 높은 건 괜찮아."
+   }
+  ]
+ },
+ {
+  "q": "She's double-majoring in economics and philosophy, a rarely seen pairing.",
+  "ko": "그 애는 경제학과 철학을 복수전공 중인데, 보기 드문 조합이야.",
+  "a": "So she studies two fields at once, an unusual combination.",
+  "w": [
+   {
+    "t": "So she dropped both fields to study something else.",
+    "re": "Double-majoring means keeping both.",
+    "ko": "복수전공은 둘 다 한다는 거야."
+   },
+   {
+    "t": "So she studies one major, and it's very common.",
+    "re": "'Double' and 'rarely seen.' Both missed.",
+    "ko": "'복수'와 '드문' 둘 다 놓쳤네."
+   }
+  ]
+ },
+ {
+  "q": "A pass/fail option lets you explore an unfamiliar subject without risking your GPA.",
+  "ko": "P/F 선택제를 쓰면 학점 평균 걱정 없이 낯선 과목을 탐색할 수 있어.",
+  "a": "So a poor result wouldn't drag down my average.",
+  "w": [
+   {
+    "t": "So a poor result would hurt my average badly.",
+    "re": "'Without risking your GPA.' You missed that.",
+    "ko": "'학점 걱정 없이'라고 했어. 놓쳤네."
+   },
+   {
+    "t": "So I'd get a precise letter grade either way.",
+    "re": "Pass/fail means no letter grade.",
+    "ko": "P/F는 알파벳 학점이 없어."
+   }
+  ]
+ },
+ {
+  "q": "Extracurriculars show initiative, but over-committing can undermine your academic performance.",
+  "ko": "교외 활동은 주도성을 보여 주지만, 너무 많이 하면 학업 성적을 해칠 수 있어.",
+  "a": "So joining too many clubs might hurt my grades.",
+  "w": [
+   {
+    "t": "So joining as many clubs as possible always helps my grades.",
+    "re": "'Over-committing' is the warning.",
+    "ko": "'과도한 참여'가 경고야."
+   },
+   {
+    "t": "So clubs matter less than skipping classes.",
+    "re": "I never said skip anything.",
+    "ko": "빠지라고는 안 했어."
+   }
+  ]
+ },
+ {
+  "q": "The syllabus is binding unless the professor announces a change in advance.",
+  "ko": "교수가 미리 변경을 공지하지 않는 한 강의계획서는 구속력이 있어.",
+  "a": "So the course plan stays fixed unless they tell us otherwise.",
+  "w": [
+   {
+    "t": "So the professor can change anything without warning.",
+    "re": "'Announces in advance.' Not 'without warning.'",
+    "ko": "'미리 공지'야. '예고 없이'가 아니라."
+   },
+   {
+    "t": "So the syllabus is just a suggestion nobody follows.",
+    "re": "'Binding' means the opposite of suggestion.",
+    "ko": "'구속력'은 제안의 반대야."
+   }
+  ]
+ }
+]

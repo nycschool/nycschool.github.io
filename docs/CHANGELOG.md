@@ -1654,3 +1654,6 @@
 - 2026-12-17 0.500 배포: ET4 /leveltest/ K 가슴까지·도움 버튼 뺌, 레벨 테스트 질문 2개 교체(leveltest.js v2)(배포 세션)
 - 2026-12-17 미고PO6: 2층에 있는데 1층 미션 인물(크리스)이 말을 걸던 것 고침(같은 층일 때만 말 걸고, 다가오다 다른 층으로 가면 멈춤)
 - 2026-12-17 미고PO6: 미션 대화 창 X를 누른 뒤 방향키로 못 움직이던 것 고침(닫을 때 X 버튼 포커스 풀기, talk.js 번호 올림)
+- ET4(2026-12-17): /leveltest/ 결과를 PLATINUM I(20단계)까지(사용자: 별도 테스트는 플래티넘까지). LEVEL.placeStep(res,20), 게임 교무실은 GOLD I까지 그대로. level.js v7
+- ET4(2026-12-17): /leveltest/ 6문제로 IRON IV~DIAMOND I(사용자 선택: 맞히면 어렵게·틀리면 쉽게). 추정 단계 14에서 시작 ±8·4·2·1·1·1(1~28 안), 그 단계에 맞는 문제 수준. 새 문제 플래티넘 100·에메랄드 100·다이아몬드 98(tools/leveltest/plat·emerald·diamond.json → leveltest/extra.js, 나중에 승급전에도 씀). 게임 교무실 테스트는 그대로
+- 2026-12-17 0.501 배포: 미고PO6 다른 층 미션 인물이 말 걸던 것·대화 X 뒤 방향키 안 먹던 것 고침(talk.js v25), ET4 /leveltest/ 적응형 6문제 IRON IV~DIAMOND I(leveltest/extra.js v1)(배포 세션)
