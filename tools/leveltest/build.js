@@ -6,3 +6,6 @@ for(const l of [1,2,4,6,8,10]){const a=JSON.parse(fs.readFileSync(path.join(D,'l
   const seen=new Set();out[l]=a.filter(x=>{const k=x.q.trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true})
     .map(x=>[x.q,x.ko,x.a,...x.w.map(w=>[w.t,w.re,w.ko])]);console.log('수준',l,out[l].length)}
 fs.writeFileSync(path.join(D,'../../school/leveltest.js'),'/* 교무실 K 레벨 테스트 질문(만든 파일: node tools/leveltest/build.js). 수준별 [질문, 번역, 정답, [틀린답, K반응, 번역]×2] */\nwindow.KTEST='+JSON.stringify(out)+';\n');
+/* 승급전 에메랄드(대학생 단어)·다이아몬드(관용 표현) 자료(2026-12-17 ET4) → vocab/promo.js. 만든 뒤 index.html vocab/promo.js?v= 1 올림 */
+{const P={};for(const k of ['emerald','diamond']){const f=path.join(D,'promo_'+k+'.json');if(fs.existsSync(f)){P[k]=JSON.parse(fs.readFileSync(f,'utf8'));console.log('승급전',k,P[k].length)}}
+ if(Object.keys(P).length)fs.writeFileSync(path.join(D,'../../vocab/promo.js'),'/* 승급전 자료(만든 파일: node tools/leveltest/build.js). emerald=대학생 단어, diamond=관용 표현 [영어, 한국어 뜻] */\nwindow.PROMO_WORDS='+JSON.stringify(P)+';\n')}

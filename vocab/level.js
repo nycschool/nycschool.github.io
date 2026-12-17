@@ -86,8 +86,10 @@
       if(me.xp>=100){if(me.step%4===0&&me.step<=28){me.xp=100;me.promo=true;save();ev('ns-promo')}else{me.xp-=100;me.step++;save();ev('ns-levelup')}}else save()},
     /* 승급전(티어가 바뀔 때만): 다음 단어 수준의 대답 고르기 3문제 중 처음에 2개 이상 맞히면 통과. 실패해도 강등 없이 다시 도전 */
     promoMatch:function(done){if(!me||!me.promo||!window.TALK||TALK.on){done&&done(false);return}
-      var wl=wordLv(Math.min(28,me.step+1)),pool=(BYL[wl]||W).slice(),qs=pick(pool,3),steps=[{npc:'Promotion match! Three quick questions. Ready?',ko:'승급전이에요! 빠른 질문 세 개. 준비됐나요?'}];
-      qs.forEach(function(w){var wr=pick(W.filter(function(x){return x[1]!==w[1]}),2);
+      /* 승급전 난이도(2026-12-17 ET4 사용자 기준): 아이언~플래티넘 = 고등학생(고교 단어 1~10을 오르는 티어에 맞춰 브론즈 3·실버 5·골드 7·플래티넘 9), 에메랄드 = 대학생(학술 단어), 다이아몬드 = 영어 잘하는 일반인(관용 표현). 자료 vocab/promo.js */
+      var ns=Math.min(28,me.step+1),tt=Math.ceil(ns/4)-1,PW=window.PROMO_WORDS||{},src=tt>=6&&PW.diamond?PW.diamond:tt===5&&PW.emerald?PW.emerald:null,wl=Math.min(10,Math.ceil(ns/2)),
+        pool=(src||BYL[wl]||W).slice(),all=src||W,qs=pick(pool,3),steps=[{npc:'Promotion match! Three quick questions. Ready?',ko:'승급전이에요! 빠른 질문 세 개. 준비됐나요?'}];
+      qs.forEach(function(w){var wr=pick(all.filter(function(x){return x[1]!==w[1]}),2);
         steps.push({npc:'What does “'+w[0]+'” mean?',ko:'“'+w[0]+'”은(는) 무슨 뜻일까요?'});
         steps.push({pick:{lv:wl,opts:[{t:w[1],ok:true}].concat(wr.map(function(x){return{t:x[1],re:'Hmm, not quite. Try again!',ko:'음, 아니에요. 다시 해 봐요!'}}))}})});
       steps.push({npc:'Nice work!',ko:'잘했어요!'});
