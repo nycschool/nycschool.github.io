@@ -63,7 +63,7 @@
   window.LEVEL={
     get:function(){return me?wordLv(me.step):0},step:function(){return me?me.step:0},info:info,_xp:function(){return me?me.xp||0:0},_promo:function(){return !!(me&&me.promo)},name:function(){var i=info();return i?i.name+(i.div?' '+i.div:''):''},TIERS:{names:TN,colors:TC,s:SC,romans:RM},has:function(){return !!me},
     levelOf:function(word){return LV[String(word).toLowerCase()]||0},
-    makeTest:makeTest,score:score,
+    makeTest:makeTest,score:score,startStep:startStep,
     /* 플레이어 정보 뒤에 부른다. 레벨이 있으면 바로 done, 없으면 미니테스트를 거친 뒤 done */
     ensure:function(done){done&&done()},   // 2026-12-15 ET2: 15문제 시험 대신 첫 교무실 대화(school/missions.js 'office')에서 LEVEL.place로 정한다. 예전 시험은 LEVEL.test(done)
     test:function(done){run(done)},
