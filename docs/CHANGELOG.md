@@ -1654,3 +1654,4 @@
 - 2026-12-17 0.500 배포: ET4 /leveltest/ K 가슴까지·도움 버튼 뺌, 레벨 테스트 질문 2개 교체(leveltest.js v2)(배포 세션)
 - ET4(2026-12-17): /leveltest/ 결과를 PLATINUM I(20단계)까지(사용자: 별도 테스트는 플래티넘까지). LEVEL.placeStep(res,20), 게임 교무실은 GOLD I까지 그대로. level.js v7
 - ET4(2026-12-17): /leveltest/ 6문제로 IRON IV~DIAMOND I(사용자 선택: 맞히면 어렵게·틀리면 쉽게). 추정 단계 14에서 시작 ±8·4·2·1·1·1(1~28 안), 그 단계에 맞는 문제 수준. 새 문제 플래티넘 100·에메랄드 100·다이아몬드 98(tools/leveltest/plat·emerald·diamond.json → leveltest/extra.js, 나중에 승급전에도 씀). 게임 교무실 테스트는 그대로
+- ET4(2026-12-17): /leveltest/ 다시 고등학생 수준 IRON IV~GOLD I(사용자): 6문제, 앞 5문제 맞히면 어렵게·틀리면 쉽게(e=8, ±4·2·1·1·1), 6번째는 늘 수능 대화 문제(수능 단어 100개, tools/leveltest/suneung.json → leveltest/extra.js v2), 수능 맞혀야 GOLD I. 플래티넘·에메랄드·다이아몬드 문제(json)는 나중 승급전용으로 둠

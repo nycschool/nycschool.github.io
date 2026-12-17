@@ -50,16 +50,18 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui
 <script src="vocab/words.js?v=1"></script>
 <script src="vocab/level.js?v=6"></script>
 <script src="school/leveltest.js?v=2"></script>
-<script src="leveltest/extra.js?v=1"></script>
+<script src="leveltest/extra.js?v=2"></script>
 <script src="lib/three.min.js"></script>
 <script src="chars/idle.js?v=377"></script>
 <script>
 (function(){
 'use strict';
-/* 고등학생 수준 테스트(2026-12-17 사용자: 별도 테스트는 GOLD I까지, 마지막 문제는 수능 수준·수능 어휘). 6문제 고정:
-   수준 1·2·4·6·8은 school/leveltest.js(KTEST), 6번째는 늘 수능 대화 문제(leveltest/extra.js KTEST2.suneung, 수능 단어가 든 문장, 점수는 수준 10으로 셈).
-   판정은 게임 교무실과 같은 LEVEL.placeStep(맞힌 수준 합, 쉬운 문제 틀린 뒤 맞힌 건 절반) → IRON IV~GOLD I */
-const LV=[1,2,4,6,8,'suneung'],N=LV.length,log=document.getElementById('log'),ch=document.getElementById('ch'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
+/* 고등학생 수준 테스트(2026-12-17 사용자 선택: 6문제, 결과 IRON IV~GOLD I, 마지막은 수능).
+   앞 5문제: 맞히면 어렵게·틀리면 쉽게. 추정 단계 e를 8에서 시작해 맞히면 +j, 틀리면 -j(j = 4,2,1,1,1, 1~15 안), 문제 수준은 e에 맞춰 school/leveltest.js(KTEST 1·2·4·6·8·10)에서.
+   6번째: 늘 수능 대화 문제(leveltest/extra.js KTEST2.suneung, 수능 단어가 든 문장). 맞히면 +1(GOLD I은 수능을 맞혀야만), 틀리면 그대로 */
+const N=6,log=document.getElementById('log'),ch=document.getElementById('ch'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
+const POOL=e=>e<=2?1:e<=4?2:e<=7?4:e<=10?6:e<=13?8:10;
+let e=8,j=4;
 let qi=0,picks=[];
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function speak(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.6:.95;speechSynthesis.speak(u)}catch(e){}}
@@ -75,22 +77,22 @@ function prog(){bar.style.width=(qi/N*100)+'%';cnt.textContent=qi<N?(qi+1)+' / '
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[a[i],a[k]]=[a[k],a[i]]}return a}
 function draw1(key){const A=Object.assign({},window.KTEST||{},window.KTEST2||{})[key]||[];return A[Math.random()*A.length|0]}
 
-function start(){log.innerHTML='';ch.innerHTML='';qi=0;picks=[];
+function start(){log.innerHTML='';ch.innerHTML='';qi=0;picks=[];e=8;j=4;
   bar.style.width='0';cnt.textContent='';
   say("Hi! I'm K from the front office. Let's check your English level. It takes about two minutes.","안녕! 난 교무실의 K야. 영어 레벨을 확인해 보자. 2분쯤 걸려.");
-  nat('질문 6개에 영어 대답을 고르세요. 뒤로 갈수록 어려워지고, 마지막은 수능 수준이에요. 처음 고른 답만 점수에 들어가요.');
+  nat('질문 6개에 영어 대답을 고르세요. 맞히면 다음 질문이 어려워지고, 틀리면 쉬워져요. 마지막은 수능 수준이에요. 처음 고른 답만 점수에 들어가요.');
   buttons([{t:'Start',c:'go',f:ask}])}
 
 function ask(){if(qi>=N)return result();prog();
-  const key=LV[qi],x=draw1(key);if(!x){qi++;return ask()}let first=true;
+  const key=qi===N-1?'suneung':POOL(Math.round(e)),x=draw1(key);if(!x){qi++;return ask()}let first=true;
   say(x[0],x[1]);speak(x[0]);
   const opts=shuffle([{t:x[2],ok:true},{t:x[3][0],re:x[3][1],ko:x[3][2]},{t:x[4][0],re:x[4][1],ko:x[4][2]}]);
-  const done=()=>{picks.push({level:key==='suneung'?10:key,ok:first});qi++;setTimeout(ask,700)};
+  const done=()=>{picks.push({level:key,ok:first});if(key==='suneung'){if(first)e+=1}else{e=Math.max(1,Math.min(15,e+(first?j:-j)));j=Math.max(1,j/2)}qi++;setTimeout(ask,700)};
   const draw=()=>{buttons(opts.map(o=>({t:o.t,c:o.used?'x':'',f:()=>{me(o.t);if(o.ok){buttons([]);done()}else{first=false;o.used=true;say(o.re,o.ko,'re');draw()}}})))};
   draw()}
 
 function result(){prog();bar.style.width='100%';
-  const st=LEVEL.placeStep(picks),i=LEVEL.info(st),nm=i.name+' '+i.div,
+  const st=Math.max(1,Math.min(16,Math.round(e))),i=LEVEL.info(st),nm=i.name+' '+i.div,
     S=st<=4?['입문','beginner']:st<=8?['초급','elementary']:st<=12?['중급','intermediate']:st<=16?['중상급 (고등학생)','upper-intermediate']:st<=20?['고등학생 최상위','top high-school']:st<=24?['대학생 수준','university']:['영어 잘하는 일반인 수준','fluent'];
   const line="All done! Your English level is "+nm+". That's "+(S[1]==='university'||S[1]==='fluent'?'the '+S[1]+' level':'the '+S[1]+' stage')+".";
   say(line,"끝! 네 영어 레벨은 "+nm+"이야. "+S[0].replace(/ \(.*/,'')+(/수준$/.test(S[0])?'':' 단계')+"야.");speak(line);   // 끝나면 K가 레벨을 말해 줌(2026-12-17 사용자)
