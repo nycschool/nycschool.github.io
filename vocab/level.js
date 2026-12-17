@@ -57,6 +57,10 @@
         b.onclick=function(){res.push({level:q.level,ok:o===q.answer});i++;ask()};el.querySelector('.box').appendChild(b)})}
     intro()}
   var START={1:1,2:3,3:4,4:6,5:8,6:11,7:12,8:13,9:13,10:13};   // 처음 배치 표(2026-12-17 ET4 사용자 선택 1: 낮게 시작). 교무실 테스트 수준 1 IRON IV·2 IRON II·4 BRONZE III·6 SILVER II·8·10 GOLD IV. 3·5·7·9는 예전 15문제 시험용 중간값
+  /* 처음 배치 16단계(2026-12-17 ET4 사용자 선택 3): IRON IV(1)~GOLD I(16). 맞힌 문제 수준을 더하되(1+2+4+6+8+10=31점), 더 쉬운 문제를 하나라도 틀렸으면 그 문제는 절반만. 점수를 문턱 표로 16단계에 나눔 */
+  function placeStep(res){var a=(res||[]).filter(function(r){return r&&r.level}).slice().sort(function(x,y){return x.level-y.level}),miss=false,sc=0;
+    a.forEach(function(r){if(r.ok)sc+=miss?r.level/2:r.level;else miss=true});
+    var T=[0,1,3,4,5,6,7,8,9,10,11,12,13,15,18,31],st=0;T.forEach(function(t){if(sc>=t)st++});return Math.max(1,st)}   // 점수 → 단계 문턱(나올 수 있는 점수 0~16·18·21·31을 16단계에 고르게, 한 번 틀리면 절반이라 높은 점수가 드묾)
   function startStep(wl){return START[Math.max(1,Math.min(10,wl|0))]||1}
   /* 점수(100점이면 한 단계): 같은 티어 안은 자동 승급, 티어가 바뀌는 단계(4·8·…·28)는 승급전. 값은 시험하며 조정 */
   var XP={pick1:15,pick2:5,say1:20,say2:10,tap:0,tr:-5,mission:30},NEED=function(){return 100};
@@ -69,7 +73,7 @@
     ensure:function(done){done&&done()},   // 2026-12-15 ET2: 15문제 시험 대신 첫 교무실 대화(school/missions.js 'office')에서 LEVEL.place로 정한다. 예전 시험은 LEVEL.test(done)
     test:function(done){run(done)},
     /* 교무실 대화 결과 [{level,ok(처음에 맞힘)}] → 처음 레벨. 레벨이 이미 있으면 그대로 */
-    place:function(res){if(me||!res||!res.length)return;me={step:startStep(score(res)),xp:0};save()},
+    place:function(res){if(me||!res||!res.length)return;me={step:placeStep(res),xp:0};save()},placeStep:placeStep,
     /* 추후: 정답이 쌓이면 레벨 상승(논의 후 정함). 지금은 xp만 쌓는다 */
     answer:function(ok){LEVEL.gain(ok?'pick1':'none')},
     /* 경험치(2026-12-15 ET2 사용자 결정: 대화 성공이 많고 번역보기를 적게 누를수록 오르고, 일정 수치가 되면 레벨업). 화면에 숫자는 안 보임
@@ -82,8 +86,10 @@
       if(me.xp>=100){if(me.step%4===0&&me.step<=28){me.xp=100;me.promo=true;save();ev('ns-promo')}else{me.xp-=100;me.step++;save();ev('ns-levelup')}}else save()},
     /* 승급전(티어가 바뀔 때만): 다음 단어 수준의 대답 고르기 3문제 중 처음에 2개 이상 맞히면 통과. 실패해도 강등 없이 다시 도전 */
     promoMatch:function(done){if(!me||!me.promo||!window.TALK||TALK.on){done&&done(false);return}
-      var wl=wordLv(Math.min(28,me.step+1)),pool=(BYL[wl]||W).slice(),qs=pick(pool,3),steps=[{npc:'Promotion match! Three quick questions. Ready?',ko:'승급전이에요! 빠른 질문 세 개. 준비됐나요?'}];
-      qs.forEach(function(w){var wr=pick(W.filter(function(x){return x[1]!==w[1]}),2);
+      /* 승급전 난이도(2026-12-17 ET4 사용자 기준): 아이언~플래티넘 = 고등학생(고교 단어 1~10을 오르는 티어에 맞춰 브론즈 3·실버 5·골드 7·플래티넘 9), 에메랄드 = 대학생(학술 단어), 다이아몬드 = 영어 잘하는 일반인(관용 표현). 자료 vocab/promo.js */
+      var ns=Math.min(28,me.step+1),tt=Math.ceil(ns/4)-1,PW=window.PROMO_WORDS||{},src=tt>=6&&PW.diamond?PW.diamond:tt===5&&PW.emerald?PW.emerald:null,wl=Math.min(10,Math.ceil(ns/2)),
+        pool=(src||BYL[wl]||W).slice(),all=src||W,qs=pick(pool,3),steps=[{npc:'Promotion match! Three quick questions. Ready?',ko:'승급전이에요! 빠른 질문 세 개. 준비됐나요?'}];
+      qs.forEach(function(w){var wr=pick(all.filter(function(x){return x[1]!==w[1]}),2);
         steps.push({npc:'What does “'+w[0]+'” mean?',ko:'“'+w[0]+'”은(는) 무슨 뜻일까요?'});
         steps.push({pick:{lv:wl,opts:[{t:w[1],ok:true}].concat(wr.map(function(x){return{t:x[1],re:'Hmm, not quite. Try again!',ko:'음, 아니에요. 다시 해 봐요!'}}))}})});
       steps.push({npc:'Nice work!',ko:'잘했어요!'});
