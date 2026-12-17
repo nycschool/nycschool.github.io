@@ -9,6 +9,6 @@ fs.writeFileSync(path.join(D,'../../school/leveltest.js'),'/* 교무실 K 레벨
 /* 승급전 에메랄드(대학생 단어)·다이아몬드(관용 표현) 자료(2026-12-17 ET4) → vocab/promo.js. 만든 뒤 index.html vocab/promo.js?v= 1 올림 */
 {const P={};for(const k of ['emerald','diamond']){const f=path.join(D,'promo_'+k+'.json');if(fs.existsSync(f)){P[k]=JSON.parse(fs.readFileSync(f,'utf8'));console.log('승급전',k,P[k].length)}}
  if(Object.keys(P).length)fs.writeFileSync(path.join(D,'../../vocab/promo.js'),'/* 승급전 자료(만든 파일: node tools/leveltest/build.js). emerald=대학생 단어, diamond=관용 표현 [영어, 한국어 뜻] */\nwindow.PROMO_WORDS='+JSON.stringify(P)+';\n')}
-/* /leveltest/ 페이지 위 티어 대화 문제(2026-12-17 ET4): plat·emerald·diamond.json → leveltest/extra.js(window.KTEST2). 나중에 승급전에도 씀. 만든 뒤 leveltest/index.html extra.js?v= 1 올림 */
-{const E={};for(const k of ['plat','emerald','diamond']){const f=path.join(D,k+'.json');if(fs.existsSync(f)){E[k]=JSON.parse(fs.readFileSync(f,'utf8')).map(x=>[x.q,x.ko,x.a,...x.w.map(w=>[w.t,w.re,w.ko])]);console.log('위 티어',k,E[k].length)}}
- if(Object.keys(E).length)fs.writeFileSync(path.join(D,'../../leveltest/extra.js'),'/* /leveltest/ 플래티넘·에메랄드·다이아몬드 대화 문제(만든 파일: node tools/leveltest/build.js) */\nwindow.KTEST2='+JSON.stringify(E)+';\n')}
+/* /leveltest/ 6번째 수능 대화 문제(2026-12-17 ET4): suneung.json → leveltest/extra.js(window.KTEST2.suneung). plat·emerald·diamond.json은 나중 승급전용으로 둠(페이지에 안 넣음). 만든 뒤 leveltest/index.html extra.js?v= 1 올림 */
+{const E={};for(const k of ['suneung']){const f=path.join(D,k+'.json');if(fs.existsSync(f)){E[k]=JSON.parse(fs.readFileSync(f,'utf8')).map(x=>[x.q,x.ko,x.a,...x.w.map(w=>[w.t,w.re,w.ko])]);console.log('위 티어',k,E[k].length)}}
+ if(Object.keys(E).length)fs.writeFileSync(path.join(D,'../../leveltest/extra.js'),'/* /leveltest/ 수능 대화 문제(만든 파일: node tools/leveltest/build.js) */\nwindow.KTEST2='+JSON.stringify(E)+';\n')}
