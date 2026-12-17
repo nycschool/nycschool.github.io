@@ -48,7 +48,7 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui
   <div id="ch"></div>
 </div>
 <script src="vocab/words.js?v=1"></script>
-<script src="vocab/level.js?v=6"></script>
+<script src="vocab/level.js?v=7"></script>
 <script src="school/leveltest.js?v=2"></script>
 <script src="lib/three.min.js"></script>
 <script src="chars/idle.js?v=377"></script>
@@ -93,7 +93,7 @@ function ask(){if(qi>=qs.length||fails>=3)return result();prog();
 
 function result(){prog();bar.style.width='100%';
   if(fails>=3&&qi<qs.length)say("That's okay! Let's stop the questions here.","괜찮아! 질문은 여기까지 하자.");
-  const st=LEVEL.placeStep(picks),i=LEVEL.info(st),nm=i.name+' '+i.div,stage=st<=2?'입문':st<=4?'초급':st<=12?'중급':'고급 (고등학생 상위)';
+  const st=LEVEL.placeStep(picks,20),i=LEVEL.info(st),nm=i.name+' '+i.div,stage=st<=2?'입문':st<=4?'초급':st<=12?'중급':'고급 (고등학생 상위)';
   const kl={입문:'beginner',초급:'elementary',중급:'intermediate'}[stage]||'advanced',line="All done! Your English level is "+nm+". That's the "+kl+" stage.";
   say(line,"끝! 네 영어 레벨은 "+nm+"이야. "+stage.replace(/ .*/,'')+" 단계야.");speak(line);   // 끝나면 K가 레벨을 말해 줌(2026-12-17 사용자)
   const d=document.createElement('div');d.className='res';
