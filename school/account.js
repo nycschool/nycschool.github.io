@@ -105,7 +105,7 @@
     get on(){return !!URL_},get state(){return auth?{email:auth.email}:null},
     open:function(m,cb){if(!URL_){cb&&cb();return}mode=m==='login'?'login':'save';then=cb||null;stepMail()},
     logout:function(){var a=auth;if(a)api('logout',{email:a.email,token:a.token}).catch(function(){});push(true);
-      auth=null;ls(AK,null);ls(LK,null);SYNC.forEach(function(k){ls(k,null)});sessionStorage.removeItem('ns-auth-rl');setTimeout(function(){location.reload()},300)},   // 이 기기에서는 처음 상태로
+      auth=null;ls(AK,null);ls(LK,null);ls('ns-welcomed',null);SYNC.forEach(function(k){ls(k,null)});   /* ns-welcomed도 지움: 남아 있으면 다시 들어와도 첫 인사(메이)가 안 옴(2026-12-17 미고PO6) */sessionStorage.removeItem('ns-auth-rl');setTimeout(function(){location.reload()},300)},   // 이 기기에서는 처음 상태로
     push:push,
     /* 대화 창 갈림길용(픽시·케이가 "전에 온 적 있어요?"): 로그인 창을 띄우고, 들어오면 저장 내용으로 새로 시작(새로 고침).
        저장 내용 없는 새 계정이면 go('in'), 닫으면 go('no') */
