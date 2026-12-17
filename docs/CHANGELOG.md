@@ -1640,8 +1640,14 @@
 - ET4(2026-12-17): 교무실 '그래, 3층이야'·K 다시 인사의 자국어 말풍선을 입문·초급(IRON III 이하, 테스트 중이면 지금까지 답 수준 2 이하)만으로(missions.js LOWLV, talk.js nat 함수). talk v23·missions v17
 - ET4(2026-12-17): 교무실 레벨 테스트 질문 랜덤: 수준 1·2·4·6·8·10마다 100개(모두 600개, tools/leveltest/lv*.json → node tools/leveltest/build.js → school/leveltest.js v1), 대화를 열 때마다 하나씩 뽑음(missions.js KQ, steps getter). '질문이 이해가 안 돼요' 버튼·테스트 뒤 계정 저장 대화는 입문·초급(지금까지 답 수준 2 이하)일 때만 자국어, 그보다 높으면 영어(helpNat·nat:LOWLV). talk v24·missions v18
 - 2026-12-17 0.496 배포: FD4 로딩 화면 한글 '학종파이터닷컴'·케이 저장 질문 등급 표시 안내, ET4 레벨 테스트 질문 600개 랜덤(leveltest.js v1)·초급보다 높으면 버튼·계정 대화·'3층이야' 영어(talk.js v24). missions.js 두 세션 겹침은 FD4 문구+ET4 LOWLV로 합쳐 v19(배포 세션)
+- 미션 인물 표정(npcFace)이 표정 자료 준비 전에 불려 그냥 넘어가던 것: 준비될 때까지 기다렸다 입힘(메이 표정이 안 들어가던 것). 시험용 window.__miss.face 추가
+- 메이 표정 C(따뜻한 미소, 사용자 선택 3)
+- 2026-12-17 0.497 배포: FD4 미션 인물 표정이 자료 준비 전에 넘어가던 고장 고침(npcFace)·메이 표정 따뜻한 미소(missions.js v20)(배포 세션)
 - ET4(2026-12-17): 레벨 테스트 처음 배치 16단계(IRON IV~GOLD I, 사용자 선택 3): 맞힌 문제 수준 합(31점), 더 쉬운 문제를 틀렸으면 그 뒤 맞힌 것은 절반, 문턱 표로 16단계(vocab/level.js placeStep, v6). K 결과 안내는 아이언(1~4단계)일 때만
 - ET4(2026-12-17): 승급전 난이도를 티어 기준에 맞춤(사용자: 플래티넘까지 고등학생·에메랄드 대학생·다이아몬드 영어 잘하는 일반인). 브론즈 3·실버 5·골드 7·플래티넘 9 고교 단어, 에메랄드 대학생 학술 단어 150개, 다이아몬드 관용 표현 150개(tools/leveltest/promo_*.json → vocab/promo.js v1, level.js v6)
 - ET4(2026-12-17): 레벨 테스트만 하는 페이지 /leveltest/ (leveltest/index.html): K와 대화로 6문제(게임과 같은 600개·같은 판정 16단계), 끝나면 K가 레벨을 말해 줌, 로그인 없음, 게임 저장 레벨은 안 바꿈
 - ET4(2026-12-17): /leveltest/ 위에 3D K(기본 의상 hero_game, chars/idle.js CharIdle, 숨쉬기·가끔 손 흔들기·목 풀기), 대화는 아래에서 스크롤
+- 2026-12-17 0.498 배포: ET4 레벨 테스트 처음 배치 16단계(level.js v6)·승급전 티어 난이도(promo.js v1)·레벨 테스트 페이지 /leveltest/, missions.js는 FD4 v20과 겹쳐 v21(배포 세션)
+- FD5: 미션 대화를 X로 닫으면 멀리(대화 거리+1.5m) 갔다 다시 올 때까지 다시 묻지 않음(사용자: X를 눌러도 계속 물어봄)
+- 2026-12-17 0.499 배포: FD5 미션 대화를 X로 닫으면 곧바로 다시 말 걸던 것 고침(missStep)(배포 세션)
 - ET4(2026-12-17): /leveltest/ K를 가슴까지만 보이게(#kbox 크게), '질문이 이해가 안 돼요' 버튼·안내 뺌. 레벨 테스트 질문 중 물건이 있어야 답할 수 있는 'What is this?'·'What's this color?'를 다른 질문으로(leveltest.js v2)

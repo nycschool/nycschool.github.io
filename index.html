@@ -809,7 +809,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="school/talk.js?v=24"></script>
 <script src="school/leveltest.js?v=2"></script>
-<script src="school/missions.js?v=20"></script>
+<script src="school/missions.js?v=21"></script>
 <script src="school/level_ui.js?v=3"></script>
 <script src="school/account.js?v=8"></script>
 <!--CITY-LOAD-->
@@ -1074,7 +1074,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.496';
+const VERSION='0.499';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -5634,10 +5634,10 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
     if(!MISS.on){if(!inAny)MISS.left=true;if(MISS.callM!==call){MISS.callM=call;call?TALK.goal(call.tag,call.call.t,call.call.ko):TALK.goal(null)}return}MISS.callM=undefined}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
-    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&!N.pend&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>(D.near||1.9)+.1?'come':'talkgo'}   // 모델을 받기 전(N.pend, 안 보임)에는 말 걸지 않음(2026-12-16 미고PO5)
+    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(N.xc&&d>(D.r||(D.come?9:2.6))+1.5)N.xc=0;if(S&&S.N===N&&!N.pend&&!N.xc&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>(D.near||1.9)+.1?'come':'talkgo'}   // 모델을 받기 전(N.pend, 안 보임)에는 말 걸지 않음(2026-12-16 미고PO5)
     if(N.st==='come'){const nr=window.__near||D.near||1.9;if(d>nr){sp=Math.min(D.csp||3.3,.35+(d-nr)*1.6);N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
     if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);npcFace(N,window.__expr||D.expr);
-      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;npcFace(N,null);if(!fin){N.st='wait';return}   // 교무실 대답 → 처음 레벨: talk.js 닫을 때 D.after를 부름(여기서 또 부르면 두 번)
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;npcFace(N,null);if(!fin){N.st='wait';N.xc=1;return}   /* X로 닫으면 멀리 갔다 다시 올 때까지 다시 묻지 않음(2026-12-17 FD5 사용자: X를 눌러도 계속 물어봄) */   // 교무실 대답 → 처음 레벨: talk.js 닫을 때 D.after를 부름(여기서 또 부르면 두 번)
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
@@ -5646,7 +5646,7 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
   if(!MISS.gem){MISS.gem=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshBasicMaterial({color:0xffd23a}));scene.add(MISS.gem)}
   const G=S&&S.N&&S.N.st==='wait'?S.N:null;MISS.gem.visible=!!G;if(G){MISS.gem.position.set(G.x,2.15+Math.sin(elapsed*3)*.08,G.z);MISS.gem.rotation.y=elapsed*2}}
 /* 미션 인물 얼굴 다듬기(2026-12-16 FD3 사용자: "왜 표정이 썩어있음"·눈 치켜뜸·눈썹): d.expr(face_expr.js 표정 번호 또는 {단위:값})을 모델을 받자마자 입힌다. 입 벌림은 빼고 입꼬리·눈썹·눈만 */
-function npcFace(N,c){const M=N&&N.M;if(!M||!M.G||!M.mo||!window.FACE_EXPR)return;const w=c&&typeof c==='object'?c:c&&FACE_EXPR.W[c];const o0=M.mo.o0;
+function npcFace(N,c){const M=N&&N.M;if(!M||!M.G||!M.mo||!window.FACE_EXPR){if(M&&(N.fr=(N.fr||0)+1)<40)setTimeout(()=>npcFace(N,c),250);return}   /* 표정 자료(M.mo)는 모델을 받은 뒤 잠시 뒤에 준비됨 → 준비될 때까지 기다렸다 입힘(2026-12-17 FD4: 메이 표정이 안 들어가던 것) */const w=c&&typeof c==='object'?c:c&&FACE_EXPR.W[c];const o0=M.mo.o0;
   for(const o of M.G){if(!o.mo)continue;const A=o.g.attributes.position,a=A.array,body=A===M.mo.A;
     if(!o.fU){const U=new Set();for(const k in o.mo)for(const i of o.mo[k].i)U.add(i);o.fU=[...U];o.fB=Float32Array.from(body?o0:a)}
     for(const i of o.fU){const j=3*i;a[j]=o.fB[j];a[j+1]=o.fB[j+1];a[j+2]=o.fB[j+2]}
@@ -5661,7 +5661,7 @@ function missCam(){const N=MISS.talkN,w=walker;if(!N)return;MISS.tc=Math.min(1,M
   const V=window.__mc||N.d.view||{b:1.3,s:.45,h:1.7,l:.55},cx=w.x-ux*V.b+uz*V.s,cz=w.z-uz*V.b-ux*V.s,c=camera.position;c.set(c.x+(cx-c.x)*k,c.y+(V.h-c.y)*k,c.z+(cz-c.z)*k);
   camera.lookAt(N.x,V.l,N.z)}   // view:{b 뒤로,s 옆으로,h 높이,l 겨누는 높이}
 window.addEventListener('ns-levelup',()=>{try{toast('LEVEL UP!',LEVEL.name())}catch(e){}});window.addEventListener('ns-promo',()=>{try{toast('PROMOTION MATCH',TX('왼쪽 위 레벨 칩에서 승급전에 도전하세요'))}catch(e){}});window.addEventListener('ns-promofail',()=>{try{toast('Not yet',TX('다시 도전할 수 있어요'))}catch(e){}});   // 영어 레벨업 알림(숫자는 안 보임, 2026-12-15 ET2)
-window.__miss={M:MISS,get cam(){return camera},start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
+window.__miss={M:MISS,face:(N,c)=>npcFace(N,c),get cam(){return camera},start:id=>{const M=(window.SCHOOL_MISSIONS||[]).find(m=>m.id===id);if(M){missClear();missStart(M)}},get npcs(){return MISS.npcs.map(N=>({who:N.d.who,st:N.st,x:N.x,z:N.z}))},get keep(){return MISS.keep.map(N=>({who:N.d.who,st:N.st,mh:!!N.mh,x:N.x,z:N.z}))}};   // 시험용
 
 function toggleFoot(){
   if(!running||paused||bustedT>0)return;
