@@ -56,7 +56,8 @@
       q.options.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;
         b.onclick=function(){res.push({level:q.level,ok:o===q.answer});i++;ask()};el.querySelector('.box').appendChild(b)})}
     intro()}
-  function startStep(wl){return Math.min(17,1+Math.round((wl-1)*2.8))}   // 처음 판정 상한 플래티넘 IV(17단계), 사용자 선택 2026-12-16
+  var START={1:1,2:3,3:4,4:6,5:8,6:11,7:12,8:13,9:13,10:13};   // 처음 배치 표(2026-12-17 ET4 사용자 선택 1: 낮게 시작). 교무실 테스트 수준 1 IRON IV·2 IRON II·4 BRONZE III·6 SILVER II·8·10 GOLD IV. 3·5·7·9는 예전 15문제 시험용 중간값
+  function startStep(wl){return START[Math.max(1,Math.min(10,wl|0))]||1}
   /* 점수(100점이면 한 단계): 같은 티어 안은 자동 승급, 티어가 바뀌는 단계(4·8·…·28)는 승급전. 값은 시험하며 조정 */
   var XP={pick1:15,pick2:5,say1:20,say2:10,tap:0,tr:-5,mission:30},NEED=function(){return 100};
   function ev(n){try{window.dispatchEvent(new CustomEvent(n,{detail:info()}))}catch(e){}}
