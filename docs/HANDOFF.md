@@ -141,3 +141,16 @@
 - ET2 한 일(2026-12-15): 시안 A(메신저형)·직원 K(사용자 선택)로 교무실 장면 적용. school/missions.js 맨 앞 'office' 미션(복도 시작 자리에서 K가 다가옴, 레고 모양 TOON.kstaff), talk.js 대답 고르기 {pick:{lv,opts}}, vocab/level.js LEVEL.place(교무실 결과→레벨, 예전 시험은 LEVEL.test). 교무실 끝나면 바로 LOCKDOWN 시작. 3D 교무실 방은 아직 없음(복도에서 대화)
 - ET2 추가: K 실제 모델(chars/idle.js CharNpc, 미션 인물 d.mh), 1층 교무실 방(시안 B), 영어 경험치·레벨업(사용자 결정: 대화 성공 많고 번역보기 적을수록 오름, vocab/level.js LEVEL.gain 주석에 점수표). 시험 tools/tests/school_office.js
 - 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard). 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
+
+## PD3 → PD4 인수인계 (2026-12-17, 3층 만들기 + 레벨 시스템)
+- 작업 브랜치 `claude/eloquent-galileo-a6uy0w`(main 미반영, 배포 세션이 가져감)
+- PD3가 끝낸 것(CHANGELOG·decisions.md '게임 목표'): 남색+금색 마무리(HUD·대화 창·BUSTED), 돈 화면 삭제(코드는 숨김), **레벨 31단계**(7티어×4단계 + S1~S3, `vocab/level.js`·`school/level_ui.js`, 방패 칩·레벨 창·승급전, 순위 서버 스크립트 `tools/rank/`는 플레이어 10명 되면 설치), 학교 안 학생 등장 간격 랜덤, 사물함 열기 버튼 없앰(extras.js `btn.style.display='none'`), 메이 파커(담임, WORLD.md)
+- **남은 큰 일: 3층 만들기**(사용자 선택 "3층 = 교실 중심(305호 담임 교실 + 301~303호 + 3층 복도)"). K 대사(`school/missions.js` office)가 "305호, 3층"이라고 해서 필요. 담임이 메이 파커로 바뀌었으니 대사의 "Mr. Harris"도 FD4 쪽(커밋 41883f5)에서 확인
+- 3층이 어려운 까닭: `cities/manhattan/extras.js`의 학교 코드가 두 층(1·2층) 기준이다. 고칠 곳:
+  1. `X.walkIn({name:'school3',y:9.2,...})` 새로 만들기(2층 `SG2`를 본떠: 복도 `rooms[0]`, 교실 301·302·303·305, 사물함은 지금 없앴으니 장식만)
+  2. 계단 2층→3층: 1→2층 계단(u 0.8→-6.5, s 13.25~15.55)은 `CX.groundY`의 `lane()`이 높이를 줌. 3층 계단은 **s 10.5~12.8, u -6.5→0.8로 올라가는 두 번째 계단**(층계참 u -7.75에서 이어짐) 제안. 2층 계단방(`u:-4,s:10,w:10,d:6.6,nf:true`)에 `nc`(천장 없음)를 주고 3층에 같은 자리 계단방(`nf`) + 맨 위 층계참 방(u 0.8~6.2, s 10~13.5)을 둠. 난간·표지판 'STAIRS ↑ 3F'
+  3. 층 전환 `SCH.fl`: 1297줄 부근(`if(w.y>4.3)SCH.fl=2`)을 1·2·3층으로. `CX.groundY`(1270줄) `SCH.fl===2?4.6:g` → `(SCH.fl-1)*4.6`, 계단 둘이 겹치지 않게 SCH.fl·위치로 가름
+  4. `E=SCH.fl===2?WIN.sc2:WIN.sc1` 세 군데(1302·1326줄 등)를 층 배열로. `NM`(방 이름 배열)에 3층 추가. 교실 문 `CL`(1318줄)에 fl:2 교실 추가, `hold.position.set(e.x,c.fl?4.6:0,...)`를 `c.fl*4.6`으로
+  5. 층 높이는 이미 (층-1)×4.6이라 높이 규칙은 그대로. 학생 조연 `wiStu` 3층용 묶음(`scP3`)도 추가 가능
+  6. 확인: `tools/tests/walkin_shot.js`, 또는 `window.__school`·`LEVEL.dev` 같은 훅으로 3층에 바로 세워 찍기(스크래치 시험 방법은 PD3 대화 참고: 1층에서 `__walker`로 위치 이동)
+- 이 일은 대화가 이미 길어(20만 토큰 근처) 새 세션에서 하기로 했다(CLAUDE.md '긴 대화는 새 세션으로')
