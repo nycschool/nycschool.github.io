@@ -5628,14 +5628,18 @@ function missStart(M){MISS.on=M;MISS.step=-1;if(M.board&&window.setBoard101)try{
 function missNext(){const M=MISS.on;MISS.step++;const S=M.steps[MISS.step];
   if(!S){missClear();MISS.done[M.id]=1;try{dispatchEvent(new Event('ns-missdone'))}catch(e){}TALK.goal(null);try{LEVEL.gain('mission')}catch(e){}if(M.end)toast(M.end.title,TX(M.end.sub||''));MISS.on=null;return}
   if(S.goal)TALK.goal(M.tag,S.goal,S.ko);if(S.npc)S.N=missNpc(S.npc);if(S.toast)toast(S.toast[0],S.toast[1]||'')}
+/* 미션 인물 벽 확인(2026-12-17 PD4 사용자: 이름 있는 학생이 교실 벽을 뚫고 오거나 벽에 막혀 제자리걸음): 두 점 사이 0.25m마다 걸어 들어가는 곳 벽(wiBlock)이 있으면 false */
+function npcLos(ax,az,bx,bz,y){const d=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(d/.25));for(let j=1;j<n;j++){const q=j/n;if(wiBlock(ax+(bx-ax)*q,az+(bz-az)*q,y||0)===true)return false}return true}
 function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=walker;keepStep(dt);
   if(!MISS.on){if(!onFoot||!running)return;let inAny=false,call=null;for(const M of SCHOOL_MISSIONS){if(MISS.done[M.id]||(M.skip&&M.skip())||(M.req&&M.req.some(id=>!MISS.done[id])))continue;const [x,z]=mU(M.start.u,M.start.s),inR=Math.hypot(w.x-x,w.z-z)<(M.start.r||6)&&w.y<2;inAny=inAny||inR;if(!call&&M.call)call=M;
       if(inR&&(!M.fresh||MISS.left)){missStart(M);break}}
     if(!MISS.on){if(!inAny)MISS.left=true;if(MISS.callM!==call){MISS.callM=call;call?TALK.goal(call.tag,call.call.t,call.call.ko):TALK.goal(null)}return}MISS.callM=undefined}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
-    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(N.xc&&d>(D.r||(D.come?9:2.6))+1.5)N.xc=0;if(S&&S.N===N&&!N.pend&&!N.xc&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>(D.near||1.9)+.1?'come':'talkgo'}   // 모델을 받기 전(N.pend, 안 보임)에는 말 걸지 않음(2026-12-16 미고PO5)
-    if(N.st==='come'){const nr=window.__near||D.near||1.9;if(d>nr){sp=Math.min(D.csp||3.3,.35+(d-nr)*1.6);N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
+    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(N.xc&&d>(D.r||(D.come?9:2.6))+1.5)N.xc=0;if(S&&S.N===N&&!N.pend&&!N.xc&&d<(D.r||(D.come?9:2.6))&&!TALK.on&&Math.abs((w.y||0)-(N.y||0))<2&&(!D.come||npcLos(N.x,N.z,w.x,w.z,N.y)))N.st=D.come&&d>(D.near||1.9)+.1?'come':'talkgo'}   // 모델을 받기 전(N.pend, 안 보임)에는 말 걸지 않음(2026-12-16 미고PO5)
+    if(N.st==='come'){const nr=window.__near||D.near||1.9;if(d>nr){sp=Math.min(D.csp||3.3,.35+(d-nr)*1.6);N.h=Math.atan2(dx,dz);const ox=N.x,oz=N.z,mx=Math.sin(N.h)*sp*dt,mz=Math.cos(N.h)*sp*dt,ok=(x,z)=>wiBlock(x,z,N.y||0)!==true;   // 벽이면 미끄러지듯 한쪽으로만, 둘 다 막히면 걷지 않고 섬(제자리걸음 없음)
+      if(ok(ox+mx,oz+mz)){N.x+=mx;N.z+=mz}else if(Math.abs(mx)>1e-4&&ok(ox+mx,oz)){N.x+=mx}else if(Math.abs(mz)>1e-4&&ok(ox,oz+mz)){N.z+=mz}else{sp=0;N.st='wait'}
+      if(sp&&!npcLos(N.x,N.z,w.x,w.z,N.y)){sp=0;N.st='wait'}}else N.st='talkgo'}
     if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);npcFace(N,window.__expr||D.expr);
       TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;npcFace(N,null);if(!fin){N.st='wait';N.xc=1;return}   /* X로 닫으면 멀리 갔다 다시 올 때까지 다시 묻지 않음(2026-12-17 FD5 사용자: X를 눌러도 계속 물어봄) */   // 교무실 대답 → 처음 레벨: talk.js 닫을 때 D.after를 부름(여기서 또 부르면 두 번)
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
