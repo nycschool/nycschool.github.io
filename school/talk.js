@@ -204,7 +204,7 @@ function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.fail
   const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag?tagL(D.tag):'';
   requestAnimationFrame(()=>el.classList.add('on'));setTimeout(next,450)}
 function close(fin){if(!cur)return;stopRec();TALK.spkEnd=0;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
-  const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(fin&&c.D.after)try{c.D.after(TALK.picks)}catch(e){console.warn(e)}if(c.done)c.done(!!fin)}   // 대화를 끝까지 마치면 after(picks)(2026-12-16 FD3: 불리지 않아 교무실 레벨·ACCOUNT.seen이 안 되던 것)
+  const c=cur;cur=null;TALK.on=false;try{if(el.contains(document.activeElement))document.activeElement.blur()}catch(e){}   /* 닫은 뒤 X 버튼에 포커스가 남으면 창의 keydown 막기에 걸려 방향키가 안 먹었음(2026-12-17 미고PO6) */if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(fin&&c.D.after)try{c.D.after(TALK.picks)}catch(e){console.warn(e)}if(c.done)c.done(!!fin)}   // 대화를 끝까지 마치면 after(picks)(2026-12-16 FD3: 불리지 않아 교무실 레벨·ACCOUNT.seen이 안 되던 것)
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
 let gEl=null;function goal(tag,t,ko){build();MF.build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
   if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tagL(tag))}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)

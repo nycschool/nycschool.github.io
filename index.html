@@ -807,7 +807,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=3"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=24"></script>
+<script src="school/talk.js?v=25"></script>
 <script src="school/leveltest.js?v=2"></script>
 <script src="school/missions.js?v=21"></script>
 <script src="school/level_ui.js?v=3"></script>
@@ -5634,7 +5634,9 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
     if(!MISS.on){if(!inAny)MISS.left=true;if(MISS.callM!==call){MISS.callM=call;call?TALK.goal(call.tag,call.call.t,call.call.ko):TALK.goal(null)}return}MISS.callM=undefined}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
-    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(N.xc&&d>(D.r||(D.come?9:2.6))+1.5)N.xc=0;if(S&&S.N===N&&!N.pend&&!N.xc&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>(D.near||1.9)+.1?'come':'talkgo'}   // 모델을 받기 전(N.pend, 안 보임)에는 말 걸지 않음(2026-12-16 미고PO5)
+    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(N.xc&&d>(D.r||(D.come?9:2.6))+1.5)N.xc=0;const sf=Math.abs((w.y||0)-N.T.root.position.y)<2;   // 같은 층일 때만(2026-12-17 미고PO6: 2층에 있는데 1층 크리스가 말을 걸어옴)
+    if(S&&S.N===N&&!N.pend&&!N.xc&&sf&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>(D.near||1.9)+.1?'come':'talkgo'}   // 모델을 받기 전(N.pend, 안 보임)에는 말 걸지 않음(2026-12-16 미고PO5)
+    if(N.st==='come'&&Math.abs((w.y||0)-N.T.root.position.y)>=2)N.st='wait';   // 다가오는 중에 다른 층으로 가면 멈춤
     if(N.st==='come'){const nr=window.__near||D.near||1.9;if(d>nr){sp=Math.min(D.csp||3.3,.35+(d-nr)*1.6);N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
     if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);npcFace(N,window.__expr||D.expr);
       TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;npcFace(N,null);if(!fin){N.st='wait';N.xc=1;return}   /* X로 닫으면 멀리 갔다 다시 올 때까지 다시 묻지 않음(2026-12-17 FD5 사용자: X를 눌러도 계속 물어봄) */   // 교무실 대답 → 처음 레벨: talk.js 닫을 때 D.after를 부름(여기서 또 부르면 두 번)
