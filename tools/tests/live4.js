@@ -8,7 +8,7 @@ for(const [name,o] of [['PC',{viewport:{width:1000,height:580}}],['PHONE',{viewp
   const ctx=await b.newContext(Object.assign({deviceScaleFactor:1},o)),p=await ctx.newPage(),errs=[];
   p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>{if(r.status()>=400&&!/favicon/.test(r.url()))errs.push(r.status()+' '+r.url())});
   await p.route(/open-meteo|script\.google|googleusercontent/,r=>r.abort());
-  await p.addInitScript(()=>{try{localStorage.setItem('ca-player',JSON.stringify({char:'jamie',pid:'qa0',name:'ClaudeTest',sent:1}))}catch(e){}});   // 닉네임 ClaudeTest(통계에서 빠짐)
+  await p.addInitScript(()=>{try{localStorage.setItem('ns-welcomed','1');localStorage.setItem('ca-player',JSON.stringify({char:'jamie',pid:'qa0',name:'ClaudeTest',sent:1}))}catch(e){}});   // 닉네임 ClaudeTest(통계에서 빠짐)
   await p.goto(BASE+'?v='+Date.now(),{waitUntil:'load',timeout:90000});
   await p.waitForSelector('#tapStart',{state:'visible',timeout:60000}).catch(()=>{});await p.click('#tapStart').catch(()=>{});await p.waitForTimeout(800);
   const ver=(await p.textContent('#ver').catch(()=>''))||'',code=await p.evaluate(()=>fetch('index.html?n='+Date.now()).then(r=>r.text()).then(s=>(s.match(/VERSION='([^']+)'/)||[])[1]||'').catch(()=>''));

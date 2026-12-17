@@ -99,3 +99,15 @@
 - 재료 다시 받기: 위 '재료 받기 참고' 줄(MPFB2·기본 재료 zip, assets.json nid 3694의 4파일, pip scipy). 한국어 글꼴: apt-get install fonts-wqy-zenhei(없으면)
 - 시험 사진 도구: 각도 `kate/angles.sh` + `angle_sheet.py`, 전신 10각도 `kate/body_shots.json`, 이마 가까이 `forehead_shots.json`
 - 2026-12-16 케이트4: 코 길이 C 확정(nose-scale-vert-decr 0.4→0.1). 입 크기 후보 A~D(mouth-scale-horiz-decr·vert-decr: A 0.5·0.35 / B 0.65·0.4 / C 0.8·0.45 / D 1.0·0.5) 고르기 기다림
+- 2026-12-16 케이트4: 입 크기·입꼬리 후보는 사용자가 고르지 않음(그대로). 흰 줄 다듬기 `edgefix.py`(머리·속머리 그림 투명도 넓혀 틈 메움, 이 그림 0.55배 어둡게) + 머리 광택 roughness 1.0 → make_kate.sh에 넣음. 오른쪽 옆머리 바깥 가장자리 작은 흰 점은 조금 남음(머리 조각 사이 틈). 코 C 넣은 게임 모델 chars/kate 다시 만듦. 얼굴 후보 사진은 웃지 않는 얼굴(angle_shots.json 앞 3장에서 face 뺀 것)로 찍을 것
+- 2026-12-16 케이트4: 목소리는 이미 확정(main 70989fc, 케이트 bf_lily, sfx/kate/hi_n.mp3) → 목소리 다시 만들지 않음. 게임 표정 묶음 후보 A~D(A 차갑고 도도 / B 새침한 미소 / C 셀럽 연기 / D 거의 무표정) 고르기 기다림
+- 2026-12-16 케이트4: 표정 묶음 A(차갑고 도도함) 확정 → chars/face_expr.js MAP.kate. 으쓱 웃음(B20) 케이트 전용 다듬기 후보 A~D 고르기 기다림
+- 2026-12-16 케이트4: 으쓱 웃음 C 확정 → face_expr.js에 케이트 전용 K20(눈 조금 가늘게·입 다물고 입꼬리 많이) 추가, MAP.kate 3번째(도착·성공)를 B20→K20. 케이 B20은 그대로
+- 2026-12-16 케이트4: 고유 동작 4가지 전부(셀카 찍기 kselfie·손톱 보기 knails·손키스 kkiss·흥! 고개 돌리기 khmph) → chars/idle.js, WHO.kate.sig. 시안 도구는 스크래치 kate_sig.js(__G에 후보 넣고 __idle로 멈춰 카드 찍기)
+
+## 2026-12-16 케이트4 → 케이트5 인수인계
+- 케이트4에서 끝낸 것(모두 claude/kate에 올림): 코 C(nose-scale-vert-decr 0.1), 흰 줄 다듬기(edgefix.py, 머리 roughness 1.0), 게임 모델 chars/kate 다시 만듦, 게임 표정 묶음 A(차갑고 도도함) + 케이트 전용 으쓱 웃음 K20(face_expr.js), 고유 동작 4가지(kselfie·knails·kkiss·khmph, idle.js), 대사 docs/KATE_LINES.md 187줄 + 목소리 sfx/kate(bf_lily), 제이미 대사 docs/JAMIE_LINES.md 187줄 + sfx/jamie(am_adam), 크리스 CLINES() 오류 고침(index.html heroLines, main에도 있는 고장)
+- 사용자가 고르지 않은 것(하지 않음): 입 크기 후보, 입꼬리 내림(사용자: 내릴 필요 없음)
+- 남은 것: 오른쪽 옆머리 바깥 작은 흰 점(머리 조각 사이 틈), 셀카 동작은 휴대폰 없이 손 드는 모양. 이 브랜치엔 크리스 목소리 파일이 없음(main 8f46b74). index.html heroLines·kaySay 줄은 main과 겹칠 수 있어 배포 세션이 합칠 때 손으로 맞춰야 함
+- 얼굴 후보 사진은 웃지 않는 얼굴로(사용자 지적)
+- 2026-12-16 케이트5: 오른쪽 옆머리 끝 흰 점 = 머리 끝자락 반투명 틈으로 뒤가 비친 것(투명도를 다 막으면 사라짐으로 확인) → `edgefix.py` 틈 메우기 세기 1.8→2.6, 넓이 13→17(FILLK·FILLR로 조절), chars/kate 다시 만듦. 옆머리 접힌 곳의 옅은 회색 줄은 빛 받는 면이라 그대로
