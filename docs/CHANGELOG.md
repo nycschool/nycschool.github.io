@@ -1608,3 +1608,4 @@
 - 2026-12-16 FD3: 시험용 처음 상태 주소 ?fresh=1(이 기기 localStorage·sessionStorage 모두 지우고 시작, index.html 맨 앞)
 - 2026-12-16 0.486 배포: FD3 시험용 처음 상태 주소 ?fresh=1(index.html), HANDOFF FD3→FD4(배포 세션)
 - 2026-12-16 학생들6: 농구공이 걷는 자세에서 허벅지 안에 묻히던 것 → 손 바깥쪽에 매 화면 맞춤(후보 ?ball=A~D, 기본 A, 사용자 고르기 기다림)
+- 2026-12-17 학생들6: 농구공 소품 삭제(variants.py PROPS, 사용자 요청)
