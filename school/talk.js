@@ -166,7 +166,7 @@ function micUI(s){const on=SR&&HASMIC;mic.style.display=on?'':'none';
    틀리면 그 보기는 흐려지고 인물이 다르게 반응한 뒤 다시 고른다. 처음에 맞혔는지는 TALK.picks에 {level,ok}로 쌓인다 */
 function pick(P){const ft=el.querySelector('.ft'),box=el.querySelector('.chs');ft.classList.add('pk');status('');let first=true;
   const os=P.opts.slice();for(let i=os.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[os[i],os[j]]=[os[j],os[i]]}
-  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';const NB=NEED_TR&&(cur.D.native===true||P.nat);if(NB)natSet(b,o.t,o.ko);else b.textContent=o.t;box.append(b);
+  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';const NB=NEED_TR&&(cur.D.native===true||(typeof P.nat==='function'?P.nat():P.nat));if(NB)natSet(b,o.t,o.ko);else b.textContent=o.t;box.append(b);
     b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(NB?b.textContent:o.t));
       if(o.ok){if(P.lv){TALK.picks.push({level:P.lv,ok:first});TALK.fails=first?0:(TALK.fails||0)+1}hb&&hb.remove();if(!P.free)gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);
         /* 갈림길(2026-12-16 dev1): o.then:[단계…]은 이 보기를 골랐을 때만 바로 다음에 끼움. o.wait(go)는 다른 창(로그인 등)을 띄웠다가 go(키)로 돌아옴 → o[키] 단계를 끼움(없으면 o.then) */
@@ -178,7 +178,7 @@ function pick(P){const ft=el.querySelector('.ft'),box=el.querySelector('.chs');f
       else if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
         d.querySelector('.sp').addEventListener('click',()=>speak(o.re));speak(o.re)}})}
   /* 질문이 이해가 안 돼요(2026-12-17 ET3 사용자 요청, 시안 A): 레벨 테스트(D.help) 보기 맨 아래 점선 버튼. 1번째 = 질문을 천천히 다시, 2번째 = 질문을 자국어로. 누르면 그 문항은 처음에 못 맞힌 것으로 셈 */
-  let hb=null;if(P.lv&&cur.D.help){let hs=0;hb=document.createElement('button');hb.type='button';hb.className='ch help';natSet(hb,"🤔 I don't understand the question.","🤔 질문이 이해가 안 돼요");box.append(hb);
+  let hb=null;if(P.lv&&cur.D.help){let hs=0;hb=document.createElement('button');hb.type='button';hb.className='ch help';if(typeof cur.D.helpNat!=='function'||cur.D.helpNat())natSet(hb,"🤔 I don't understand the question.","🤔 질문이 이해가 안 돼요");else hb.textContent="🤔 I don't understand the question.";   /* helpNat: 입문·초급일 때만 자국어(2026-12-17 ET4) */box.append(hb);
     hb.addEventListener('click',()=>{const q=cur&&cur.lastQ;if(!q)return;hs++;first=false;
       if(hs===1){const d=add('m l',esc(q.npc)+' 🐢');speak(q.npc,.6)}
       else{const d=add('m l nat','🌐 <span class="nt"></span>');natSet(d.querySelector('.nt'),q.npc,q.ko);hb.remove();hb=null}})}

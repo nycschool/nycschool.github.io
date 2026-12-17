@@ -1,0 +1,8 @@
+/* 교무실 K 레벨 테스트 질문 모음(2026-12-17 ET4, 사용자: 한 번에 6문제, 수준마다 100개) → school/leveltest.js
+   원본: tools/leveltest/lv{1,2,4,6,8,10}.json [{q,ko,a,w:[{t,re,ko},{t,re,ko}]}]
+   사용: node tools/leveltest/build.js  (만든 뒤 index.html의 school/leveltest.js?v= 번호를 1 올림) */
+const fs=require('fs'),path=require('path'),D=__dirname,out={};
+for(const l of [1,2,4,6,8,10]){const a=JSON.parse(fs.readFileSync(path.join(D,'lv'+l+'.json'),'utf8'));
+  const seen=new Set();out[l]=a.filter(x=>{const k=x.q.trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true})
+    .map(x=>[x.q,x.ko,x.a,...x.w.map(w=>[w.t,w.re,w.ko])]);console.log('수준',l,out[l].length)}
+fs.writeFileSync(path.join(D,'../../school/leveltest.js'),'/* 교무실 K 레벨 테스트 질문(만든 파일: node tools/leveltest/build.js). 수준별 [질문, 번역, 정답, [틀린답, K반응, 번역]×2] */\nwindow.KTEST='+JSON.stringify(out)+';\n');
