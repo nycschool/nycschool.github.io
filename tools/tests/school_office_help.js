@@ -23,7 +23,7 @@ const GOOD=['Yes, I am.','Yes, here they are.',"I'm in tenth grade.",'No. Could 
   const r=await p.evaluate(()=>({step:LEVEL.step(),name:LEVEL.name(),picks:TALK.picks.length}));
   // 승급전: 승급전 대기로 두고 K에게 다시 감
   await p.evaluate(()=>{LEVEL.dev(8,100,true);const w=window.__walker;w.z+=6;w.pz=w.z});await p.waitForTimeout(1500);
-  await p.evaluate(()=>{const N=window.__miss.keep.find(n=>n.d.who==='K'),w=window.__walker;w.x=N.x;w.px=w.x;w.z=N.z+1.8;w.pz=w.z});
+  await p.evaluate(()=>{const N=window.__miss.keep.find(n=>n.who==='K'),w=window.__walker;w.x=N.x;w.px=w.x;w.z=N.z+1.8;w.pz=w.z});
   await p.waitForFunction(()=>TALK.on,null,{timeout:20000}).catch(()=>{});
   await p.waitForFunction(()=>document.querySelectorAll('#talk .ft.pk .ch:not([disabled])').length,null,{timeout:20000}).catch(()=>{});
   const plog=await p.evaluate(()=>document.querySelector('#talk .log').innerText);if(SHOT)await p.screenshot({path:SHOT+'_promo.png'});
