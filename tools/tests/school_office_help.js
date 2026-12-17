@@ -32,5 +32,5 @@ const GOOD=['Yes, I am.','Yes, here they are.',"I'm in tenth grade.",'No. Could 
   await click("Yes, let's do it!");
   await p.waitForFunction(()=>TALK.on&&document.querySelector('#talk .hd b').textContent!=='K',null,{timeout:20000}).catch(()=>{});
   const promoWho=await p.evaluate(()=>TALK.on?document.querySelector('#talk .hd b').textContent:'-');
-  console.log(JSON.stringify({helpLbl:hl.join(','),acctKo:/이메일로 진행을 저장/.test(log),acctEn:/save your progress with your email/.test(log),helps,...r,resultShown:/입문|초급/.test(log),stopShown:/여기까지|stop the questions/.test(log),plog:plog.slice(0,160),promoWho,errs:errs.slice(0,3)}));
+  console.log(JSON.stringify({helpLbl:hl.join(','),acctKo:/이메일을 등록하면/.test(log),acctEn:/If you register your email/.test(log),helps,...r,resultShown:/입문|초급/.test(log),stopShown:/여기까지|stop the questions/.test(log),plog:plog.slice(0,160),promoWho,errs:errs.slice(0,3)}));
   await b.close()})();
