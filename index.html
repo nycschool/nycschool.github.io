@@ -790,7 +790,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <!-- 설정 메뉴(2026-12-03 사용자 승인, 시안 2 + Game off 확인): 온도 아래 톱니(#b-set)나 P키로 연다. 여는 동안 게임이 멈춘다 -->
 <div id="paused" class="over" hidden><div class="hpLang" id="pmLang"><button id="pmLangBtn" type="button" aria-label="Language"></button><div id="pmLangList" hidden></div></div><div class="pm">
   <h2>Paused</h2><p class="pmT s" data-tx="일시정지">일시정지</p>
-  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume<small class="s" data-tx="계속하기">계속하기</small></button><button class="pmBtn" id="pmSound" type="button"><span>Sound: On</span><small class="s" data-tx="소리: 켬">소리: 켬</small></button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small data-tx="옷 변경하기 (관리자)">옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off<small class="s" data-tx="게임 끄기">게임 끄기</small></button></div>
+  <div class="pmB" id="pmMain"><button class="pmGo" id="resume" type="button">Resume<small class="s" data-tx="계속하기">계속하기</small></button><button class="pmBtn" id="pmSound" type="button"><span>Sound: On</span><small class="s" data-tx="소리: 켬">소리: 켬</small></button><button class="pmBtn" id="pmMic" type="button"><span>Mic: Off</span><small class="s" data-tx="마이크: 끔">마이크: 끔</small></button><button class="pmBtn" id="pmHow" type="button">How to play<small>게임하는법</small></button><button class="pmBtn" id="pmFit" type="button" hidden>Change outfit<small data-tx="옷 변경하기 (관리자)">옷 변경하기 (관리자)</small></button><button class="pmBtn off" id="pmOff" type="button">Game off<small class="s" data-tx="게임 끄기">게임 끄기</small></button></div>
   <div class="pmB" id="pmFitP" hidden><div id="fitTabs"></div><div id="fitGrid"></div><button class="pmGo" id="fitGo" type="button">Apply</button><button class="pmBtn" id="fitBack" type="button">Back</button></div>
   <div class="pmB" id="pmAsk" hidden><p data-tx="게임을 끌까요?">Turn off the game?</p><button class="pmBtn off" id="pmYes" type="button">Yes, turn off<small class="s" data-tx="네, 끌게요">네, 끌게요</small></button><button class="pmGo" id="pmNo" type="button">No, keep playing<small class="s" data-tx="아니요, 계속할게요">아니요, 계속할게요</small></button></div>
 </div></div>
@@ -798,7 +798,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <div id="busted" class="over" hidden><div class="card"><h2>BUSTED</h2><p id="bustmsg">You paid a fine.</p></div></div>
 <div id="nogl" class="over" hidden><div class="card"><h2 style="font:32px var(--f-display)">3D graphics are unavailable</h2><p class="tag">WebGL is turned off in this browser. Please open the game in a recent version of Chrome or Safari.</p></div></div>
 
-<script src="lang.js?v=5"></script>
+<script src="lang.js?v=6"></script>
 <script src="stats-config.js?v=3"></script>
 <script src="vocab/words.js?v=1"></script>
 <script src="vocab/promo.js?v=1"></script>
@@ -807,7 +807,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=3"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=26"></script>
+<script src="school/talk.js?v=27"></script>
 <script src="school/leveltest.js?v=2"></script>
 <script src="school/missions.js?v=21"></script>
 <script src="school/level_ui.js?v=3"></script>
@@ -830,7 +830,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=116"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=118"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -1074,7 +1074,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.504';
+const VERSION='0.505';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -5773,7 +5773,7 @@ $('#b-reset').addEventListener('click',()=>{if(running&&!onFoot)resetPlayer()});
 $('#b-foot').addEventListener('click',toggleFoot);
 $('#resume').addEventListener('click',togglePause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)togglePause()});
-function togglePause(){if(!running||gameIsOff)return;paused=!paused;for(const x of document.querySelectorAll('#paused .kf'))x.classList.remove('kf');if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#paused'))document.activeElement.blur();$('#paused').hidden=!paused;if(paused){$('#pmMain').hidden=false;$('#pmAsk').hidden=true;$('#pmFitP').hidden=true;pmSnd()}if(AC){paused?AC.suspend():AC.resume()}if(!paused)goFullscreen()}   // 다시 시작하면 풀린 전체 화면을 다시 켠다(앱 전환·뒤로 가기·Esc로 풀림, 2026-12-04 사용자 요청)
+function togglePause(){if(!running||gameIsOff)return;paused=!paused;for(const x of document.querySelectorAll('#paused .kf'))x.classList.remove('kf');if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#paused'))document.activeElement.blur();$('#paused').hidden=!paused;if(paused){$('#pmMain').hidden=false;$('#pmAsk').hidden=true;$('#pmFitP').hidden=true;pmSnd();pmMic()}if(AC){paused?AC.suspend():AC.resume()}if(!paused)goFullscreen()}   // 다시 시작하면 풀린 전체 화면을 다시 켠다(앱 전환·뒤로 가기·Esc로 풀림, 2026-12-04 사용자 요청)
 // Game off(2026-12-03 사용자 요청: 첫 화면이 아니라 끄기). 웹페이지는 스스로 탭을 닫을 수 없는 경우가 많아, 닫기를 시도하고 안 닫히면 소리·그리기를 모두 멈춘 검은 화면으로
 let gameIsOff=false;
 function gameOff(){try{saveTrip()}catch(e){}try{STATS.flush()}catch(e){}   // 탭이 안 닫혀도 마지막 플레이 기록을 보낸다(docs/STATS.md)
@@ -5815,6 +5815,7 @@ function birdCam(dt){const k=keys,B=BIRD,fx=Math.sin(B.yaw),fz=Math.cos(B.yaw);
   scene.fog.far=Math.min(1300,Math.max(ENV.last?ENV.last.far:330,330+(B.y-gy)*4));   // 높이 날수록 멀리 보인다
   B.t-=dt;if(B.t<=0){B.t=.2;$('#birdAlt').textContent='ALT '+Math.round(B.y-gy)+' m'}}
 function pmSnd(){const b=$('#pmSound');b.firstChild.textContent='Sound: '+(muted?'Off':'On');const m=b.querySelector('small');m.dataset.tx=muted?'소리: 끔':'소리: 켬';m.innerHTML=TX(m.dataset.tx)}$('#pmSound').addEventListener('click',()=>{toggleSound();pmSnd()});
+function pmMic(){const b=$('#pmMic'),on=!!(window.TALK&&TALK.mic);b.firstChild.textContent='Mic: '+(on?'On':'Off');const m=b.querySelector('small');m.dataset.tx=on?'마이크: 켬':'마이크: 끔';m.innerHTML=TX(m.dataset.tx)}$('#pmMic').addEventListener('click',()=>{if(window.TALK)TALK.setMic(!TALK.mic);pmMic()});setTimeout(()=>{try{pmMic()}catch(e){}},0);   // 마이크 켜기·끄기(소리 옆, 처음은 끔, 2026-12-17 FD5)
 $('#pmHow').addEventListener('click',()=>{const h=$('#howPanel');if(h.parentNode!==document.body)document.body.append(h);HOWTO.open()});
 {let FC=['jack','kay'],FN={},fc='kay',fid='',LS={};   /* 인물 탭은 고르기 화면 인물 목록(STATS.chars) 그대로, 3칸씩 줄바꿈하고 빈칸은 '?'(2026-12-11 사용자 선택 A안, docs/mockups/fit_tabs.jpg) */
   const showFit=()=>{$('#pmFit').hidden=!STATS.admin()};addEventListener('ca-admin',showFit);
