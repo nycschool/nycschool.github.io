@@ -273,6 +273,13 @@
   - 첫 로딩 화면 hakjongfighter.com 아래 한글 '학종파이터닷컴'(#spK, 시안 B)
   - 규칙: CLAUDE.md '담당에게 전달'(묻고, 전달하라면 담당 최근 세션에 보냄)
 - 남은 일(사용자에게 물을 것): ① 배포 뒤 실제 주소에서 메이 대화(표정·카메라)·레벨 테스트 끝 케이 안내·로딩 화면 확인 ② 메이 키가 커서 다가와 서는 거리(near 1.35)가 맞는지 ③ 닉네임 화면은 사용자가 그대로 두기로 함(고르지 않음) ④ tools/tests/school_office.js는 첫 미션 순서가 바뀌어 실패(예전 그대로)
+## PD4 → PD5 인수인계 (2026-12-17)
+- 작업 브랜치 `claude/eloquent-galileo-a6uy0w`(계속 이 브랜치에만 푸시, main 배포는 배포 세션). 마지막 커밋 55de0bb 이후 이 문서 커밋
+- PD4 뒤에 한 것: ① 복도 익명 학생 1~3명(사용자 선택 211: 1·2·3층 모두, 1~3명 무작위, 서 있는 학생 포함). 1층은 `WIN.scDen` 표를 1~3명으로, 2·3층은 새 `WIN.scH`(층마다 wiStu 3명, 교실 문에서 나와 오가다 들어감, 70~160초마다 다시 정함, 시험 훅 `__school.hall`) ② 다가오는 미션 인물(come, 예 Chris)이 교실 벽을 뚫고 오던 것·벽에 막혀 제자리걸음하던 것 수정(index.html `npcLos`, missStep 'come'). PL3에 알림 보냄
+- 캐시 번호: extras.js ?v=117, lang.js ?v=6. 배포 요청은 아직 안 보냄(모아서 보낼 것: 3층·복도 학생·미션 인물 벽)
+- 사용자에게 물어 둔 다음 일(아직 답 없음): 1 305호에서 메이 파커 장면 / 2 3층 빈자리(계단 왼쪽 u -18~-9)에 304호 / 3 전부 다 하기
+- 시험 방법: `python3 -m http.server 8802`, playwright로 ?hour=10, ca-player {char,name:'ClaudeTest'}, #start.click(), `window.__walker` x=21.25-u·z=372.03+s·y=(층-1)*4.6, `__school.SCH.fl=층`. 키보드 KeyW + w.h(0=+s, -π/2=+u)로 실제 걷기
+
 ## PD4 (2026-12-17, 학교 3층 완성)
 - 작업 브랜치 `claude/eloquent-galileo-a6uy0w`(main 합친 뒤 작업, 배포 세션이 가져감)
 - 3층 `X.walkIn({name:'school3',y:9.2})`(`cities/manhattan/extras.js` SG3): 방 0 교실 305(담임, 칠판 'Homeroom 305 · Ms. Parker', 성조기) · 1 3층 복도(사물함 장식) · 2 교실 301(U.S. History) · 3 교실 302(Biology) · 4 교실 303(Spanish I) · 5 계단(층계참 u -0.4~6, 복도 문 u 3.5). 사물함 열기는 없앤 그대로
