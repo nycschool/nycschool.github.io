@@ -1,0 +1,1668 @@
+[
+ {
+  "q": "Oh great, another meeting that could've been an email.",
+  "ko": "와, 좋네. 또 이메일이면 될 회의네.",
+  "a": "Right? Half the room will be checking their phones.",
+  "w": [
+   {
+    "t": "Yes, I'll send that email to everyone tonight.",
+    "re": "It's a figure of speech. Nobody's emailing anyone.",
+    "ko": "그냥 하는 말이야. 아무도 이메일 안 보내."
+   },
+   {
+    "t": "Which meeting room is it in this time?",
+    "re": "You missed the joke entirely.",
+    "ko": "농담을 완전히 놓쳤네."
+   }
+  ]
+ },
+ {
+  "q": "Must be nice, leaving at three on a Friday.",
+  "ko": "금요일에 세 시에 퇴근하다니, 좋겠네.",
+  "a": "Don't hate me because my boss is on vacation.",
+  "w": [
+   {
+    "t": "Thanks, I'll leave at three every Friday now.",
+    "re": "Wow, you took that as advice. Impressive.",
+    "ko": "와, 그걸 조언으로 받아들였네. 대단하다."
+   },
+   {
+    "t": "Yes, three o'clock is a very nice time.",
+    "re": "That wasn't a compliment. Listen to my tone.",
+    "ko": "칭찬 아니었어. 내 말투를 들어봐."
+   }
+  ]
+ },
+ {
+  "q": "He says he's quitting coffee. I'll believe it when I see it.",
+  "ko": "걔가 커피 끊는대. 직접 보기 전엔 안 믿어.",
+  "a": "Yeah, give it a week before he's back.",
+  "w": [
+   {
+    "t": "I'll show you his photo tomorrow morning.",
+    "re": "That's not what 'see it' means here.",
+    "ko": "여기서 '본다'는 그런 뜻이 아니야."
+   },
+   {
+    "t": "Good, then you can watch him with me.",
+    "re": "I don't need an audience for his coffee.",
+    "ko": "걔 커피를 구경할 관객은 필요 없어."
+   }
+  ]
+ },
+ {
+  "q": "You told jokes at the funeral? Way to read the room.",
+  "ko": "장례식에서 농담을 했다고? 분위기 참 잘 읽네.",
+  "a": "Okay, okay, I know. It was a terrible idea.",
+  "w": [
+   {
+    "t": "Thanks, the room was very easy to read.",
+    "re": "That was sarcasm. The room was not impressed.",
+    "ko": "비꼰 거야. 다들 전혀 감탄 안 했어."
+   },
+   {
+    "t": "I read about that in a book yesterday.",
+    "re": "Congratulations, you still missed the point.",
+    "ko": "축하해, 그래도 요점은 놓쳤어."
+   }
+  ]
+ },
+ {
+  "q": "Don't ask Dave about spreadsheets. He's not the sharpest tool in the shed.",
+  "ko": "데이브한테 스프레드시트 묻지 마. 그다지 똑똑한 편이 아니야.",
+  "a": "Got it, I'll find someone who actually knows Excel.",
+  "w": [
+   {
+    "t": "Okay, I'll borrow a tool from him instead.",
+    "re": "He doesn't lend tools. It's an insult, not a loan.",
+    "ko": "빌려주는 게 아니야. 험담이지 대출이 아니라고."
+   },
+   {
+    "t": "Why does he keep his tools in a shed?",
+    "re": "Not literal tools. Try again.",
+    "ko": "진짜 공구가 아니야. 다시 해봐."
+   }
+  ]
+ },
+ {
+  "q": "Moving the party to my place? Eh, it's not the worst idea I've heard.",
+  "ko": "파티를 우리 집으로? 음, 최악의 생각은 아니네.",
+  "a": "Wow, such enthusiasm. I'll take that as a yes.",
+  "w": [
+   {
+    "t": "So it's the worst idea you've ever heard?",
+    "re": "Opposite. Learn to hear understatement.",
+    "ko": "정반대야. 절제된 표현을 알아들어."
+   },
+   {
+    "t": "Great, tell me which ideas were worse then.",
+    "re": "Nobody's keeping a ranking. Relax.",
+    "ko": "순위 매기는 사람 없어. 진정해."
+   }
+  ]
+ },
+ {
+  "q": "Don't sweat it. Everybody bombs their first presentation.",
+  "ko": "너무 걱정 마. 다들 첫 발표는 망해.",
+  "a": "That's a relief. I was picturing the worst.",
+  "w": [
+   {
+    "t": "Good, I'll wear a thicker shirt then.",
+    "re": "Not literal sweat. It means don't worry.",
+    "ko": "진짜 땀이 아니야. 걱정 말라는 뜻이야."
+   },
+   {
+    "t": "I didn't bomb anything. I brought snacks.",
+    "re": "Not a real bomb either, genius.",
+    "ko": "진짜 폭탄도 아니야, 천재야."
+   }
+  ]
+ },
+ {
+  "q": "I'm swamped this week. Can we circle back on this Thursday?",
+  "ko": "이번 주 정신없어. 목요일에 다시 얘기할까?",
+  "a": "Sure, Thursday works. Just ping me when you're free.",
+  "w": [
+   {
+    "t": "Okay, I'll walk in a circle behind you.",
+    "re": "Please don't. Just talk to me Thursday.",
+    "ko": "그러지 마. 목요일에 얘기만 해."
+   },
+   {
+    "t": "Swamped? Which swamp are you standing in?",
+    "re": "Yes, the one called my inbox.",
+    "ko": "그래, 내 받은편지함이라는 늪이야."
+   }
+  ]
+ },
+ {
+  "q": "She really dropped the ball on the Henderson account.",
+  "ko": "그녀가 헨더슨 건을 제대로 망쳤어.",
+  "a": "Yeah, and now we're all scrambling to fix it.",
+  "w": [
+   {
+    "t": "Did she break it? Was it expensive?",
+    "re": "It's not a real ball. She just messed up.",
+    "ko": "진짜 공이 아니야. 그냥 실수했다고."
+   },
+   {
+    "t": "I like playing basketball with her too.",
+    "re": "Wrong sport, wrong point. Try harder.",
+    "ko": "종목도 틀렸고 요점도 틀렸어. 더 해봐."
+   }
+  ]
+ },
+ {
+  "q": "Let's not beat around the bush. Are you quitting?",
+  "ko": "돌려 말하지 말자. 너 그만두는 거야?",
+  "a": "Fine, straight answer: yes, I gave notice this morning.",
+  "w": [
+   {
+    "t": "There aren't any bushes in this office.",
+    "re": "You can't beat what's not there. Answer me.",
+    "ko": "없는 걸 칠 순 없지. 대답이나 해."
+   },
+   {
+    "t": "I'm not hitting any bushes. Why would I?",
+    "re": "Nobody asked you to. Focus.",
+    "ko": "아무도 하라고 안 했어. 집중해."
+   }
+  ]
+ },
+ {
+  "q": "Long story short, the deal fell through.",
+  "ko": "간단히 말해서, 거래가 무산됐어.",
+  "a": "Ugh, after all that work? That's rough.",
+  "w": [
+   {
+    "t": "It was a short story? I wanted a long one.",
+    "re": "I literally just said I'm skipping the story.",
+    "ko": "이야기를 건너뛴다고 방금 말했잖아."
+   },
+   {
+    "t": "Which floor did the deal fall through?",
+    "re": "Think less elevator, more business.",
+    "ko": "엘리베이터 말고 비즈니스로 생각해."
+   }
+  ]
+ },
+ {
+  "q": "You've got some nerve showing up after ghosting us for a month.",
+  "ko": "한 달이나 잠수 타 놓고 나타나다니 뻔뻔하네.",
+  "a": "I know. I owe you an apology and an explanation.",
+  "w": [
+   {
+    "t": "Thanks, I do exercise my nerves every day.",
+    "re": "That wasn't a compliment. Nerve means boldness here.",
+    "ko": "칭찬 아니야. 여기서 nerve는 뻔뻔함이야."
+   },
+   {
+    "t": "I didn't see any ghosts last month, though.",
+    "re": "Ghosting is about texts, not spirits.",
+    "ko": "고스팅은 문자 얘기지 귀신 얘기가 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Honestly, it's a toss-up between the two apartments.",
+  "ko": "솔직히 두 아파트 중에 어디가 낫다고 하기 힘들어.",
+  "a": "Then let's flip a coin and live with it.",
+  "w": [
+   {
+    "t": "Please don't throw anything at the apartments.",
+    "re": "Nobody's throwing anything. It means too close to call.",
+    "ko": "아무도 안 던져. 우열을 가리기 힘들다는 뜻이야."
+   },
+   {
+    "t": "I'll toss the apartments up for you.",
+    "re": "You can't lift buildings. Stop showing off.",
+    "ko": "건물은 못 들어. 잘난 척 그만."
+   }
+  ]
+ },
+ {
+  "q": "I'm on the fence about taking that job in Chicago.",
+  "ko": "시카고 일자리를 받을지 말지 아직 고민 중이야.",
+  "a": "Fair. What would tip it one way or the other?",
+  "w": [
+   {
+    "t": "Careful, fences can be pretty uncomfortable.",
+    "re": "It's a figure of speech. You're thinking about it.",
+    "ko": "비유야. 너는 그냥 고민 중이라는 거지."
+   },
+   {
+    "t": "Which fence? Is it near the Chicago office?",
+    "re": "No fence. Just a decision I can't make.",
+    "ko": "담장 없어. 그냥 결정을 못 하는 거야."
+   }
+  ]
+ },
+ {
+  "q": "We're all in the same boat, so quit complaining.",
+  "ko": "우리 다 같은 처지니까 불평 좀 그만해.",
+  "a": "Fine, fine. Misery loves company, I guess.",
+  "w": [
+   {
+    "t": "Which boat? I don't see any water.",
+    "re": "The water is metaphorical. So is the boat.",
+    "ko": "물도 비유고 배도 비유야."
+   },
+   {
+    "t": "I'd rather take a bigger boat, honestly.",
+    "re": "Sure, ask the captain. Don't complain.",
+    "ko": "그래, 선장한테 말해. 불평은 말고."
+   }
+  ]
+ },
+ {
+  "q": "He's been under the weather since Monday.",
+  "ko": "걔 월요일부터 몸이 안 좋아.",
+  "a": "Poor guy. Tell him to rest and drink fluids.",
+  "w": [
+   {
+    "t": "Under what weather? It's been sunny all week.",
+    "re": "It means he's sick. Not a forecast.",
+    "ko": "아프다는 뜻이야. 일기예보 아니라고."
+   },
+   {
+    "t": "Then he should stand outside in the rain.",
+    "re": "That would make him sicker. Think.",
+    "ko": "더 아파질 텐데. 생각 좀 해."
+   }
+  ]
+ },
+ {
+  "q": "She's burning the candle at both ends this semester.",
+  "ko": "그녀는 이번 학기에 무리하고 있어.",
+  "a": "She'll crash soon if she doesn't slow down.",
+  "w": [
+   {
+    "t": "That's dangerous. Somebody call the fire department.",
+    "re": "Calm down. It means she's overworking herself.",
+    "ko": "진정해. 너무 무리한다는 뜻이야."
+   },
+   {
+    "t": "Candles are cheap. She should buy more.",
+    "re": "It's not about shopping. Try again.",
+    "ko": "쇼핑 얘기가 아니야. 다시."
+   }
+  ]
+ },
+ {
+  "q": "I'll take a rain check on dinner, if that's okay.",
+  "ko": "저녁은 다음으로 미뤄도 될까?",
+  "a": "No problem. We'll find another night that works.",
+  "w": [
+   {
+    "t": "Rain check? But it isn't raining tonight.",
+    "re": "Doesn't matter. It means maybe another time.",
+    "ko": "상관없어. 다음에 하자는 뜻이야."
+   },
+   {
+    "t": "Okay, I'll check the rain for you.",
+    "re": "Please don't. Just check your calendar.",
+    "ko": "그러지 마. 달력이나 확인해."
+   }
+  ]
+ },
+ {
+  "q": "You haven't even interviewed yet. Don't count your chickens before they hatch.",
+  "ko": "면접도 아직인데 김칫국부터 마시지 마.",
+  "a": "True. I'll celebrate after I actually get the offer.",
+  "w": [
+   {
+    "t": "I only have three chickens at home.",
+    "re": "This isn't about farming. It's about patience.",
+    "ko": "농사 얘기가 아니야. 참을성 얘기야."
+   },
+   {
+    "t": "Chickens hatch from eggs, not interviews.",
+    "re": "Brilliant observation. Still missing the point.",
+    "ko": "훌륭한 관찰이네. 요점은 여전히 놓쳤고."
+   }
+  ]
+ },
+ {
+  "q": "Talk about a blessing in disguise. Getting laid off pushed me to start my own business.",
+  "ko": "전화위복이지. 해고 덕에 창업했거든.",
+  "a": "Wow, sounds like it worked out better for you.",
+  "w": [
+   {
+    "t": "What was the disguise? Was it a costume?",
+    "re": "No costume. It's an unexpected good thing.",
+    "ko": "의상 아니야. 뜻밖의 좋은 일이야."
+   },
+   {
+    "t": "A blessing? Did someone sneeze nearby?",
+    "re": "That's a different blessing. Focus.",
+    "ko": "그건 다른 축복이야. 집중해."
+   }
+  ]
+ },
+ {
+  "q": "He spilled the beans about the surprise party.",
+  "ko": "걔가 깜짝 파티를 누설했어.",
+  "a": "Seriously? Now we have to plan another surprise.",
+  "w": [
+   {
+    "t": "Spilled beans? Somebody should clean that up.",
+    "re": "No actual beans. He leaked the secret.",
+    "ko": "진짜 콩 아니야. 비밀을 흘렸다고."
+   },
+   {
+    "t": "I love beans at parties, honestly.",
+    "re": "Beans aren't the point. The secret is.",
+    "ko": "콩이 핵심이 아니야. 비밀이 핵심이지."
+   }
+  ]
+ },
+ {
+  "q": "I'm so over this weather. Gray every single day.",
+  "ko": "이 날씨 진짜 지긋지긋해. 매일 흐려.",
+  "a": "Same. Spring can't come soon enough.",
+  "w": [
+   {
+    "t": "Over the weather? Fly up and look then.",
+    "re": "Not literally over it. I'm just sick of it.",
+    "ko": "말 그대로 위가 아니야. 질렸다는 거야."
+   },
+   {
+    "t": "Which weather is over? It's still raining.",
+    "re": "Not that either. Think about my tone.",
+    "ko": "그것도 아니야. 내 말투를 생각해봐."
+   }
+  ]
+ },
+ {
+  "q": "Your plan has more holes than Swiss cheese.",
+  "ko": "네 계획은 구멍투성이야.",
+  "a": "Okay, I'll go back and patch it up.",
+  "w": [
+   {
+    "t": "Swiss cheese is my favorite kind, actually.",
+    "re": "Nice, but I'm criticizing your plan here.",
+    "ko": "좋네, 근데 난 네 계획을 지적하는 중이야."
+   },
+   {
+    "t": "Cheese has holes, but my plan has none.",
+    "re": "It has plenty. Look again.",
+    "ko": "잔뜩 있어. 다시 봐."
+   }
+  ]
+ },
+ {
+  "q": "We should touch base before the Monday launch.",
+  "ko": "월요일 출시 전에 한번 얘기 맞춰보자.",
+  "a": "Good call. How about a quick call Friday?",
+  "w": [
+   {
+    "t": "Touch what base? I don't play baseball.",
+    "re": "Nobody's playing. It means check in.",
+    "ko": "아무도 야구 안 해. 연락하자는 뜻이야."
+   },
+   {
+    "t": "I'll touch it Monday, then, before launching.",
+    "re": "Touch what? You're not making sense.",
+    "ko": "뭘 건드려? 말이 안 되잖아."
+   }
+  ]
+ },
+ {
+  "q": "Ugh, my phone's on its last legs.",
+  "ko": "아, 내 폰 수명이 다 됐어.",
+  "a": "Time to upgrade. That thing's ancient.",
+  "w": [
+   {
+    "t": "Phones don't have legs. They have screens.",
+    "re": "Right. That's why it's a metaphor.",
+    "ko": "맞아. 그래서 비유인 거지."
+   },
+   {
+    "t": "Which legs? I only see a charger.",
+    "re": "Exactly. No legs. Get the idiom.",
+    "ko": "그러니까 다리는 없어. 관용구를 이해해."
+   }
+  ]
+ },
+ {
+  "q": "You want the raise and fewer hours? You can't have your cake and eat it too.",
+  "ko": "월급도 올리고 근무도 줄이고? 둘 다 가질 순 없어.",
+  "a": "Yeah, I know. I'll have to pick one.",
+  "w": [
+   {
+    "t": "I'd eat the cake first, honestly.",
+    "re": "Everything's about food with you, huh?",
+    "ko": "너는 뭐든 음식이구나?"
+   },
+   {
+    "t": "Sure, I love cake. Chocolate, please.",
+    "re": "Nobody's offering you cake. Focus.",
+    "ko": "아무도 케이크 안 줘. 집중해."
+   }
+  ]
+ },
+ {
+  "q": "He's a bit of a loose cannon at work.",
+  "ko": "걔는 직장에서 좀 예측 불가능한 사람이야.",
+  "a": "Yikes. So nobody knows what he'll do next?",
+  "w": [
+   {
+    "t": "A cannon? Does he work at a museum?",
+    "re": "No, it's about his unpredictable behavior.",
+    "ko": "아니, 예측 불가한 행동 얘기야."
+   },
+   {
+    "t": "Loose cannon? He seems very tightly tied.",
+    "re": "You've never seen him in a meeting.",
+    "ko": "회의 때 걔 본 적 없구나."
+   }
+  ]
+ },
+ {
+  "q": "Hit me up when you're in town.",
+  "ko": "이쪽 오면 연락해.",
+  "a": "Will do. I'll text you when I land.",
+  "w": [
+   {
+    "t": "Hit you where? I won't hit anyone.",
+    "re": "It means contact me, not punch me.",
+    "ko": "연락하라는 거지, 때리라는 게 아니야."
+   },
+   {
+    "t": "I'm not strong enough to hit you.",
+    "re": "Good. Just text me like a normal person.",
+    "ko": "좋아. 그냥 평범하게 문자해."
+   }
+  ]
+ },
+ {
+  "q": "Her ex, her boss, and her mom all showed up. That's a lot to unpack.",
+  "ko": "전 애인, 상사, 엄마가 다 왔다고? 풀어야 할 게 많네.",
+  "a": "Wow. That's a whole season of drama in one night.",
+  "w": [
+   {
+    "t": "I can help you unpack your suitcases.",
+    "re": "Wrong kind of unpacking. This is emotional.",
+    "ko": "짐 풀기가 아니야. 감정 얘기야."
+   },
+   {
+    "t": "Unpack what? I haven't even traveled yet.",
+    "re": "Neither has she. Keep up.",
+    "ko": "그녀도 안 갔어. 따라와."
+   }
+  ]
+ },
+ {
+  "q": "I'm running on fumes today.",
+  "ko": "오늘 완전 기운이 바닥이야.",
+  "a": "Go home early. Nothing's that urgent.",
+  "w": [
+   {
+    "t": "Fumes? Is your car broken down again?",
+    "re": "I'm talking about my energy. Not my car.",
+    "ko": "내 체력 얘기야. 차 얘기가 아니야."
+   },
+   {
+    "t": "Please open a window, the fumes are bad.",
+    "re": "There are no fumes. It's a metaphor.",
+    "ko": "연기 없어. 비유야."
+   }
+  ]
+ },
+ {
+  "q": "I don't know if the weather will hold, so let's play it by ear.",
+  "ko": "날씨가 버틸지 모르니 상황 봐서 하자.",
+  "a": "Sure, we'll decide when we see how it looks.",
+  "w": [
+   {
+    "t": "I can't play music with my ear.",
+    "re": "It means improvising, not performing.",
+    "ko": "즉흥으로 하자는 거지 연주가 아니야."
+   },
+   {
+    "t": "Which instrument do you play with your ear?",
+    "re": "It's not an instrument. It's an approach.",
+    "ko": "악기가 아니야. 방식이야."
+   }
+  ]
+ },
+ {
+  "q": "Heads up, the boss is in a mood today.",
+  "ko": "조심해, 오늘 사장 기분 안 좋아.",
+  "a": "Thanks for the warning. I'll keep my distance.",
+  "w": [
+   {
+    "t": "Okay, I'll keep my head up all day.",
+    "re": "That's not what 'heads up' means here.",
+    "ko": "여기서 'heads up'은 그 뜻이 아니야."
+   },
+   {
+    "t": "What mood? She's always smiling to me.",
+    "re": "Not today, apparently. Pay attention.",
+    "ko": "오늘은 아닌가 봐. 잘 봐."
+   }
+  ]
+ },
+ {
+  "q": "He's got a chip on his shoulder about not going to college.",
+  "ko": "걔는 대학 못 간 걸로 피해의식이 있어.",
+  "a": "Yeah, he always acts like he has something to prove.",
+  "w": [
+   {
+    "t": "A chip? Maybe he spilled a snack.",
+    "re": "It's a feeling, not a snack.",
+    "ko": "감정이지 간식이 아니야."
+   },
+   {
+    "t": "Tell him to brush it off, then.",
+    "re": "If only it were that simple.",
+    "ko": "그렇게 간단하면 좋겠네."
+   }
+  ]
+ },
+ {
+  "q": "That ramen really hit the spot after the long flight.",
+  "ko": "긴 비행 뒤에 그 라멘이 딱 좋았어.",
+  "a": "Glad it did. You looked starving at the gate.",
+  "w": [
+   {
+    "t": "You hit a spot? Did it hurt much?",
+    "re": "Nobody got hit. It means it satisfied me.",
+    "ko": "아무도 안 맞았어. 만족스러웠다는 거야."
+   },
+   {
+    "t": "Which spot? I didn't see the ramen move.",
+    "re": "It doesn't move. Idioms are tricky.",
+    "ko": "안 움직여. 관용구는 어렵지."
+   }
+  ]
+ },
+ {
+  "q": "I got cold feet and called off the wedding.",
+  "ko": "나 막판에 겁이 나서 결혼식을 취소했어.",
+  "a": "That's a big step. Are you doing okay?",
+  "w": [
+   {
+    "t": "Put on warm socks next time, silly.",
+    "re": "It's not about socks. It's about fear.",
+    "ko": "양말 얘기가 아니야. 두려움 얘기야."
+   },
+   {
+    "t": "Cold feet? Is the heating broken at the venue?",
+    "re": "The heating's fine. I'm the problem.",
+    "ko": "난방은 괜찮아. 내가 문제지."
+   }
+  ]
+ },
+ {
+  "q": "That's the last straw. I'm filing a complaint.",
+  "ko": "더는 못 참아. 항의서를 낼 거야.",
+  "a": "Honestly, after what they did, I don't blame you.",
+  "w": [
+   {
+    "t": "Straw? I need one for my smoothie too.",
+    "re": "Wrong straw. This is about my patience.",
+    "ko": "빨대 얘기가 아니야. 내 인내심 얘기야."
+   },
+   {
+    "t": "Don't worry, there's plenty of straws left.",
+    "re": "Not that kind of straw. Try again.",
+    "ko": "그런 빨대 아니야. 다시."
+   }
+  ]
+ },
+ {
+  "q": "I'm gonna sleep on it before I sign anything.",
+  "ko": "서명하기 전에 하룻밤 생각해 볼게.",
+  "a": "Smart. Don't let them rush you into a decision.",
+  "w": [
+   {
+    "t": "Sleep on what? A couch or a bed?",
+    "re": "Not literally. I'm thinking it over.",
+    "ko": "말 그대로가 아니야. 생각해 본다는 거야."
+   },
+   {
+    "t": "I'd sleep on the contract. Very comfy.",
+    "re": "Please don't drool on the legal papers.",
+    "ko": "법률 서류에 침 흘리지 마."
+   }
+  ]
+ },
+ {
+  "q": "Relax, he's pulling your leg. Nobody got fired.",
+  "ko": "진정해, 걔가 놀리는 거야. 아무도 안 잘렸어.",
+  "a": "Ha, he got me. I almost panicked there.",
+  "w": [
+   {
+    "t": "Pulling my leg? Please tell him to stop.",
+    "re": "He's joking. Nobody's touching your leg.",
+    "ko": "농담이야. 아무도 네 다리 안 건드려."
+   },
+   {
+    "t": "My leg hurts. Did he pull it hard?",
+    "re": "Your leg's fine. So is everyone's job.",
+    "ko": "네 다리 멀쩡해. 다들 직장도 멀쩡하고."
+   }
+  ]
+ },
+ {
+  "q": "Cut me some slack, I've been here two days.",
+  "ko": "좀 봐줘, 나 여기 온 지 이틀밖에 안 됐어.",
+  "a": "Fair enough. Take your time getting up to speed.",
+  "w": [
+   {
+    "t": "Slack? I only have rope in my garage.",
+    "re": "It means be easy on me, not rope.",
+    "ko": "봐달라는 거지 밧줄이 아니야."
+   },
+   {
+    "t": "I can't cut anything. I forgot my scissors.",
+    "re": "It's a metaphor. Put the scissors away.",
+    "ko": "비유야. 가위 내려놔."
+   }
+  ]
+ },
+ {
+  "q": "I pitched the idea to the team, and it went over like a lead balloon.",
+  "ko": "팀에 아이디어를 냈는데 완전 반응이 싸늘했어.",
+  "a": "Ouch. Nobody liked it at all, huh?",
+  "w": [
+   {
+    "t": "A lead balloon? That sounds like a cool party.",
+    "re": "It does not. It flopped completely.",
+    "ko": "전혀 아니야. 완전히 망했어."
+   },
+   {
+    "t": "Did the balloon fly over the building?",
+    "re": "Lead doesn't fly. That's the whole joke.",
+    "ko": "납은 안 날아. 그게 농담의 요점이야."
+   }
+  ]
+ },
+ {
+  "q": "I'm gonna call it a night.",
+  "ko": "오늘은 이만 마무리할래.",
+  "a": "Yeah, me too. I'm completely wiped.",
+  "w": [
+   {
+    "t": "Which name should we call the night?",
+    "re": "It means I'm going to bed. Not naming anything.",
+    "ko": "자러 간다는 뜻이야. 이름 짓는 게 아니야."
+   },
+   {
+    "t": "Call it what? Midnight is fine with me.",
+    "re": "I'm not renaming the night. Goodnight.",
+    "ko": "밤 이름 안 바꿔. 잘 자."
+   }
+  ]
+ },
+ {
+  "q": "You want pineapple on your pizza? Whatever floats your boat.",
+  "ko": "피자에 파인애플? 취향이니 존중할게.",
+  "a": "Don't judge. It's delicious, and you know it.",
+  "w": [
+   {
+    "t": "A boat? I don't see water on pizza.",
+    "re": "It's an idiom. Nobody's sailing anywhere.",
+    "ko": "관용구야. 아무도 항해 안 해."
+   },
+   {
+    "t": "My boat floats fine, thank you.",
+    "re": "Not your boat. Not anyone's boat.",
+    "ko": "네 배도 아니고 누구 배도 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Take the job with the better pay? That's a no-brainer.",
+  "ko": "월급 더 센 곳으로 가라고? 그건 뻔하지.",
+  "a": "You're right. I'm just nervous about changing.",
+  "w": [
+   {
+    "t": "Brains are not involved in jobs, I think.",
+    "re": "Brains are always involved. That's just a phrase.",
+    "ko": "머리는 항상 필요해. 그냥 표현이야."
+   },
+   {
+    "t": "I have a brain. It's fine, thanks.",
+    "re": "Glad to hear it. Still missing the point.",
+    "ko": "다행이네. 그래도 요점은 놓쳤어."
+   }
+  ]
+ },
+ {
+  "q": "I've got news about the promotion. You still want to hear it?",
+  "ko": "승진 소식이 있는데 아직 듣고 싶어?",
+  "a": "I'm all ears. Don't leave me hanging.",
+  "w": [
+   {
+    "t": "No thanks, I only listen with my eyes.",
+    "re": "Then you'll be reading the news, I guess.",
+    "ko": "그럼 소식은 글로 읽겠네."
+   },
+   {
+    "t": "Ears? Mine are small, actually.",
+    "re": "Size doesn't matter. Tell or don't.",
+    "ko": "크기는 상관없어. 말하든가 말든가."
+   }
+  ]
+ },
+ {
+  "q": "They might call you back, but don't get your hopes up.",
+  "ko": "연락 올 수도 있지만 기대는 하지 마.",
+  "a": "Noted. I'll stay realistic and keep applying.",
+  "w": [
+   {
+    "t": "Hopes up where? On the shelf?",
+    "re": "Not a shelf. It means don't expect much.",
+    "ko": "선반 아니야. 기대 말라는 거야."
+   },
+   {
+    "t": "I'll hold my hopes up high, then.",
+    "re": "That's the opposite of what I said.",
+    "ko": "내가 한 말과 정반대야."
+   }
+  ]
+ },
+ {
+  "q": "Okay, that's a wrap, everyone. Great job today.",
+  "ko": "좋아, 오늘은 여기까지. 다들 수고했어.",
+  "a": "Finally. Who's up for drinks after this?",
+  "w": [
+   {
+    "t": "A wrap? I wanted a sandwich, actually.",
+    "re": "Sandwich-brain. It means we're done.",
+    "ko": "샌드위치 머리네. 끝났다는 뜻이야."
+   },
+   {
+    "t": "Please don't wrap me up with that tape.",
+    "re": "Nobody's wrapping anyone. Go home.",
+    "ko": "아무도 안 싸. 집에 가."
+   }
+  ]
+ },
+ {
+  "q": "I haven't eaten since morning. I could eat a horse.",
+  "ko": "아침부터 못 먹었어. 말도 먹겠어.",
+  "a": "Then let's grab burgers. I know a spot nearby.",
+  "w": [
+   {
+    "t": "Please don't. Horses are my favorite animals.",
+    "re": "Nobody's eating horses. It means I'm starving.",
+    "ko": "말 안 먹어. 엄청 배고프다는 뜻이야."
+   },
+   {
+    "t": "A whole horse? That's illegal in New York.",
+    "re": "I'm exaggerating. Calm down.",
+    "ko": "과장한 거야. 진정해."
+   }
+  ]
+ },
+ {
+  "q": "Don't bug Maria today. She's got a lot on her plate.",
+  "ko": "오늘은 마리아 건드리지 마. 할 일이 산더미야.",
+  "a": "Understood. I'll wait until things calm down.",
+  "w": [
+   {
+    "t": "On her plate? Then she must be eating.",
+    "re": "Not food. She's overloaded with work.",
+    "ko": "음식 아니야. 일이 너무 많아."
+   },
+   {
+    "t": "I'll bring her a fork, then.",
+    "re": "Please don't make it weirder.",
+    "ko": "더 이상하게 만들지 마."
+   }
+  ]
+ },
+ {
+  "q": "If you think I took your stapler, you're barking up the wrong tree.",
+  "ko": "내가 네 스테이플러 가져갔다고? 사람 잘못 봤어.",
+  "a": "Sorry. I just assumed because you sit nearby.",
+  "w": [
+   {
+    "t": "I don't see any tree, or any dog.",
+    "re": "It's a metaphor. You accused the wrong person.",
+    "ko": "비유야. 엉뚱한 사람을 의심한 거지."
+   },
+   {
+    "t": "Barking? I only bark at squirrels.",
+    "re": "Good for you. Now apologize.",
+    "ko": "잘했네. 이제 사과해."
+   }
+  ]
+ },
+ {
+  "q": "Yeah, we argued last year, but that's water under the bridge.",
+  "ko": "작년에 다퉜지만 이미 지난 일이야.",
+  "a": "Thanks. I'd love to start fresh, honestly.",
+  "w": [
+   {
+    "t": "Which bridge? The Brooklyn Bridge?",
+    "re": "Doesn't matter. It means it's in the past.",
+    "ko": "상관없어. 지난 일이라는 뜻이야."
+   },
+   {
+    "t": "The water must have been cold under there.",
+    "re": "No actual water. Just old news.",
+    "ko": "진짜 물은 없어. 그냥 지난 일이야."
+   }
+  ]
+ },
+ {
+  "q": "Notice how he keeps saying his talk was awful? He's fishing for compliments.",
+  "ko": "자기 발표가 별로였다고 계속 말하는 거 봤어? 칭찬받고 싶은 거야.",
+  "a": "Ha, I noticed. Should we give him one?",
+  "w": [
+   {
+    "t": "Fishing? I thought he was at a conference.",
+    "re": "He is. But he wants praise, not fish.",
+    "ko": "맞아. 근데 물고기 말고 칭찬을 원해."
+   },
+   {
+    "t": "Which fish does he want? Salmon?",
+    "re": "Praise. Not seafood. Keep up.",
+    "ko": "칭찬이야. 해산물 아니고. 따라와."
+   }
+  ]
+ },
+ {
+  "q": "The client rejected everything, so we're back to square one.",
+  "ko": "고객이 다 거절해서 원점이야.",
+  "a": "Ugh. All those late nights, for nothing.",
+  "w": [
+   {
+    "t": "Square one? Is that a room number?",
+    "re": "It's the starting point, not a room.",
+    "ko": "출발점이지 방 번호가 아니야."
+   },
+   {
+    "t": "I like squares. Can we draw one?",
+    "re": "Draw whatever. The project's still dead.",
+    "ko": "마음대로 그려. 프로젝트는 여전히 망했어."
+   }
+  ]
+ },
+ {
+  "q": "It's seven a.m. and I'd kill for a coffee right now.",
+  "ko": "아침 일곱 시인데 커피 한 잔이 간절해.",
+  "a": "Easy now. There's a café on the corner.",
+  "w": [
+   {
+    "t": "Please don't. Coffee isn't worth a crime.",
+    "re": "It's an exaggeration. Nobody's killing anyone.",
+    "ko": "과장이야. 아무도 안 죽여."
+   },
+   {
+    "t": "Who would you kill? I'll call the police.",
+    "re": "Relax. It's just caffeine withdrawal.",
+    "ko": "진정해. 그냥 카페인 부족이야."
+   }
+  ]
+ },
+ {
+  "q": "Getting laid off after ten years is a tough pill to swallow.",
+  "ko": "십 년 일하고 해고당하는 건 받아들이기 힘들어.",
+  "a": "I'm so sorry. That must be hard to accept.",
+  "w": [
+   {
+    "t": "Take it with water, it goes down easier.",
+    "re": "It's not medicine. It's a hard reality.",
+    "ko": "약이 아니야. 힘든 현실이야."
+   },
+   {
+    "t": "Which pill? I have a headache too.",
+    "re": "Not a real pill. Pay attention.",
+    "ko": "진짜 약 아니야. 집중해."
+   }
+  ]
+ },
+ {
+  "q": "Karaoke after work? I'm game if you are.",
+  "ko": "퇴근하고 노래방? 너만 괜찮으면 나도 좋아.",
+  "a": "Perfect. Prepare to be humbled by my singing.",
+  "w": [
+   {
+    "t": "Game? I thought we were singing tonight.",
+    "re": "I mean I'm up for it. Not a video game.",
+    "ko": "하겠다는 뜻이야. 비디오게임 아니고."
+   },
+   {
+    "t": "Which game? Chess or something else?",
+    "re": "It's karaoke. Nobody's playing chess.",
+    "ko": "노래방이야. 아무도 체스 안 둬."
+   }
+  ]
+ },
+ {
+  "q": "Don't take it personally. He snaps at everyone on Mondays.",
+  "ko": "기분 나빠하지 마. 걔는 월요일마다 다 쏘아붙여.",
+  "a": "Okay, good to know. I thought it was me.",
+  "w": [
+   {
+    "t": "Take it where? I'm not carrying it.",
+    "re": "It means don't feel hurt by it.",
+    "ko": "상처받지 말라는 뜻이야."
+   },
+   {
+    "t": "Sure, I'll take the personal one home.",
+    "re": "There's no personal one. It's an expression.",
+    "ko": "그런 거 없어. 표현이야."
+   }
+  ]
+ },
+ {
+  "q": "He says the dog ate his report, but I'm not buying it.",
+  "ko": "개가 보고서를 먹었다는데 난 안 믿어.",
+  "a": "Yeah, that excuse is older than the dog.",
+  "w": [
+   {
+    "t": "Buying what? Is the report for sale?",
+    "re": "Not for sale. I just don't believe him.",
+    "ko": "팔지 않아. 그냥 안 믿는 거야."
+   },
+   {
+    "t": "I'll buy it if the price is right.",
+    "re": "Then you're as gullible as the boss.",
+    "ko": "그럼 너도 사장만큼 잘 속네."
+   }
+  ]
+ },
+ {
+  "q": "It's a long shot, but it's worth a try.",
+  "ko": "가능성은 낮지만 해볼 만해.",
+  "a": "Agreed. What's the worst that could happen?",
+  "w": [
+   {
+    "t": "A long shot? Of whiskey or tequila?",
+    "re": "Wrong kind of shot. It means low odds.",
+    "ko": "그 샷 아니야. 가능성이 낮다는 거야."
+   },
+   {
+    "t": "I'm not good at taking long photographs.",
+    "re": "Not a photo. A slim chance.",
+    "ko": "사진 아니야. 희박한 가능성이야."
+   }
+  ]
+ },
+ {
+  "q": "The new intern totally stole the show at the pitch.",
+  "ko": "신입 인턴이 발표에서 주인공을 가로챘어.",
+  "a": "No kidding. Even the CEO was impressed.",
+  "w": [
+   {
+    "t": "Stole it? Call security, then!",
+    "re": "Nobody stole anything. She just impressed everybody.",
+    "ko": "아무것도 안 훔쳤어. 다들 감탄했을 뿐이야."
+   },
+   {
+    "t": "What show? I only watch it on weekends.",
+    "re": "Wrong show. Keep up with me.",
+    "ko": "그 쇼 아니야. 따라와."
+   }
+  ]
+ },
+ {
+  "q": "You call me messy? That's the pot calling the kettle black.",
+  "ko": "나더러 지저분하다고? 누가 누구한테.",
+  "a": "Okay, fair. We're both a disaster in the kitchen.",
+  "w": [
+   {
+    "t": "Pots and kettles aren't black. They're silver.",
+    "re": "Not really about cookware. It's about hypocrisy.",
+    "ko": "조리도구 얘기가 아니야. 위선 얘기야."
+   },
+   {
+    "t": "I'll buy a new black pot tomorrow.",
+    "re": "Buy whatever. You're still being a hypocrite.",
+    "ko": "뭐든 사. 넌 여전히 위선자야."
+   }
+  ]
+ },
+ {
+  "q": "He's a real go-getter. He'll run the place in five years.",
+  "ko": "걔는 정말 적극적이야. 오 년 안에 여기 맡을걸.",
+  "a": "Yeah, he'll probably be a manager by next year.",
+  "w": [
+   {
+    "t": "Where does he go to get things?",
+    "re": "It's a personality type, not a delivery service.",
+    "ko": "성격 유형이지 배달 서비스가 아니야."
+   },
+   {
+    "t": "Go-getter? Is that a delivery service?",
+    "re": "No, just a really ambitious person.",
+    "ko": "아니, 그냥 엄청 야심 찬 사람이야."
+   }
+  ]
+ },
+ {
+  "q": "He says he'll pay back the money by Friday. Yeah, right.",
+  "ko": "금요일까지 돈 갚는대. 그래, 과연.",
+  "a": "Exactly. I'd bet he forgets by tomorrow.",
+  "w": [
+   {
+    "t": "Right? Which hand? I'm confused.",
+    "re": "'Yeah, right' means I don't believe it.",
+    "ko": "'Yeah, right'는 안 믿는다는 뜻이야."
+   },
+   {
+    "t": "Good, then I'll expect cash on Friday.",
+    "re": "Dream on. That was sarcasm.",
+    "ko": "꿈 깨. 비꼰 거야."
+   }
+  ]
+ },
+ {
+  "q": "A winter coat for twenty bucks? That's a steal.",
+  "ko": "겨울 코트가 이십 달러? 거저네.",
+  "a": "Grab it before somebody else does.",
+  "w": [
+   {
+    "t": "Steal it? That's against the law.",
+    "re": "Not literally. It's just a great deal.",
+    "ko": "말 그대로가 아니야. 정말 싼 거야."
+   },
+   {
+    "t": "I won't steal anything, I'm honest.",
+    "re": "Good for you. It's a bargain.",
+    "ko": "잘했네. 싼 거래야."
+   }
+  ]
+ },
+ {
+  "q": "The results come out tomorrow. Fingers crossed.",
+  "ko": "결과가 내일 나와. 행운을 빌자.",
+  "a": "Same here. I've got everything crossed for you.",
+  "w": [
+   {
+    "t": "Why cross your fingers? Do they hurt?",
+    "re": "They're fine. It's for good luck.",
+    "ko": "멀쩡해. 행운을 비는 거야."
+   },
+   {
+    "t": "I can't cross mine. They're too stiff.",
+    "re": "Try. Luck won't cross them for you.",
+    "ko": "해봐. 행운이 대신 꼬아주진 않아."
+   }
+  ]
+ },
+ {
+  "q": "He's the black sheep of the family.",
+  "ko": "걔는 집안의 골칫덩이야.",
+  "a": "Poor guy. Families can be so judgmental.",
+  "w": [
+   {
+    "t": "Sheep? Do they have a farm?",
+    "re": "No farm. It means the odd one out.",
+    "ko": "농장 없어. 집안에서 따로 노는 사람이야."
+   },
+   {
+    "t": "Black sheep are rare. I'd love to see one.",
+    "re": "Not a real sheep. A family outcast.",
+    "ko": "진짜 양 아니야. 집안의 외톨이야."
+   }
+  ]
+ },
+ {
+  "q": "What was that actor's name again? Ugh, I'm drawing a blank.",
+  "ko": "그 배우 이름이 뭐였더라? 아, 생각이 안 나.",
+  "a": "Hold on, it's on the tip of my tongue.",
+  "w": [
+   {
+    "t": "Draw a blank what? A blank paper?",
+    "re": "No paper. My memory just went empty.",
+    "ko": "종이 아니야. 기억이 그냥 텅 비었어."
+   },
+   {
+    "t": "I can't draw. My art is terrible.",
+    "re": "Same. Nobody's drawing. Try to remember.",
+    "ko": "나도 그래. 아무도 안 그려. 기억해 봐."
+   }
+  ]
+ },
+ {
+  "q": "You bought lunch last week, I'll get it today. Let's call it even.",
+  "ko": "지난주에 네가 점심 샀으니 오늘은 내가 살게. 비긴 걸로 하자.",
+  "a": "Deal. Next time, though, it's on me again.",
+  "w": [
+   {
+    "t": "Even numbers are my favorite, actually.",
+    "re": "Not about numbers. It means we're square.",
+    "ko": "숫자 얘기 아니야. 서로 빚 없다는 거야."
+   },
+   {
+    "t": "Even what? I don't understand the number.",
+    "re": "There's no number. Just lunch.",
+    "ko": "숫자 없어. 그냥 점심이야."
+   }
+  ]
+ },
+ {
+  "q": "Don't try to fool him. He wasn't born yesterday.",
+  "ko": "그를 속일 생각 마. 호락호락하지 않아.",
+  "a": "Right, he's too sharp to fall for that.",
+  "w": [
+   {
+    "t": "Then when exactly was he born?",
+    "re": "Not the point. He's no fool.",
+    "ko": "핵심 아니야. 그는 바보가 아니야."
+   },
+   {
+    "t": "I know, his birthday is in June.",
+    "re": "That's not what it means. Listen.",
+    "ko": "그런 뜻 아니야. 잘 들어."
+   }
+  ]
+ },
+ {
+  "q": "Your date was a disaster? Spare me the details, I'm eating.",
+  "ko": "데이트가 망했다고? 자세한 건 말하지 마, 나 먹는 중이야.",
+  "a": "Fine, I'll keep it to the headlines.",
+  "w": [
+   {
+    "t": "Sure, here's every detail, in order.",
+    "re": "Did you hear anything I just said?",
+    "ko": "내가 방금 한 말 들었어?"
+   },
+   {
+    "t": "Spare what? I don't have spare change.",
+    "re": "Spare me, not your change. Skip the story.",
+    "ko": "네 잔돈 말고. 이야기는 건너뛰어."
+   }
+  ]
+ },
+ {
+  "q": "Out of the blue, she asked me to move in.",
+  "ko": "갑자기 그녀가 같이 살자고 했어.",
+  "a": "Whoa, that's sudden. What did you say?",
+  "w": [
+   {
+    "t": "Out of the blue? Was the sky cloudy?",
+    "re": "Sky's fine. It means unexpectedly.",
+    "ko": "하늘은 괜찮아. 갑자기라는 뜻이야."
+   },
+   {
+    "t": "She asked me to move in the blue room.",
+    "re": "No blue room. It's an expression.",
+    "ko": "파란 방 없어. 표현이야."
+   }
+  ]
+ },
+ {
+  "q": "I'm up to my ears in paperwork.",
+  "ko": "서류 일에 파묻혀 있어.",
+  "a": "Want me to take some of it off your hands?",
+  "w": [
+   {
+    "t": "Your ears? Can paper really reach there?",
+    "re": "It's an exaggeration. I'm just really busy.",
+    "ko": "과장이야. 그냥 엄청 바빠."
+   },
+   {
+    "t": "Please keep the paperwork away from your ears.",
+    "re": "Fine, it's on my desk, not my ears.",
+    "ko": "알았어, 귀가 아니라 책상 위야."
+   }
+  ]
+ },
+ {
+  "q": "Do me a solid and cover my shift Saturday.",
+  "ko": "부탁 하나만, 토요일 내 근무 좀 대신 서 줘.",
+  "a": "Fine, but you owe me a big one.",
+  "w": [
+   {
+    "t": "A solid what? Metal or rock?",
+    "re": "A solid means a favor. Not a material.",
+    "ko": "'solid'는 부탁이라는 뜻이야. 재료 아니고."
+   },
+   {
+    "t": "I'm liquid today. Ask me tomorrow.",
+    "re": "Funny. Still need an answer, though.",
+    "ko": "웃기네. 그래도 대답은 필요해."
+   }
+  ]
+ },
+ {
+  "q": "You want the old apartment back? That ship has sailed.",
+  "ko": "옛날 아파트를 되찾겠다고? 이미 늦었어.",
+  "a": "Yeah, I figured someone else moved in by now.",
+  "w": [
+   {
+    "t": "A ship? I'd love to take a cruise.",
+    "re": "Not a cruise. It means it's too late.",
+    "ko": "크루즈 아니야. 이미 늦었다는 뜻이야."
+   },
+   {
+    "t": "Which ship? I didn't see it leave.",
+    "re": "Nobody did. It's a metaphor.",
+    "ko": "아무도 못 봤어. 비유야."
+   }
+  ]
+ },
+ {
+  "q": "I'm not in the mood for your nonsense today.",
+  "ko": "오늘은 네 헛소리 들어줄 기분 아니야.",
+  "a": "Okay, okay. I'll give you some space.",
+  "w": [
+   {
+    "t": "What mood? I have all kinds of moods.",
+    "re": "Not the time for a mood chart.",
+    "ko": "기분 차트 볼 때가 아니야."
+   },
+   {
+    "t": "Nonsense? I only said hello to you.",
+    "re": "And I didn't ask for hellos either.",
+    "ko": "나도 인사 달라고 안 했어."
+   }
+  ]
+ },
+ {
+  "q": "Get out of here! You really got tickets to the finals?",
+  "ko": "말도 안 돼! 결승전 표를 진짜 구했어?",
+  "a": "I swear! I still can't believe it myself.",
+  "w": [
+   {
+    "t": "Okay, I'll leave right now, sorry.",
+    "re": "It means 'no way.' Not 'leave.'",
+    "ko": "'말도 안 돼'라는 뜻이야. 나가란 게 아니고."
+   },
+   {
+    "t": "Where should I get out to?",
+    "re": "Stay. I want to hear the story.",
+    "ko": "있어. 이야기 듣고 싶어."
+   }
+  ]
+ },
+ {
+  "q": "Thanks for covering for me. You owe me big time? No, I owe you big time.",
+  "ko": "대신 해줘서 고마워. 내가 크게 빚졌네.",
+  "a": "I know. Dinner's on you this weekend.",
+  "w": [
+   {
+    "t": "How big? A big time or a small one?",
+    "re": "Time isn't the measure. Dinner is.",
+    "ko": "시간이 기준이 아니야. 저녁이 기준이지."
+   },
+   {
+    "t": "Time? It's four o'clock right now.",
+    "re": "Not a clock question. A favor question.",
+    "ko": "시계 질문 아니야. 부탁 질문이야."
+   }
+  ]
+ },
+ {
+  "q": "I'm beat. Back-to-back meetings all day.",
+  "ko": "완전 지쳤어. 하루 종일 회의 연속이었어.",
+  "a": "Go home and crash. You earned it.",
+  "w": [
+   {
+    "t": "Beat? Did someone hit you today?",
+    "re": "Nobody hit me. I'm just exhausted.",
+    "ko": "아무도 안 쳤어. 그냥 기진맥진한 거야."
+   },
+   {
+    "t": "Who beat you? Was it a game?",
+    "re": "No game. Just meetings. Many meetings.",
+    "ko": "게임 아니야. 회의야. 많은 회의."
+   }
+  ]
+ },
+ {
+  "q": "Keep your shirt on! The train comes in two minutes.",
+  "ko": "진정해! 기차 이 분 뒤에 와.",
+  "a": "Sorry, I just hate being late.",
+  "w": [
+   {
+    "t": "It's freezing. Of course my shirt's on.",
+    "re": "It means don't get impatient. Not clothing advice.",
+    "ko": "참을성을 가지라는 뜻이야. 옷 얘기 아니고."
+   },
+   {
+    "t": "I'll put on my jacket too.",
+    "re": "Do whatever. The train's still two minutes away.",
+    "ko": "마음대로 해. 기차는 여전히 이 분 뒤야."
+   }
+  ]
+ },
+ {
+  "q": "Did you see his watch? That guy is loaded.",
+  "ko": "그 사람 시계 봤어? 완전 부자야.",
+  "a": "Yeah, and he tips like it, too.",
+  "w": [
+   {
+    "t": "Loaded with what? Boxes or bags?",
+    "re": "Money. Obviously. Keep up.",
+    "ko": "돈이지. 뻔하잖아. 따라와."
+   },
+   {
+    "t": "Loaded? Is he a truck driver?",
+    "re": "Truck drivers aren't always rich. Think again.",
+    "ko": "트럭 기사가 다 부자는 아니야. 다시 생각해."
+   }
+  ]
+ },
+ {
+  "q": "I can't make heads or tails of this contract.",
+  "ko": "이 계약서 도무지 이해가 안 돼.",
+  "a": "Same. We should have a lawyer look at it.",
+  "w": [
+   {
+    "t": "Heads or tails? Let's flip a coin.",
+    "re": "A coin won't explain the contract.",
+    "ko": "동전이 계약서를 설명해주진 않아."
+   },
+   {
+    "t": "The contract has no tails, only pages.",
+    "re": "Right. It just makes no sense.",
+    "ko": "맞아. 그냥 말이 안 돼."
+   }
+  ]
+ },
+ {
+  "q": "They lost my bag, and to add insult to injury, they charged me a fee.",
+  "ko": "가방도 잃어버리고, 설상가상으로 수수료까지 받았어.",
+  "a": "That's outrageous. Did you ask for a refund?",
+  "w": [
+   {
+    "t": "Insult? Did they call you names too?",
+    "re": "Not literally. They made a bad thing worse.",
+    "ko": "말 그대로 아니야. 나쁜 일을 더 나쁘게 했어."
+   },
+   {
+    "t": "Which injury? Was your hand hurt?",
+    "re": "No injury. Just a bad day.",
+    "ko": "다친 데 없어. 그냥 안 좋은 날이야."
+   }
+  ]
+ },
+ {
+  "q": "Who approves the budget? Honestly, that's above my pay grade.",
+  "ko": "예산은 누가 승인해? 솔직히 내 권한 밖이야.",
+  "a": "Got it. I'll ask someone higher up, then.",
+  "w": [
+   {
+    "t": "Pay grade? I get paid weekly, actually.",
+    "re": "Not about when you're paid. It's about authority.",
+    "ko": "언제 받느냐가 아니야. 권한 얘기야."
+   },
+   {
+    "t": "Then I'll pay for the grade myself.",
+    "re": "Please don't. Just find the right person.",
+    "ko": "그러지 마. 맞는 사람을 찾아."
+   }
+  ]
+ },
+ {
+  "q": "Hang in there, we're in the home stretch of this project.",
+  "ko": "조금만 더 버텨, 이 프로젝트 거의 끝이야.",
+  "a": "Good. I can almost smell the weekend.",
+  "w": [
+   {
+    "t": "Home stretch? Is that a yoga pose?",
+    "re": "It's the final part. Not exercise.",
+    "ko": "마지막 구간이야. 운동 아니고."
+   },
+   {
+    "t": "Let's stretch at home when we finish.",
+    "re": "Sure, but not until it's actually done.",
+    "ko": "그래, 근데 다 끝난 다음에."
+   }
+  ]
+ },
+ {
+  "q": "Dinner at eight Saturday? I'll be there with bells on.",
+  "ko": "토요일 여덟 시 저녁? 신나게 갈게.",
+  "a": "Great, it won't be the same without you.",
+  "w": [
+   {
+    "t": "Bells? I'll bring a gift instead.",
+    "re": "Not about gifts. It means I'm excited.",
+    "ko": "선물 얘기 아니야. 기대된다는 뜻이야."
+   },
+   {
+    "t": "Which bells? Church bells are too heavy.",
+    "re": "No bells. Just show up happy.",
+    "ko": "종 없어. 기쁘게 와."
+   }
+  ]
+ },
+ {
+  "q": "He cheated on his last three girlfriends. Wow, you really dodged a bullet.",
+  "ko": "걔 전 여친 셋을 다 속였대. 와, 큰일 피했네.",
+  "a": "Honestly, I know. I'm relieved it ended.",
+  "w": [
+   {
+    "t": "Dodge? I'm terrible at dodgeball.",
+    "re": "Wrong game. It means a narrow escape.",
+    "ko": "다른 게임이야. 아슬아슬하게 피했다는 거야."
+   },
+   {
+    "t": "A bullet? Were you in the army?",
+    "re": "No army. Just a lucky breakup.",
+    "ko": "군대 아니야. 운 좋은 이별이야."
+   }
+  ]
+ },
+ {
+  "q": "Is it just me, or is this meeting going nowhere?",
+  "ko": "나만 그래, 아니면 이 회의 진전이 없는 거야?",
+  "a": "It's not just you. We've said the same thing twice.",
+  "w": [
+   {
+    "t": "It's just you, because I'm very busy.",
+    "re": "Busy or not, the meeting's still stuck.",
+    "ko": "바쁘든 말든 회의는 여전히 제자리야."
+   },
+   {
+    "t": "Just me? No, there are five of us.",
+    "re": "I mean, do you feel it too?",
+    "ko": "너도 그렇게 느끼냐는 뜻이야."
+   }
+  ]
+ },
+ {
+  "q": "Just ask for a raise, it's easy.",
+  "ko": "그냥 월급 올려달라고 해, 쉬워.",
+  "a": "Easy for you to say. You're not the one asking.",
+  "w": [
+   {
+    "t": "Yes, it's easy. I'll ask for you.",
+    "re": "That's not what I meant at all.",
+    "ko": "내 뜻은 전혀 그게 아니야."
+   },
+   {
+    "t": "Great, I'll do it right now, then.",
+    "re": "Hold on. It's not that simple for me.",
+    "ko": "잠깐. 나한텐 그렇게 간단하지 않아."
+   }
+  ]
+ },
+ {
+  "q": "That was a complete disaster, pardon my French.",
+  "ko": "완전 대참사였어, 말이 거칠어서 미안.",
+  "a": "No worries. I'd have said worse, honestly.",
+  "w": [
+   {
+    "t": "Your French is very good, actually.",
+    "re": "I wasn't speaking French. It's a polite apology.",
+    "ko": "프랑스어 안 했어. 예의상 사과야."
+   },
+   {
+    "t": "Sorry, I only speak English and Korean.",
+    "re": "Neither of us speaks French here.",
+    "ko": "여기선 둘 다 프랑스어 못 해."
+   }
+  ]
+ },
+ {
+  "q": "Your dessert is on the house tonight.",
+  "ko": "오늘 디저트는 서비스예요.",
+  "a": "Really? That's so kind. Thank you.",
+  "w": [
+   {
+    "t": "On the house? Is it on the roof?",
+    "re": "No roof. It means it's free.",
+    "ko": "지붕 없어. 공짜라는 뜻이야."
+   },
+   {
+    "t": "I'll eat it at the house, then.",
+    "re": "Eat it wherever. It's on us.",
+    "ko": "어디서든 드세요. 저희가 쏠게요."
+   }
+  ]
+ },
+ {
+  "q": "Can I get you anything else? More coffee?",
+  "ko": "더 필요한 거 있으세요? 커피 더 드릴까요?",
+  "a": "No thanks, I'm all set. Just the check.",
+  "w": [
+   {
+    "t": "Set what? The table is already set.",
+    "re": "Not the table. It means I'm fine.",
+    "ko": "테이블 아니야. 괜찮다는 뜻이야."
+   },
+   {
+    "t": "Yes, set me up with more coffee.",
+    "re": "If that's a yes, then say yes.",
+    "ko": "그게 맞으면 그렇다고 해."
+   }
+  ]
+ },
+ {
+  "q": "Could you give me a hand moving this couch?",
+  "ko": "이 소파 옮기는 거 좀 도와줄래?",
+  "a": "Sure. Lift on three?",
+  "w": [
+   {
+    "t": "I can give you my left hand.",
+    "re": "I need your muscles, not your hand.",
+    "ko": "내겐 네 근육이 필요해, 손 말고."
+   },
+   {
+    "t": "Hands are expensive. Sorry, I can't.",
+    "re": "It's a favor, not a purchase.",
+    "ko": "부탁이지 구매가 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Let's cut to the chase. Why are you really here?",
+  "ko": "본론으로 들어가자. 진짜 왜 왔어?",
+  "a": "Fine. I need a favor, and it's big.",
+  "w": [
+   {
+    "t": "Chase what? I'm not running today.",
+    "re": "No running. It means get to the point.",
+    "ko": "달리기 아니야. 본론으로 가자는 뜻이야."
+   },
+   {
+    "t": "I didn't bring anything to cut with.",
+    "re": "Nobody's cutting anything. Just talk.",
+    "ko": "아무도 안 잘라. 그냥 말해."
+   }
+  ]
+ },
+ {
+  "q": "She's only twenty-two, but she's got a good head on her shoulders.",
+  "ko": "그녀는 스물둘이지만 생각이 깊어.",
+  "a": "Totally. She'll make smart choices on her own.",
+  "w": [
+   {
+    "t": "Her head is on her shoulders? Obviously.",
+    "re": "Obviously. It means she's sensible.",
+    "ko": "당연하지. 현명하다는 뜻이야."
+   },
+   {
+    "t": "Heads can't be good. They're just heads.",
+    "re": "They can, in this case. Think harder.",
+    "ko": "이 경우엔 될 수 있어. 더 생각해."
+   }
+  ]
+ },
+ {
+  "q": "No offense, but you look like you haven't slept in days.",
+  "ko": "기분 나쁘게 듣진 마, 며칠 못 잔 얼굴이야.",
+  "a": "None taken. I was up all night with the baby.",
+  "w": [
+   {
+    "t": "I'm offended. How dare you say that?",
+    "re": "That's why I said no offense.",
+    "ko": "그래서 기분 나쁘게 듣지 말라고 했잖아."
+   },
+   {
+    "t": "No problem, I'll sleep with no offense.",
+    "re": "Sleep is exactly what you need.",
+    "ko": "잠이야말로 네게 필요한 거야."
+   }
+  ]
+ },
+ {
+  "q": "Well, look who finally decided to show up.",
+  "ko": "오, 드디어 오셨네.",
+  "a": "Traffic was awful. I swear I left early.",
+  "w": [
+   {
+    "t": "I'm looking at you. Hello, how are you?",
+    "re": "That was sarcasm. You're very late.",
+    "ko": "비꼰 거야. 너 엄청 늦었어."
+   },
+   {
+    "t": "I decided to show up at noon, sorry.",
+    "re": "Noon? It's almost three. Wow.",
+    "ko": "정오? 거의 세 시야. 와."
+   }
+  ]
+ },
+ {
+  "q": "Don't worry about the audit. It's not my first rodeo.",
+  "ko": "감사 걱정 마. 나 처음 하는 거 아니야.",
+  "a": "Good. I feel better with you running it.",
+  "w": [
+   {
+    "t": "Rodeo? I love cowboys and horses.",
+    "re": "Not about cowboys. It means I've done this before.",
+    "ko": "카우보이 얘기 아니야. 해본 적 있다는 뜻이야."
+   },
+   {
+    "t": "Which rodeo? I've never been to one.",
+    "re": "Never mind. I know what I'm doing.",
+    "ko": "신경 꺼. 나 뭘 하는지 알아."
+   }
+  ]
+ },
+ {
+  "q": "You're killing me. You forgot the tickets again?",
+  "ko": "미치겠다. 표를 또 두고 왔어?",
+  "a": "I know, I know. I'll run back and grab them.",
+  "w": [
+   {
+    "t": "I'm not killing you, I promise.",
+    "re": "Not literal. I'm just very frustrated.",
+    "ko": "말 그대로 아니야. 그냥 너무 답답해."
+   },
+   {
+    "t": "I'm sorry, should I call a doctor?",
+    "re": "No doctor. Just go get the tickets.",
+    "ko": "의사 말고. 표나 가져와."
+   }
+  ]
+ },
+ {
+  "q": "So will they actually fix the road? That's the million-dollar question.",
+  "ko": "그럼 도로를 진짜 고칠까? 그게 가장 큰 의문이지.",
+  "a": "Doubt it. They've been promising for years.",
+  "w": [
+   {
+    "t": "A million dollars? Can I get some?",
+    "re": "It's the key question, not a prize.",
+    "ko": "핵심 질문이지 상금이 아니야."
+   },
+   {
+    "t": "I only have a thousand dollars, sorry.",
+    "re": "Keep it. Nobody's asking for your money.",
+    "ko": "넣어 둬. 아무도 네 돈 안 달래."
+   }
+  ]
+ }
+]

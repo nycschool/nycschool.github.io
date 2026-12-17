@@ -1660,3 +1660,13 @@
 - 2026-12-17 미고PO6: 학교 사물함 열기 버튼 삭제(코드는 그대로)
 - 2026-12-17 미고PO6: 미션 목표 카드 번역을 처음엔 접어 둠('번역보기'), talk.js v26
 - 2026-12-17 미고PO6: 로그아웃하면 ns-welcomed도 지움(다시 들어와도 메이가 안 오던 것), account.js v9
+- ET4(2026-12-17): /leveltest/ 결과를 PLATINUM I(20단계)까지(사용자: 별도 테스트는 플래티넘까지). LEVEL.placeStep(res,20), 게임 교무실은 GOLD I까지 그대로. level.js v7
+- ET4(2026-12-17): /leveltest/ 6문제로 IRON IV~DIAMOND I(사용자 선택: 맞히면 어렵게·틀리면 쉽게). 추정 단계 14에서 시작 ±8·4·2·1·1·1(1~28 안), 그 단계에 맞는 문제 수준. 새 문제 플래티넘 100·에메랄드 100·다이아몬드 98(tools/leveltest/plat·emerald·diamond.json → leveltest/extra.js, 나중에 승급전에도 씀). 게임 교무실 테스트는 그대로
+- 2026-12-17 0.501 배포: 미고PO6 다른 층 미션 인물이 말 걸던 것·대화 X 뒤 방향키 안 먹던 것 고침(talk.js v25), ET4 /leveltest/ 적응형 6문제 IRON IV~DIAMOND I(leveltest/extra.js v1)(배포 세션)
+- ET4(2026-12-17): /leveltest/ 다시 고등학생 수준 IRON IV~GOLD I(사용자): 6문제, 앞 5문제 맞히면 어렵게·틀리면 쉽게(e=8, ±4·2·1·1·1), 6번째는 늘 수능 대화 문제(수능 단어 100개, tools/leveltest/suneung.json → leveltest/extra.js v2), 수능 맞혀야 GOLD I. 플래티넘·에메랄드·다이아몬드 문제(json)는 나중 승급전용으로 둠
+- 2026-12-17 0.502 배포: ET4 /leveltest/ 고등학생 수준 IRON IV~GOLD I로 되돌림·6번째 수능 대화 문제(leveltest/extra.js v2)(배포 세션)
+- 수능영어시험테스트(2026-12-17): 수능 영어 점수 예측 페이지 /csat/ 새로 만듦(사용자 요청: /leveltest/ 복제, 10문제). 문제 모음은 /leveltest/와 같음, 결과는 예상 점수(0~100)·등급·범위. csat/index.html
+- 수능영어시험테스트(2026-12-17): /csat/ 문제를 수능 수준 모음(골드 8·10, 플래티넘 300개)에서 10문제 랜덤으로, 결과를 등급 범위(예: 2~3등급)로만(사용자 선택: 계산 D 답 10개 전체 확률 계산). 점수·게임 레벨 표시 없앰. 모의 계산 도구 tools/leveltest/csat_sim.js
+- 수능영어시험테스트(2026-12-17): /csat/ 결과를 가능성 높은 이웃 두 등급만(예: 2~3등급, 5등급 아래는 '5등급 이하'·'4등급 이하'로 묶음)으로 좁힘(사용자 선택 D)
+- 수능영어시험테스트(2026-12-17): main 합칠 때 leveltest/extra.js에서 플래티넘이 빠져, /csat/ 전용 csat/questions.js(플래티넘 100, build.js가 plat.json으로 만듦)를 읽게 함. 300개 그대로
+- 2026-12-17 0.503 배포: 수능영어시험테스트 새 페이지 /csat/(수능 영어 등급 예측 10문제)(배포 세션)

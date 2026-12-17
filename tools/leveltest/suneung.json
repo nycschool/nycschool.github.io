@@ -1,0 +1,1802 @@
+[
+ {
+  "q": "Don't pick at that bruise; you'll only aggravate it.",
+  "ko": "그 멍 건드리지 마, 더 악화시킬 뿐이야.",
+  "a": "Okay, so touching it will make it worse.",
+  "w": [
+   {
+    "t": "Okay, so touching it will make it heal faster.",
+    "re": "Aggravate means worse, not better. Basic stuff.",
+    "ko": "aggravate는 더 나빠진다는 뜻이야. 기본이잖아."
+   },
+   {
+    "t": "Okay, so I should show it to everyone.",
+    "re": "I said leave it alone, not put it on display.",
+    "ko": "건드리지 말랬지, 전시하라곤 안 했어."
+   }
+  ],
+  "word": "aggravate"
+ },
+ {
+  "q": "I'm inclined to believe you, but I still need a note from your parent.",
+  "ko": "널 믿고 싶긴 한데, 그래도 부모님 확인서가 필요해.",
+  "a": "So you probably believe me, but rules are rules.",
+  "w": [
+   {
+    "t": "So you refuse to believe me at all.",
+    "re": "Inclined means leaning toward. I'm leaning your way.",
+    "ko": "inclined는 쪽으로 기운다는 뜻. 네 쪽이야."
+   },
+   {
+    "t": "So I don't need any note from anyone.",
+    "re": "The 'but' kind of ruins that theory.",
+    "ko": "'but' 때문에 그 가설은 망했네."
+   }
+  ],
+  "word": "incline"
+ },
+ {
+  "q": "Persevere through the first month, and the schedule will start to feel normal.",
+  "ko": "첫 달을 끈기 있게 버티면 시간표가 익숙해질 거야.",
+  "a": "I'll keep going even when it's hard, then.",
+  "w": [
+   {
+    "t": "I'll quit early if it feels hard, then.",
+    "re": "Persevere means the opposite of quit.",
+    "ko": "persevere는 포기의 반대야."
+   },
+   {
+    "t": "I'll change my schedule every single week, then.",
+    "re": "That's not perseverance, that's chaos.",
+    "ko": "그건 끈기가 아니라 혼돈이야."
+   }
+  ],
+  "word": "persevere"
+ },
+ {
+  "q": "Please don't disrupt the assembly by walking in after it starts.",
+  "ko": "시작한 뒤에 들어와서 조회를 방해하지는 마.",
+  "a": "Got it, I'll come early so I don't interrupt.",
+  "w": [
+   {
+    "t": "Got it, I'll come late so I can interrupt.",
+    "re": "Disrupt is the thing I'm asking you NOT to do.",
+    "ko": "disrupt는 하지 말라는 그 행동이야."
+   },
+   {
+    "t": "Got it, I'll skip the assembly altogether.",
+    "re": "Skipping is a different problem. Same teacher, though.",
+    "ko": "빼먹는 건 또 다른 문제야."
+   }
+  ],
+  "word": "disrupt"
+ },
+ {
+  "q": "The deadline was prolonged by two days, so you're off the hook.",
+  "ko": "마감이 이틀 연장됐으니 넌 한시름 놨어.",
+  "a": "Great, I have two extra days to finish.",
+  "w": [
+   {
+    "t": "Great, I lost two days, so I'm late.",
+    "re": "Prolonged means extended. You gained time.",
+    "ko": "prolonged는 늘어났다는 뜻. 시간이 생겼어."
+   },
+   {
+    "t": "Great, the deadline moved two days earlier.",
+    "re": "Wrong direction. Later, not earlier.",
+    "ko": "방향이 반대야. 늦춰졌지 당겨진 게 아냐."
+   }
+  ],
+  "word": "prolong"
+ },
+ {
+  "q": "Printed yearbooks may go extinct someday, now that everything's digital.",
+  "ko": "이제 다 디지털이니 종이 졸업앨범은 언젠가 멸종할지도 몰라.",
+  "a": "So paper yearbooks might disappear completely.",
+  "w": [
+   {
+    "t": "So paper yearbooks might become more common.",
+    "re": "Extinct means gone for good. Not trending up.",
+    "ko": "extinct는 영영 사라진다는 뜻이야."
+   },
+   {
+    "t": "So digital yearbooks might get printed twice.",
+    "re": "Not the point. The paper ones are fading.",
+    "ko": "요점은 종이 앨범이 사라진다는 거야."
+   }
+  ],
+  "word": "extinct"
+ },
+ {
+  "q": "The school gets a subsidy from the city, so lunch costs less than you'd think.",
+  "ko": "학교는 시 보조금을 받아서 점심값이 생각보다 싸.",
+  "a": "So the city's money helps keep lunch cheap.",
+  "w": [
+   {
+    "t": "So the school pays the city for lunch money.",
+    "re": "Subsidy flows toward the school, not away.",
+    "ko": "보조금은 학교 쪽으로 들어와."
+   },
+   {
+    "t": "So lunch costs more because of the city.",
+    "re": "Backwards. Help from the city lowers the price.",
+    "ko": "반대야. 시 지원이 가격을 낮춰."
+   }
+  ],
+  "word": "subsidy"
+ },
+ {
+  "q": "Try to emulate students who finish their homework before dinner.",
+  "ko": "저녁 전에 숙제 끝내는 학생들을 본받아 봐.",
+  "a": "Okay, so I should follow their good example.",
+  "w": [
+   {
+    "t": "Okay, so I should avoid students who finish early.",
+    "re": "Emulate means copy the good example, not dodge it.",
+    "ko": "emulate는 본받는 거야, 피하는 게 아냐."
+   },
+   {
+    "t": "Okay, so I should do their homework for them.",
+    "re": "Emulate their habit, not their assignments.",
+    "ko": "습관을 본받으라는 거지 숙제를 하란 게 아냐."
+   }
+  ],
+  "word": "emulate"
+ },
+ {
+  "q": "A rude joke can provoke an argument faster than you'd expect.",
+  "ko": "무례한 농담은 생각보다 빨리 말다툼을 일으켜.",
+  "a": "So an insulting joke can start a fight quickly.",
+  "w": [
+   {
+    "t": "So a rude joke can stop an argument.",
+    "re": "Provoke means to start trouble. Not end it.",
+    "ko": "provoke는 불씨를 만든다는 거야."
+   },
+   {
+    "t": "So arguments are always caused by good jokes.",
+    "re": "Said 'rude,' not 'good.'",
+    "ko": "'무례한'이라고 했지 '좋은'이라고 안 했어."
+   }
+  ],
+  "word": "provoke"
+ },
+ {
+  "q": "This backpack is versatile; it turns into a gym bag in seconds.",
+  "ko": "이 가방은 다용도야, 몇 초 만에 체육 가방으로 변해.",
+  "a": "So it works for many different uses.",
+  "w": [
+   {
+    "t": "So it only works as a gym bag.",
+    "re": "Versatile means many uses. Not just one.",
+    "ko": "versatile은 여러 용도라는 뜻이야."
+   },
+   {
+    "t": "So it takes several minutes to change shape.",
+    "re": "I said seconds. Listen better.",
+    "ko": "몇 초라고 했어. 잘 들어."
+   }
+  ],
+  "word": "versatile"
+ },
+ {
+  "q": "Stuyvesant has real prestige, but that doesn't make it right for everyone.",
+  "ko": "스타이브슨트는 명성이 대단하지만 모두에게 맞는 건 아니야.",
+  "a": "So it's highly respected, but not perfect for all.",
+  "w": [
+   {
+    "t": "So it's unknown, and perfect for everyone.",
+    "re": "Prestige means respect. Not unknown.",
+    "ko": "prestige는 명성이야. 무명이 아냐."
+   },
+   {
+    "t": "So it has no reputation but suits everyone.",
+    "re": "Both halves are backward.",
+    "ko": "앞뒤 다 틀렸어."
+   }
+  ],
+  "word": "prestige"
+ },
+ {
+  "q": "Please retain your receipt; you'll need it for any return.",
+  "ko": "영수증은 보관해 둬, 반품하려면 필요해.",
+  "a": "Okay, I'll keep the receipt in case I return it.",
+  "w": [
+   {
+    "t": "Okay, I'll throw away the receipt right now.",
+    "re": "Retain means keep. Throwing it out defeats the point.",
+    "ko": "retain은 보관하는 거야. 버리면 의미 없지."
+   },
+   {
+    "t": "Okay, I'll return the receipt to the store.",
+    "re": "The receipt stays with you.",
+    "ko": "영수증은 네가 가지고 있는 거야."
+   }
+  ],
+  "word": "retain"
+ },
+ {
+  "q": "Never fabricate an excuse; the front office hears them all.",
+  "ko": "변명을 지어내지 마, 행정실은 별별 걸 다 들어 봤어.",
+  "a": "Okay, so I shouldn't invent a fake excuse.",
+  "w": [
+   {
+    "t": "Okay, so a made-up excuse always works here.",
+    "re": "Fabricate means invent. We've heard them all.",
+    "ko": "fabricate는 지어내는 거야. 다 들어 봤다고."
+   },
+   {
+    "t": "Okay, so I should bring a real fabric sample.",
+    "re": "Different word, different joke.",
+    "ko": "다른 단어야, 다른 농담이고."
+   }
+  ],
+  "word": "fabricate"
+ },
+ {
+  "q": "Dealing with school bureaucracy means a form for almost everything.",
+  "ko": "학교 관료주의는 거의 모든 일에 서류가 필요하다는 뜻이야.",
+  "a": "So there are lots of forms and official steps.",
+  "w": [
+   {
+    "t": "So everything gets done with no paperwork.",
+    "re": "Bureaucracy is the paperwork. Lots of it.",
+    "ko": "bureaucracy가 바로 서류 더미야."
+   },
+   {
+    "t": "So I'll get a form only for emergencies.",
+    "re": "Almost everything, I said.",
+    "ko": "거의 모든 일이라고 했어."
+   }
+  ],
+  "word": "bureaucracy"
+ },
+ {
+  "q": "The criteria for the scholarship are on the website, so read them carefully.",
+  "ko": "장학금 기준은 웹사이트에 있으니 꼼꼼히 읽어 봐.",
+  "a": "Okay, I'll check the requirements online.",
+  "w": [
+   {
+    "t": "Okay, I'll check the prices online.",
+    "re": "Criteria are standards, not prices.",
+    "ko": "criteria는 기준이지 가격이 아냐."
+   },
+   {
+    "t": "Okay, I'll read only the first line.",
+    "re": "Carefully means all of it.",
+    "ko": "꼼꼼히라면 전부 읽는 거야."
+   }
+  ],
+  "word": "criteria"
+ },
+ {
+  "q": "Plants thrive in the science room because the windows face south.",
+  "ko": "창이 남향이라 과학실에선 식물이 잘 자라.",
+  "a": "So the plants grow well in there.",
+  "w": [
+   {
+    "t": "So the plants die quickly in there.",
+    "re": "Thrive means flourish. They're healthy.",
+    "ko": "thrive는 잘 자란다는 뜻이야."
+   },
+   {
+    "t": "So the windows grow in the plants.",
+    "re": "Close, but reversed. Plants grow, not windows.",
+    "ko": "창문이 자라는 게 아냐."
+   }
+  ],
+  "word": "thrive"
+ },
+ {
+  "q": "Their trip was spontaneous; they decided on the subway and went.",
+  "ko": "그 애들 여행은 즉흥적이었어, 지하철에서 정하고 바로 갔거든.",
+  "a": "So they didn't plan it at all.",
+  "w": [
+   {
+    "t": "So they planned it for several months.",
+    "re": "Spontaneous means unplanned. Subway decision.",
+    "ko": "spontaneous는 계획 없다는 뜻이야."
+   },
+   {
+    "t": "So they never actually went anywhere.",
+    "re": "They went. Just without a plan.",
+    "ko": "갔어. 계획만 없었지."
+   }
+  ],
+  "word": "spontaneous"
+ },
+ {
+  "q": "My conscience wouldn't let me ignore a lost wallet, so I turned it in.",
+  "ko": "양심상 잃어버린 지갑을 못 본 척할 수 없어서 신고했어.",
+  "a": "So your sense of right made you return it.",
+  "w": [
+   {
+    "t": "So you kept the wallet since nobody saw.",
+    "re": "Conscience is that inner voice. It said return.",
+    "ko": "conscience가 돌려주라고 했어."
+   },
+   {
+    "t": "So you bought a new wallet for yourself.",
+    "re": "Not about shopping. Think moral.",
+    "ko": "쇼핑 얘기가 아냐. 도덕이야."
+   }
+  ],
+  "word": "conscience"
+ },
+ {
+  "q": "It rained for five consecutive days, and the field is still soaked.",
+  "ko": "닷새 연속으로 비가 와서 운동장이 아직도 흠뻑 젖어 있어.",
+  "a": "So it rained five days in a row.",
+  "w": [
+   {
+    "t": "So it rained once and stopped for five days.",
+    "re": "Consecutive means in a row. No breaks.",
+    "ko": "consecutive는 연속이라는 뜻. 쉬는 날 없이."
+   },
+   {
+    "t": "So it rained only on weekends this month.",
+    "re": "Five in a row, not weekends only.",
+    "ko": "주말만이 아니라 닷새 연속이야."
+   }
+  ],
+  "word": "consecutive"
+ },
+ {
+  "q": "That neon jacket is conspicuous; you'll be seen from a block away.",
+  "ko": "그 네온 재킷은 눈에 띄어, 한 블록 밖에서도 보일 거야.",
+  "a": "So everybody will easily notice it.",
+  "w": [
+   {
+    "t": "So nobody will ever notice that jacket.",
+    "re": "Conspicuous means easy to see. Very.",
+    "ko": "conspicuous는 눈에 잘 띈다는 뜻이야."
+   },
+   {
+    "t": "So it's hidden from a block away.",
+    "re": "A block away, you'd still see it.",
+    "ko": "한 블록 밖에서도 보인다니까."
+   }
+  ],
+  "word": "conspicuous"
+ },
+ {
+  "q": "We have a conventional schedule: first bell at eight, last at three.",
+  "ko": "여긴 평범한 시간표야, 첫 종은 여덟 시, 마지막은 세 시.",
+  "a": "So it's a normal, traditional timetable.",
+  "w": [
+   {
+    "t": "So it's a very strange and unusual timetable.",
+    "re": "Conventional means ordinary. Nothing wild.",
+    "ko": "conventional은 평범한 전통적인 거야."
+   },
+   {
+    "t": "So the bells ring randomly all day.",
+    "re": "Eight and three. Pretty regular.",
+    "ko": "여덟 시와 세 시. 꽤 규칙적이지."
+   }
+  ],
+  "word": "conventional"
+ },
+ {
+  "q": "Your story doesn't correspond with what the security camera shows.",
+  "ko": "네 얘기는 보안 카메라 영상과 일치하지 않아.",
+  "a": "So my story doesn't match the video.",
+  "w": [
+   {
+    "t": "So my story matches the video perfectly.",
+    "re": "Correspond means match. It doesn't, here.",
+    "ko": "correspond는 일치다. 안 맞는다는 거야."
+   },
+   {
+    "t": "So the camera needs to hear my story.",
+    "re": "Cameras don't listen. They record.",
+    "ko": "카메라는 듣지 않고 녹화해."
+   }
+  ],
+  "word": "correspond"
+ },
+ {
+  "q": "I advocate for more green space on campus, but the budget is tiny.",
+  "ko": "난 캠퍼스에 녹지를 늘리자고 옹호하는데 예산이 너무 적어.",
+  "a": "So you support the idea of more green space.",
+  "w": [
+   {
+    "t": "So you oppose the idea of more green space.",
+    "re": "Advocate means support. Opposite of oppose.",
+    "ko": "advocate는 지지하는 거야."
+   },
+   {
+    "t": "So you spend a tiny budget on lawn chairs.",
+    "re": "Not what I said. Support, not spend.",
+    "ko": "지출 얘기가 아냐."
+   }
+  ],
+  "word": "advocate"
+ },
+ {
+  "q": "You can't justify being late four times just by blaming the subway.",
+  "ko": "지하철 탓만으로 네 번 지각을 정당화할 순 없어.",
+  "a": "So blaming the subway isn't a good enough reason.",
+  "w": [
+   {
+    "t": "So blaming the subway is a perfect reason.",
+    "re": "Justify means defend. Four times? No.",
+    "ko": "justify는 정당화야. 네 번은 무리."
+   },
+   {
+    "t": "So the subway never runs late at all.",
+    "re": "I didn't say that. Just not enough.",
+    "ko": "그런 말 안 했어. 충분하지 않다는 거야."
+   }
+  ],
+  "word": "justify"
+ },
+ {
+  "q": "A vitamin deficiency can make you tired, so don't skip lunch every day.",
+  "ko": "비타민 결핍은 피곤하게 만들 수 있으니 매일 점심 거르지 마.",
+  "a": "So not getting enough vitamins makes me tired.",
+  "w": [
+   {
+    "t": "So too many vitamins make me tired.",
+    "re": "Deficiency means lack, not excess.",
+    "ko": "deficiency는 부족이야, 과다가 아냐."
+   },
+   {
+    "t": "So lunch is the only cure for tired.",
+    "re": "Not the only one. It's just one factor.",
+    "ko": "유일한 치료는 아냐."
+   }
+  ],
+  "word": "deficiency"
+ },
+ {
+  "q": "That was a deliberate move; she knew exactly what she was doing.",
+  "ko": "그건 의도적인 행동이었어, 걔는 자기가 뭘 하는지 정확히 알았어.",
+  "a": "So she did it on purpose.",
+  "w": [
+   {
+    "t": "So it was just an accident.",
+    "re": "Deliberate is the opposite of accident.",
+    "ko": "deliberate는 사고의 반대야."
+   },
+   {
+    "t": "So she had no idea what she was doing.",
+    "re": "'Knew exactly.' Read it again.",
+    "ko": "'정확히 알았다'고 했어."
+   }
+  ],
+  "word": "deliberate"
+ },
+ {
+  "q": "The merit of this plan is simple: it costs nothing and takes ten minutes.",
+  "ko": "이 계획의 장점은 간단해, 돈이 안 들고 십 분이면 돼.",
+  "a": "So the plan's good point is its low cost.",
+  "w": [
+   {
+    "t": "So the plan's biggest flaw is its low cost.",
+    "re": "Merit means advantage. Free is a plus.",
+    "ko": "merit은 장점이야. 공짜는 플러스지."
+   },
+   {
+    "t": "So the plan takes ten hours and costs plenty.",
+    "re": "Ten minutes and nothing. Not hours.",
+    "ko": "십 분이고 공짜야."
+   }
+  ],
+  "word": "merit"
+ },
+ {
+  "q": "The school will designate one door for entry during the renovation.",
+  "ko": "학교는 공사 중 출입용으로 문 하나를 지정할 거야.",
+  "a": "So one door will be officially chosen for entering.",
+  "w": [
+   {
+    "t": "So every door will be closed to everyone.",
+    "re": "Designate means assign. One door stays open.",
+    "ko": "designate는 지정이야. 한 문은 열려."
+   },
+   {
+    "t": "So the school will paint one door red.",
+    "re": "Not about paint. About assignment.",
+    "ko": "페인트가 아니라 지정이야."
+   }
+  ],
+  "word": "designate"
+ },
+ {
+  "q": "A short walk can alleviate a headache, at least a little.",
+  "ko": "잠깐 걷는 건 두통을 완화할 수 있어, 적어도 조금은.",
+  "a": "So walking might ease the pain somewhat.",
+  "w": [
+   {
+    "t": "So walking will make the pain much worse.",
+    "re": "Alleviate means ease. Walking helps a bit.",
+    "ko": "alleviate는 덜어 주는 거야."
+   },
+   {
+    "t": "So walking cures every headache forever.",
+    "re": "'At least a little.' Not forever.",
+    "ko": "'적어도 조금'이라고 했어."
+   }
+  ],
+  "word": "alleviate"
+ },
+ {
+  "q": "Don't ascribe every bad grade to the teacher; sometimes it's the studying.",
+  "ko": "나쁜 성적마다 선생님 탓으로 돌리지 마, 가끔은 공부가 문제야.",
+  "a": "So I shouldn't blame the teacher for everything.",
+  "w": [
+   {
+    "t": "So I should blame the teacher for everything.",
+    "re": "Ascribe means blame, and I said don't.",
+    "ko": "ascribe는 탓하는 거고 하지 말라고 했어."
+   },
+   {
+    "t": "So the studying always causes good grades.",
+    "re": "Studying matters. Not the point here.",
+    "ko": "여긴 요점이 아냐."
+   }
+  ],
+  "word": "ascribe"
+ },
+ {
+  "q": "There's a nuance in his tone; he's joking, not complaining.",
+  "ko": "그 애 말투엔 미묘한 차이가 있어, 불평이 아니라 농담하는 거야.",
+  "a": "So I should notice the subtle difference in tone.",
+  "w": [
+   {
+    "t": "So I should take every word literally.",
+    "re": "Nuance is subtle meaning. Literal misses it.",
+    "ko": "nuance는 미묘한 뜻이야. 문자 그대로면 놓쳐."
+   },
+   {
+    "t": "So his tone means he's very angry.",
+    "re": "Joking, not angry. Reread.",
+    "ko": "화난 게 아니라 농담이야."
+   }
+  ],
+  "word": "nuance"
+ },
+ {
+  "q": "The crowd began to disperse once the fire drill ended.",
+  "ko": "소방 훈련이 끝나자 사람들이 흩어지기 시작했어.",
+  "a": "So the crowd spread out and left.",
+  "w": [
+   {
+    "t": "So the crowd gathered closer together.",
+    "re": "Disperse means scatter. Not gather.",
+    "ko": "disperse는 흩어진다는 뜻."
+   },
+   {
+    "t": "So the fire drill started again.",
+    "re": "It ended. The crowd left.",
+    "ko": "끝났고, 사람들은 떠났어."
+   }
+  ],
+  "word": "disperse"
+ },
+ {
+  "q": "The optimal time to study is when you're alert, not midnight.",
+  "ko": "공부하기 최적의 시간은 정신이 맑을 때지, 자정이 아니야.",
+  "a": "So the best time is when I'm alert.",
+  "w": [
+   {
+    "t": "So the worst time is when I'm alert.",
+    "re": "Optimal means best. Alert is best.",
+    "ko": "optimal은 최고라는 뜻이야."
+   },
+   {
+    "t": "So midnight is always the best time.",
+    "re": "I said not midnight.",
+    "ko": "자정은 아니라고 했어."
+   }
+  ],
+  "word": "optimal"
+ },
+ {
+  "q": "Stage fright can paralyze even the best singers on opening night.",
+  "ko": "무대 공포는 개막일 밤 최고의 가수조차 얼어붙게 만들 수 있어.",
+  "a": "So fear can make even great singers freeze.",
+  "w": [
+   {
+    "t": "So fear makes the best singers perform better.",
+    "re": "Paralyze means freeze. Not improve.",
+    "ko": "paralyze는 얼어붙는다는 뜻이야."
+   },
+   {
+    "t": "So great singers never feel nervous at all.",
+    "re": "Even great ones do. That's the point.",
+    "ko": "그게 요점이야."
+   }
+  ],
+  "word": "paralyze"
+ },
+ {
+  "q": "Dust and trash will accumulate in lockers if nobody cleans them.",
+  "ko": "아무도 안 치우면 사물함에 먼지랑 쓰레기가 쌓일 거야.",
+  "a": "So things pile up if they aren't cleaned.",
+  "w": [
+   {
+    "t": "So lockers stay spotless without any cleaning.",
+    "re": "Accumulate means pile up. Not vanish.",
+    "ko": "accumulate는 쌓인다는 뜻이야."
+   },
+   {
+    "t": "So the trash will vanish by itself.",
+    "re": "Magic trash removal isn't a thing.",
+    "ko": "마법처럼 안 사라져."
+   }
+  ],
+  "word": "accumulate"
+ },
+ {
+  "q": "Skeptics call him pessimistic, but he just expects problems before they happen.",
+  "ko": "회의론자들은 그를 비관적이라고 하지만, 그냥 문제가 일어나기 전에 예상할 뿐이야.",
+  "a": "So he tends to expect the worst.",
+  "w": [
+   {
+    "t": "So he always expects wonderful things.",
+    "re": "Pessimistic is the opposite of hopeful.",
+    "ko": "pessimistic은 낙관의 반대야."
+   },
+   {
+    "t": "So he's the happiest person at school.",
+    "re": "Not exactly. He expects trouble.",
+    "ko": "아니, 그는 문제를 예상하는 사람이야."
+   }
+  ],
+  "word": "pessimistic"
+ },
+ {
+  "q": "The tutoring is an enhancement, not a replacement for regular classes.",
+  "ko": "과외는 정규 수업을 대체하는 게 아니라 향상시키는 거야.",
+  "a": "So it improves my classes without replacing them.",
+  "w": [
+   {
+    "t": "So it replaces my regular classes completely.",
+    "re": "Enhancement adds. It doesn't replace.",
+    "ko": "enhancement는 더하는 거지 대체가 아냐."
+   },
+   {
+    "t": "So tutoring makes classes shorter somehow.",
+    "re": "Not shorter, just better.",
+    "ko": "짧아지는 게 아니라 나아지는 거야."
+   }
+  ],
+  "word": "enhancement"
+ },
+ {
+  "q": "The doctor will prescribe rest, not pills, for that kind of cold.",
+  "ko": "그런 감기엔 의사가 약이 아니라 휴식을 처방할 거야.",
+  "a": "So the doctor will order rest instead of medicine.",
+  "w": [
+   {
+    "t": "So the doctor will order pills instead of rest.",
+    "re": "Prescribe rest, not pills. It's in the sentence.",
+    "ko": "휴식이야, 약이 아니라."
+   },
+   {
+    "t": "So I'll prescribe the doctor some rest.",
+    "re": "The doctor prescribes to you.",
+    "ko": "의사가 너한테 처방하는 거야."
+   }
+  ],
+  "word": "prescribe"
+ },
+ {
+  "q": "The city is trying to eradicate rats from the subway tunnels.",
+  "ko": "시는 지하철 터널에서 쥐를 근절하려고 하고 있어.",
+  "a": "So they want to eliminate the rats completely.",
+  "w": [
+   {
+    "t": "So they want to protect the rats down there.",
+    "re": "Eradicate means wipe out. No protection.",
+    "ko": "eradicate는 몰아내는 거야."
+   },
+   {
+    "t": "So they want to build more subway tunnels.",
+    "re": "Rats, not tunnels, are the target.",
+    "ko": "표적은 쥐야, 터널이 아냐."
+   }
+  ],
+  "word": "eradicate"
+ },
+ {
+  "q": "Many affluent families live near the park, and rent there reflects that.",
+  "ko": "부유한 가족이 공원 근처에 많이 살아서 그곳 월세도 그걸 반영해.",
+  "a": "So rich families live there, which raises the rent.",
+  "w": [
+   {
+    "t": "So poor families live there, so rent is cheap.",
+    "re": "Affluent means wealthy. Not poor.",
+    "ko": "affluent는 부유하다는 뜻이야."
+   },
+   {
+    "t": "So the park is rented by every family.",
+    "re": "Not the park. The nearby homes.",
+    "ko": "공원이 아니라 주변 집이야."
+   }
+  ],
+  "word": "affluent"
+ },
+ {
+  "q": "The principal will allocate funds to the art room before the music room.",
+  "ko": "교장 선생님은 음악실보다 미술실에 먼저 예산을 배정할 거야.",
+  "a": "So the art room gets money first.",
+  "w": [
+   {
+    "t": "So the music room gets all the money first.",
+    "re": "Allocate means assign. Art goes first.",
+    "ko": "allocate는 배정이야. 미술실이 먼저."
+   },
+   {
+    "t": "So both rooms will receive no money ever.",
+    "re": "Funds are being assigned. Reread.",
+    "ko": "예산은 배정되고 있어."
+   }
+  ],
+  "word": "allocate"
+ },
+ {
+  "q": "Your essay is good, but you should refine the ending a bit.",
+  "ko": "에세이는 좋지만 결말을 조금 다듬어야 해.",
+  "a": "So I should polish the last part more.",
+  "w": [
+   {
+    "t": "So I should delete the essay completely.",
+    "re": "Refine means polish. The essay's good.",
+    "ko": "refine은 다듬는 거야. 에세이는 좋아."
+   },
+   {
+    "t": "So I should write a brand-new beginning.",
+    "re": "The ending, not the beginning.",
+    "ko": "시작이 아니라 결말이야."
+   }
+  ],
+  "word": "refine"
+ },
+ {
+  "q": "Practice will reinforce what you learned in class today.",
+  "ko": "연습하면 오늘 수업에서 배운 걸 강화할 수 있어.",
+  "a": "So practicing makes the lesson stick better.",
+  "w": [
+   {
+    "t": "So practicing makes me forget the lesson faster.",
+    "re": "Reinforce means strengthen. Not erase.",
+    "ko": "reinforce는 강화하는 거야."
+   },
+   {
+    "t": "So practice is a replacement for class.",
+    "re": "Practice supports class. It doesn't replace.",
+    "ko": "연습은 수업을 보완해."
+   }
+  ],
+  "word": "reinforce"
+ },
+ {
+  "q": "Be careful with that vase; it's fragile and older than your grandma.",
+  "ko": "그 꽃병 조심해, 깨지기 쉽고 네 할머니보다 오래됐어.",
+  "a": "So I should handle it gently.",
+  "w": [
+   {
+    "t": "So I can throw it since it's strong.",
+    "re": "Fragile means breakable. Please don't throw.",
+    "ko": "fragile은 깨지기 쉽다는 뜻."
+   },
+   {
+    "t": "So I should leave it on the floor.",
+    "re": "Floors and fragile things hate each other.",
+    "ko": "바닥과 깨지기 쉬운 건 상극이야."
+   }
+  ],
+  "word": "fragile"
+ },
+ {
+  "q": "The frustration of failing three times can push you to quit; don't.",
+  "ko": "세 번 실패한 좌절감은 포기하게 만들 수 있어, 그러지 마.",
+  "a": "So I shouldn't let disappointment make me give up.",
+  "w": [
+   {
+    "t": "So I should quit after failing three times.",
+    "re": "Frustration pushes you to quit. Don't follow it.",
+    "ko": "좌절감을 따라가지 말라는 거야."
+   },
+   {
+    "t": "So failing three times makes me happier.",
+    "re": "Not exactly. It makes you frustrated.",
+    "ko": "행복하게 만들진 않아. 좌절이지."
+   }
+  ],
+  "word": "frustration"
+ },
+ {
+  "q": "The school's revenue comes mostly from the city, not from tuition.",
+  "ko": "학교 수입은 대부분 수업료가 아니라 시에서 나와.",
+  "a": "So most of its income comes from the city.",
+  "w": [
+   {
+    "t": "So most of its income comes from tuition.",
+    "re": "Revenue is income. It's the city, not tuition.",
+    "ko": "revenue는 수입. 출처는 시야."
+   },
+   {
+    "t": "So the city pays nothing to the school.",
+    "re": "'Mostly from the city.' Reread.",
+    "ko": "'대부분 시에서'라고 했어."
+   }
+  ],
+  "word": "revenue"
+ },
+ {
+  "q": "A wet floor is a hazard, so watch your step near the entrance.",
+  "ko": "젖은 바닥은 위험 요소니까 입구 근처에서 발밑을 조심해.",
+  "a": "So I should be careful because it's dangerous.",
+  "w": [
+   {
+    "t": "So a wet floor is perfectly safe to run on.",
+    "re": "Hazard means danger. Don't run.",
+    "ko": "hazard는 위험이야. 뛰지 마."
+   },
+   {
+    "t": "So I should drop water on the floor on purpose.",
+    "re": "Opposite. Wet floors cause falls.",
+    "ko": "반대야. 미끄러지잖아."
+   }
+  ],
+  "word": "hazard"
+ },
+ {
+  "q": "The coach is competent; she's led three teams to the finals.",
+  "ko": "그 코치는 유능해, 세 팀을 결승에 올려놨거든.",
+  "a": "So she's clearly skilled at her job.",
+  "w": [
+   {
+    "t": "So she's clearly bad at her job.",
+    "re": "Competent means skilled. Three finals say so.",
+    "ko": "competent는 유능하다는 뜻이야."
+   },
+   {
+    "t": "So she was a finalist in all three teams.",
+    "re": "She led them. She didn't play.",
+    "ko": "이끈 거야, 뛴 게 아냐."
+   }
+  ],
+  "word": "competent"
+ },
+ {
+  "q": "Choosing which club to join is arbitrary for you; you like them all equally.",
+  "ko": "어느 동아리에 들든 너한테는 임의적이야, 다 똑같이 좋아하니까.",
+  "a": "So I can pick any one without a real reason.",
+  "w": [
+   {
+    "t": "So I have very strong reasons to pick one.",
+    "re": "Arbitrary means no real reason. Equal liking.",
+    "ko": "arbitrary는 이유 없이 고른다는 뜻."
+   },
+   {
+    "t": "So I can't join any club at all.",
+    "re": "You can. You just have no preference.",
+    "ko": "가입 가능해. 선호만 없을 뿐."
+   }
+  ],
+  "word": "arbitrary"
+ },
+ {
+  "q": "A snowstorm is imminent, so they might close school tomorrow.",
+  "ko": "눈폭풍이 임박해서 내일 휴교할지도 몰라.",
+  "a": "So the storm is about to arrive very soon.",
+  "w": [
+   {
+    "t": "So the storm already passed last month.",
+    "re": "Imminent means about to happen. Not past.",
+    "ko": "imminent는 곧 닥친다는 뜻이야."
+   },
+   {
+    "t": "So the storm may arrive next year.",
+    "re": "Imminent means soon. Next year isn't soon.",
+    "ko": "임박은 곧이야."
+   }
+  ],
+  "word": "imminent"
+ },
+ {
+  "q": "Take a vitamin as a supplement, but eating well matters more.",
+  "ko": "보충제로 비타민을 먹되, 잘 먹는 게 더 중요해.",
+  "a": "So the vitamin adds to my diet, but food comes first.",
+  "w": [
+   {
+    "t": "So the vitamin should replace all of my meals.",
+    "re": "Supplement adds. It doesn't replace.",
+    "ko": "supplement는 보충이야, 대체가 아냐."
+   },
+   {
+    "t": "So eating well is less important than vitamins.",
+    "re": "I said eating well matters more.",
+    "ko": "잘 먹는 게 더 중요하다고 했어."
+   }
+  ],
+  "word": "supplement"
+ },
+ {
+  "q": "Her scores surpass the class average by a wide margin.",
+  "ko": "그 애 점수는 반 평균을 크게 앞질러.",
+  "a": "So her scores are much higher than average.",
+  "w": [
+   {
+    "t": "So her scores are much lower than average.",
+    "re": "Surpass means beat. She's ahead.",
+    "ko": "surpass는 능가한다는 뜻이야."
+   },
+   {
+    "t": "So her scores equal the class average exactly.",
+    "re": "'Wide margin.' Not equal.",
+    "ko": "'큰 차이'라고 했어."
+   }
+  ],
+  "word": "surpass"
+ },
+ {
+  "q": "The coach will suspend practice if the field is too wet.",
+  "ko": "운동장이 너무 젖으면 코치가 연습을 중단할 거야.",
+  "a": "So practice gets paused if it's too wet.",
+  "w": [
+   {
+    "t": "So practice gets longer if it's too wet.",
+    "re": "Suspend means pause. Not extend.",
+    "ko": "suspend는 중단이야."
+   },
+   {
+    "t": "So practice will happen in the rain regardless.",
+    "re": "'If it's too wet,' it won't.",
+    "ko": "'너무 젖으면'이라고 했어."
+   }
+  ],
+  "word": "suspend"
+ },
+ {
+  "q": "The principal may terminate the club if nobody attends for a month.",
+  "ko": "한 달 동안 아무도 안 나오면 교장 선생님이 동아리를 끝낼 수 있어.",
+  "a": "So the club could be shut down.",
+  "w": [
+   {
+    "t": "So the club could receive extra funding.",
+    "re": "Terminate means end. Funding's not on the menu.",
+    "ko": "terminate는 종료야."
+   },
+   {
+    "t": "So the principal will join the club herself.",
+    "re": "Joining isn't terminating.",
+    "ko": "가입은 종료가 아냐."
+   }
+  ],
+  "word": "terminate"
+ },
+ {
+  "q": "The trip fee will comprise bus fare, lunch, and a museum ticket.",
+  "ko": "여행비는 버스비, 점심, 박물관 표로 구성돼.",
+  "a": "So those three things make up the fee.",
+  "w": [
+   {
+    "t": "So the fee only covers the bus fare.",
+    "re": "Comprise means consist of. All three.",
+    "ko": "comprise는 구성이야. 세 가지 전부."
+   },
+   {
+    "t": "So the fee covers nothing at all.",
+    "re": "It covers three things.",
+    "ko": "세 가지를 포함해."
+   }
+  ],
+  "word": "comprise"
+ },
+ {
+  "q": "This charger isn't compatible with that old phone, so ask for another one.",
+  "ko": "이 충전기는 그 옛날 폰과 호환되지 않으니 다른 걸 달라고 해.",
+  "a": "So it won't work with that phone.",
+  "w": [
+   {
+    "t": "So it works perfectly with that phone.",
+    "re": "Not compatible means doesn't fit. Ask for another.",
+    "ko": "호환 안 된다는 뜻이야."
+   },
+   {
+    "t": "So the charger is too old for any phone.",
+    "re": "Only that old one. Others may work.",
+    "ko": "그 폰이랑만 안 맞는 거야."
+   }
+  ],
+  "word": "compatible"
+ },
+ {
+  "q": "You'll have to confront the problem eventually; hiding doesn't help.",
+  "ko": "언젠가는 그 문제와 맞서야 해, 숨는 건 도움이 안 돼.",
+  "a": "So I'll need to face it eventually.",
+  "w": [
+   {
+    "t": "So I should keep running away from it.",
+    "re": "Confront means face. Running's the opposite.",
+    "ko": "confront는 맞서는 거야."
+   },
+   {
+    "t": "So the problem will confront itself eventually.",
+    "re": "You're the one who has to act.",
+    "ko": "행동할 사람은 너야."
+   }
+  ],
+  "word": "confront"
+ },
+ {
+  "q": "Volunteering is voluntary; nobody can force you to sign up.",
+  "ko": "봉사는 자발적이야, 누구도 신청을 강요할 수 없어.",
+  "a": "So it's my choice whether to join.",
+  "w": [
+   {
+    "t": "So everybody must sign up or get punished.",
+    "re": "Voluntary means by choice. Nobody forces.",
+    "ko": "voluntary는 자발적이야."
+   },
+   {
+    "t": "So volunteering is only for teachers.",
+    "re": "Students too. By choice.",
+    "ko": "학생도 해. 선택으로."
+   }
+  ],
+  "word": "voluntary"
+ },
+ {
+  "q": "They had a legitimate reason to be late: the train broke down.",
+  "ko": "그 애들이 늦은 건 정당한 이유가 있었어, 열차가 고장 났거든.",
+  "a": "So their reason was valid and fair.",
+  "w": [
+   {
+    "t": "So their excuse was invented and fake.",
+    "re": "Legitimate means valid. A broken train counts.",
+    "ko": "legitimate는 정당하다는 뜻이야."
+   },
+   {
+    "t": "So the train was late on purpose.",
+    "re": "Broke down, not on purpose.",
+    "ko": "고장이지 일부러가 아냐."
+   }
+  ],
+  "word": "legitimate"
+ },
+ {
+  "q": "Sorry if my joke offended you; I didn't mean to hurt your feelings.",
+  "ko": "내 농담이 기분 상했다면 미안, 상처 줄 생각은 아니었어.",
+  "a": "It's fine; I wasn't hurt, but thanks for apologizing.",
+  "w": [
+   {
+    "t": "It's fine; I loved being offended by it.",
+    "re": "Offended means hurt feelings. Nobody loves it.",
+    "ko": "offend는 기분을 상하게 하는 거야."
+   },
+   {
+    "t": "It's fine; you owe me a new jacket.",
+    "re": "The joke, not the jacket.",
+    "ko": "농담이지 재킷이 아냐."
+   }
+  ],
+  "word": "offend"
+ },
+ {
+  "q": "The rules exclude seniors from the freshman talent show.",
+  "ko": "규정상 졸업반은 신입생 장기자랑에서 제외돼.",
+  "a": "So seniors aren't allowed to take part.",
+  "w": [
+   {
+    "t": "So seniors are the main stars of the show.",
+    "re": "Exclude means keep out. Seniors are out.",
+    "ko": "exclude는 제외다."
+   },
+   {
+    "t": "So freshmen are excluded from their own show.",
+    "re": "Seniors are the ones left out.",
+    "ko": "제외되는 건 졸업반이야."
+   }
+  ],
+  "word": "exclude"
+ },
+ {
+  "q": "A dollar in Manhattan isn't equivalent to a dollar in a small town; prices differ.",
+  "ko": "맨해튼의 1달러는 작은 마을의 1달러와 동등하지 않아, 물가가 달라.",
+  "a": "So the same dollar buys different amounts.",
+  "w": [
+   {
+    "t": "So a dollar buys exactly the same everywhere.",
+    "re": "Not equivalent means not equal. Prices differ.",
+    "ko": "equivalent가 아니라는 건 같지 않다는 뜻."
+   },
+   {
+    "t": "So a dollar is worth more in Manhattan always.",
+    "re": "Usually less, honestly.",
+    "ko": "보통은 더 적게 사지."
+   }
+  ],
+  "word": "equivalent"
+ },
+ {
+  "q": "Don't be hostile to new teachers; they're nervous too.",
+  "ko": "새 선생님들께 적대적으로 굴지 마, 그분들도 긴장해.",
+  "a": "So I should be friendly to them.",
+  "w": [
+   {
+    "t": "So I should act mean toward them.",
+    "re": "Hostile means unfriendly. Don't.",
+    "ko": "hostile은 적대적이야."
+   },
+   {
+    "t": "So new teachers should be friendly to me.",
+    "re": "I'm talking to you. Not them.",
+    "ko": "너한테 하는 말이야."
+   }
+  ],
+  "word": "hostile"
+ },
+ {
+  "q": "Her grief was obvious after her grandfather passed away last spring.",
+  "ko": "지난봄 할아버지가 돌아가신 뒤 그 애의 큰 슬픔은 분명했어.",
+  "a": "So she was deeply sad about it.",
+  "w": [
+   {
+    "t": "So she was thrilled about it.",
+    "re": "Grief means deep sadness. Not thrilled.",
+    "ko": "grief는 깊은 슬픔이야."
+   },
+   {
+    "t": "So she was angry at her grandfather.",
+    "re": "Sad about the loss. Not angry.",
+    "ko": "화난 게 아니라 슬픈 거야."
+   }
+  ],
+  "word": "grief"
+ },
+ {
+  "q": "The weather will deteriorate this weekend, so bring a jacket.",
+  "ko": "이번 주말엔 날씨가 나빠질 테니 재킷 챙겨.",
+  "a": "So the weather's going to get worse.",
+  "w": [
+   {
+    "t": "So the weather will get nicer this weekend.",
+    "re": "Deteriorate means get worse. Jacket time.",
+    "ko": "deteriorate는 악화야."
+   },
+   {
+    "t": "So I should bring a jacket for a hot day.",
+    "re": "Jackets aren't for heat.",
+    "ko": "재킷은 더위용이 아냐."
+   }
+  ],
+  "word": "deteriorate"
+ },
+ {
+  "q": "Be optimistic about the audition; you practiced for weeks.",
+  "ko": "오디션에 낙관적으로 임해, 몇 주나 연습했잖아.",
+  "a": "So I should expect it to go well.",
+  "w": [
+   {
+    "t": "So I should expect to fail badly.",
+    "re": "Optimistic means hopeful. Weeks of practice help.",
+    "ko": "optimistic은 낙관적이라는 뜻."
+   },
+   {
+    "t": "So I should skip the audition altogether.",
+    "re": "Go. You're prepared.",
+    "ko": "가. 준비됐잖아."
+   }
+  ],
+  "word": "optimistic"
+ },
+ {
+  "q": "Digital literacy matters; you need to know which websites to trust.",
+  "ko": "디지털 문해력이 중요해, 어느 사이트를 믿을지 알아야 하거든.",
+  "a": "So I should know how to judge online info.",
+  "w": [
+   {
+    "t": "So I should trust every site I find.",
+    "re": "Literacy means skill in reading critically.",
+    "ko": "literacy는 비판적으로 읽는 능력이야."
+   },
+   {
+    "t": "So I should avoid the internet totally.",
+    "re": "Learn to use it well. Don't avoid it.",
+    "ko": "잘 쓰는 법을 배워."
+   }
+  ],
+  "word": "literacy"
+ },
+ {
+  "q": "My hypothesis is that students eat faster on pizza day.",
+  "ko": "내 가설은 학생들이 피자 나오는 날 더 빨리 먹는다는 거야.",
+  "a": "So you're guessing it, but you could test it.",
+  "w": [
+   {
+    "t": "So you've proven it's a fact already.",
+    "re": "Hypothesis means a theory to test. Not proven.",
+    "ko": "hypothesis는 검증 전 가설이야."
+   },
+   {
+    "t": "So you're certain pizza makes them slower.",
+    "re": "I said faster. Pay attention.",
+    "ko": "빨리라고 했어."
+   }
+  ],
+  "word": "hypothesis"
+ },
+ {
+  "q": "Rumors can persist for weeks even after everyone knows they're false.",
+  "ko": "소문은 거짓이라는 걸 모두 알아도 몇 주씩 이어질 수 있어.",
+  "a": "So they can last a long time anyway.",
+  "w": [
+   {
+    "t": "So they disappear instantly once they're false.",
+    "re": "Persist means continue. Even when false.",
+    "ko": "persist는 계속된다는 뜻."
+   },
+   {
+    "t": "So only true rumors last for weeks.",
+    "re": "Even false ones persist. That's the point.",
+    "ko": "거짓도 지속된다는 게 요점이야."
+   }
+  ],
+  "word": "persist"
+ },
+ {
+  "q": "She gave a vivid description of the parade; I felt like I was there.",
+  "ko": "그 애는 퍼레이드를 생생하게 묘사해서 내가 거기 있는 것 같았어.",
+  "a": "So her description was very clear and detailed.",
+  "w": [
+   {
+    "t": "So her description was dull and vague.",
+    "re": "Vivid means lifelike. I felt like I was there.",
+    "ko": "vivid는 생생하다는 뜻."
+   },
+   {
+    "t": "So she showed me photos from the parade.",
+    "re": "Words, not photos.",
+    "ko": "사진이 아니라 말이야."
+   }
+  ],
+  "word": "vivid"
+ },
+ {
+  "q": "In this school, common sense tends to prevail over strict rules.",
+  "ko": "이 학교에선 엄격한 규칙보다 상식이 우세한 편이야.",
+  "a": "So common sense usually wins out.",
+  "w": [
+   {
+    "t": "So strict rules always beat common sense.",
+    "re": "Prevail means win. Common sense does.",
+    "ko": "prevail은 우세하다는 뜻."
+   },
+   {
+    "t": "So common sense is against school rules.",
+    "re": "Not against. It just takes priority.",
+    "ko": "반대가 아니라 우선하는 거야."
+   }
+  ],
+  "word": "prevail"
+ },
+ {
+  "q": "Their opinions diverge on homework; one loves it, the other hates it.",
+  "ko": "숙제에 대한 둘의 의견은 갈려, 하나는 좋아하고 하나는 싫어해.",
+  "a": "So they disagree and hold opposite views.",
+  "w": [
+   {
+    "t": "So they agree with each other completely.",
+    "re": "Diverge means split apart. They don't agree.",
+    "ko": "diverge는 갈라진다는 뜻."
+   },
+   {
+    "t": "So they both hate homework equally.",
+    "re": "One loves it. Not both hating.",
+    "ko": "한 명은 좋아해."
+   }
+  ],
+  "word": "diverge"
+ },
+ {
+  "q": "Loud chewing can irritate people in a quiet library.",
+  "ko": "조용한 도서관에서 소리 내어 씹는 건 사람들을 짜증 나게 할 수 있어.",
+  "a": "So it can annoy the people nearby.",
+  "w": [
+   {
+    "t": "So it can soothe the people nearby.",
+    "re": "Irritate means annoy. Not soothe.",
+    "ko": "irritate는 짜증 나게 하는 거야."
+   },
+   {
+    "t": "So the library requires everyone to chew loudly.",
+    "re": "Quiet, remember? No chewing rules.",
+    "ko": "조용히 해야 한다고."
+   }
+  ],
+  "word": "irritate"
+ },
+ {
+  "q": "I'll endeavor to get your transcript ready by Friday, but no promises.",
+  "ko": "금요일까지 성적 증명서를 준비하도록 노력할게, 약속은 못 해.",
+  "a": "So you'll try hard, but it's not guaranteed.",
+  "w": [
+   {
+    "t": "So you guarantee it'll be ready by Friday.",
+    "re": "Endeavor means try. 'No promises' seals it.",
+    "ko": "endeavor는 노력이야. 약속은 없다고."
+   },
+   {
+    "t": "So you won't even try to get it ready.",
+    "re": "You'll try. Just no guarantees.",
+    "ko": "노력은 해. 보장만 못 할 뿐."
+   }
+  ],
+  "word": "endeavor"
+ },
+ {
+  "q": "Her enthusiasm for the robotics club is contagious; everyone joins in.",
+  "ko": "로봇 동아리에 대한 그 애의 열정은 전염성 있어서 다들 합류해.",
+  "a": "So her excitement inspires others to join.",
+  "w": [
+   {
+    "t": "So her boredom makes others leave the club.",
+    "re": "Enthusiasm means excitement. Not boredom.",
+    "ko": "enthusiasm은 열정이야."
+   },
+   {
+    "t": "So robots join the club because of her.",
+    "re": "People join, not robots.",
+    "ko": "로봇이 아니라 사람이 들어와."
+   }
+  ],
+  "word": "enthusiasm"
+ },
+ {
+  "q": "The district will implement the new policy starting next month.",
+  "ko": "교육청은 다음 달부터 새 정책을 시행할 거야.",
+  "a": "So the new policy goes into effect next month.",
+  "w": [
+   {
+    "t": "So the policy will be canceled next month.",
+    "re": "Implement means put into action. Not cancel.",
+    "ko": "implement는 시행이야."
+   },
+   {
+    "t": "So the policy was implemented last year.",
+    "re": "Starting next month. Not last year.",
+    "ko": "다음 달부터야."
+   }
+  ],
+  "word": "implement"
+ },
+ {
+  "q": "Some companies exploit interns by giving them work but no pay.",
+  "ko": "어떤 회사들은 일만 시키고 돈은 안 줘서 인턴을 착취해.",
+  "a": "So they take advantage of them unfairly.",
+  "w": [
+   {
+    "t": "So they reward interns with big salaries.",
+    "re": "Exploit means take advantage. Unpaid, remember?",
+    "ko": "exploit은 이용해 먹는 거야."
+   },
+   {
+    "t": "So the interns exploit the companies for free.",
+    "re": "The companies are the culprits here.",
+    "ko": "나쁜 쪽은 회사야."
+   }
+  ],
+  "word": "exploit"
+ },
+ {
+  "q": "Nobody likes feeling inferior, so don't compare yourself to the top student.",
+  "ko": "열등하게 느끼는 건 아무도 싫어하니 우등생과 비교하지 마.",
+  "a": "So comparing myself could make me feel worse.",
+  "w": [
+   {
+    "t": "So comparing myself will make me feel superior.",
+    "re": "Inferior means lower. Not better.",
+    "ko": "inferior는 열등이야."
+   },
+   {
+    "t": "So I should stop talking to the top student.",
+    "re": "Don't compare. Don't ignore.",
+    "ko": "비교만 말고, 무시는 하지 마."
+   }
+  ],
+  "word": "inferior"
+ },
+ {
+  "q": "The new principal wants a radical change to how lunch is organized.",
+  "ko": "새 교장 선생님은 점심 운영 방식에 급진적인 변화를 원해.",
+  "a": "So she wants a big, sweeping change.",
+  "w": [
+   {
+    "t": "So she wants only a tiny, small change.",
+    "re": "Radical means drastic. Not tiny.",
+    "ko": "radical은 급진적이야."
+   },
+   {
+    "t": "So she wants to remove lunch completely.",
+    "re": "Reorganize, not remove.",
+    "ko": "없애는 게 아니라 개편이야."
+   }
+  ],
+  "word": "radical"
+ },
+ {
+  "q": "The teacher tries to foster teamwork by assigning group projects.",
+  "ko": "선생님은 조별 과제를 내서 협동심을 길러 주려고 해.",
+  "a": "So she's helping teamwork grow.",
+  "w": [
+   {
+    "t": "So she's trying to destroy teamwork.",
+    "re": "Foster means nurture. Not destroy.",
+    "ko": "foster는 기르는 거야."
+   },
+   {
+    "t": "So she assigns group projects as punishment.",
+    "re": "The goal is teamwork, not punishment.",
+    "ko": "목적은 협동이지 벌이 아냐."
+   }
+  ],
+  "word": "foster"
+ },
+ {
+  "q": "Critics condemn the plan as wasteful, but the mayor supports it.",
+  "ko": "비평가들은 그 계획이 낭비라고 비난하지만 시장은 지지해.",
+  "a": "So critics blame it, but the mayor backs it.",
+  "w": [
+   {
+    "t": "So critics praise it, and the mayor opposes it.",
+    "re": "Condemn means strongly criticize.",
+    "ko": "condemn은 강하게 비난하는 거야."
+   },
+   {
+    "t": "So the mayor builds a plan for critics.",
+    "re": "Mayor supports. Critics condemn.",
+    "ko": "시장은 지지, 비평가는 비난이야."
+   }
+  ],
+  "word": "condemn"
+ },
+ {
+  "q": "It's a sophisticated system, so don't touch buttons you don't understand.",
+  "ko": "정교한 시스템이니 이해 못하는 버튼은 건드리지 마.",
+  "a": "So it's complex and advanced, so I'd better be careful.",
+  "w": [
+   {
+    "t": "So it's simple and basic, so I can press anything.",
+    "re": "Sophisticated means advanced. Be careful.",
+    "ko": "sophisticated는 정교한 거야."
+   },
+   {
+    "t": "So the system is sophisticated because it's old.",
+    "re": "Advanced, not old.",
+    "ko": "오래된 게 아니라 정교한 거야."
+   }
+  ],
+  "word": "sophisticated"
+ },
+ {
+  "q": "We need tangible proof, not just promises, before we change the policy.",
+  "ko": "정책을 바꾸기 전엔 약속만이 아니라 실질적인 증거가 필요해.",
+  "a": "So we need real, concrete evidence.",
+  "w": [
+   {
+    "t": "So promises alone are perfectly enough.",
+    "re": "Tangible means concrete. Promises aren't.",
+    "ko": "tangible은 실체 있는 거야."
+   },
+   {
+    "t": "So the proof must be physically heavy.",
+    "re": "Concrete, not heavy.",
+    "ko": "무거운 게 아니라 구체적이라는 뜻이야."
+   }
+  ],
+  "word": "tangible"
+ },
+ {
+  "q": "He's a prominent figure in the school; everyone knows his name.",
+  "ko": "그 애는 학교에서 두드러지는 인물이라 다들 이름을 알아.",
+  "a": "So he's well known and stands out.",
+  "w": [
+   {
+    "t": "So nobody has ever heard of him.",
+    "re": "Prominent means well-known. Everyone knows.",
+    "ko": "prominent는 유명하다는 뜻."
+   },
+   {
+    "t": "So he's tall, which is why he's famous.",
+    "re": "Fame, not height.",
+    "ko": "키가 아니라 유명세야."
+   }
+  ],
+  "word": "prominent"
+ },
+ {
+  "q": "A trivial mistake, like a typo, shouldn't ruin your whole day.",
+  "ko": "오타 같은 사소한 실수가 하루를 망치게 두면 안 돼.",
+  "a": "So a small mistake isn't a big deal.",
+  "w": [
+   {
+    "t": "So a typo is a huge, serious disaster.",
+    "re": "Trivial means minor. Not a disaster.",
+    "ko": "trivial은 사소하다는 뜻."
+   },
+   {
+    "t": "So I should never fix typos anymore.",
+    "re": "Fix them. Just don't panic.",
+    "ko": "고치되 호들갑 떨진 마."
+   }
+  ],
+  "word": "trivial"
+ },
+ {
+  "q": "The subsequent bus arrives ten minutes later, so you can still make it.",
+  "ko": "다음 버스는 십 분 뒤에 와서 아직 탈 수 있어.",
+  "a": "So the next one comes ten minutes later.",
+  "w": [
+   {
+    "t": "So the previous one comes in ten minutes.",
+    "re": "Subsequent means following. Not previous.",
+    "ko": "subsequent는 다음이야."
+   },
+   {
+    "t": "So there's no next bus today.",
+    "re": "Ten minutes later. It exists.",
+    "ko": "십 분 뒤에 와."
+   }
+  ],
+  "word": "subsequent"
+ },
+ {
+  "q": "Her speech was profound; I kept thinking about it for days.",
+  "ko": "그 애 연설은 깊이가 있었어, 며칠 동안 계속 생각났거든.",
+  "a": "So it was deeply meaningful to me.",
+  "w": [
+   {
+    "t": "So it was shallow and I forgot it instantly.",
+    "re": "Profound means deep. I kept thinking.",
+    "ko": "profound는 심오하다는 뜻."
+   },
+   {
+    "t": "So the speech lasted for days.",
+    "re": "The thinking lasted. Not the speech.",
+    "ko": "생각이 이어진 거야."
+   }
+  ],
+  "word": "profound"
+ },
+ {
+  "q": "Her directions were vague, so we ended up in the wrong building.",
+  "ko": "그 애의 길 안내가 모호해서 우리는 엉뚱한 건물로 갔어.",
+  "a": "So her directions weren't clear enough.",
+  "w": [
+   {
+    "t": "So her directions were crystal clear and exact.",
+    "re": "Vague means unclear. We got lost.",
+    "ko": "vague는 모호하다는 뜻."
+   },
+   {
+    "t": "So we found the right building immediately.",
+    "re": "We ended up in the wrong one.",
+    "ko": "엉뚱한 곳에 갔다고 했어."
+   }
+  ],
+  "word": "vague"
+ },
+ {
+  "q": "The renowned chef who visited our school taught a class on pasta.",
+  "ko": "우리 학교를 찾아온 유명한 요리사가 파스타 수업을 했어.",
+  "a": "So a famous chef taught a pasta class.",
+  "w": [
+   {
+    "t": "So an unknown cook taught a pasta class.",
+    "re": "Renowned means famous. Not unknown.",
+    "ko": "renowned는 유명하다는 뜻."
+   },
+   {
+    "t": "So a pasta taught the chef a class.",
+    "re": "Chef teaches. Pasta doesn't.",
+    "ko": "가르친 건 요리사야."
+   }
+  ],
+  "word": "renowned"
+ },
+ {
+  "q": "Temperatures fluctuate wildly in March; one day it's warm, the next it snows.",
+  "ko": "3월엔 기온이 심하게 오르내려, 하루는 따뜻하고 다음 날은 눈이 와.",
+  "a": "So the temperature keeps changing up and down.",
+  "w": [
+   {
+    "t": "So the temperature stays exactly the same.",
+    "re": "Fluctuate means vary. Warm, then snow.",
+    "ko": "fluctuate는 변동이야."
+   },
+   {
+    "t": "So March is always snowy from start to finish.",
+    "re": "One warm day, one snowy. Mixed.",
+    "ko": "따뜻한 날도 있다고 했어."
+   }
+  ],
+  "word": "fluctuate"
+ },
+ {
+  "q": "Good seats are scarce on game nights, so come early.",
+  "ko": "경기 날엔 좋은 자리가 부족해서 일찍 와야 해.",
+  "a": "So there aren't enough good seats for everyone.",
+  "w": [
+   {
+    "t": "So good seats are plentiful for everyone.",
+    "re": "Scarce means limited. Come early.",
+    "ko": "scarce는 부족하다는 뜻."
+   },
+   {
+    "t": "So I should come late to get a seat.",
+    "re": "Late is the problem. Early is the fix.",
+    "ko": "늦으면 문제야. 일찍 와."
+   }
+  ],
+  "word": "scarce"
+ },
+ {
+  "q": "The crowd at the parade was immense; I could barely move.",
+  "ko": "퍼레이드 인파는 어마어마해서 움직이기도 힘들었어.",
+  "a": "So it was a huge crowd.",
+  "w": [
+   {
+    "t": "So it was a tiny crowd with plenty of space.",
+    "re": "Immense means huge. I could barely move.",
+    "ko": "immense는 엄청나다는 뜻."
+   },
+   {
+    "t": "So I was the biggest person in the crowd.",
+    "re": "The crowd was huge, not you.",
+    "ko": "거대한 건 인파야."
+   }
+  ],
+  "word": "immense"
+ },
+ {
+  "q": "Rich soil is fertile, so the school garden grows everything easily.",
+  "ko": "좋은 흙은 비옥해서 학교 텃밭에선 뭐든 쉽게 자라.",
+  "a": "So plants grow well in such soil.",
+  "w": [
+   {
+    "t": "So nothing can grow in such soil.",
+    "re": "Fertile means productive. It grows everything.",
+    "ko": "fertile은 비옥하다는 뜻."
+   },
+   {
+    "t": "So the garden is only good for flowers.",
+    "re": "Everything, I said.",
+    "ko": "뭐든이라고 했어."
+   }
+  ],
+  "word": "fertile"
+ },
+ {
+  "q": "The new phone policy sparked controversy; parents and teachers are split.",
+  "ko": "새 휴대폰 정책이 논란을 일으켰어, 학부모와 교사 의견이 갈려.",
+  "a": "So people strongly disagree about it.",
+  "w": [
+   {
+    "t": "So everybody completely agrees on the policy.",
+    "re": "Controversy means debate. They're split.",
+    "ko": "controversy는 논란이야."
+   },
+   {
+    "t": "So the policy was banned by the phones.",
+    "re": "People argue, phones don't.",
+    "ko": "논쟁하는 건 사람이야."
+   }
+  ],
+  "word": "controversy"
+ },
+ {
+  "q": "The old computers in the library are obsolete; they can't run the new software.",
+  "ko": "도서관의 옛 컴퓨터는 구식이라 새 소프트웨어를 못 돌려.",
+  "a": "So they're outdated and can't keep up.",
+  "w": [
+   {
+    "t": "So they're the newest and run everything perfectly.",
+    "re": "Obsolete means outdated. They can't run it.",
+    "ko": "obsolete는 구식이야."
+   },
+   {
+    "t": "So the software is obsolete, not the computers.",
+    "re": "Computers can't run the new one.",
+    "ko": "컴퓨터가 구식이야."
+   }
+  ],
+  "word": "obsolete"
+ },
+ {
+  "q": "It's redundant to attach the same form twice; once is enough.",
+  "ko": "같은 서류를 두 번 첨부하는 건 불필요해, 한 번이면 충분해.",
+  "a": "So the second copy is unnecessary.",
+  "w": [
+   {
+    "t": "So I need to attach it three times.",
+    "re": "Redundant means unnecessary repeat.",
+    "ko": "redundant는 불필요한 중복이야."
+   },
+   {
+    "t": "So I shouldn't attach it even once.",
+    "re": "Once is enough. Zero isn't.",
+    "ko": "한 번은 필요해."
+   }
+  ],
+  "word": "redundant"
+ },
+ {
+  "q": "Innovation is welcome here; the robotics club built a solar-powered bench.",
+  "ko": "여기선 혁신이 환영받아, 로봇 동아리가 태양광 벤치를 만들었거든.",
+  "a": "So new ideas are encouraged in this school.",
+  "w": [
+   {
+    "t": "So new ideas are strictly forbidden here.",
+    "re": "Innovation means new ideas. Welcome, remember?",
+    "ko": "innovation은 새로운 발상이야."
+   },
+   {
+    "t": "So a bench invented the robotics club.",
+    "re": "Club invented the bench.",
+    "ko": "벤치를 만든 건 동아리야."
+   }
+  ],
+  "word": "innovation"
+ },
+ {
+  "q": "Our plan is tentative; we may change it depending on the weather.",
+  "ko": "우리 계획은 잠정적이야, 날씨에 따라 바뀔 수 있어.",
+  "a": "So it isn't final yet and could change.",
+  "w": [
+   {
+    "t": "So it's final and nothing will change.",
+    "re": "Tentative means not final. Weather matters.",
+    "ko": "tentative는 확정이 아니라는 뜻."
+   },
+   {
+    "t": "So the plan is only about the weather.",
+    "re": "Weather affects it. It isn't the plan.",
+    "ko": "날씨는 변수일 뿐이야."
+   }
+  ],
+  "word": "tentative"
+ },
+ {
+  "q": "Please verify your address with the front office before the mail goes out.",
+  "ko": "우편이 나가기 전에 행정실에서 주소를 확인해 줘.",
+  "a": "So I should confirm it's correct first.",
+  "w": [
+   {
+    "t": "So I should change it to a random address.",
+    "re": "Verify means check. Not randomize.",
+    "ko": "verify는 확인이야."
+   },
+   {
+    "t": "So I should mail it before verifying.",
+    "re": "Verify first. Then it goes out.",
+    "ko": "확인이 먼저야."
+   }
+  ],
+  "word": "verify"
+ },
+ {
+  "q": "We need a comprehensive plan that covers every grade, not just freshmen.",
+  "ko": "신입생만이 아니라 모든 학년을 아우르는 포괄적인 계획이 필요해.",
+  "a": "So the plan should include all grades.",
+  "w": [
+   {
+    "t": "So the plan should include freshmen only.",
+    "re": "Comprehensive means all-inclusive.",
+    "ko": "comprehensive는 포괄적이라는 뜻."
+   },
+   {
+    "t": "So the plan should ignore the older grades.",
+    "re": "'Every grade.' That includes them.",
+    "ko": "'모든 학년'에 포함돼."
+   }
+  ],
+  "word": "comprehensive"
+ }
+]
