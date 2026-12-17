@@ -273,6 +273,15 @@
   - 첫 로딩 화면 hakjongfighter.com 아래 한글 '학종파이터닷컴'(#spK, 시안 B)
   - 규칙: CLAUDE.md '담당에게 전달'(묻고, 전달하라면 담당 최근 세션에 보냄)
 - 남은 일(사용자에게 물을 것): ① 배포 뒤 실제 주소에서 메이 대화(표정·카메라)·레벨 테스트 끝 케이 안내·로딩 화면 확인 ② 메이 키가 커서 다가와 서는 거리(near 1.35)가 맞는지 ③ 닉네임 화면은 사용자가 그대로 두기로 함(고르지 않음) ④ tools/tests/school_office.js는 첫 미션 순서가 바뀌어 실패(예전 그대로)
+## PD4 (2026-12-17, 학교 3층 완성)
+- 작업 브랜치 `claude/eloquent-galileo-a6uy0w`(main 합친 뒤 작업, 배포 세션이 가져감)
+- 3층 `X.walkIn({name:'school3',y:9.2})`(`cities/manhattan/extras.js` SG3): 방 0 교실 305(담임, 칠판 'Homeroom 305 · Ms. Parker', 성조기) · 1 3층 복도(사물함 장식) · 2 교실 301(U.S. History) · 3 교실 302(Biology) · 4 교실 303(Spanish I) · 5 계단(층계참 u -0.4~6, 복도 문 u 3.5). 사물함 열기는 없앤 그대로
+- 계단 2(2층→3층): s 10.3~12.95, u -6.5(2층 층계참, 4.6m) → -0.4(3층, 9.2m). `lane2`가 높이를 주고 `SCH.fl`은 u -3.45 기준으로 2·3층. lane은 fl<3, lane2는 fl>1일 때만. 2층 계단방은 h 4.6·천장 없음
+- 층 배열 `WIN.scF=[sc1,sc2,sc3]`, `NM` 3층, 교실 문 `CL`에 fl:2(305·301·302·303), 3층 학생 `WIN.scP3`(앉은 4명), `lang.js` 방 이름 추가
+- 확인: 실제 화면에서 1층 계단 아래 → 2층 층계참 → 3층 층계참 → 3층 복도 → 305호까지 걸어감(HUD 'Room 305'), 다시 1층까지 내려옴. 오류 없음
+- 담임 이름: K·메이 파커 대사(`school/missions.js`)에 'Mr. Harris'는 없음(main의 FD4 커밋 41883f5에서 이미 바뀜). 305호 칠판도 Ms. Parker
+- 남은 일(사용자가 고르기 전엔 안 함): 3층 남은 자리(u -18~-9, 계단 왼쪽)에 304호 등, 305호에서 메이 파커 장면
+
 ## PD3 → PD4 인수인계 (2026-12-17, 3층 만들기 + 레벨 시스템)
 - 작업 브랜치 `claude/eloquent-galileo-a6uy0w`(main 미반영, 배포 세션이 가져감)
 - PD3가 끝낸 것(CHANGELOG·decisions.md '게임 목표'): 남색+금색 마무리(HUD·대화 창·BUSTED), 돈 화면 삭제(코드는 숨김), **레벨 31단계**(7티어×4단계 + S1~S3, `vocab/level.js`·`school/level_ui.js`, 방패 칩·레벨 창·승급전, 순위 서버 스크립트 `tools/rank/`는 플레이어 10명 되면 설치), 학교 안 학생 등장 간격 랜덤, 사물함 열기 버튼 없앰(extras.js `btn.style.display='none'`), 메이 파커(담임, WORLD.md)
