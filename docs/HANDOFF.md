@@ -204,6 +204,7 @@
 - 사용자에게 물어둔 것(아직 안 고름): 1 /leveltest/ K가 말할 때 입 움직이기 2 결과를 아이언~다이아몬드로 넓히기(6문제 잘 맞히면 대학생 단어·관용 표현 문제 추가) 3 배포 요청 4 전부
 - 시험: `[NOHELP=1] node tools/tests/school_office_help.js [주소] [shot앞]`(서버 python3 -m http.server 8802 --bind 127.0.0.1, 끝나면 끔). /leveltest/는 http://127.0.0.1:8802/leveltest/
 - 수능 영어 등급 예측 페이지 `/csat/`(2026-12-17 '수능영어시험테스트' 세션. 사용자: 가상학교와 관계없는 별도 테스트 페이지, /leveltest/에서 문제만 수능 수준 10문제로·결과만 "2~3등급" 같은 등급 범위로): `csat/index.html` 하나뿐. 문제는 수능 수준 3개 모음(KTEST 8·10 = school/leveltest.js, 플래티넘 = /csat/ 전용 `csat/questions.js` CSATQ.plat ← `node tools/leveltest/build.js`가 plat.json으로 만듦, 모두 300개)에서 10문제 랜덤. ET4가 main에서 leveltest/extra.js의 plat을 빼서 따로 둠(사용자 선택). 계산은 사용자 선택 D(답 10개 전체로 확률 계산). 결과 표시도 사용자 선택 D: 가능성 높은 이웃 두 등급만("1등급"·"1~2등급"·"2~3등급"·"3~4등급"·"4등급 이하"·"5등급 이하", 5등급 아래는 구별이 안 돼 한 칸으로 묶음). 모의 계산 `node tools/leveltest/csat_sim.js`(실제 등급 포함 87%, 너비 평균 1.5칸). 게임 저장은 안 바꿈. 사용자 규칙: 보기를 골라도 "진행할까요?"로 승인받은 뒤에만 고침. 작업 브랜치 `claude/magical-turing-m44yac`, 배포 요청은 아직 안 함
+  - 수능영어시험테스트 → 수능모의영어2 인수인계(2026-12-17): 같은 작업 브랜치 `claude/magical-turing-m44yac`. 배포는 '미고배포' 세션에 요청함. 남은 일: ① 배포 뒤 실제 주소 https://nycschool.github.io/csat/ 를 열어 10문제·결과(등급) 확인 ② "게임 하러 가기" 버튼을 뺄지 사용자에게 번호로 묻기(가상학교와 분리된 페이지라서). 시험: 서버 `python3 -m http.server 8802 --bind 127.0.0.1`(끝나면 끔) 뒤 http://127.0.0.1:8802/csat/ , 계산 모의 `node tools/leveltest/csat_sim.js`
 
 ## ET3 → ET4 인수인계 (영어 학습 게임, 2026-12-17)
 - 작업 브랜치: `claude/zealous-einstein-pv388v` (main 합침, main 배포는 배포 세션)
