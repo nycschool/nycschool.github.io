@@ -4,6 +4,17 @@
    인물: 주인공은 제이미(docs/WORLD.md). 크리스(제이미 절친·문제아)·레이첼·케이트. 넷 다 10학년이고 서로 반말 */
 /* 레벨별 대사(2026-12-15 ET2): 단계에 easy:{…}(레벨 1~3)·hard:{…}(레벨 8~10)를 붙이면 그 레벨대에서 바꿔 씀(4~7은 원래 문장). me의 ok는 원래 ok에 더해짐. school/talk.js band() */
 const CLASSCAM={p:[14.1,18.4,1.25],l:[14.1,22,1.25]};   // 수업 대화 카메라(학교 좌표 u,s,높이): 선생님 상반신은 오른쪽, 칠판 글은 그 왼쪽(2026-12-16 ET3, 시안 A)
+/* 교무실 K 레벨 테스트 결과 안내(2026-12-17 ET3 사용자 요청): 입문·초급(단어 레벨 1~3)으로 판정되면 자국어로 앞으로의 진행을 알려 줌 */
+function KRESULT(picks){const L=window.LEVEL;if(!L)return null;const lv=L.score(picks||[]);if(lv>3)return null;const i=L.info(L.startStep(lv)),tn=i?i.name+(i.div?' '+i.div:''):'',st=lv<=1?['beginner','입문']:['elementary','초급'];
+  return{npc:"Test done! You're at the "+st[0]+" stage ("+tn+"). Don't worry. From now on, people will talk to you with easy sentences and a slow voice. Tap 'Translate' under a bubble to see the meaning. If speaking is hard, you can tap the yellow sentence. When you get better, come back to K in the front office for a promotion match.",
+    ko:"테스트 끝! 지금은 "+st[1]+" 단계예요("+tn+"). 걱정 마세요. 앞으로 대사는 쉬운 문장과 느린 목소리로 나와요. 말풍선 아래 '번역보기'를 누르면 뜻을 볼 수 있어요. 말하기가 어려우면 노란 문장을 눌러도 돼요. 실력이 쌓이면 교무실 K에게 다시 오세요. 승급전을 볼 수 있어요."}}
+/* K에게 다시 가면 승급전(2026-12-17 ET3 사용자 요청: 레벨 테스트 뒤 K를 찾아가면 승급 심사). 승급전 규칙은 vocab/level.js promoMatch(PD3) */
+let kPromoGo=0;
+function KPROMO(){const L=window.LEVEL,i=L.info(L.step()+1),a=L.name(),b=i?i.name+(i.div?' '+i.div:''):'';
+  return{after:()=>{if(kPromoGo){kPromoGo=0;setTimeout(()=>L.promoMatch(),600)}},steps:[
+    {npc:"Hi again! You're ready for your promotion match. Do you want to take it now?",ko:"또 왔네! 승급전 볼 준비가 됐구나. 지금 볼래?",easy:{npc:"Hi again! Do you want your promotion match now?",ko:"또 왔네! 지금 승급전 볼래?"}},
+    {nat:1,guide:1,npc:"Promotion match: "+a+" → "+b+". Answer 2 of 3 questions to move up.",ko:"승급전: "+a+" → "+b+". 질문 3개 중 2개를 맞히면 올라가요."},
+    {pick:{free:1,opts:[{t:"Yes, let's do it!",ok:true,wait:go=>{kPromoGo=1;go()},then:[{npc:"Good luck!",ko:"행운을 빌어!"}]},{t:"Not now.",ok:true,then:[{npc:"Okay. Come back anytime!",ko:"알겠어. 언제든 다시 와!"}]}]}}]}}
 window.SCHOOL_MISSIONS=[
 {id:'welcome',tag:'WELCOME',start:{u:-10,s:8,r:7},skip:()=>!(window.ACCOUNT&&ACCOUNT.askFirst),   // 첫 접속(2026-12-16 dev1, 사용자 요청): 담당 선생님 픽시가 "전에 온 적 있어요?" → 예면 로그인(이메일 + 메일 숫자 4개, school/account.js)
  steps:[
@@ -27,10 +38,12 @@ window.SCHOOL_MISSIONS=[
 {id:'office',tag:'FIRST DAY',start:{u:-10,s:8,r:7},skip:()=>!!(window.LEVEL&&LEVEL.has()),   // 등교 첫날 교무실(2026-12-15 ET2, 사용자 선택: 시안 A·직원 K). 대답 고르기로 처음 영어 레벨을 정한다(lv 낮은 질문→높은 질문). 레벨이 이미 있으면 건너뜀
  steps:[
   {goal:'Check in with K at the front office',ko:'교무실 직원 K에게 등록하세요',
-   npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:{steps:[{nat:1,npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},
-    talk:{after:r=>window.LEVEL&&LEVEL.place(r),steps:[   /* 레벨 테스트는 영어, 진행 안내(nat:1)만 자국어(2026-12-16 FD3) */
+   npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:()=>window.LEVEL&&LEVEL._promo()?KPROMO():{steps:[{nat:1,npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},   // 승급전 대기 중이면 K가 승급전을 권함(2026-12-17 ET3 사용자 요청)
+    talk:{after:r=>window.LEVEL&&LEVEL.place(r),help:1,stopAfter:3,stop:[{npc:"That's okay! Let's stop the questions here.",ko:"괜찮아! 질문은 여기까지 하자."}],steps:[   /* help: '질문이 이해가 안 돼요' 보기, stopAfter: 3문항 연속 못 하면 res 단계로(2026-12-17 ET3 사용자 요청) */   /* 레벨 테스트는 영어, 진행 안내(nat:1)만 자국어(2026-12-16 FD3) */
      /* 레벨 테스트 전 케이의 계정 질문은 뺌(2026-12-17 FD4 사용자: 케이는 레벨 테스트가 끝난 뒤에만 묻는다, 계정 질문은 최대 2번 = 담당 선생님 1번 + 케이 1번) */
      {npc:"Good morning! You look a little lost. Are you the new student?",ko:"좋은 아침! 좀 헤매는 것 같네. 새로 온 학생이니?"},
+     {nat:1,guide:1,npc:"From now on, please answer my questions in English. This talk is your English level test. If you don't understand a question, tap “I don't understand the question.”",ko:"지금부터 K의 질문에 영어로 답해 주세요. 이 대화가 영어 실력 테스트를 대신해요. 모르는 질문은 '질문이 이해가 안 돼요'를 누르면 돼요."},   // 시작 안내(자국어 노란 말풍선, 2026-12-17 ET3)
+     {pick:{free:1,opts:[{t:"OK!",ok:true}]}},
      {pick:{lv:1,opts:[{t:"Yes, I am.",ok:true},{t:"Good night!",re:"Good night? It's eight in the morning!",ko:"잘 자라고? 지금 아침 8시야!"},{t:"I am a teacher.",re:"Oh? You look a little young for that!",ko:"어머? 선생님이라기엔 좀 어려 보이는데!"}]}},
      {npc:"Welcome! I'm K from the front office. Do you have your transfer papers?",ko:"환영해! 난 교무실의 K야. 전학 서류 가져왔니?"},
      {pick:{lv:2,opts:[{t:"Yes, here they are.",ok:true},{t:"I'm fifteen years old.",re:"Good to know... but I asked about your papers.",ko:"알아 둘게… 근데 난 서류를 물어봤어."},{t:"No, thank you. I'm full.",re:"Full? I didn't offer you any food, sweetie!",ko:"배부르다고? 먹을 걸 준 적 없는데!"}]}},
@@ -43,6 +56,8 @@ window.SCHOOL_MISSIONS=[
      {pick:{lv:8,opts:[{t:"Got it. I'll keep it to myself.",ok:true},{t:"Sure, I'll tell everyone.",re:"Everyone?! That's exactly what I asked you not to do.",ko:"모두한테?! 그게 바로 하지 말라는 거야."},{t:"Can I share my lunch with you?",re:"That's sweet, but I was talking about your locker code.",ko:"고맙지만, 사물함 번호 얘기였어."}]}},
      {npc:"One more thing. If you're ever late, you have to sign in here first and get a tardy slip.",ko:"하나 더. 지각하면 먼저 여기서 이름 적고 지각 확인증을 받아야 해."},
      {pick:{lv:10,opts:[{t:"So if I'm late, I should stop by this office first?",ok:true},{t:"So I can skip class if I'm late?",re:"Nice try. Nobody skips class here.",ko:"좋은 시도였어. 여기선 아무도 수업 안 빠져."},{t:"So the office opens late?",re:"No, the office opens early. You should come on time!",ko:"아니, 교무실은 일찍 열어. 너는 제시간에 와야지!"}]}},
+     {res:1,nat:1,guide:1,fn:KRESULT},   // 결과 안내: 입문·초급으로 판정되면 자국어로(2026-12-17 ET3 사용자 요청). 아니면 건너뜀
+     {if:()=>!!(window.LEVEL&&LEVEL.score(TALK.picks)<=3),pick:{free:1,opts:[{t:"OK!",ok:true}]}},
      {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),nat:1,npc:"You're all registered. Do you want to save your progress with your email? Then you can keep playing on any device.",ko:"등록 끝났어. 이메일로 진행을 저장할래? 그러면 어느 기기에서든 이어 할 수 있어."},   // 계정 묻기 2번째(마지막, 2026-12-17 FD4). 로그인 안 했을 때만
      {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),pick:{free:1,nat:1,opts:[
        {t:"Yes, save it.",ko:"네, 저장할래요",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.open('save',r=>go(r==='in'?'in':'no')):go('no'),

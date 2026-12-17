@@ -197,6 +197,15 @@
 - 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard).
 - 수업 3과목(2026-12-16 사용자 선택: 화면 시안 A, 선생님마다 방식 다르게, 영어 엠버·세계사 오크·한국어 네이비스): missions.js english·history·korean, 교실 101. LOCKDOWN 뒤 차례로(교실을 나갔다 들어오면 다음 수업). 칠판 글은 아직 '미국사' 그대로 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
 
+## ET3 → ET4 인수인계 (영어 학습 게임, 2026-12-17)
+- 작업 브랜치: `claude/zealous-einstein-pv388v` (main 합침, main 배포는 배포 세션)
+- ET3에서 한 것: 수업 2·3번째 6개, 칠판 글 수업마다(setBoard101)·고정 카메라 CLASSCAM(시안 A), 엠버 선생님 옷 빈티지 드레스(fit), 미션 인물 옷 지정(charModel fit). 엠버 수업별 옷 바꾸기는 '선생님1' 세션이 맡음
+- 진행 중(사용자 요청, 시안 A 말풍선형 선택): 교무실 K 레벨 테스트 입문 학생 돕기
+  - 된 것(화면 확인): 시작 안내 자국어 노란 말풍선(step guide:1·nat:1) + OK, 테스트 보기마다 '질문이 이해가 안 돼요'(talk.js D.help: 1번째 천천히 다시 🐢, 2번째 자국어 번역, 누르면 그 문항 못 맞힌 것), 3문항 연속 못 하면 조기 종료(D.stopAfter·D.stop → res:1 단계로), 입문·초급(단어 레벨 1~3)이면 결과 안내(missions.js KRESULT, step fn)
+  - 확인 안 된 것: K에게 다시 가면 승급전(missions.js KPROMO, office npc again이 함수, index.html keepStep이 함수 again 받음). 시험 tools/tests/school_office_help.js 뒷부분(승급전)이 중간에 오류로 멈춤 — K를 MISS.keep에서 찾는 부분부터 고쳐서 확인할 것
+  - 레벨·승급전 규칙은 PD3(docs/decisions.md '게임 목표', vocab/level.js promoMatch). 사용자는 "레벨은 PD3 세션 참고"라고 함
+- 시험: node tools/tests/school_office_help.js [주소] [shot앞] · school_office.js · school_classes.js (서버 python3 -m http.server 8802 --bind 127.0.0.1, 끝나면 끔)
+
 ## ET2 → ET3 인수인계 (영어 학습 게임, 2026-12-16)
 - 작업 브랜치: `claude/zealous-einstein-pv388v` (ET1·ET2와 같음, main 배포는 배포 세션)
 - ET2에서 한 것: 교무실 장면(시안 A, 직원 K, 1층 교무실 방 시안 B), 대답 고르기로 처음 레벨, 영어 경험치·레벨업, 레벨대별 대사(easy/hard), K 카운터에 남음, 학교 안 인물 실내 밝기, 플레이어용 모델 코드로 미션 인물(charModel·kayInst, 말할 때 입 missMouth), 수업 3과목(교실 101: 영어 엠버·세계사 오크·한국어 네이비스, 선생님마다 방식 다름)

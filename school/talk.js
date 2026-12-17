@@ -21,6 +21,8 @@ body:has(#talk.on) #toast{visibility:hidden}   /* 대화 중에는 큰 안내 �
 #talk .log{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 12px;-webkit-overflow-scrolling:touch}
 #talk .m{max-width:80%;margin-top:10px;padding:10px 13px;border-radius:18px;font:600 16px/1.35 Montserrat,system-ui,sans-serif;word-break:break-word}
 #talk .l{background:#fff;color:#111;border:1px solid #e2e4ec;border-bottom-left-radius:4px}
+#talk .m.nat{background:#fff6d6;border:1px solid #f0d27a;color:#4a3a10}   /* 자국어 안내 말풍선(2026-12-17 ET3 시안 A) */
+#talk .ch.help{border-style:dashed;color:#667;font-weight:500}
 #talk .l .ko{display:none;margin-top:4px;font:500 13px/1.35 'Noto Sans KR',system-ui,sans-serif;color:#667}
 #talk .l.tro .ko{display:block}
 #talk .tr{display:block;text-align:right;margin-top:3px;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#9aa0b0;cursor:pointer;text-decoration:underline;user-select:none}
@@ -140,7 +142,7 @@ function build(){if(el)return;const st=document.createElement('style');st.textCo
   hintEl.addEventListener('click',()=>{if(hintEl.classList.contains('tap'))answer(cur.step.me.hint,true)});
   el.querySelector('.x').addEventListener('click',()=>close(false))}
 let spkId=0;   // 말하는 중(TALK.speaking): 인물 입 움직임용. 음성이 시작되면 끝날 때까지, 음성이 없으면 글자 수로 어림
-function speak(t){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).length*65;try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);let st=0;const L=String(t).length,est=()=>(st||performance.now())+300+L*65;u.onstart=()=>{if(id===spkId){st=performance.now();TALK.spkEnd=1e15}};u.onend=()=>{if(id===spkId)TALK.spkEnd=performance.now()-st<L*25?est():0};u.onerror=()=>{if(id===spkId)TALK.spkEnd=est()};   // 음성이 소리 없이 바로 끝나거나 실패하면 글자 수 어림으로 입을 움직임u.lang='en-US';u.rate=[.8,.95,1.05][band()];
+function speak(t,rate){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).length*65;try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);let st=0;const L=String(t).length,est=()=>(st||performance.now())+300+L*65;u.onstart=()=>{if(id===spkId){st=performance.now();TALK.spkEnd=1e15}};u.onend=()=>{if(id===spkId)TALK.spkEnd=performance.now()-st<L*25?est():0};u.onerror=()=>{if(id===spkId)TALK.spkEnd=est()};   // 음성이 소리 없이 바로 끝나거나 실패하면 글자 수 어림으로 입을 움직임u.lang='en-US';u.rate=rate||[.8,.95,1.05][band()];
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d}
 function status(t){stEl.textContent=t}
@@ -148,11 +150,12 @@ function status(t){stEl.textContent=t}
 const NAT=()=>!!(cur&&cur.D.native&&NEED_TR);
 function natSet(node,en,ko){if(LB==='ko'&&ko){node.textContent=ko;return}node.textContent=en;translate(en,ko).then(t=>{if(t)node.textContent=t}).catch(()=>{})}
 function next(){const c=cur;if(!c)return;while(c.D.steps[c.i]&&c.D.steps[c.i].if&&!c.D.steps[c.i].if())c.i++;   /* {if:()=>참거짓}: 거짓이면 그 단계를 건너뜀(2026-12-16 dev1) */
-  mic.style.display=SR&&HASMIC?'':'none';const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
+  mic.style.display=SR&&HASMIC?'':'none';let s=lvStep(c.D.steps[c.i++]);if(s&&s.fn){const v=s.fn(TALK.picks);if(!v){next();return}s=Object.assign({},s,v)}   /* fn(picks)→{npc,ko}: 그때 정하는 대사, null이면 건너뜀(2026-12-17 ET3) */c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
   if(s&&s.pick){pick(s.pick);return}
   if(!s){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');hintEl.classList.remove('tap');status('');setTimeout(()=>close(true),1400);return}
-  if(s.npc&&(NAT()||s.nat&&NEED_TR)){mic.disabled=true;mic.style.display='none';   /* 자국어 안내 중에는 마이크 버튼도 숨김(2026-12-16 FD3) */hintEl.textContent='';status('');const d=add('m l','<span class="nt"></span>');natSet(d.querySelector('.nt'),s.npc,s.ko);setTimeout(next,Math.min(4200,900+(LB==='ko'&&s.ko?s.ko.length*70:s.npc.length*38)));return}
-  if(s.npc){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
+  if(s.npc&&(NAT()||s.nat&&NEED_TR)){mic.disabled=true;mic.style.display='none';   /* 자국어 안내 중에는 마이크 버튼도 숨김(2026-12-16 FD3) */hintEl.textContent='';status('');const d=add('m l'+(s.guide?' nat':''),(s.guide?'🌐 ':'')+'<span class="nt"></span>');natSet(d.querySelector('.nt'),s.npc,s.ko);setTimeout(next,Math.min(4200,900+(LB==='ko'&&s.ko?s.ko.length*70:s.npc.length*38)));return}
+  if(s.guide){const d=add('m l nat','🌐 <span class="nt"></span>');d.querySelector('.nt').textContent=s.npc;setTimeout(next,900);return}   // 영어 기기의 안내 말풍선
+  if(s.npc){c.lastQ=s;mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
     d.querySelector('.sp').addEventListener('click',()=>speak(s.npc));speak(s.npc);setTimeout(next,Math.min(4200,900+s.npc.length*38));return}
   tries=0;mic.disabled=false;micUI(s)}
 function micUI(s){const on=SR&&HASMIC;mic.style.display=on?'':'none';
@@ -165,14 +168,20 @@ function pick(P){const ft=el.querySelector('.ft'),box=el.querySelector('.chs');f
   const os=P.opts.slice();for(let i=os.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[os[i],os[j]]=[os[j],os[i]]}
   for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';const NB=NEED_TR&&(cur.D.native===true||P.nat);if(NB)natSet(b,o.t,o.ko);else b.textContent=o.t;box.append(b);
     b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(NB?b.textContent:o.t));
-      if(o.ok){if(P.lv)TALK.picks.push({level:P.lv,ok:first});if(!P.free)gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);
+      if(o.ok){if(P.lv){TALK.picks.push({level:P.lv,ok:first});TALK.fails=first?0:(TALK.fails||0)+1}hb&&hb.remove();if(!P.free)gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);
         /* 갈림길(2026-12-16 dev1): o.then:[단계…]은 이 보기를 골랐을 때만 바로 다음에 끼움. o.wait(go)는 다른 창(로그인 등)을 띄웠다가 go(키)로 돌아옴 → o[키] 단계를 끼움(없으면 o.then) */
-        const c=cur,go=k=>{if(!c||cur!==c)return;const br=(k&&o[k])||o.then;if(br&&br.length){const st=c.D.steps.slice();st.splice(c.i,0,...br);c.D=Object.assign({},c.D,{steps:st})}setTimeout(next,700)};
+        const c=cur,go=k=>{if(!c||cur!==c)return;if(P.lv&&c.D.stopAfter&&TALK.fails>=c.D.stopAfter){const r=c.D.steps.findIndex((x,j)=>j>=c.i&&x&&x.res);if(r>=0){const st=c.D.steps.slice();st.splice(r,0,...(c.D.stop||[]));c.D=Object.assign({},c.D,{steps:st});c.i=r}}   /* 레벨 테스트 연달아 stopAfter문항 못 하면(틀림·이해 안 됨) res 단계로 건너뜀(2026-12-17 ET3) */
+        const br=(k&&o[k])||o.then;if(br&&br.length){const st=c.D.steps.slice();st.splice(c.i,0,...br);c.D=Object.assign({},c.D,{steps:st})}setTimeout(next,700)};
         if(o.wait)setTimeout(()=>{try{o.wait(go)}catch(e){go()}},600);else go();return}
       first=false;b.disabled=true;b.classList.add('bad');
       if(o.re&&NAT()){const d=add('m l','<span class="nt"></span>');natSet(d.querySelector('.nt'),o.re,o.ko)}
       else if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
         d.querySelector('.sp').addEventListener('click',()=>speak(o.re));speak(o.re)}})}
+  /* 질문이 이해가 안 돼요(2026-12-17 ET3 사용자 요청, 시안 A): 레벨 테스트(D.help) 보기 맨 아래 점선 버튼. 1번째 = 질문을 천천히 다시, 2번째 = 질문을 자국어로. 누르면 그 문항은 처음에 못 맞힌 것으로 셈 */
+  let hb=null;if(P.lv&&cur.D.help){let hs=0;hb=document.createElement('button');hb.type='button';hb.className='ch help';natSet(hb,"🤔 I don't understand the question.","🤔 질문이 이해가 안 돼요");box.append(hb);
+    hb.addEventListener('click',()=>{const q=cur&&cur.lastQ;if(!q)return;hs++;first=false;
+      if(hs===1){const d=add('m l',esc(q.npc)+' 🐢');speak(q.npc,.6)}
+      else{const d=add('m l nat','🌐 <span class="nt"></span>');natSet(d.querySelector('.nt'),q.npc,q.ko);hb.remove();hb=null}})}
   log.scrollTop=log.scrollHeight}
 function startRec(){if(!cur||!cur.step||!cur.step.me)return;if(!SR){status('문장을 소리 내 읽고 노란 글자를 눌러 주세요');return}
   try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
@@ -189,7 +198,7 @@ function answer(said,tapped,alts){const s=cur&&cur.step;if(!s||!s.me)return;
   add('m r'+(ok?'':' bad'),esc(said));
   if(ok){gain(tapped?'tap':tries?'say2':'say1');add('ok',tapped?'✓ 다음으로':'✓ 잘 들렸어요');mic.disabled=true;setTimeout(next,700)}
   else{tries++;if(tries===1&&band()===2)showHint(s);add('ok no','다시 말해 볼까요? 노란 문장처럼 말해 보세요');if(tries>=2){hintEl.classList.add('tap');status('어려우면 노란 문장을 소리 내 읽고 눌러도 돼요')}}}
-function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
+function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.fails=0;TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
   el.querySelector('.av').style.background=D.face||'#e9b994';el.querySelector('.av').style.borderColor=D.hair||'#3a2516';
   el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=(window.TX?TX(D.sub||''):D.sub||'');
   const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag?tagL(D.tag):'';
