@@ -9,6 +9,8 @@ function KRESULT(picks){const L=window.LEVEL;if(!L)return null;const lv=L.score(
   return{npc:"Test done! You're at the "+st[0]+" stage ("+tn+"). Don't worry. From now on, people will talk to you with easy sentences and a slow voice. Tap 'Translate' under a bubble to see the meaning. If speaking is hard, you can tap the yellow sentence. When you get better, come back to K in the front office for a promotion match.",
     ko:"테스트 끝! 지금은 "+st[1]+" 단계예요("+tn+"). 걱정 마세요. 앞으로 대사는 쉬운 문장과 느린 목소리로 나와요. 말풍선 아래 '번역보기'를 누르면 뜻을 볼 수 있어요. 말하기가 어려우면 노란 문장을 눌러도 돼요. 실력이 쌓이면 교무실 K에게 다시 오세요. 승급전을 볼 수 있어요."}}
 /* K에게 다시 가면 승급전(2026-12-17 ET3 사용자 요청: 레벨 테스트 뒤 K를 찾아가면 승급 심사). 승급전 규칙은 vocab/level.js promoMatch(PD3) */
+/* 입문·초급만 자국어(2026-12-17 ET4 사용자: 입문이 아닌데 '그래, 3층이야'가 한국어로 나옴). 테스트 중이면 지금까지 답으로, 끝났으면 저장된 단계(IRON III 이하)로 */
+const LOWLV=()=>{const L=window.LEVEL;if(!L)return true;return L.has()?L.step()<=3:L.score((window.TALK&&TALK.picks)||[])<=2};
 let kPromoGo=0;
 function KPROMO(){const L=window.LEVEL,i=L.info(L.step()+1),a=L.name(),b=i?i.name+(i.div?' '+i.div:''):'';
   return{after:()=>{if(kPromoGo){kPromoGo=0;setTimeout(()=>L.promoMatch(),600)}},steps:[
@@ -38,7 +40,7 @@ window.SCHOOL_MISSIONS=[
 {id:'office',tag:'FIRST DAY',start:{u:-10,s:8,r:7},skip:()=>!!(window.LEVEL&&LEVEL.has()),   // 등교 첫날 교무실(2026-12-15 ET2, 사용자 선택: 시안 A·직원 K). 대답 고르기로 처음 영어 레벨을 정한다(lv 낮은 질문→높은 질문). 레벨이 이미 있으면 건너뜀
  steps:[
   {goal:'Check in with K at the front office',ko:'교무실 직원 K에게 등록하세요',
-   npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:()=>window.LEVEL&&LEVEL._promo()?KPROMO():{steps:[{nat:1,npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},   // 승급전 대기 중이면 K가 승급전을 권함(2026-12-17 ET3 사용자 요청)
+   npc:{kind:'kstaff',mh:'kay',who:'K',sub:'교무실 직원',face:'#e8bfa0',hair:'#c9a46a',u:-11,s:1.9,h:0,come:false,r:2.6,stay:true,again:()=>window.LEVEL&&LEVEL._promo()?KPROMO():{steps:[{nat:LOWLV,npc:"Hi again! Do you need anything? Room 305 is on the third floor.",ko:"또 왔네! 필요한 거 있니? 305호는 3층이야.",easy:{npc:"Hi again! Room 305 is on the third floor.",ko:"또 왔네! 305호는 3층이야."},hard:{npc:"Back again? If you get turned around, Room 305 is up on the third floor.",ko:"또 왔어? 길 헤매면, 305호는 3층에 있어."}}]},   // 승급전 대기 중이면 K가 승급전을 권함(2026-12-17 ET3 사용자 요청)
     talk:{after:r=>window.LEVEL&&LEVEL.place(r),help:1,stopAfter:3,stop:[{npc:"That's okay! Let's stop the questions here.",ko:"괜찮아! 질문은 여기까지 하자."}],steps:[   /* help: '질문이 이해가 안 돼요' 보기, stopAfter: 3문항 연속 못 하면 res 단계로(2026-12-17 ET3 사용자 요청) */   /* 레벨 테스트는 영어, 진행 안내(nat:1)만 자국어(2026-12-16 FD3) */
      /* 레벨 테스트 전 케이의 계정 질문은 뺌(2026-12-17 FD4 사용자: 케이는 레벨 테스트가 끝난 뒤에만 묻는다, 계정 질문은 최대 2번 = 담당 선생님 1번 + 케이 1번) */
      {npc:"Good morning! You look a little lost. Are you the new student?",ko:"좋은 아침! 좀 헤매는 것 같네. 새로 온 학생이니?"},
@@ -51,7 +53,7 @@ window.SCHOOL_MISSIONS=[
      {pick:{lv:4,opts:[{t:"I'm in tenth grade.",ok:true},{t:"I'm in the gym.",re:"Ha, no, you're in the hallway. I mean, what year are you?",ko:"하하, 여긴 복도야. 몇 학년이냐는 거야."},{t:"My grade was an A.",re:"Impressive! But I meant your school year.",ko:"대단한데! 근데 학년을 물어본 거야."}]}},
      {npc:"Your homeroom is Room 305, with Mr. Harris. Do you know where that is?",ko:"담임 교실은 305호, 해리스 선생님 반이야. 어딘지 아니?"},
      {pick:{lv:6,opts:[{t:"No. Could you show me the way?",ok:true},{t:"Yes, I'm Mr. Harris.",re:"You are? Then who's teaching your class?",ko:"네가? 그럼 너희 반은 누가 가르치니?"},{t:"Room 305 is my favorite.",re:"Your favorite? You haven't even seen it yet!",ko:"제일 좋아한다고? 아직 가 보지도 않았잖아!"}]}},
-     {nat:1,npc:"Sure, it's on the third floor.",ko:"그래, 3층이야."},   /* 진행 안내만 자국어. 뒷부분은 다음 레벨 문제의 답이 되므로 영어(2026-12-16 FD3) */
+     {nat:LOWLV,npc:"Sure, it's on the third floor.",ko:"그래, 3층이야."},   /* 진행 안내만 자국어. 뒷부분은 다음 레벨 문제의 답이 되므로 영어(2026-12-16 FD3) */
      {npc:"And here's your locker combination. Please don't share it with anyone.",ko:"그리고 이건 사물함 비밀번호야. 아무한테도 알려 주지 마."},
      {pick:{lv:8,opts:[{t:"Got it. I'll keep it to myself.",ok:true},{t:"Sure, I'll tell everyone.",re:"Everyone?! That's exactly what I asked you not to do.",ko:"모두한테?! 그게 바로 하지 말라는 거야."},{t:"Can I share my lunch with you?",re:"That's sweet, but I was talking about your locker code.",ko:"고맙지만, 사물함 번호 얘기였어."}]}},
      {npc:"One more thing. If you're ever late, you have to sign in here first and get a tardy slip.",ko:"하나 더. 지각하면 먼저 여기서 이름 적고 지각 확인증을 받아야 해."},

@@ -1633,3 +1633,4 @@
 - 캐릭터 고르기: 3D가 뜨기 전 사진도 상반신 크기로 확대(숨쉬기 애니메이션 끔), 작았다가 갑자기 커지던 것
 - 2026-12-17 0.494 배포: 미고PO6 학교 계단 못 올라가던 것 고침(extras.js v115), FD4 캐릭터 고르기 사진 상반신 크기(배포 세션)
 - ET4(2026-12-17): 교무실 레벨 테스트 시작 단계 표로 바꿈(사용자 선택 1): 수준 1 IRON IV·2 IRON II·4 BRONZE III·6 SILVER II·8·10 GOLD IV(예전 식 1+(수준-1)×2.8, 상한 PLATINUM IV). vocab/level.js START, ?v=5
+- ET4(2026-12-17): 교무실 '그래, 3층이야'·K 다시 인사의 자국어 말풍선을 입문·초급(IRON III 이하, 테스트 중이면 지금까지 답 수준 2 이하)만으로(missions.js LOWLV, talk.js nat 함수). talk v23·missions v17
