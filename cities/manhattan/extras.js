@@ -1177,7 +1177,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       const lk=mkLk(A,0);
       for(const [a,b] of [[-17.9,-11.1],[-8.9,-4.3],[4.3,17.9]])lk(a,b,6.25,1);   // 앞벽 u -10은 교무실 문 자리(2026-12-15 ET2)
       for(const [a,b] of [[-17.9,-15.7],[-11.9,-1.6],[5.8,7],[9,17.9]])lk(a,b,9.75,-1);
-      for(const [u,wz,dz,n,num,c] of [[9.3,-10,1,'CLASSROOM','101',FC.cls],[-11.95,-10,1,'CAFETERIA','',FC.caf],[1.15,-10,1,'AUDITORIUM','',FC.aud],[-7.9,-6,-1,'FRONT OFFICE','',FC.off]])flagS(A,u,wz,dz,n,num,c);   // 직각 푯말(FD5 시안 C)
+      for(const [u,wz,dz,n,num,c] of [[9.3,-10,1,'ENGLISH','101',FC.cls],[-11.95,-10,1,'CAFETERIA','',FC.caf],[1.15,-10,1,'AUDITORIUM','',FC.aud],[-7.9,-6,-1,'FRONT OFFICE','',FC.off]])flagS(A,u,wz,dz,n,num,c);   // 직각 푯말(FD5 시안 C)
       for(const [u,t,w] of [[8,'101',1],[-13.8,'CAFETERIA',2.4],[3.5,'AUDITORIUM →',2.6],[-.2,'STAIRS ↑ 2F',2.2]]){const g=new THREE.PlaneGeometry(w,.36);mesh(g.translate(u,u===3.5?3.05:2.75,u===3.5?-10.02:-9.96),sign(t,w,.36,'#13306b','#fff'))}
       for(const u of [-12,-7,12])bx(u,2.95,6.3,.9,.6,.05,0x13306b),mesh(new THREE.PlaneGeometry(.84,.54).rotateY(Math.PI).translate(u,2.95,-6.33),sign(u<0?'GO HAWKS!':'SPIRIT WEEK',.84,.54,'#a4161c','#fff',.3));
       /* --- 7 교무실(2026-12-15 ET2): 방 u -16~-6, s 0~6. 문 위 간판, 카운터(s 2.6~3.3, 뒤에 직원 K), 카운터 앞 FRONT OFFICE 판, 게시판·성조기·창·시계·대기 의자 --- */
