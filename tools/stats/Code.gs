@@ -1,4 +1,4 @@
-// 갑자기 미국고등학생이 되었다 서버 (구글 시트 Apps Script) — 통계 + 회원 로그인 + 관리자 페이지, 파일 하나(2026-12-16 dev1, 학교 게임용 시트 2026-12-17 dev2)
+// 갑자기 미국고등학생이 되었다 서버 (구글 시트 Apps Script) — 통계 + 회원 로그인 + 관리자 페이지, 파일 하나(2026-12-16 dev1)
 // 설치: tools/account/README.md '설치'. 시트의 확장 프로그램 > Apps Script에 이 코드를 통째로 붙여 넣고 웹 앱으로 배포한다(실행: 나, 액세스: 모든 사용자).
 // 게임은 같은 주소를 stats-config.js의 STATS_URL·ACCOUNT_URL 둘 다에 넣는다. 관리자 페이지 /admin/ 은 ADMIN_KEY(비밀번호)로 연다.
 // 공개 저장소에는 비밀번호를 넣지 않는다. 처음 한 번 넣으면 스크립트 속성(ADMIN_KEY)에 저장돼, 코드를 다시 붙여 넣어도 그대로 쓰인다.
@@ -16,125 +16,31 @@ function keyOk_(e) {
   c.put('adminBad', String(bad + 1), 600); return false;
 }
 
-// 시트(탭) 구성 — 학교 게임용(2026-12-17). 칸은 위치로 읽고 쓴다(COLS 순서 = 시트 열 순서). 첫 줄은 한국어 이름(LABEL).
-// 예전 시티 아케이드 구성(영어 탭 players·sessions·visits·accounts)은 처음 실행될 때 저절로 옮기고(ready_), 옛 탭은 '<이름>_옛날'로 남긴다.
-const TAB = { players: '플레이어', sessions: '판 기록', visits: '방문', accounts: '회원', summary: '요약' };
+// 시트 두 장. 파이어베이스로 옮길 때 players/{pid}, sessions/{sid} 문서로 그대로 옮기면 된다
+// 열은 뒤에만 더한다(앞 열 순서를 바꾸면 예전 줄이 어긋난다). 2026-12-04: 접속 환경·경로·플레이 내용·방문·클로드 테스트(test) 추가
 const COLS = {
-  players:  ['pid','name','char','level','levelName','missions','playSec','sessions','firstSeen','lastSeen','country','age','lang','device','browser','screen','tz','ref','test','admin'],
-  sessions: ['sid','pid','startedAt','updatedAt','playSec','level','levelName','missions','distKm','char','version','device','browser','screen','orient','tz','localHour','ref','test'],
-  visits:   ['visId','vid','pid','at','updatedAt','stage','staySec','version','device','browser','screen','orient','tz','lang','ref','test'],
+  players:  ['pid','name','country','age','device','lang','firstSeen','lastSeen','sessions','playSec','bestCash',
+             'browser','screen','tz','ref','test','char','admin'],
+  sessions: ['sid','pid','city','device','version','startedAt','updatedAt','playSec','cashStart','cashEnd','earned',
+             'browser','screen','orient','tz','localHour','ref','jobs','jobsDelivery','jobsWalk','jobsRace','jobsEscape','jobsOther',
+             'busted','maxStars','distKm','goal','test','char'],
+  visits:   ['visId','vid','pid','city','version','at','updatedAt','stage','staySec','device','browser','screen','orient','tz','lang','ref','test'],
 };
-const LABEL = {
-  players:  ['플레이어ID','닉네임','인물','레벨 단계','레벨','끝낸 미션','플레이 시간(초)','판 수','첫 접속','마지막 접속','국가','연령대','언어','기기','브라우저','화면','시간대','들어온 경로','클로드 시험','관리자'],
-  sessions: ['판ID','플레이어ID','시작','마지막 기록','플레이 시간(초)','레벨 단계','레벨','끝낸 미션','걸은 거리(km)','인물','버전','기기','브라우저','화면','화면 방향','시간대','현지 시작 시각','들어온 경로','클로드 시험'],
-  visits:   ['방문ID','방문자ID','플레이어ID','방문 시각','마지막 기록','단계','머문 시간(초)','버전','기기','브라우저','화면','화면 방향','시간대','언어','들어온 경로','클로드 시험'],
-};
-// 미션(school/missions.js 순서). 게임은 끝낸 미션을 jobsRace(비트)·레벨을 jobsEscape(단계+1)로도 보낸다(2026-12-16 방식, 그대로 받음)
-const MISSIONS = [['welcome','WELCOME'],['office','FIRST DAY'],['lockdown','LOCKDOWN'],['english','ENGLISH'],['history','WORLD HISTORY'],['korean','KOREAN']];
-const TN = ['IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND'], RM = ['IV','III','II','I'];
-function lvName_(st) { st = Number(st) || 0; if (!st) return ''; if (st >= 29) return 'S' + (st - 28); return TN[Math.ceil(st / 4) - 1] + ' ' + RM[(st - 1) % 4]; }
-function missIn_(d) {   // 게임이 보낸 끝낸 미션 → 'welcome,office' / 없으면 null
-  if (d.missions != null && d.missions !== '') return String(d.missions).split(',').filter(x => MISSIONS.some(m => m[0] === x)).join(',');
-  if (Number(d.jobsEscape) >= 1) { const b = Number(d.jobsRace) || 0; return MISSIONS.filter((m, i) => b & (1 << i)).map(m => m[0]).join(','); }
-  return null;
-}
-function levelIn_(d) {   // 레벨 단계 0~31 / 없으면 null
-  if (d.level != null && d.level !== '') return num_(d.level, 31);
-  if (Number(d.jobsEscape) >= 1) return num_(Number(d.jobsEscape) - 1, 31);
-  return null;
-}
-function missUnion_(a, b) { const s = String(a || '') + ',' + String(b || ''); return MISSIONS.map(m => m[0]).filter(id => s.split(',').indexOf(id) >= 0).join(','); }
-
 const STAGES = ['title','signup','started'];
 const AGES = ['u14','14-19','20s','30s','40s','50+'];
 const CHAR_OK = c => /^[a-z_]{2,20}$/.test(String(c || ''));   // 고른 인물 id(학생이 늘어 목록 대신 모양만 확인, 2026-12-16)
 
-function style_(sh, n) {
-  sh.setFrozenRows(1);
-  sh.getRange(1, 1, 1, n).setFontWeight('bold').setBackground('#1C2A5E').setFontColor('#ffffff');
-  sh.autoResizeColumns(1, n);
-}
 function sheet_(name) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName(TAB[name]);
-  if (!sh) { sh = ss.insertSheet(TAB[name]); sh.getRange(1, 1, 1, LABEL[name].length).setValues([LABEL[name]]); style_(sh, LABEL[name].length); }
+  let sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(COLS[name]); sh.setFrozenRows(1); }
+  else if (sh.getLastColumn() < COLS[name].length) sh.getRange(1, 1, 1, COLS[name].length).setValues([COLS[name]]);   // 새 열 제목 붙이기
   return sh;
 }
-
-// ---------- 시트 구성 옮기기(코드를 붙여 넣은 뒤 처음 요청 때 한 번) ----------
-const LAYOUT = 'school1';
-function ready_() {
-  const pr = PropertiesService.getScriptProperties();
-  if (pr.getProperty('LAYOUT') === LAYOUT) return;
-  const lock = LockService.getScriptLock(); lock.waitLock(30000);
-  try { if (pr.getProperty('LAYOUT') === LAYOUT) return; migrate_(); pr.setProperty('LAYOUT', LAYOUT); }
-  finally { lock.releaseLock(); }
-}
-function migrate_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet(), agg = {};
-  ['sessions', 'visits', 'players'].forEach(function (name) {
-    const old = ss.getSheetByName(name);
-    if (old && !ss.getSheetByName(TAB[name])) {
-      const data = old.getDataRange().getValues(), head = data[0] || [];
-      old.copyTo(ss).setName(name + '_옛날');   // 옛 자료 그대로 남김
-      const objs = data.slice(1).filter(r => r.some(x => x !== '')).map(function (r) {
-        const o = {}; head.forEach((h, i) => { if (h) o[h] = r[i]; });
-        if (name !== 'visits') { const m = missIn_(o), l = levelIn_(o); o.missions = m === null ? '' : m; o.level = l === null ? '' : l; o.levelName = lvName_(o.level); }
-        if (name === 'sessions' && o.pid) { const a = agg[o.pid] || (agg[o.pid] = { m: '', l: 0, t: 0 }); a.m = missUnion_(a.m, o.missions); const t = new Date(o.updatedAt).getTime() || 0; if (Number(o.level) && t >= a.t) { a.l = Number(o.level); a.t = t; } }
-        if (name === 'players' && agg[o.pid]) { o.missions = agg[o.pid].m; if (agg[o.pid].l) { o.level = agg[o.pid].l; o.levelName = lvName_(o.level); } }
-        return COLS[name].map(k => o[k] === undefined || o[k] === null ? '' : o[k]);
-      });
-      old.clear(); old.setName(TAB[name]);
-      old.getRange(1, 1, 1, LABEL[name].length).setValues([LABEL[name]]);
-      if (objs.length) old.getRange(2, 1, objs.length, COLS[name].length).setValues(objs);
-      style_(old, LABEL[name].length);
-    }
-    sheet_(name);
-  });
-  const oa = ss.getSheetByName('accounts');
-  if (oa && !ss.getSheetByName(TAB.accounts)) oa.setName(TAB.accounts);
-  const ac = sheet_ac_(); ac.getRange(1, 1, 1, HEAD_LABEL.length).setValues([HEAD_LABEL]); style_(ac, HEAD_LABEL.length);
-  summary_(ss);
-}
-// '요약' 탭: 수식으로 늘 새로 셈(클로드 시험 줄은 뺌)
-function col_(name, key) { let n = COLS[name].indexOf(key) + 1, s = ''; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return "'" + TAB[name] + "'!" + s + '2:' + s; }
-function summary_(ss) {
-  let sh = ss.getSheetByName(TAB.summary);
-  if (sh) sh.clear(); else sh = ss.insertSheet(TAB.summary);
-  const P = k => col_('players', k), S = k => col_('sessions', k), V = k => col_('visits', k), nt = t => t + ',"<>1"';
-  const rows = [
-    ['갑자기 미국고등학생이 되었다 · 요약', ''],
-    ['(클로드 시험 기록은 뺌. 수식이라 늘 최신)', ''],
-    ['항목', '값'],
-    ['전체 플레이어', '=COUNTIFS(' + P('pid') + ',"<>",' + nt(P('test')) + ')'],
-    ['오늘 새로 온 사람', '=COUNTIFS(' + P('firstSeen') + ',">="&TODAY(),' + nt(P('test')) + ')'],
-    ['오늘 방문', '=COUNTIFS(' + V('at') + ',">="&TODAY(),' + nt(V('test')) + ')'],
-    ['전체 판 수', '=COUNTIFS(' + S('sid') + ',"<>",' + nt(S('test')) + ')'],
-    ['1인당 평균 플레이(분)', '=IFERROR(ROUND(AVERAGEIFS(' + P('playSec') + ',' + P('pid') + ',"<>",' + nt(P('test')) + ')/60,1),0)'],
-    ['회원 수', "=COUNTA('" + TAB.accounts + "'!A2:A)"],
-    ['', ''],
-    ['미션', '끝낸 사람', '앞 미션 대비'],
-  ];
-  MISSIONS.forEach(function (m, i) {
-    const r = rows.length + 1;
-    rows.push([m[1], '=COUNTIFS(' + P('missions') + ',"*' + m[0] + '*",' + nt(P('test')) + ')', i ? '=IF(B' + (r - 1) + '=0,"-",TEXT(B' + r + '/B' + (r - 1) + ',"0%"))' : '']);
-  });
-  rows.push(['', ''], ['레벨', '사람 수']);
-  rows.push(['테스트 전', '=COUNTIFS(' + P('pid') + ',"<>",' + P('levelName') + ',"",' + nt(P('test')) + ')']);
-  TN.forEach(t => rows.push([t, '=COUNTIFS(' + P('levelName') + ',"' + t + ' *",' + nt(P('test')) + ')']));
-  ['S1', 'S2', 'S3'].forEach(t => rows.push([t, '=COUNTIFS(' + P('levelName') + ',"' + t + '",' + nt(P('test')) + ')']));
-  const w = 3, vals = rows.map(r => { r = r.slice(); while (r.length < w) r.push(''); return r; });
-  sh.getRange(1, 1, vals.length, w).setValues(vals);
-  sh.getRange(1, 1).setFontSize(14).setFontWeight('bold');
-  [3, 11, 19].forEach(r => sh.getRange(r, 1, 1, w).setFontWeight('bold').setBackground('#1C2A5E').setFontColor('#ffffff'));
-  sh.setColumnWidth(1, 220); sh.setColumnWidth(2, 110); sh.setColumnWidth(3, 110);
-  ss.setActiveSheet(sh); ss.moveActiveSheet(1);
-}
-
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function id_(v) { v = String(v || ''); return /^[a-z0-9]{8,32}$/.test(v) ? v : null; }
 function num_(v, max) { v = Math.round(Number(v) || 0); return Math.max(0, Math.min(max, v)); }
-// 시트 수식 주입 막기(=, +, -, @ 로 시작하면 앞을 떼어 냄)
+// 수식으로 해석되지 않게 맨 앞 = + - @ 를 지우고, 글자 수를 자른다
 function txt_(v, n) { return String(v || '').replace(/[\u0000-\u001f<>]/g, '').replace(/^[=+\-@\s]+/, '').trim().slice(0, n); }
 
 function findRow_(sh, key) {
@@ -143,7 +49,7 @@ function findRow_(sh, key) {
   const c = sh.getRange(2, 1, last - 1, 1).createTextFinder(key).matchEntireCell(true).findNext();
   return c ? c.getRow() : 0;
 }
-function read_(sh, name, row) { const v = sh.getRange(row, 1, 1, COLS[name].length).getValues()[0], o = {}; COLS[name].forEach((k, i) => o[k] = v[i]); return o; }
+function read_(sh, row) { const n = sh.getLastColumn(), v = sh.getRange(row, 1, 1, n).getValues()[0]; const o = {}; sh.getRange(1, 1, 1, n).getValues()[0].forEach((k, i) => { if (k) o[k] = v[i]; }); return o; }
 function write_(sh, name, row, o) { const v = [COLS[name].map(k => o[k] === undefined ? '' : o[k])]; if (row) sh.getRange(row, 1, 1, v[0].length).setValues(v); else sh.appendRow(v[0]); }
 
 // 같은 플레이어가 1분에 40번 넘게 보내면 무시(장난 막기)
@@ -165,7 +71,6 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false }); }
   if (d.a) return acPost_(d);   // 회원 로그인(아래 '회원' 부분)
-  ready_();
   if (d.type === 'visit') return visit_(d);
   const pid = id_(d.pid);
   if (!pid || tooMany_(pid)) return out_({ ok: false });
@@ -175,7 +80,7 @@ function doPost(e) {
     const now = new Date();
     const P = sheet_('players');
     const pr = findRow_(P, pid);
-    const p = pr ? read_(P, 'players', pr) : { pid: pid, firstSeen: now, sessions: 0, playSec: 0 };
+    const p = pr ? read_(P, pr) : { pid: pid, firstSeen: now, sessions: 0, playSec: 0, bestCash: 0 };
     p.lastSeen = now;
     if (d.type === 'player') {
       const name = txt_(d.name, 16), country = /^[A-Z]{2}$/.test(d.country) ? d.country : '', age = AGES.indexOf(d.age) >= 0 ? d.age : '';
@@ -190,22 +95,19 @@ function doPost(e) {
       if (!sid) return out_({ ok: false });
       const S = sheet_('sessions');
       const sr = findRow_(S, sid);
-      const s = sr ? read_(S, 'sessions', sr) : { sid: sid, pid: pid, startedAt: now, playSec: 0 };
+      const s = sr ? read_(S, sr) : { sid: sid, pid: pid, startedAt: now, playSec: 0, cashStart: num_(d.cashStart, 1e9) };
       if (String(s.pid) !== pid) return out_({ ok: false });
       const play = num_(d.playSec, 86400), before = Number(s.playSec) || 0;
-      s.version = txt_(d.version, 10); env_(s, d);
+      s.city = txt_(d.city, 20); s.version = txt_(d.version, 10); env_(s, d);
       s.orient = d.orient === 'landscape' ? 'landscape' : 'portrait'; s.localHour = num_(d.localHour, 23);
-      s.distKm = Math.max(0, Math.min(99999, Number(d.distKm) || 0)); s.char = CHAR_OK(d.char) ? d.char : '';
-      const m = missIn_(d), l = levelIn_(d);
-      if (m !== null) s.missions = missUnion_(s.missions, m);
-      if (l !== null) { s.level = l; s.levelName = lvName_(l); }
+      ['jobs','jobsDelivery','jobsWalk','jobsRace','jobsEscape','jobsOther','busted'].forEach(k => s[k] = num_(d[k], 9999));
+      s.maxStars = num_(d.maxStars, 5); s.distKm = Math.max(0, Math.min(99999, Number(d.distKm) || 0)); s.goal = d.goal ? 1 : 0; s.char = CHAR_OK(d.char) ? d.char : '';
       s.updatedAt = now; s.playSec = Math.max(before, play);
+      s.cashEnd = num_(d.cash, 1e9); s.earned = Math.max(0, s.cashEnd - (Number(s.cashStart) || 0));
       write_(S, 'sessions', sr, s);
       if (!sr) p.sessions = (Number(p.sessions) || 0) + 1;
       p.playSec = (Number(p.playSec) || 0) + Math.max(0, s.playSec - before);
-      if (m !== null) p.missions = missUnion_(p.missions, m);
-      if (l) { p.level = l; p.levelName = lvName_(l); }
-      if (s.char) p.char = s.char;
+      p.bestCash = Math.max(Number(p.bestCash) || 0, s.cashEnd);
       if (!p.device) p.device = s.device;
       write_(P, 'players', pr, p);
       return out_({ ok: true });
@@ -222,9 +124,9 @@ function visit_(d) {
   lock.waitLock(10000);
   try {
     const now = new Date(), V = sheet_('visits'), r = findRow_(V, visId);
-    const v = r ? read_(V, 'visits', r) : { visId: visId, vid: vid, at: now };
+    const v = r ? read_(V, r) : { visId: visId, vid: vid, at: now };
     if (String(v.vid) !== vid) return out_({ ok: false });
-    v.updatedAt = now; v.pid = id_(d.pid) || v.pid || ''; v.version = txt_(d.version, 10);
+    v.updatedAt = now; v.pid = id_(d.pid) || v.pid || ''; v.city = txt_(d.city, 20); v.version = txt_(d.version, 10);
     const st = STAGES.indexOf(d.stage);   // 단계는 앞으로만(title → signup → started)
     if (st > STAGES.indexOf(String(v.stage))) v.stage = d.stage; else if (!v.stage) v.stage = 'title';
     v.staySec = Math.max(Number(v.staySec) || 0, num_(d.staySec, 86400));
@@ -236,13 +138,12 @@ function visit_(d) {
 
 // 관리자 페이지가 읽어 가는 곳. 키가 맞아야만 준다
 function doGet(e) {
-  ready_();
   // 게임이 "이 플레이어가 관리자인가"만 묻는다(키 없이, 참/거짓만 돌려줌). 관리자는 옷 변경 메뉴가 보인다(2026-12-10)
   if (e.parameter.act === 'me') {
     const pid = id_(e.parameter.pid);
     if (!pid) return out_({ ok: true, admin: false });
     const P = sheet_('players'), r = findRow_(P, pid);
-    return out_({ ok: true, admin: !!(r && Number(read_(P, 'players', r).admin) === 1) });
+    return out_({ ok: true, admin: !!(r && Number(read_(P, r).admin) === 1) });
   }
   // 관리자 페이지가 플레이어를 관리자로 지정·해제한다(키 필요)
   if (e.parameter.act === 'setAdmin') {
@@ -253,7 +154,7 @@ function doGet(e) {
     try {
       const P = sheet_('players'), r = findRow_(P, pid);
       if (!r) return out_({ ok: false });
-      const p = read_(P, 'players', r); p.admin = e.parameter.v === '1' ? 1 : ''; write_(P, 'players', r, p);
+      const p = read_(P, r); p.admin = e.parameter.v === '1' ? 1 : ''; write_(P, 'players', r, p);
       return out_({ ok: true, admin: p.admin === 1 });
     } finally { lock.releaseLock(); }
   }
@@ -272,9 +173,8 @@ function doGet(e) {
    게임 쪽: school/account.js. 시트 'accounts' 한 줄 = 회원 한 명
    email | data(저장 내용 JSON) | tokens(로그인 기기 표의 해시 JSON) | created | updated | lastLogin
    숫자 4자리는 시트에 적지 않고 CacheService 에 10분만 둔다(해시로). */
-var SHEET = '회원';   // 예전 이름 accounts(ready_가 바꿈)
+var SHEET = 'accounts';
 var HEAD = ['email', 'data', 'tokens', 'created', 'updated', 'lastLogin'];
-var HEAD_LABEL = ['이메일', '저장 내용', '로그인 기기(암호)', '가입', '저장 시각', '마지막 로그인'];
 var CODE_MIN = 10;          // 숫자 유효 시간(분)
 var MAX_TRY = 5;            // 숫자 틀릴 수 있는 횟수
 var RESEND_SEC = 60;        // 같은 주소로 다시 보내기 간격
@@ -308,7 +208,7 @@ function mail_(s) { s = String(s || '').trim().toLowerCase(); return /^[a-z0-9][
 function hash_(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
 function sheet_ac_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(SHEET);
-  if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(HEAD_LABEL); style_(sh, HEAD_LABEL.length); }
+  if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(HEAD); sh.setFrozenRows(1); }
   return sh;
 }
 function find_(sh, email) {
@@ -412,4 +312,4 @@ function logout_(q) {
 }
 
 /* 설치 후 한 번 실행해 권한(메일 보내기·시트)을 허락하고 시트를 만든다 */
-function setup() { ready_(); sheet_ac_(); ['players','sessions','visits'].forEach(sheet_); Logger.log('메일 남은 한도: ' + MailApp.getRemainingDailyQuota()); }
+function setup() { sheet_ac_(); ['players','sessions','visits'].forEach(sheet_); Logger.log('메일 남은 한도: ' + MailApp.getRemainingDailyQuota()); }

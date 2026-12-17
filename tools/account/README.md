@@ -2,7 +2,7 @@
 
 이메일이 아이디. 로그인 = 이메일 → 메일로 받은 숫자 4개(보낼 때마다 랜덤, 10분, 5번 틀리면 다시 받기). 로그아웃할 때까지 기기(localStorage `ns-auth`)에 남음.
 
-- 서버: `tools/stats/Code.gs` 하나(통계 + 회원 + 관리자, 2026-12-16 합침). 구글 시트 "갑자기 미국고등학생이 되었다 플레이어 데이터"에 붙이는 Apps Script, 탭 `요약`·`플레이어`·`판 기록`·`방문`·`회원`(2026-12-17 학교용으로 바꿈, 첫 실행 때 옛 영어 탭을 저절로 옮기고 `<이름>_옛날`로 남김)
+- 서버: `tools/stats/Code.gs` 하나(통계 + 회원 + 관리자, 2026-12-16 합침). 구글 시트 "갑자기 미국고등학생이 되었다 플레이어 데이터"에 붙이는 Apps Script, 시트 `accounts`·`players`·`sessions`·`visits`
 - 관리자 페이지: https://nycschool.github.io/admin/ (비밀번호는 Apps Script의 ADMIN_KEY, 저장소에는 넣지 않음. 10분에 20번 틀리면 10분 막힘). 요약·플레이어 목록·회원 탭·CSV
 - 로그인 창 모양: 시안 B(아래에서 올라오는 시트, 2026-12-16 사용자 선택). 레벨은 저장 창에서 알려 주지 않고 로그인 뒤 왼쪽 위 칩에만 보임. 기본 레벨 BRONZE I(vocab/level.js DEF)
 - 게임: `school/account.js`, 주소 `stats-config.js`의 `window.ACCOUNT_URL`(비어 있으면 로그인 기능 전체가 꺼짐)
