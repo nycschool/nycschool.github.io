@@ -3,6 +3,7 @@
    좌표 u·s: 학교 좌표(cities/manhattan/extras.js 학교 블록). 복도 s≈8, 카페테리아 u≈-13.8 s 10~28, 옆 통로 u≈3.5 s 10~22, 강당 u 1.5~18.5 s 22~36(무대 s 31~, 의자 s 22.6~29.4, 왼쪽 통로 u<5.4·가운데 통로 u≈11.5)
    인물: 주인공은 제이미(docs/WORLD.md). 크리스(제이미 절친·문제아)·레이첼·케이트. 넷 다 10학년이고 서로 반말 */
 /* 레벨별 대사(2026-12-15 ET2): 단계에 easy:{…}(레벨 1~3)·hard:{…}(레벨 8~10)를 붙이면 그 레벨대에서 바꿔 씀(4~7은 원래 문장). me의 ok는 원래 ok에 더해짐. school/talk.js band() */
+const EMBERFITS=['tee','hoodie_01','cocktail_01','turtleneck_01','officer_01','longtee_01','kal_01','mh2762','mh1239','mh3239'];   // 영어 선생님 엠버 옷: 수업마다 10벌 중 무작위(2026-12-17 선생님1 사용자 '랜덤', chars/ember/outfits/list.json)
 const CLASSCAM={p:[14.1,18.4,1.25],l:[14.1,22,1.25]};   // 수업 대화 카메라(학교 좌표 u,s,높이): 선생님 상반신은 오른쪽, 칠판 글은 그 왼쪽(2026-12-16 ET3, 시안 A)
 window.SCHOOL_MISSIONS=[
 {id:'office',tag:'FIRST DAY',start:{u:-10,s:8,r:7},skip:()=>!!(window.LEVEL&&LEVEL.has()),   // 등교 첫날 교무실(2026-12-15 ET2, 사용자 선택: 시안 A·직원 K). 대답 고르기로 처음 영어 레벨을 정한다(lv 낮은 질문→높은 질문). 레벨이 이미 있으면 건너뜀
@@ -75,7 +76,7 @@ window.SCHOOL_MISSIONS=[
  board:['English','shine','exhausted','I like ___'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',fit:'mh2762',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',fit:EMBERFITS,who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Good morning, class! I'm Ms. Ember. Today we learn new words... with magic. Watch!",ko:"좋은 아침, 여러분! 난 엠버 선생님이야. 오늘은 새 낱말을… 마법으로 배울 거야. 잘 봐!",
       easy:{npc:"Hi, class! I'm Ms. Ember. Let's learn words with magic!",ko:"안녕, 여러분! 난 엠버 선생님이야. 마법으로 낱말을 배우자!"},
@@ -137,7 +138,7 @@ window.SCHOOL_MISSIONS=[
  board:['English','delicious','remember','Do you like?'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',fit:'mh2762',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',fit:EMBERFITS,who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Welcome back, class! Today's spell is a big one. I will make a bagel appear. But I need the right words.",ko:"다시 왔구나, 여러분! 오늘 주문은 큰 거야. 베이글이 나타나게 할 거야. 그런데 알맞은 낱말이 필요해.",
       easy:{npc:"Hi again! Today I make a bagel with magic. I need words.",ko:"또 만났네! 오늘은 마법으로 베이글을 만들 거야. 낱말이 필요해."},
@@ -196,7 +197,7 @@ window.SCHOOL_MISSIONS=[
  board:['English','go → went','see → saw','Yesterday I...'],
  steps:[
   {goal:'Listen to Ms. Ember',ko:'엠버 선생님 수업을 들어요',
-   npc:{kind:'kstaff',mh:'ember',fit:'mh2762',who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
+   npc:{kind:'kstaff',mh:'ember',fit:EMBERFITS,who:'Ms. Ember',sub:'영어 선생님',face:'#e8bfa0',hair:'#55321d',u:14.45,s:20.4,h:Math.PI,come:false,cam:CLASSCAM,r:7.5,flee:[8,10.6],
     talk:{steps:[
      {npc:"Good morning! Bad news: yesterday my spell turned the janitor's cat blue. Good news: today we learn the past tense!",ko:"좋은 아침! 나쁜 소식: 어제 내 주문 때문에 관리인 아저씨 고양이가 파래졌어. 좋은 소식: 오늘은 과거형을 배워!",
       easy:{npc:"Good morning! Yesterday my spell made a cat blue. Oops! Today we learn the past.",ko:"좋은 아침! 어제 내 주문이 고양이를 파랗게 만들었어. 앗! 오늘은 과거형을 배우자."}},

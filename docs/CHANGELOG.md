@@ -1410,3 +1410,4 @@
 - 2026-12-16 ET3: 수업 2·3번째 6개 추가(english2·history2·korean2·english3·history3·korean3, school/missions.js, 칠판 글 board 필드 미리 적음), 시험 school_classes.js 9과목
 - 2026-12-16 ET3: 수업 칠판·카메라 시안 A 적용(칠판 글 수업마다 board 줄로 바꿈 setBoard101, 선생님 칠판 오른쪽 끝 u14.45 s20.4, 고정 카메라 CLASSCAM으로 선생님 상반신+칠판 글)
 - 2026-12-16 ET3: 수업 엠버 선생님 옷 흰 빈티지 드레스(mh2762)로 고정(사용자 선택 C, missions.js fit)
+- 2026-12-17 선생님1: 영어 선생님 엠버 옷을 수업마다 10벌 중 무작위로(사용자 '랜덤'). 케이 옷 8벌을 엠버 몸에 옮김(tools/fit_other.py, classOnly), school/missions.js EMBERFITS, index.html missMH(fit 목록이면 하나 고름)·emberNew
