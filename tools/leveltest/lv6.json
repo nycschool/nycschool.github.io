@@ -1,0 +1,1702 @@
+[
+ {
+  "q": "Have you ever been to a school this big?",
+  "ko": "이렇게 큰 학교에 다녀 본 적 있어?",
+  "a": "No, my old school was much smaller.",
+  "w": [
+   {
+    "t": "Yes, I have a big breakfast every day.",
+    "re": "Breakfast? I meant the building, not your stomach.",
+    "ko": "아침? 건물 얘기였지, 네 배 얘기가 아니야."
+   },
+   {
+    "t": "I'm going to be there at noon tomorrow.",
+    "re": "You're already here. Time travel is not on the schedule.",
+    "ko": "벌써 여기 있잖아. 시간여행은 시간표에 없어."
+   }
+  ]
+ },
+ {
+  "q": "Could you fill out this form before lunch?",
+  "ko": "점심 전에 이 서류 작성해 줄 수 있어?",
+  "a": "Sure, I'll finish it in ten minutes.",
+  "w": [
+   {
+    "t": "Sure, I'll fill the form with water.",
+    "re": "Water? The paper will be very sad.",
+    "ko": "물? 종이가 엄청 슬퍼하겠다."
+   },
+   {
+    "t": "No thanks, I already ate lunch.",
+    "re": "Lunch is later. The form is first, my friend.",
+    "ko": "점심은 나중이야. 서류가 먼저라고, 친구."
+   }
+  ]
+ },
+ {
+  "q": "If the bus is late, what will you do?",
+  "ko": "버스가 늦으면 어떻게 할 거야?",
+  "a": "I'll take the subway instead.",
+  "w": [
+   {
+    "t": "I'll give the bus a birthday present.",
+    "re": "A present for a late bus? Generous, but no.",
+    "ko": "늦는 버스에 선물이라니? 통 크네, 근데 아니야."
+   },
+   {
+    "t": "I was late yesterday on Monday.",
+    "re": "That's a time puzzle. I asked about the future.",
+    "ko": "시간 퍼즐이네. 난 미래를 물었어."
+   }
+  ]
+ },
+ {
+  "q": "Have you found your locker yet?",
+  "ko": "사물함 찾았어?",
+  "a": "Not yet. Can you show me where it is?",
+  "w": [
+   {
+    "t": "Yes, I found it in my backpack.",
+    "re": "A locker in your backpack? That's a tiny locker.",
+    "ko": "가방 속 사물함? 엄청 작은 사물함이네."
+   },
+   {
+    "t": "I found it, and I locked my lunch in the hall.",
+    "re": "Wait, what? Let's focus on the locker number.",
+    "ko": "잠깐, 뭐? 일단 사물함 번호부터 보자."
+   }
+  ]
+ },
+ {
+  "q": "I think I lost my ID card. Have you seen it?",
+  "ko": "내 학생증 잃어버린 것 같아. 혹시 봤어?",
+  "a": "No, but I can help you look for it.",
+  "w": [
+   {
+    "t": "Yes, I'm very happy to lose it too.",
+    "re": "Nobody else wants to lose it. That's the problem.",
+    "ko": "아무도 잃어버리고 싶진 않지. 그게 문제야."
+   },
+   {
+    "t": "I saw a movie about an idea last night.",
+    "re": "Cool, but I asked about a card.",
+    "ko": "멋지네, 근데 난 카드를 물었어."
+   }
+  ]
+ },
+ {
+  "q": "Do you want to join a club this semester?",
+  "ko": "이번 학기에 동아리 들어갈래?",
+  "a": "Yes, I'd like to try the art club.",
+  "w": [
+   {
+    "t": "Yes, I want to join the soup this semester.",
+    "re": "Soup club? Sounds tasty, but we don't have one.",
+    "ko": "수프 동아리? 맛있겠지만 그런 건 없어."
+   },
+   {
+    "t": "No, I don't have a club in my pocket.",
+    "re": "Pockets are for keys. Clubs are for people.",
+    "ko": "주머니는 열쇠용이야. 동아리는 사람용이고."
+   }
+  ]
+ },
+ {
+  "q": "Could you pick up my package at the front desk?",
+  "ko": "나 대신 정문 데스크에서 택배 좀 가져다줄래?",
+  "a": "Sure, I'll bring it to you after class.",
+  "w": [
+   {
+    "t": "Sure, I'll pick it up and throw it away.",
+    "re": "Throw it away? Please don't. It's my new shoes.",
+    "ko": "버리라고? 제발 안 돼. 새 신발이야."
+   },
+   {
+    "t": "Sure, I'll pick up the desk and carry it.",
+    "re": "The desk is heavy. Just the package, please.",
+    "ko": "책상은 무거워. 택배만 부탁해."
+   }
+  ]
+ },
+ {
+  "q": "We've run out of lunch trays. What should we do?",
+  "ko": "점심 쟁반이 다 떨어졌어. 어쩌지?",
+  "a": "Maybe we can ask the kitchen for more.",
+  "w": [
+   {
+    "t": "Let's run out of the room very fast.",
+    "re": "Running won't make trays appear. Nice cardio though.",
+    "ko": "뛴다고 쟁반이 생기진 않아. 운동은 되겠다."
+   },
+   {
+    "t": "The trays are very tired, so they ran away.",
+    "re": "Tired trays? That's a new excuse.",
+    "ko": "지친 쟁반이라니? 새로운 핑계네."
+   }
+  ]
+ },
+ {
+  "q": "What do you usually do after school?",
+  "ko": "방과 후엔 보통 뭐 해?",
+  "a": "I usually do homework and play guitar.",
+  "w": [
+   {
+    "t": "I usually school after do, I think.",
+    "re": "Hmm, the words took a different subway.",
+    "ko": "음, 단어들이 다른 지하철 탔나 보네."
+   },
+   {
+    "t": "It usually rains, but I don't have homework.",
+    "re": "That's a weather report. I asked about you.",
+    "ko": "그건 일기예보야. 난 너에 대해 물었어."
+   }
+  ]
+ },
+ {
+  "q": "Is this your first time riding the subway here?",
+  "ko": "여기서 지하철 타는 거 처음이야?",
+  "a": "Yes, and I got a little lost today.",
+  "w": [
+   {
+    "t": "No, the subway is my first name.",
+    "re": "Your first name is Subway? That's a cool name.",
+    "ko": "이름이 서브웨이? 멋진 이름이네."
+   },
+   {
+    "t": "Yes, I rode a horse to school.",
+    "re": "A horse in Manhattan? The traffic must be wild.",
+    "ko": "맨해튼에서 말이라니? 교통이 난리겠다."
+   }
+  ]
+ },
+ {
+  "q": "What's your favorite thing about New York so far?",
+  "ko": "지금까지 뉴욕에서 제일 좋은 게 뭐야?",
+  "a": "I love the pizza and the busy streets.",
+  "w": [
+   {
+    "t": "I love the so far in New York.",
+    "re": "So far is not a thing. Try again, please.",
+    "ko": "'지금까지'는 물건이 아니야. 다시 해 봐."
+   },
+   {
+    "t": "I was born in New York last year.",
+    "re": "Last year? You look great for a baby.",
+    "ko": "작년? 아기치곤 엄청 멀쩡해 보이네."
+   }
+  ]
+ },
+ {
+  "q": "Would you mind closing the window? It's freezing.",
+  "ko": "창문 좀 닫아 줄래? 너무 추워.",
+  "a": "Not at all. I'll close it right now.",
+  "w": [
+   {
+    "t": "Yes, I mind. I love freezing air.",
+    "re": "Okay, but then you can sit next to it.",
+    "ko": "그래, 그럼 네가 그 옆에 앉아."
+   },
+   {
+    "t": "Sure, I'll open it more for you.",
+    "re": "More cold air? Are you a polar bear?",
+    "ko": "찬 바람을 더? 북극곰이야?"
+   }
+  ]
+ },
+ {
+  "q": "How long have you been studying English?",
+  "ko": "영어 공부한 지 얼마나 됐어?",
+  "a": "I've been studying it for about six years.",
+  "w": [
+   {
+    "t": "I have a long English, like a train.",
+    "re": "A long English? Please say more, but make sense.",
+    "ko": "긴 영어? 말은 해 보되, 말이 되게 해 줘."
+   },
+   {
+    "t": "I study English at six o'clock every morning.",
+    "re": "Six o'clock is a time, not a length.",
+    "ko": "여섯 시는 시각이지, 기간이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "If it rains at lunch, we'll eat inside. Is that okay?",
+  "ko": "점심에 비 오면 안에서 먹을 거야. 괜찮지?",
+  "a": "Sure, that sounds good to me.",
+  "w": [
+   {
+    "t": "Sure, I'll bring my own rain to lunch.",
+    "re": "Your own rain? Please keep it outside.",
+    "ko": "네 비를 가져온다고? 밖에 둬 줘."
+   },
+   {
+    "t": "No, I eat lunch only at breakfast.",
+    "re": "Breakfast lunch? Now I'm hungry and confused.",
+    "ko": "아침 점심? 배고픈데 헷갈리네."
+   }
+  ]
+ },
+ {
+  "q": "Do you know where the gym is?",
+  "ko": "체육관이 어디 있는지 알아?",
+  "a": "Not really. Could you point me there?",
+  "w": [
+   {
+    "t": "Yes, I know a gym is a big bear.",
+    "re": "A big bear? Maybe in your dreams.",
+    "ko": "큰 곰? 네 꿈속에서나."
+   },
+   {
+    "t": "The gym is my favorite color.",
+    "re": "Colors don't tell me where to walk.",
+    "ko": "색깔로는 어디로 걸을지 모르겠어."
+   }
+  ]
+ },
+ {
+  "q": "Have you finished your math homework yet?",
+  "ko": "수학 숙제 다 했어?",
+  "a": "Almost. I just have two problems left.",
+  "w": [
+   {
+    "t": "Yes, I finished my mathematics sandwich.",
+    "re": "A math sandwich? I'd like the recipe.",
+    "ko": "수학 샌드위치? 레시피 알려 줘."
+   },
+   {
+    "t": "No, my homework finished me.",
+    "re": "Dramatic! But did you actually finish it?",
+    "ko": "극적이네! 근데 진짜 다 했어?"
+   }
+  ]
+ },
+ {
+  "q": "What will you do if you can't find your classroom?",
+  "ko": "교실을 못 찾으면 어떻게 할 거야?",
+  "a": "I'll ask a teacher or a student for help.",
+  "w": [
+   {
+    "t": "I'll move the school to a better place.",
+    "re": "Moving a school? That needs a lot of trucks.",
+    "ko": "학교를 옮긴다고? 트럭이 엄청 필요해."
+   },
+   {
+    "t": "I found my classroom on the roof yesterday.",
+    "re": "Yesterday? I asked about what you'll do.",
+    "ko": "어제? 난 앞으로 뭘 할지 물었는데."
+   }
+  ]
+ },
+ {
+  "q": "Can you look after my coat for a minute?",
+  "ko": "잠깐 내 코트 좀 맡아 줄래?",
+  "a": "Sure, I'll keep an eye on it.",
+  "w": [
+   {
+    "t": "Sure, I'll look at it for a year.",
+    "re": "A year is too long. Just a minute, please.",
+    "ko": "1년은 너무 길어. 딱 1분만."
+   },
+   {
+    "t": "Sure, I'll wear it and run home.",
+    "re": "Hey, it's my coat. Bring it back.",
+    "ko": "야, 내 코트라고. 돌려줘."
+   }
+  ]
+ },
+ {
+  "q": "Why did you move to New York?",
+  "ko": "왜 뉴욕으로 이사 왔어?",
+  "a": "My dad got a new job here.",
+  "w": [
+   {
+    "t": "Because New York is not a good potato.",
+    "re": "Potato? I'm still waiting for the real reason.",
+    "ko": "감자? 진짜 이유는 아직 기다리는 중이야."
+   },
+   {
+    "t": "I move to New York every Tuesday.",
+    "re": "Every Tuesday? You must be tired.",
+    "ko": "매주 화요일마다? 엄청 피곤하겠다."
+   }
+  ]
+ },
+ {
+  "q": "Do you prefer tea or coffee in the morning?",
+  "ko": "아침엔 차가 좋아, 커피가 좋아?",
+  "a": "I prefer tea because coffee makes me nervous.",
+  "w": [
+   {
+    "t": "I prefer tea because my shoe is cold.",
+    "re": "Okay, your shoe needs a warm sock, not tea.",
+    "ko": "그래, 네 신발엔 차 말고 따뜻한 양말이 필요해."
+   },
+   {
+    "t": "Yes, I prefer morning, and I like it.",
+    "re": "That's not tea or coffee. You skipped the choice.",
+    "ko": "차도 커피도 아니잖아. 선택을 건너뛰었네."
+   }
+  ]
+ },
+ {
+  "q": "Could you please speak a little slower next time?",
+  "ko": "다음엔 좀 천천히 말해 줄 수 있을까?",
+  "a": "Of course. I'll try to slow down.",
+  "w": [
+   {
+    "t": "Of course. I'll speak faster next time.",
+    "re": "Faster? I asked for slower. Are you a race car?",
+    "ko": "더 빠르게? 난 천천히를 부탁했는데. 경주용 차야?"
+   },
+   {
+    "t": "No, I speak with my hands only.",
+    "re": "Hands can talk, but I still need your words.",
+    "ko": "손으로 말할 순 있지만, 말도 필요해."
+   }
+  ]
+ },
+ {
+  "q": "What do you do when you feel stressed?",
+  "ko": "스트레스 받을 땐 뭘 해?",
+  "a": "I listen to music or go for a walk.",
+  "w": [
+   {
+    "t": "I stress the table with a big hammer.",
+    "re": "Please don't hurt the table. It did nothing.",
+    "ko": "테이블 때리지 마. 아무 잘못 없어."
+   },
+   {
+    "t": "I feel stressed when I feel stressed.",
+    "re": "That's a circle, not an answer.",
+    "ko": "그건 빙글빙글 도는 말이지, 답이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Have you ever tried a New York bagel?",
+  "ko": "뉴욕 베이글 먹어 본 적 있어?",
+  "a": "Not yet, but I really want to try one.",
+  "w": [
+   {
+    "t": "Yes, I wore one on my head yesterday.",
+    "re": "On your head? That's a very tasty hat.",
+    "ko": "머리에 썼다고? 엄청 맛있는 모자네."
+   },
+   {
+    "t": "Yes, a bagel is a kind of train.",
+    "re": "Trains are not breakfast. Mostly.",
+    "ko": "기차는 아침 식사가 아니야. 대체로."
+   }
+  ]
+ },
+ {
+  "q": "If you need help with homework, who will you ask?",
+  "ko": "숙제에 도움이 필요하면 누구한테 물어볼 거야?",
+  "a": "I'll ask my classmates or my teacher.",
+  "w": [
+   {
+    "t": "I'll ask the moon to do it for me.",
+    "re": "The moon is busy. It doesn't answer homework.",
+    "ko": "달은 바빠. 숙제엔 답 안 해."
+   },
+   {
+    "t": "I need help with the homework tomorrow.",
+    "re": "That's the problem, not the person to ask.",
+    "ko": "그건 문제지, 물어볼 사람이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Why are you carrying such a heavy backpack?",
+  "ko": "왜 이렇게 무거운 가방을 메고 있어?",
+  "a": "I have too many books for today.",
+  "w": [
+   {
+    "t": "Because my backpack likes to lift me.",
+    "re": "A backpack lifting you? Now that's strong.",
+    "ko": "가방이 널 든다고? 힘 센데."
+   },
+   {
+    "t": "It's heavy because I wear it yesterday.",
+    "re": "The grammar is heavy too. Try again.",
+    "ko": "문법도 무겁네. 다시 해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Do you want me to show you around the school?",
+  "ko": "학교 구경시켜 줄까?",
+  "a": "Yes, please. That would be really helpful.",
+  "w": [
+   {
+    "t": "No, I'll show you around my kitchen.",
+    "re": "Your kitchen? That's a long trip from here.",
+    "ko": "네 부엌? 여기서 꽤 멀겠는데."
+   },
+   {
+    "t": "Yes, I want to go around and around.",
+    "re": "Spinning in circles? You'll get dizzy.",
+    "ko": "빙글빙글 돌면 어지러워질 걸."
+   }
+  ]
+ },
+ {
+  "q": "It's so hot today. How do you stay cool?",
+  "ko": "오늘 너무 덥다. 어떻게 시원하게 지내?",
+  "a": "I drink cold water and stay in the shade.",
+  "w": [
+   {
+    "t": "I stay cool by wearing three big coats.",
+    "re": "Three coats? You'll melt like ice cream.",
+    "ko": "코트 세 벌? 아이스크림처럼 녹겠다."
+   },
+   {
+    "t": "I stay cool because I was born in July.",
+    "re": "Birthdays don't cool the air, sadly.",
+    "ko": "생일이 공기를 식혀 주진 않아, 아쉽게도."
+   }
+  ]
+ },
+ {
+  "q": "What did you think of today's lunch?",
+  "ko": "오늘 점심 어땠어?",
+  "a": "It was pretty good, but a bit salty.",
+  "w": [
+   {
+    "t": "I think of lunch at the library.",
+    "re": "Thinking of lunch there isn't the same as eating.",
+    "ko": "거기서 점심을 생각하는 건 먹는 거랑 달라."
+   },
+   {
+    "t": "It was a bit salty with a big tree.",
+    "re": "A salty tree? Now I'm lost.",
+    "ko": "짠 나무? 이제 길을 잃었어."
+   }
+  ]
+ },
+ {
+  "q": "Could you give me a hand with these boxes?",
+  "ko": "이 상자들 옮기는 것 좀 도와줄래?",
+  "a": "Sure, which one should I carry first?",
+  "w": [
+   {
+    "t": "Sure, here is my left hand.",
+    "re": "Cute, but I need your whole self carrying boxes.",
+    "ko": "귀엽네, 근데 상자 나르려면 몸 전체가 필요해."
+   },
+   {
+    "t": "No, I don't have any hands today.",
+    "re": "You look like you have two. Come on.",
+    "ko": "두 개 다 있어 보이는데. 어서."
+   }
+  ]
+ },
+ {
+  "q": "Have you made any friends here yet?",
+  "ko": "여기서 친구 좀 사귀었어?",
+  "a": "A few. I sat with some kids at lunch.",
+  "w": [
+   {
+    "t": "Yes, I made friends in my kitchen.",
+    "re": "Kitchen friends? Let's hope they're not forks.",
+    "ko": "부엌 친구? 포크가 아니길 바라야지."
+   },
+   {
+    "t": "No, friends are made of paper.",
+    "re": "Paper friends? That's an art project.",
+    "ko": "종이 친구? 그건 미술 숙제네."
+   }
+  ]
+ },
+ {
+  "q": "How do you usually get to school?",
+  "ko": "학교엔 보통 어떻게 와?",
+  "a": "I usually take the subway with my sister.",
+  "w": [
+   {
+    "t": "I usually get to school at fancy shoes.",
+    "re": "At fancy shoes? Please explain that map.",
+    "ko": "멋진 신발에서? 그 지도 좀 설명해 줘."
+   },
+   {
+    "t": "I usually arrive at eight in the dream.",
+    "re": "Dreams don't count as arriving. Try again.",
+    "ko": "꿈은 도착한 걸로 안 쳐. 다시 해 봐."
+   }
+  ]
+ },
+ {
+  "q": "I need to take a break. Want to come along?",
+  "ko": "나 좀 쉬어야겠어. 같이 갈래?",
+  "a": "Sure, I could use some fresh air.",
+  "w": [
+   {
+    "t": "Sure, I'll take your break home.",
+    "re": "A break is not a bag. You can't take it.",
+    "ko": "휴식은 가방이 아니야. 가져갈 수 없어."
+   },
+   {
+    "t": "No, I don't have any breaks in my body.",
+    "re": "Bones can break. I meant rest, silly.",
+    "ko": "뼈는 부러질 수 있지. 난 쉬는 걸 말한 거야."
+   }
+  ]
+ },
+ {
+  "q": "What's the best way to learn English quickly?",
+  "ko": "영어를 빨리 배우는 제일 좋은 방법이 뭐야?",
+  "a": "I think talking with people every day helps.",
+  "w": [
+   {
+    "t": "The best way is to sleep with dictionaries.",
+    "re": "Dictionaries are lumpy pillows. It won't work.",
+    "ko": "사전은 울퉁불퉁한 베개야. 안 될 걸."
+   },
+   {
+    "t": "English is quickly the best way to learn.",
+    "re": "The words got mixed up. Reset and try again.",
+    "ko": "단어가 뒤섞였네. 초기화하고 다시 해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Can you tell me how to get to the cafeteria?",
+  "ko": "식당에 어떻게 가는지 알려 줄 수 있어?",
+  "a": "Go straight, then turn left at the stairs.",
+  "w": [
+   {
+    "t": "Yes, I can tell you a very long story.",
+    "re": "I want directions, not a story. Maybe later.",
+    "ko": "난 길 안내가 필요해, 이야기 말고. 나중에."
+   },
+   {
+    "t": "The cafeteria is delicious on Fridays.",
+    "re": "Great, but I still don't know the way.",
+    "ko": "좋네, 근데 난 아직 길을 몰라."
+   }
+  ]
+ },
+ {
+  "q": "Why don't we sit by the window?",
+  "ko": "창가에 앉는 건 어때?",
+  "a": "Good idea. The view is much nicer there.",
+  "w": [
+   {
+    "t": "Because windows don't eat much food.",
+    "re": "Windows are on a very strict diet, true.",
+    "ko": "창문은 아주 엄격한 식단 중이긴 하지."
+   },
+   {
+    "t": "I don't sit because I'm a window.",
+    "re": "A talking window? That's a new student.",
+    "ko": "말하는 창문? 새 학생이네."
+   }
+  ]
+ },
+ {
+  "q": "Have you ever been late for a big test?",
+  "ko": "큰 시험에 늦은 적 있어?",
+  "a": "Once, but luckily the teacher waited for me.",
+  "w": [
+   {
+    "t": "Yes, I took the test to a big party.",
+    "re": "A test party? I hope there was cake.",
+    "ko": "시험 파티? 케이크 있었길 바라."
+   },
+   {
+    "t": "No, I was late for the late.",
+    "re": "Late for late? That's very late.",
+    "ko": "늦음에 늦었다고? 엄청 늦었네."
+   }
+  ]
+ },
+ {
+  "q": "What would you do if you won a million dollars?",
+  "ko": "백만 달러가 생기면 뭘 할 거야?",
+  "a": "I'd buy a house for my family.",
+  "w": [
+   {
+    "t": "I won a million dollars in my shoe.",
+    "re": "That's a lucky shoe. Keep it away from puddles.",
+    "ko": "행운의 신발이네. 물웅덩이는 조심해."
+   },
+   {
+    "t": "I would do if I won a million dollars.",
+    "re": "You repeated my sentence. Nice echo.",
+    "ko": "내 문장을 따라 했네. 메아리 좋은데."
+   }
+  ]
+ },
+ {
+  "q": "Do you mind if I turn the music up?",
+  "ko": "음악 소리 좀 키워도 될까?",
+  "a": "I don't mind, but not too loud.",
+  "w": [
+   {
+    "t": "Yes, I mind. Please make it quieter.",
+    "re": "Wait, you answered the opposite of what I wanted.",
+    "ko": "잠깐, 내가 원한 거랑 정반대로 답했네."
+   },
+   {
+    "t": "No, turn up my hat, please.",
+    "re": "Hats don't have volume buttons.",
+    "ko": "모자엔 음량 버튼이 없어."
+   }
+  ]
+ },
+ {
+  "q": "I'm trying to eat healthier. Any ideas?",
+  "ko": "더 건강하게 먹으려고 하는데. 아이디어 있어?",
+  "a": "You could eat more vegetables and fruit.",
+  "w": [
+   {
+    "t": "You could eat more pizza and cake.",
+    "re": "Ha, that's the opposite of healthier!",
+    "ko": "하, 그건 건강이랑 정반대잖아!"
+   },
+   {
+    "t": "I'm trying to eat my idea.",
+    "re": "Ideas have no vitamins. I checked.",
+    "ko": "아이디어엔 비타민이 없어. 확인해 봤어."
+   }
+  ]
+ },
+ {
+  "q": "Can you recommend a good place to study?",
+  "ko": "공부하기 좋은 곳 추천해 줄 수 있어?",
+  "a": "The library is quiet and has comfy chairs.",
+  "w": [
+   {
+    "t": "The subway is quiet and has no chairs.",
+    "re": "The subway is never quiet. Trust me.",
+    "ko": "지하철은 절대 안 조용해. 믿어."
+   },
+   {
+    "t": "Yes, I can recommend a good lunch.",
+    "re": "I asked about studying. Not snacking.",
+    "ko": "난 공부를 물었어. 간식 말고."
+   }
+  ]
+ },
+ {
+  "q": "What time does your first class start?",
+  "ko": "첫 수업은 몇 시에 시작해?",
+  "a": "It starts at eight thirty, I think.",
+  "w": [
+   {
+    "t": "It starts with a big blue bag.",
+    "re": "Okay, but what time is the blue bag?",
+    "ko": "그래, 근데 파란 가방은 몇 시야?"
+   },
+   {
+    "t": "My first class is a class of math.",
+    "re": "Good, but I asked for the time.",
+    "ko": "좋아, 근데 난 시간을 물었어."
+   }
+  ]
+ },
+ {
+  "q": "Did you bring a jacket? It's getting windy.",
+  "ko": "재킷 가져왔어? 바람이 불기 시작하는데.",
+  "a": "No, I left it at home. I'm worried.",
+  "w": [
+   {
+    "t": "Yes, my jacket is a very windy person.",
+    "re": "A windy person? Sounds exhausting at parties.",
+    "ko": "바람 부는 사람? 파티에서 피곤하겠다."
+   },
+   {
+    "t": "Yes, I wear a wind on my back.",
+    "re": "A wind on your back? That's just a breeze.",
+    "ko": "등에 바람을 입는다고? 그냥 산들바람이네."
+   }
+  ]
+ },
+ {
+  "q": "How do you feel about speaking in front of the class?",
+  "ko": "수업 시간에 앞에서 말하는 건 어때?",
+  "a": "I'm a little nervous, but I'll try.",
+  "w": [
+   {
+    "t": "I feel about the front of the class.",
+    "re": "The front of the class is just a wall.",
+    "ko": "교실 앞쪽은 그냥 벽이야."
+   },
+   {
+    "t": "I speak in front of my left shoe.",
+    "re": "Your shoe is a quiet audience.",
+    "ko": "네 신발은 조용한 관객이네."
+   }
+  ]
+ },
+ {
+  "q": "The Wi-Fi isn't working. Can you check your phone?",
+  "ko": "와이파이가 안 돼. 네 폰 확인해 줄래?",
+  "a": "Mine isn't connecting either. Let's tell the office.",
+  "w": [
+   {
+    "t": "Mine is working, so I'll check your lunch.",
+    "re": "My lunch is fine. The Wi-Fi is the problem.",
+    "ko": "내 점심은 괜찮아. 문제는 와이파이야."
+   },
+   {
+    "t": "The phone is a good friend of mine.",
+    "re": "Sweet, but I need the internet.",
+    "ko": "다정하네, 근데 난 인터넷이 필요해."
+   }
+  ]
+ },
+ {
+  "q": "Which subject do you find the most difficult?",
+  "ko": "어떤 과목이 제일 어렵다고 생각해?",
+  "a": "Science is hard for me because of the vocabulary.",
+  "w": [
+   {
+    "t": "I find the most difficult in my pocket.",
+    "re": "A difficult pocket? I need more details.",
+    "ko": "어려운 주머니? 좀 더 자세히 알려 줘."
+   },
+   {
+    "t": "The most difficult subject is a happy sandwich.",
+    "re": "Sandwiches are easy. Even the happy ones.",
+    "ko": "샌드위치는 쉬워. 행복한 것도 마찬가지고."
+   }
+  ]
+ },
+ {
+  "q": "Would you like to sit with us at lunch?",
+  "ko": "점심 때 우리랑 같이 앉을래?",
+  "a": "Yes, thanks. That would be great.",
+  "w": [
+   {
+    "t": "No, I'd like to sit with the lunch.",
+    "re": "Sitting on lunch is messy. Please don't.",
+    "ko": "점심 위에 앉으면 지저분해. 하지 마."
+   },
+   {
+    "t": "Yes, I'd like to eat the chairs.",
+    "re": "Chairs are hard to chew.",
+    "ko": "의자는 씹기 힘들어."
+   }
+  ]
+ },
+ {
+  "q": "How was your weekend? Did you do anything fun?",
+  "ko": "주말 어땠어? 재밌는 거 했어?",
+  "a": "Yes, I visited a museum with my cousin.",
+  "w": [
+   {
+    "t": "Yes, I was fun for two days.",
+    "re": "You were fun? I believe you, but explain.",
+    "ko": "네가 재밌었다고? 믿지만, 설명해 봐."
+   },
+   {
+    "t": "My weekend was a Friday, and it ate.",
+    "re": "Weekends don't eat. Try again, please.",
+    "ko": "주말은 안 먹어. 다시 해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Could I borrow your pen? Mine just ran out of ink.",
+  "ko": "펜 좀 빌려도 될까? 내 건 잉크가 다 떨어졌어.",
+  "a": "Sure, here you go. Keep it if you want.",
+  "w": [
+   {
+    "t": "Sure, your pen ran away from the ink.",
+    "re": "Running pens? That's wild, but not true.",
+    "ko": "달리는 펜? 신기하지만 사실은 아니야."
+   },
+   {
+    "t": "No, I don't borrow, I drink pens.",
+    "re": "Please don't drink pens. Ever.",
+    "ko": "펜 마시지 마. 절대로."
+   }
+  ]
+ },
+ {
+  "q": "Are you getting used to the city?",
+  "ko": "도시에 좀 익숙해지고 있어?",
+  "a": "Slowly. It's loud, but I like it.",
+  "w": [
+   {
+    "t": "Yes, I used the city for lunch.",
+    "re": "You used the city for lunch? How?",
+    "ko": "도시를 점심에 썼다고? 어떻게?"
+   },
+   {
+    "t": "I got a used city from my brother.",
+    "re": "A used city? Sounds like a big yard sale.",
+    "ko": "중고 도시? 엄청 큰 벼룩시장 같네."
+   }
+  ]
+ },
+ {
+  "q": "We might have a quiz tomorrow. Are you ready?",
+  "ko": "내일 퀴즈가 있을지도 몰라. 준비됐어?",
+  "a": "Not yet. I'll study tonight.",
+  "w": [
+   {
+    "t": "Yes, I'm ready to quit tomorrow.",
+    "re": "Quit? You haven't even started!",
+    "ko": "그만둔다고? 시작도 안 했잖아!"
+   },
+   {
+    "t": "The quiz is ready for me, I guess.",
+    "re": "Quizzes aren't that nice. Sorry.",
+    "ko": "퀴즈는 그렇게 친절하지 않아. 미안."
+   }
+  ]
+ },
+ {
+  "q": "Do you think the school day is too long?",
+  "ko": "수업 시간이 너무 길다고 생각해?",
+  "a": "Kind of. I get tired in the afternoon.",
+  "w": [
+   {
+    "t": "Yes, the school is too long and also tall.",
+    "re": "Tall, long, and confusing. Same as the line.",
+    "ko": "크고, 길고, 헷갈리네. 줄서기랑 똑같아."
+   },
+   {
+    "t": "I think the day is a good tree.",
+    "re": "A tree day? Please be clearer.",
+    "ko": "나무인 날? 좀 더 분명하게 말해 줘."
+   }
+  ]
+ },
+ {
+  "q": "What's your favorite way to spend a rainy day?",
+  "ko": "비 오는 날 보내는 제일 좋은 방법이 뭐야?",
+  "a": "I like reading a book and drinking hot cocoa.",
+  "w": [
+   {
+    "t": "I like to spend my rain at the bank.",
+    "re": "The bank doesn't take rain. Trust me.",
+    "ko": "은행은 비를 안 받아. 믿어."
+   },
+   {
+    "t": "Rainy days are my favorite way to spend.",
+    "re": "That sentence is a puzzle. Nice try.",
+    "ko": "그 문장은 퍼즐이네. 좋은 시도야."
+   }
+  ]
+ },
+ {
+  "q": "I'm going to the vending machine. Do you want anything?",
+  "ko": "자판기에 가는데. 뭐 필요한 거 있어?",
+  "a": "Could you get me a water, please?",
+  "w": [
+   {
+    "t": "Yes, I want the vending machine.",
+    "re": "It's too big to carry. Pick a snack.",
+    "ko": "너무 커서 못 들어. 간식 골라."
+   },
+   {
+    "t": "I'm going to the vending machine, too.",
+    "re": "Great minds think alike. But what do you want?",
+    "ko": "생각이 통하네. 근데 뭐 원해?"
+   }
+  ]
+ },
+ {
+  "q": "Have you ever played basketball?",
+  "ko": "농구 해 본 적 있어?",
+  "a": "A little, but I'm not very good.",
+  "w": [
+   {
+    "t": "Yes, I played basketball with a spoon.",
+    "re": "A spoon? That's a very slow game.",
+    "ko": "숟가락으로? 엄청 느린 경기네."
+   },
+   {
+    "t": "No, basketballs play with me.",
+    "re": "Maybe the ball just likes you.",
+    "ko": "공이 널 좋아하는 걸지도."
+   }
+  ]
+ },
+ {
+  "q": "Could you tell me your phone number for the school records?",
+  "ko": "학교 기록용으로 네 전화번호 알려 줄 수 있어?",
+  "a": "Sure. It's 555-0142.",
+  "w": [
+   {
+    "t": "Sure, my phone number is red.",
+    "re": "Red? I can't dial a color.",
+    "ko": "빨간색? 색깔로 전화는 못 걸어."
+   },
+   {
+    "t": "No, I never record a number.",
+    "re": "Records need numbers. It's a school rule.",
+    "ko": "기록엔 번호가 필요해. 학교 규칙이야."
+   }
+  ]
+ },
+ {
+  "q": "How about joining the school newspaper?",
+  "ko": "학교 신문부에 들어가는 건 어때?",
+  "a": "That sounds fun. I like writing stories.",
+  "w": [
+   {
+    "t": "I'd like to read the newspaper in the soup.",
+    "re": "Soup newspapers? Gross and unreadable.",
+    "ko": "수프에 담긴 신문? 역겹고 못 읽겠다."
+   },
+   {
+    "t": "The newspaper is how I got to school.",
+    "re": "A newspaper bus? What a headline.",
+    "ko": "신문 버스? 대단한 헤드라인이네."
+   }
+  ]
+ },
+ {
+  "q": "Why do you look so tired today?",
+  "ko": "오늘 왜 이렇게 피곤해 보여?",
+  "a": "I stayed up late finishing my homework.",
+  "w": [
+   {
+    "t": "I look tired because I'm a clock.",
+    "re": "A clock! That explains the ticking.",
+    "ko": "시계라고! 째깍거리는 이유가 설명되네."
+   },
+   {
+    "t": "I was tired because I woke up late tomorrow.",
+    "re": "Tomorrow? Please show me that calendar.",
+    "ko": "내일? 그 달력 좀 보여 줘."
+   }
+  ]
+ },
+ {
+  "q": "What are you going to do this weekend?",
+  "ko": "이번 주말에 뭐 할 거야?",
+  "a": "I'm going to explore the city with my mom.",
+  "w": [
+   {
+    "t": "I'm going to explore my pencil case.",
+    "re": "A small adventure! Don't get lost in there.",
+    "ko": "작은 모험이네! 거기서 길 잃지 마."
+   },
+   {
+    "t": "I was going this weekend to the park.",
+    "re": "That's already past. I asked about the plan.",
+    "ko": "그건 이미 지난 얘기야. 난 계획을 물었어."
+   }
+  ]
+ },
+ {
+  "q": "Can you keep a secret?",
+  "ko": "비밀 지킬 수 있어?",
+  "a": "Yes, I won't tell anyone.",
+  "w": [
+   {
+    "t": "Yes, I keep secrets in my refrigerator.",
+    "re": "That's cold storage. Not very secret.",
+    "ko": "냉장 보관이네. 별로 비밀스럽진 않아."
+   },
+   {
+    "t": "No, I'll tell the whole school now.",
+    "re": "Then I won't tell you anything.",
+    "ko": "그럼 아무 말도 안 해 줄래."
+   }
+  ]
+ },
+ {
+  "q": "What's the best thing about your old school?",
+  "ko": "예전 학교에서 제일 좋았던 게 뭐야?",
+  "a": "I really miss my friends and the teachers.",
+  "w": [
+   {
+    "t": "The best thing is the new school's mud.",
+    "re": "Mud is great, but it's a different school.",
+    "ko": "진흙도 좋지만, 그건 다른 학교잖아."
+   },
+   {
+    "t": "My old school is very new this year.",
+    "re": "Old and new? That school is confused.",
+    "ko": "낡았는데 새롭다고? 그 학교 헷갈리겠다."
+   }
+  ]
+ },
+ {
+  "q": "If you could change one school rule, what would it be?",
+  "ko": "학교 규칙 하나를 바꿀 수 있다면 뭘 바꾸고 싶어?",
+  "a": "I'd let students start school a bit later.",
+  "w": [
+   {
+    "t": "I'd change the school into a big boat.",
+    "re": "A boat school! Make sure it floats.",
+    "ko": "배 학교라! 뜨는지 확인해."
+   },
+   {
+    "t": "One rule is a rule of one change.",
+    "re": "That makes my brain spin. Say it simply.",
+    "ko": "머리가 빙빙 돌아. 간단하게 말해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Did you hear the fire drill this morning?",
+  "ko": "오늘 아침에 화재 대피 훈련 소리 들었어?",
+  "a": "Yes, it was really loud. I jumped!",
+  "w": [
+   {
+    "t": "Yes, I drilled a fire in my sandwich.",
+    "re": "Please don't drill sandwiches. Think of the lettuce.",
+    "ko": "샌드위치에 구멍 뚫지 마. 상추를 생각해."
+   },
+   {
+    "t": "No, I heard the fire cook at noon.",
+    "re": "Fires don't cook. That's the oven's job.",
+    "ko": "불이 요리하는 게 아니야. 오븐 일이지."
+   }
+  ]
+ },
+ {
+  "q": "I'm planning a study group. Are you interested?",
+  "ko": "스터디 그룹을 만들려고 해. 관심 있어?",
+  "a": "Yes, count me in. When do we meet?",
+  "w": [
+   {
+    "t": "Yes, I'm interested in a planning bird.",
+    "re": "A planning bird? That bird has a busy calendar.",
+    "ko": "계획하는 새? 일정 빡빡한 새네."
+   },
+   {
+    "t": "No, I plan my study in a group of one.",
+    "re": "Solo is fine, but we'd love you too.",
+    "ko": "혼자도 좋지만, 네가 와도 좋아."
+   }
+  ]
+ },
+ {
+  "q": "Have you ever been on a Broadway show?",
+  "ko": "브로드웨이 공연에 가 본 적 있어?",
+  "a": "Not yet, but I'd love to see one.",
+  "w": [
+   {
+    "t": "Yes, I rode a Broadway on a train.",
+    "re": "A Broadway is a street, not a ride.",
+    "ko": "브로드웨이는 거리지, 탈것이 아니야."
+   },
+   {
+    "t": "Yes, the show is a very tall hat.",
+    "re": "A tall hat show? That's a magic act.",
+    "ko": "키 큰 모자 쇼? 마술이네."
+   }
+  ]
+ },
+ {
+  "q": "How long does it take you to get home?",
+  "ko": "집까지 얼마나 걸려?",
+  "a": "It takes about forty minutes by subway.",
+  "w": [
+   {
+    "t": "It takes me home when I take it.",
+    "re": "That's a loop. Give me a number of minutes.",
+    "ko": "빙글빙글 도는 말이야. 몇 분인지 말해 줘."
+   },
+   {
+    "t": "I live long at home for forty minutes.",
+    "re": "The grammar took a detour.",
+    "ko": "문법이 돌아가 버렸네."
+   }
+  ]
+ },
+ {
+  "q": "Would you rather study alone or with friends?",
+  "ko": "혼자 공부하는 게 좋아, 친구랑 하는 게 좋아?",
+  "a": "I'd rather study with friends. It's more fun.",
+  "w": [
+   {
+    "t": "I'd rather study with a shark.",
+    "re": "A shark? Bad study partner. Too snappy.",
+    "ko": "상어? 공부 짝꿍으론 별로야. 너무 물어."
+   },
+   {
+    "t": "Yes, I'd rather alone with friends.",
+    "re": "Alone with friends? That doesn't add up.",
+    "ko": "친구랑 혼자? 말이 안 맞아."
+   }
+  ]
+ },
+ {
+  "q": "Don't forget to bring your gym clothes on Thursday.",
+  "ko": "목요일에 체육복 가져오는 거 잊지 마.",
+  "a": "Thanks for the reminder. I'll pack them tonight.",
+  "w": [
+   {
+    "t": "Thanks, I'll forget them on purpose.",
+    "re": "On purpose? Bold plan for gym class.",
+    "ko": "일부러? 체육 시간에 대담한 계획이네."
+   },
+   {
+    "t": "Thursday is my gym clothes, right?",
+    "re": "Thursday is a day, not a shirt.",
+    "ko": "목요일은 요일이지 옷이 아니야."
+   }
+  ]
+ },
+ {
+  "q": "Can you help me carry these books upstairs?",
+  "ko": "이 책들 위층으로 옮기는 거 도와줄래?",
+  "a": "Sure, let me take half of them.",
+  "w": [
+   {
+    "t": "Sure, I'll read them upstairs for you.",
+    "re": "Reading won't carry them. Muscles, please.",
+    "ko": "읽는다고 옮겨지진 않아. 근육이 필요해."
+   },
+   {
+    "t": "Sure, books are not my stairs.",
+    "re": "Stairs aren't books. But I appreciate the poetry.",
+    "ko": "계단은 책이 아니야. 시적이긴 하네."
+   }
+  ]
+ },
+ {
+  "q": "What kind of music do you listen to?",
+  "ko": "어떤 음악 들어?",
+  "a": "I listen to pop and sometimes jazz.",
+  "w": [
+   {
+    "t": "I listen to music with my elbow.",
+    "re": "Elbows have no ears. I checked twice.",
+    "ko": "팔꿈치엔 귀가 없어. 두 번 확인했어."
+   },
+   {
+    "t": "Music listens to me at night.",
+    "re": "Spooky! But what kind do you like?",
+    "ko": "으스스하네! 근데 어떤 걸 좋아해?"
+   }
+  ]
+ },
+ {
+  "q": "If you miss the bus, how will you get here?",
+  "ko": "버스를 놓치면 여기 어떻게 올 거야?",
+  "a": "I'll call a taxi or ask my dad.",
+  "w": [
+   {
+    "t": "I'll miss the bus and a taxi too.",
+    "re": "Missing everything isn't a plan.",
+    "ko": "다 놓치는 건 계획이 아니야."
+   },
+   {
+    "t": "I'll bring the bus in my backpack.",
+    "re": "That backpack must be huge.",
+    "ko": "그 가방 엄청 크겠다."
+   }
+  ]
+ },
+ {
+  "q": "Do you have any brothers or sisters?",
+  "ko": "형제나 자매 있어?",
+  "a": "Yes, I have a younger sister.",
+  "w": [
+   {
+    "t": "Yes, I have a brother in my lunch box.",
+    "re": "A brother in a lunch box? Poor sandwich.",
+    "ko": "도시락 속 형제? 샌드위치가 불쌍하네."
+   },
+   {
+    "t": "No, my sisters are all brothers.",
+    "re": "That's a family mystery.",
+    "ko": "가족 미스터리네."
+   }
+  ]
+ },
+ {
+  "q": "The test is next week. Have you started studying?",
+  "ko": "시험이 다음 주야. 공부 시작했어?",
+  "a": "Yes, I've been reviewing a little every day.",
+  "w": [
+   {
+    "t": "Yes, I started the test last Monday.",
+    "re": "The test is next week! You're ahead of time.",
+    "ko": "시험은 다음 주야! 시간을 앞서가네."
+   },
+   {
+    "t": "No, I study the week of my test.",
+    "re": "Next week it'll be too late.",
+    "ko": "다음 주면 너무 늦어."
+   }
+  ]
+ },
+ {
+  "q": "How do you like your classes so far?",
+  "ko": "지금까지 수업은 마음에 들어?",
+  "a": "I like them, especially the art class.",
+  "w": [
+   {
+    "t": "I like my classes with extra salt.",
+    "re": "Salty classes. That explains the tears.",
+    "ko": "짭짤한 수업이라. 눈물이 설명되네."
+   },
+   {
+    "t": "So far, my classes are my teacher.",
+    "re": "Classes are not people. Try again.",
+    "ko": "수업은 사람이 아니야. 다시 해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Is there anything you need help with right now?",
+  "ko": "지금 도움이 필요한 거 있어?",
+  "a": "Yes, could you show me the library?",
+  "w": [
+   {
+    "t": "Yes, could you show me the moon?",
+    "re": "The moon is far. The library is closer.",
+    "ko": "달은 멀어. 도서관이 더 가까워."
+   },
+   {
+    "t": "No, thank you, I have a lot of anything.",
+    "re": "Anything is a lot to have.",
+    "ko": "뭐든 많다니, 대단하네."
+   }
+  ]
+ },
+ {
+  "q": "What's the weather like in your hometown now?",
+  "ko": "지금 네 고향 날씨는 어때?",
+  "a": "It's warm and sunny there right now.",
+  "w": [
+   {
+    "t": "It's like a weather in my pocket.",
+    "re": "Pocket weather? I'd like a small cloud.",
+    "ko": "주머니 날씨? 작은 구름 하나 주면 좋겠다."
+   },
+   {
+    "t": "My hometown is like a very big hat.",
+    "re": "A hat? Is it raining on top?",
+    "ko": "모자? 위에 비 와?"
+   }
+  ]
+ },
+ {
+  "q": "Could you wait here? I'll be back in two minutes.",
+  "ko": "여기서 기다려 줄래? 2분 뒤에 올게.",
+  "a": "Okay, I'll wait right here.",
+  "w": [
+   {
+    "t": "Okay, I'll come back in two minutes.",
+    "re": "But I'm the one coming back. You stay.",
+    "ko": "돌아오는 건 나야. 넌 있어."
+   },
+   {
+    "t": "Okay, I'll wait here for two years.",
+    "re": "Two years is a very long coffee break.",
+    "ko": "2년은 엄청 긴 커피 시간이네."
+   }
+  ]
+ },
+ {
+  "q": "Do you ever get homesick?",
+  "ko": "향수병 느낀 적 있어?",
+  "a": "Sometimes. I miss my grandma's cooking.",
+  "w": [
+   {
+    "t": "Yes, I'm sick of my house walls.",
+    "re": "Walls are rude sometimes, but that's different.",
+    "ko": "벽이 가끔 무례하긴 해도, 그건 달라."
+   },
+   {
+    "t": "No, my home is sick of me.",
+    "re": "Poor house! Give it a vacation.",
+    "ko": "불쌍한 집! 휴가 좀 줘."
+   }
+  ]
+ },
+ {
+  "q": "Why don't you try out for the soccer team?",
+  "ko": "축구팀에 지원해 보는 건 어때?",
+  "a": "Good idea. When are the tryouts?",
+  "w": [
+   {
+    "t": "Because soccer is my best friend's name.",
+    "re": "Cute, but are you trying out?",
+    "ko": "귀엽네, 근데 지원할 거야?"
+   },
+   {
+    "t": "I try to soccer the team already.",
+    "re": "The team feels a bit squished.",
+    "ko": "팀이 좀 눌린 기분이겠다."
+   }
+  ]
+ },
+ {
+  "q": "Has anyone showed you how to use the printer?",
+  "ko": "프린터 쓰는 법 누가 알려 줬어?",
+  "a": "No, could you show me how it works?",
+  "w": [
+   {
+    "t": "Yes, the printer printed my teacher's nose.",
+    "re": "Please don't print noses. It's rude.",
+    "ko": "코를 인쇄하지 마. 무례해."
+   },
+   {
+    "t": "The printer is a big gray machine.",
+    "re": "True, but you didn't answer my question.",
+    "ko": "맞는 말이지만, 내 질문엔 답 안 했어."
+   }
+  ]
+ },
+ {
+  "q": "I'll meet you outside after class. Is that okay?",
+  "ko": "수업 끝나고 밖에서 만나자. 괜찮아?",
+  "a": "Sure. See you by the front gate.",
+  "w": [
+   {
+    "t": "Sure. I'll meet you outside the rain.",
+    "re": "Outside the rain? Where is that place?",
+    "ko": "비 바깥? 거기가 어디야?"
+   },
+   {
+    "t": "No, I meet my class after you.",
+    "re": "Backward again. We'll sort it out later.",
+    "ko": "또 거꾸로네. 나중에 정리하자."
+   }
+  ]
+ },
+ {
+  "q": "I think the cafeteria pizza is way better than the pasta.",
+  "ko": "식당 피자가 파스타보다 훨씬 맛있는 것 같아.",
+  "a": "I agree. The pasta was a bit soggy.",
+  "w": [
+   {
+    "t": "I agree. Pizza is better than the lunch lady.",
+    "re": "The lunch lady is lovely. Leave her alone.",
+    "ko": "급식 아주머니는 멋진 분이야. 놔 둬."
+   },
+   {
+    "t": "I disagree because pizza is a big flower.",
+    "re": "Flowers aren't edible, usually.",
+    "ko": "꽃은 보통 먹을 수 없어."
+   }
+  ]
+ },
+ {
+  "q": "Do you know how to sign up for a club?",
+  "ko": "동아리 신청하는 법 알아?",
+  "a": "No, where do I write my name?",
+  "w": [
+   {
+    "t": "Yes, you sign up by standing very high.",
+    "re": "Standing high? Do you mean a tall club?",
+    "ko": "높이 서는 거? 키 큰 동아리야?"
+   },
+   {
+    "t": "I know how to sign my favorite song.",
+    "re": "Singing is for a different club.",
+    "ko": "노래는 다른 동아리야."
+   }
+  ]
+ },
+ {
+  "q": "Is your phone dying? You can use my charger.",
+  "ko": "폰 배터리 거의 없어? 내 충전기 써도 돼.",
+  "a": "Thanks! I'll plug it in for a while.",
+  "w": [
+   {
+    "t": "No, my phone is very sad and dead.",
+    "re": "Please give your phone a hug. Or a charger.",
+    "ko": "폰을 안아 줘. 아니면 충전기를."
+   },
+   {
+    "t": "Thanks, I'll use it as a necklace.",
+    "re": "A charger necklace? Fashion is wild.",
+    "ko": "충전기 목걸이? 패션이 대단하네."
+   }
+  ]
+ },
+ {
+  "q": "Can you tell me how your day has been?",
+  "ko": "오늘 하루 어땠는지 말해 줄래?",
+  "a": "It's been busy, but I'm starting to relax.",
+  "w": [
+   {
+    "t": "My day has been a bag of bananas.",
+    "re": "Banana day? Best kind of day, honestly.",
+    "ko": "바나나 하루? 사실 최고의 하루지."
+   },
+   {
+    "t": "I tell you about the days of the year.",
+    "re": "That's a calendar. Keep it short.",
+    "ko": "그건 달력이야. 짧게 말해 줘."
+   }
+  ]
+ },
+ {
+  "q": "What do you want to be when you grow up?",
+  "ko": "커서 뭐가 되고 싶어?",
+  "a": "I want to be a doctor someday.",
+  "w": [
+   {
+    "t": "I want to be grown in a garden.",
+    "re": "Okay, a plant person. Sunny future.",
+    "ko": "그래, 식물 인간. 햇살 가득한 미래네."
+   },
+   {
+    "t": "When I grow up, I want to up.",
+    "re": "The sentence stopped in the middle.",
+    "ko": "문장이 중간에 멈췄어."
+   }
+  ]
+ },
+ {
+  "q": "Have you ever gotten lost in a big city?",
+  "ko": "큰 도시에서 길을 잃은 적 있어?",
+  "a": "Yes, once in Seoul, when I was ten.",
+  "w": [
+   {
+    "t": "Yes, I lost a big city once.",
+    "re": "Where did you leave it? Manhattan is still here.",
+    "ko": "어디에 뒀어? 맨해튼은 아직 여기 있는데."
+   },
+   {
+    "t": "No, the city got lost in me.",
+    "re": "Poetic, but you didn't answer.",
+    "ko": "시적이지만, 답은 안 했네."
+   }
+  ]
+ },
+ {
+  "q": "We're out of paper. Could you go ask for more?",
+  "ko": "종이가 떨어졌어. 가서 더 달라고 해 줄래?",
+  "a": "Sure, I'll ask at the main office.",
+  "w": [
+   {
+    "t": "Sure, I'll draw the paper out of the air.",
+    "re": "Drawing air isn't paper. Nice art though.",
+    "ko": "공기를 그린다고 종이가 되진 않아. 그림은 좋네."
+   },
+   {
+    "t": "Sure, I'll go out of the school.",
+    "re": "Don't leave the building. Just bring paper.",
+    "ko": "건물 밖으로 나가지 마. 종이만 가져와."
+   }
+  ]
+ },
+ {
+  "q": "If you get lost, call me, okay?",
+  "ko": "길을 잃으면 나한테 전화해, 알았지?",
+  "a": "Okay, I'll call you right away.",
+  "w": [
+   {
+    "t": "Okay, I'll call you a lost person.",
+    "re": "Rude! I'm not a lost person today.",
+    "ko": "무례하네! 오늘은 난 길 잃은 사람 아니야."
+   },
+   {
+    "t": "Okay, I got lost and I called you.",
+    "re": "When? Time machines, again.",
+    "ko": "언제? 또 시간 여행이네."
+   }
+  ]
+ },
+ {
+  "q": "How would you describe your personality?",
+  "ko": "네 성격을 어떻게 설명할래?",
+  "a": "I'm quiet at first, but friendly later.",
+  "w": [
+   {
+    "t": "I'm a describe with two big ears.",
+    "re": "Two ears is normal. Words are better.",
+    "ko": "귀가 두 개인 건 평범해. 말이 더 낫겠어."
+   },
+   {
+    "t": "My personality is a bag of chips.",
+    "re": "Crunchy. Salty. Possibly accurate.",
+    "ko": "바삭하고 짭짤해. 정확할지도."
+   }
+  ]
+ },
+ {
+  "q": "Do you play any video games?",
+  "ko": "비디오 게임 해?",
+  "a": "Yes, I play adventure games on weekends.",
+  "w": [
+   {
+    "t": "Yes, I play with video in the bathroom.",
+    "re": "Okay, that's a strange game.",
+    "ko": "그래, 이상한 게임이네."
+   },
+   {
+    "t": "No, games play with me at night.",
+    "re": "Spooky! They must be haunted.",
+    "ko": "으스스하네! 귀신 들렸나 봐."
+   }
+  ]
+ },
+ {
+  "q": "I'm collecting money for the school trip. Can you chip in?",
+  "ko": "수학여행 모금 중이야. 보탤 수 있어?",
+  "a": "Sure, how much do you need from me?",
+  "w": [
+   {
+    "t": "Sure, I'll chip in with a potato chip.",
+    "re": "A chip is a snack, not a donation.",
+    "ko": "칩은 간식이지 기부가 아니야."
+   },
+   {
+    "t": "No, I chip when I'm very in.",
+    "re": "That sentence is a mystery novel.",
+    "ko": "그 문장은 추리 소설이네."
+   }
+  ]
+ },
+ {
+  "q": "Would you like some help with your schedule?",
+  "ko": "시간표 짜는 거 도와줄까?",
+  "a": "Yes, please. It's a little confusing.",
+  "w": [
+   {
+    "t": "Yes, I would like some help with my shoes.",
+    "re": "I do schedules, not shoes. Sorry.",
+    "ko": "난 시간표 담당이지, 신발 담당이 아니야. 미안."
+   },
+   {
+    "t": "My schedule is a very hot soup.",
+    "re": "Soup, schedule, I'm lost.",
+    "ko": "수프, 시간표, 길을 잃었어."
+   }
+  ]
+ },
+ {
+  "q": "Have you eaten anything today?",
+  "ko": "오늘 뭐 좀 먹었어?",
+  "a": "Just a banana. I'm pretty hungry now.",
+  "w": [
+   {
+    "t": "Yes, I ate the sunshine and a cloud.",
+    "re": "Cloud-eaters need more than that.",
+    "ko": "구름 먹는 사람은 그걸론 모자라."
+   },
+   {
+    "t": "No, I didn't eat my homework today.",
+    "re": "Dogs do that. You're not a dog.",
+    "ko": "그건 개들이 하는 짓이야. 넌 개가 아니잖아."
+   }
+  ]
+ },
+ {
+  "q": "What do you like to do on the weekends?",
+  "ko": "주말에 뭐 하는 거 좋아해?",
+  "a": "I like to hike and take photos.",
+  "w": [
+   {
+    "t": "I like to week the ends on a bench.",
+    "re": "The weekend isn't a verb. Try again.",
+    "ko": "주말은 동사가 아니야. 다시 해 봐."
+   },
+   {
+    "t": "My weekends like to do the ends.",
+    "re": "That one has too many ends.",
+    "ko": "끝이 너무 많네."
+   }
+  ]
+ },
+ {
+  "q": "It's my birthday tomorrow. Do you have any ideas for a gift?",
+  "ko": "내일 내 생일이야. 선물 아이디어 있어?",
+  "a": "Maybe a nice notebook or a good book.",
+  "w": [
+   {
+    "t": "I have a birthday ideas in my gift.",
+    "re": "Your gift has a birthday inside?",
+    "ko": "선물 안에 생일이 있다고?"
+   },
+   {
+    "t": "Tomorrow is not your birthday, I guess.",
+    "re": "It is, actually. Please check again.",
+    "ko": "실은 맞아. 다시 확인해 봐."
+   }
+  ]
+ },
+ {
+  "q": "Have you ever had a pet?",
+  "ko": "애완동물 키워 본 적 있어?",
+  "a": "Yes, I had a small dog named Coco.",
+  "w": [
+   {
+    "t": "Yes, I had a pet called Tuesday's lunch.",
+    "re": "Lunch is not a pet. Please don't name your food.",
+    "ko": "점심은 애완동물이 아니야. 음식에 이름 붙이지 마."
+   },
+   {
+    "t": "No, my pet had me for five years.",
+    "re": "Pets do that sometimes. Cats, mostly.",
+    "ko": "애완동물이 가끔 그러긴 해. 주로 고양이."
+   }
+  ]
+ },
+ {
+  "q": "Could you turn off the lights when you leave?",
+  "ko": "나갈 때 불 좀 꺼 줄 수 있어?",
+  "a": "Sure, I'll turn them off on my way out.",
+  "w": [
+   {
+    "t": "Sure, I'll turn the lights into a cake.",
+    "re": "A light cake? Delicious, but still no.",
+    "ko": "빛 케이크? 맛있겠지만, 그래도 안 돼."
+   },
+   {
+    "t": "No, the lights are leaving me first.",
+    "re": "Lights can't walk. Please stay and switch them off.",
+    "ko": "불은 걸어 다닐 수 없어. 남아서 꺼 줘."
+   }
+  ]
+ },
+ {
+  "q": "What do you think about school uniforms?",
+  "ko": "교복에 대해 어떻게 생각해?",
+  "a": "I think they save time in the morning.",
+  "w": [
+   {
+    "t": "I think they are good for cooking soup.",
+    "re": "Soup uniforms? Not on this school's menu.",
+    "ko": "수프 교복? 우리 학교 메뉴엔 없어."
+   },
+   {
+    "t": "Uniforms think about me every day.",
+    "re": "That's very flattering for a shirt.",
+    "ko": "셔츠치곤 엄청 감동적이네."
+   }
+  ]
+ },
+ {
+  "q": "If you feel sick, what should you do?",
+  "ko": "몸이 안 좋으면 어떻게 해야 해?",
+  "a": "I should go to the nurse's office.",
+  "w": [
+   {
+    "t": "I should go to the gym and sing.",
+    "re": "Singing in the gym won't fix a fever.",
+    "ko": "체육관에서 노래한다고 열이 낫진 않아."
+   },
+   {
+    "t": "I feel sick if I should do it.",
+    "re": "The sentence caught a cold.",
+    "ko": "문장이 감기 걸렸네."
+   }
+  ]
+ },
+ {
+  "q": "Have you decided what to order for lunch?",
+  "ko": "점심으로 뭐 주문할지 정했어?",
+  "a": "Not yet. What do you recommend?",
+  "w": [
+   {
+    "t": "Yes, I ordered the lunch to sit down.",
+    "re": "Lunch can't sit. It's not that polite.",
+    "ko": "점심은 앉을 수 없어. 그렇게 예의 바르지 않거든."
+   },
+   {
+    "t": "I decided to order my teacher around.",
+    "re": "That is a bold lunch plan.",
+    "ko": "대담한 점심 계획이네."
+   }
+  ]
+ }
+]
