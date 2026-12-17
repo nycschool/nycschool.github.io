@@ -99,8 +99,7 @@
   /* ---------- 언제 묻나 ---------- */
   function offer(){if(!URL_||auth||ls(LK))return;setTimeout(function(){if(window.TALK&&TALK.on){offer.n=(offer.n||0)+1;if(offer.n<60)offer();return}ACCOUNT.open('save')},1200)}   // 대화 창이 닫힌 뒤
   function hook(){if(!window.LEVEL||LEVEL.__ac)return;var pl=LEVEL.place;LEVEL.__ac=1;LEVEL.place=function(r){var had=LEVEL.has&&LEVEL.has();var x=pl.apply(this,arguments);if(!had&&LEVEL.has&&LEVEL.has())offer();return x}}
-  hook();if(!window.LEVEL)document.addEventListener('DOMContentLoaded',hook);
-  addEventListener('ns-missdone',function(){if(!URL_||auth||!ls(LK))return;ls(LK,null);offer()});   // "나중에" 한 사람에게 미션 하나 끝나면 한 번 더
+  /* 레벨 직후 저장하기 창·미션 뒤 다시 권하기는 끔(2026-12-17 FD4 사용자: 계정 질문은 최대 2번 = 담당 선생님 + 레벨 테스트 끝난 뒤 케이). offer·hook은 남김 */
 
   window.ACCOUNT={
     get on(){return !!URL_},get state(){return auth?{email:auth.email}:null},
