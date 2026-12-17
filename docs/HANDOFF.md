@@ -197,6 +197,13 @@
 - 레벨대별 대사 완료(talk.js band·lvStep, missions.js 단계의 easy·hard).
 - 수업 3과목(2026-12-16 사용자 선택: 화면 시안 A, 선생님마다 방식 다르게, 영어 엠버·세계사 오크·한국어 네이비스): missions.js english·history·korean, 교실 101. LOCKDOWN 뒤 차례로(교실을 나갔다 들어오면 다음 수업). 칠판 글은 아직 '미국사' 그대로 남은 것: 교무실 끝난 뒤 K가 카운터에 계속 서 있게(지금은 사라짐)
 
+## ET4 → ET5 인수인계 (영어 학습 게임, 2026-12-17)
+- 작업 브랜치: `claude/zealous-einstein-pv388v` (main 배포는 '미고배포' 세션). 마지막 커밋 124b52b
+- ET4에서 한 것: ① K 승급전 시험 고침·확인 ② 레벨 테스트 질문 랜덤: 수준 1·2·4·6·8·10마다 100개(600개, `tools/leveltest/lv*.json` → `node tools/leveltest/build.js` → `school/leveltest.js`), 대화 열 때마다 하나씩(missions.js KQ) ③ 처음 배치 16단계 IRON IV~GOLD I(`vocab/level.js` placeStep: 맞힌 수준 합 31점, 쉬운 문제 틀린 뒤 맞힌 건 절반, 문턱 표) ④ '이해가 안 돼요' 버튼·테스트 뒤 계정 저장 대화·3층 대사는 입문·초급만 한국어(missions.js LOWLV, talk.js helpNat·nat 함수) ⑤ 승급전 난이도 = 티어 기준(플래티넘까지 고등학생, 에메랄드 대학생 학술 단어 150, 다이아몬드 관용 표현 150, `vocab/promo.js`) ⑥ 레벨 테스트만 하는 페이지 `/leveltest/`(`leveltest/index.html`, 위에 3D K 기본 의상 CharIdle, 끝나면 K가 레벨 말함, 로그인 없음, 게임 저장 안 바꿈)
+- 배포: ab68593(랜덤 600개·한국어 줄이기)까지 요청함. 그 뒤 16단계 배치·승급전 난이도·/leveltest/는 아직 요청 안 함
+- 사용자에게 물어둔 것(아직 안 고름): 1 /leveltest/ K가 말할 때 입 움직이기 2 결과를 아이언~다이아몬드로 넓히기(6문제 잘 맞히면 대학생 단어·관용 표현 문제 추가) 3 배포 요청 4 전부
+- 시험: `[NOHELP=1] node tools/tests/school_office_help.js [주소] [shot앞]`(서버 python3 -m http.server 8802 --bind 127.0.0.1, 끝나면 끔). /leveltest/는 http://127.0.0.1:8802/leveltest/
+
 ## ET3 → ET4 인수인계 (영어 학습 게임, 2026-12-17)
 - 작업 브랜치: `claude/zealous-einstein-pv388v` (main 합침, main 배포는 배포 세션)
 - ET3에서 한 것: 수업 2·3번째 6개, 칠판 글 수업마다(setBoard101)·고정 카메라 CLASSCAM(시안 A), 엠버 선생님 옷 빈티지 드레스(fit), 미션 인물 옷 지정(charModel fit). 엠버 수업별 옷 바꾸기는 '선생님1' 세션이 맡음
