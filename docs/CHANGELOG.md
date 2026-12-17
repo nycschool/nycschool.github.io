@@ -1676,3 +1676,4 @@
 - FD5: 학교 복도 직각 푯말(시안 C 색 띠, 양면): 1층 101·CAFETERIA·AUDITORIUM·FRONT OFFICE, 2층 201·202·SCIENCE LAB·ART ROOM·LIBRARY (extras.js flagS)
 - FD5: 101 푯말 이름 CLASSROOM → ENGLISH(사용자 선택)
 - 2026-12-17 0.505 배포: 미고PO6 게임하는법 4개 언어 고침, FD5 일시정지 메뉴 마이크 켜기·끄기(lang.js v6, talk.js는 0.504와 번호가 겹쳐 v27)·학교 복도 직각 푯말(extras.js v118)(배포 세션)
+- 2026-12-17 0.506 배포: 대화 중 방향키·조이스틱을 움직이면 바로 대화가 닫히고 걸음(크리스 미션 대화 중 꼼짝 못 하던 것, 사용자 요청 고장 수정)(배포 세션)
