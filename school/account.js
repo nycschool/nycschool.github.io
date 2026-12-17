@@ -40,7 +40,7 @@
    +'#acPanel .code{display:flex;gap:10px;justify-content:center}#acPanel .code input{width:58px;height:66px;padding:0;text-align:center;font:700 30px var(--f-num,monospace)}'
    +'#acPanel .go{width:100%;height:52px;margin-top:14px;border:0;border-radius:12px;background:#c9a64a;color:#0d1533;font:800 17px var(--f-body,sans-serif)}#acPanel .go:disabled{opacity:.5}'
    +'#acPanel .lk{margin-top:12px;background:none;border:0;color:#c9cfe6;font-size:14px;text-decoration:underline;padding:6px}#acPanel .err{min-height:18px;margin:10px 0 0;color:#ff8a8a;font-size:13px}#acPanel .lv{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:99px;background:rgba(201,166,74,.16);color:#c9a64a;font:700 13px var(--f-num,monospace);letter-spacing:.12em}'
-   +'#acLogin{display:block;margin:10px auto 0;background:none;border:0;color:#c9cfe6;font-size:14px;text-decoration:underline;opacity:.9}#acLogin[hidden]{display:none}';
+   +'#pmAcct small{overflow-wrap:anywhere}#acLogin{display:block;margin:10px auto 0;background:none;border:0;color:#c9cfe6;font-size:14px;text-decoration:underline;opacity:.9}#acLogin[hidden]{display:none}';
   var P,mode='save',email='',then=null,wait=0,timer=0;
   function el(){if(P)return P;var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     P=document.createElement('div');P.id='acPanel';P.hidden=true;document.body.appendChild(P);
@@ -70,7 +70,7 @@
     var f=p.querySelector('form'),I=[].slice.call(f.querySelectorAll('.code input')),er=f.querySelector('.err'),b=f.querySelector('.go'),re=f.querySelector('[data-k=re]');
     function val(){return I.map(function(x){return x.value}).join('')}
     I.forEach(function(x,n){x.addEventListener('input',function(){var v=x.value.replace(/\D/g,'');if(v.length>1){v.slice(0,4).split('').forEach(function(c,j){if(I[j])I[j].value=c});I[Math.min(3,v.length-1)].focus()}else{x.value=v;if(v&&I[n+1])I[n+1].focus()}
-        er.textContent='';b.disabled=val().length!==4;if(val().length===4)f.requestSubmit?f.requestSubmit():b.click()});
+        er.textContent='';b.disabled=val().length!==4});   // 4자리가 차도 저절로 보내지 않는다: 키보드가 메일 숫자를 자동으로 넣어 모르는 새 로그인되던 것(2026-12-16 FD4). '확인'을 눌러야 로그인
       x.addEventListener('keydown',function(ev){if(ev.key==='Backspace'&&!x.value&&I[n-1])I[n-1].focus()})});
     function tick(){if(wait>0){re.disabled=true;re.textContent=T('다시 보내기')+' ('+wait+'s)';wait--}else{re.disabled=false;re.textContent=T('다시 보내기')}}
     clearInterval(timer);tick();timer=setInterval(tick,1000);
@@ -92,15 +92,14 @@
     var a2=document.getElementById('acLogin');if(a2){a2.hidden=!!auth;a2.textContent=T('이미 계정이 있어요')+' → '+T('로그인')}
     var m=document.getElementById('pmMain'),off=document.getElementById('pmOff');
     if(m&&off&&!document.getElementById('pmAcct')){var b=document.createElement('button');b.className='pmBtn';b.id='pmAcct';b.type='button';b.onclick=function(){if(auth){if(confirm(T('로그아웃할까요?')+'\n'+auth.email))ACCOUNT.logout()}else ACCOUNT.open('save')};m.insertBefore(b,off)}
-    var b2=document.getElementById('pmAcct');if(b2)b2.innerHTML=auth?'Log out<small>'+esc(auth.email)+'</small>':'Save progress<small>'+esc(T('이메일로 저장하기'))+'</small>'}
+    var b2=document.getElementById('pmAcct');if(b2)b2.innerHTML=auth?'<span>Log out</span><small class="s">'+esc(T('로그아웃'))+' · '+esc(auth.email)+'</small>':'<span>Save progress</span><small class="s">'+esc(T('이메일로 저장하기'))+'</small>'}   // 작은 글은 다른 버튼처럼 줄 바꿈·소문자(class s, 2026-12-16 FD4: LOG OUTAVECVALSE…로 붙어 나오던 것)
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();
   addEventListener('ns-lang',paint);
 
   /* ---------- 언제 묻나 ---------- */
   function offer(){if(!URL_||auth||ls(LK))return;setTimeout(function(){if(window.TALK&&TALK.on){offer.n=(offer.n||0)+1;if(offer.n<60)offer();return}ACCOUNT.open('save')},1200)}   // 대화 창이 닫힌 뒤
   function hook(){if(!window.LEVEL||LEVEL.__ac)return;var pl=LEVEL.place;LEVEL.__ac=1;LEVEL.place=function(r){var had=LEVEL.has&&LEVEL.has();var x=pl.apply(this,arguments);if(!had&&LEVEL.has&&LEVEL.has())offer();return x}}
-  hook();if(!window.LEVEL)document.addEventListener('DOMContentLoaded',hook);
-  addEventListener('ns-missdone',function(){if(!URL_||auth||!ls(LK))return;ls(LK,null);offer()});   // "나중에" 한 사람에게 미션 하나 끝나면 한 번 더
+  /* 레벨 직후 저장하기 창·미션 뒤 다시 권하기는 끔(2026-12-17 FD4 사용자: 계정 질문은 최대 2번 = 담당 선생님 + 레벨 테스트 끝난 뒤 케이). offer·hook은 남김 */
 
   window.ACCOUNT={
     get on(){return !!URL_},get state(){return auth?{email:auth.email}:null},

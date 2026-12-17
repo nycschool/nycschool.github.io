@@ -299,7 +299,7 @@ html[lang=es] #title h1,html[lang=es] #loading .ldname{font-size:clamp(26px,7.6v
 #idMe{display:flex;align-items:center;gap:12px;width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,79,163,.1);color:var(--text);text-align:left}
 #idMe svg{width:44px;height:62px;flex:none}#idMe b{display:block;font:18px 'Bungee',var(--f-display)}#idMe small{font-size:12px;color:var(--dim)}
 /* 캐릭터 바꾸기: 오른쪽 위 사람 아이콘 동그라미(2026-12-08 사용자 선택 시안 1, docs/mockups/city_player_button.html). 예전 '캐릭터 · 닉네임 Change' 줄은 지움 */
-#cpChar{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);background:rgba(63,240,255,.1);color:var(--cyan)}#cpChar svg{width:21px;height:21px}
+#cpChar[hidden]{display:none!important}#cpChar{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);background:rgba(63,240,255,.1);color:var(--cyan)}#cpChar svg{width:21px;height:21px}
 @media (orientation:landscape) and (max-height:500px){#chPanel .cpIn{max-width:600px}#chPanel h2{font-size:20px;margin:0}#chPanel .idSub{margin:0 0 8px}.idStep{margin-top:0}#chList svg{max-width:84px}#chList .chF{height:130px}#chPanel #chList .chF{height:96px!important}#chSoon{display:none}#chGo{padding:9px;font-size:17px;margin-top:10px}#idMe{grid-area:pm;padding:4px 8px}#idMe svg{width:30px;height:42px}#idPanel .idStep{grid-area:st;text-align:left}}
 /* 캐릭터 고르기 새 디자인 B 학생증 + 색 맞춤 시안 A(2026-12-15 사용자 선택): 남색 전체 바탕 + 흰 학생증 카드 + 금색 테두리·버튼 */
 #chPanel{background:linear-gradient(180deg,#0d1533,#1C2A5E)}
@@ -326,7 +326,9 @@ html[lang=es] #title h1,html[lang=es] #loading .ldname{font-size:clamp(26px,7.6v
 #chPanel #chList .chF{overflow:hidden;position:relative;margin-bottom:10px}
 #chPanel #chList .chF canvas{transform:translateX(-50%) translateY(44%) scale(1.7)!important;transform-origin:50% 100%!important}   /* 상반신만(2026-12-16 사용자 요청): 발쪽을 잘라 내고 머리~허리 */
 #chPanel #chList:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))::after{content:'NEW STUDENT\A COMING SOON';white-space:pre;display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed rgba(201,166,74,.55);border-radius:16px;color:#c9a64a;font:600 11px Georgia,serif;letter-spacing:.2em;min-height:120px}   /* 학생 4명 중 아직 없는 자리 */
-@media (min-aspect-ratio:1/1){#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr))}#chPanel #chList .chF{max-height:44vh}}
+/* 가로로 넓은 화면(2026-12-16 FD4 사용자 선택 B·반응형): 휴대폰 폭(460px) 상자에 4명을 넣어 작게 나오던 것 → 상자를 화면 폭까지 넓히고 사진을 화면 높이에 맞춰 크게, 허리 아래까지 */
+@media (min-aspect-ratio:1/1){#chPanel .cpIn{max-width:min(1280px,100%)}#chPanel #chList{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);padding:0 44px}#chPanel #chGo{margin-top:16px}#chPanel #chList .chF{height:auto!important;aspect-ratio:27/43;max-height:calc(100dvh - var(--chUi,330px))!important}#chPanel #chList .chF canvas{transform:translateX(-50%) translateY(14%) scale(1.2)!important}#chPanel .idSub{display:none}#chPanel #chPg{display:none}#chPanel .cpIn{min-height:0;margin:auto}#chPanel #chWrap{margin:12px 0 0}#chPanel .cpIn>.idHd{margin-top:0}#chPanel #chGo{max-width:420px;width:100%;margin-left:auto;margin-right:auto}#chPanel #chList b{font-size:clamp(18px,2.2vw,28px)}#chPanel #chList b.long{font-size:clamp(15px,1.7vw,22px)}#chPanel #chList i{font-size:clamp(11px,1.2vw,15px)}}
+@media (min-aspect-ratio:1/1) and (max-height:500px){#chPanel{--chUi:205px}#chPanel #chList b{margin-top:2px;line-height:1.1}#chPanel #chList i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#chPanel #chList .chF{margin-bottom:4px}}
 #chPanel .go{background:#c9a64a;color:#0d1533;border-radius:14px;box-shadow:none;letter-spacing:.08em}
 /* 가로 휴대폰(2026-12-04 사용자 선택 B안): LET'S DRIVE를 오른쪽 위로, 국가·연령대는 두 칸. 키보드가 아래를 덮어도 버튼이 보인다 */
 @media (orientation:landscape) and (max-height:500px){
@@ -753,7 +755,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
   </div>
   <p class="arcFoot"><span id="credit"></span> · <span id="ver"></span></p>
   <div id="cityPanel" hidden><div class="cpIn">
-    <div class="cpHd"><button class="cpBack" id="cpBack" type="button">‹ Back</button><h2>Boarding</h2><button id="cpChar" type="button" aria-label="Change player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></button></div>
+    <div class="cpHd"><button class="cpBack" id="cpBack" type="button">‹ Back</button><h2>Boarding</h2><button id="cpChar" type="button" aria-label="Change player" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></button></div>
     <div id="cpList" role="radiogroup" aria-label="Cities"></div>
     <div class="cpGo"><button class="go" id="start" type="button">Go ▶</button></div>
   </div></div>
@@ -804,9 +806,9 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="chars/face_expr.js?v=3"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="school/talk.js?v=20"></script>
-<script src="school/missions.js?v=12"></script>
+<script src="school/missions.js?v=14"></script>
 <script src="school/level_ui.js?v=3"></script>
-<script src="school/account.js?v=6"></script>
+<script src="school/account.js?v=8"></script>
 <!--CITY-LOAD-->
 <script>
 /* 도시 목록은 여기 한 곳(window.CITY_LIST). 새 도시는 cities/<id>/에 city.js·map.js(·extras.js)를 두고 아래에 한 줄만 넣으면 된다.
@@ -1069,7 +1071,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.486';
+const VERSION='0.491';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -4903,7 +4905,7 @@ function kaySkirt(M,O){if(QS.get('skirt')==='0')return;const bi=n=>M.bones.findI
       const Hq=Math.min(H,q),need=[pv,tl,tr],val=[q-Hq,Hq*shL,Hq*(1-shL)];free.slice(0,3).forEach((j,i)=>{AI[o4+j]=need[i];AW[o4+j]=val[i]})}
     if(cnt>50){m.si0=SI;m.sw0=SW;m.skinIndex=AI;m.skinWeight=AW}}}   // si0·sw0: 원래 무게. 운전석 케이는 원래 무게를 쓴다(앉은 자세에서는 원래 쪽이 허리 주름 없이 깨끗했음)
 function kayModel(){   // 모델·그림은 한 번만 받아 걷는 케이와 운전석 케이가 함께 쓴다(geometry·material 공유)
-  if(kayMP)return kayMP;emberPick.v=null;const ch=heroChar(),J=ch==='jack',PX=ch==='pixie'||ch==='deepdark',BS=ch==='bess',BR=ch==='blackred'||PX||ch==='navis'||ch==='ember'||ch==='oak'||ch==='odin'||ch==='jamie'||ch==='rachel'||ch==='chris'||ch==='kate'||BS,dir=J?'chars/jack/':BR?'chars/'+ch+'/':'chars/kay/';kayModel.ch=J?'jack':BR?ch:'kay';/* 요정(2026-12-11 요정12): 블랙레드처럼 한 벌 모델 chars/pixie/pixie_game.json, 옷 갈아입기 없음, 팔 자세는 케이 값 */try{kayModel.fk=localStorage.getItem('ca-fit')||''}catch(e){kayModel.fk=''}kayModel.force=0;   /* 블랙레드(2026-12-10, 새인물 데드풀 세션 모델): 옷 갈아입기 없음, 팔 자세는 잭 값 */
+  if(kayMP)return kayMP;emberPick.v=null;const ch=heroChar(),J=ch==='jack',PX=ch==='pixie'||ch==='deepdark',BS=ch==='bess',BR=ch==='blackred'||PX||ch==='navis'||ch==='ember'||ch==='oak'||ch==='odin'||ch==='jamie'||ch==='rachel'||ch==='chris'||ch==='kate'||ch==='maypark'||BS,dir=J?'chars/jack/':BR?'chars/'+ch+'/':'chars/kay/';kayModel.ch=J?'jack':BR?ch:'kay';/* 요정(2026-12-11 요정12): 블랙레드처럼 한 벌 모델 chars/pixie/pixie_game.json, 옷 갈아입기 없음, 팔 자세는 케이 값 */try{kayModel.fk=localStorage.getItem('ca-fit')||''}catch(e){kayModel.fk=''}kayModel.force=0;   /* 블랙레드(2026-12-10, 새인물 데드풀 세션 모델): 옷 갈아입기 없음, 팔 자세는 잭 값 */
   return (kayMP=Promise.all([fetch(dir+(J?'outfits/base.json':BS?bessFile():ch==='ember'?emberFile():BR?ch+'_game.json':'hero_game.json')).then(r=>r.json()),(BR&&!(ch==='ember'&&/^mh/.test(emberPick())))?null:kayFit(dir)]).then(([M,F])=>new Promise((res,rej)=>{if(J)for(const m of M.meshes)m.tex='outfits/'+((F&&F.base&&F.base[m.name])||m.tex);   /* base: 몸 쪽 메시 그림 바꾸기(2026-12-10 잭의상3, 옷마다 신발·양말, 예: 테니스 {"shoes":"shoes_07.jpg"} 흰 운동화+흰 양말) */   /* 잭 옷 랜덤(2026-12-10 사용자 선택, "잭 의상" 세션): 옷 없는 몸 chars/jack/outfits/base.json + list.json에서 한 벌(흰 셔츠·하늘색 버튼다운). 예전 한 벌 모델 jack_game.json은 캐릭터 고르기 카드(chars/idle.js)만 씀 */if(F&&!J)kaySkirt(M,F.O);const T=THREE,L=new T.TextureLoader();let pend=1;M.G=[];window.__kayFit=F?F.id:'tee';M.heel=F&&F.O.heel||M.heel||null;   // heel {foot 발끝 세우는 각도(도), lift 몸 올림}: 하이힐 옷(casino/kay.js에서 옮김, 2026-12-08)
     const done=()=>{if(--pend===0)res(M)},MC={},MS=[];
     // 옷을 입으면: 티·반바지는 빼고, 옷 속에 가려질 몸 삼각형(hide: [시작,개수] 줄)도 빼서 뚫고 나오지 않게 한다. 옷 파일의 'skin'은 게임 몸에 없는 살(어깨·허벅지 위)이라 몸 그림을 그대로 쓴다
@@ -5195,7 +5197,7 @@ const KW=window.__KW={A:.36,add:5,bob:.65,len:1.5,sp:2};   // 2026-12-06 사용�
 const KA=window.__KA={kay:{l:{r:-29,f:6,e:14,t:25},r:{r:-30,f:5,e:12,t:22},cl:0},jack:{l:{r:-21,f:-3,e:8,t:0},r:{r:-21,f:-3,e:8,t:0},cl:-7,fz:-18,rt:0,fzr:.5,clr:1,swr:1.25,run:{l:{r:-36,f:6,e:24},r:{r:-36,f:6,e:24}}}};   // run·clr·swr: 달릴 때만 팔을 몸에 붙이고 팔꿈치 더 굽힘·쇄골 케이처럼·흔들기 1.25배(2026-12-10 사용자 선택 4번, 시안 docs/mockups/jack_run_arm_cands.jpg)   // rt: 달릴 때 팔 비틀기 기준(케이 25). 잭은 0이라 케이 기준을 쓰면 -25도로 비틀려 팔이 옆으로 뻗쳤음(2026-12-09 사용자 "뛸 때 팔이 이상함"). fzr 1: 달릴수록 아래팔 안쪽 접기를 없앰   // fz: 아래팔을 안쪽으로 접는 각도(2026-12-08 사용자 선택 2번 "팔꿈치 안 벌어지게 일자로", 시안 docs/mockups/jack_elbow_cands.jpg)
 KA.pixie=Object.assign({},KA.kay,{nk:14,sb:6});
 KA.odin=Object.assign({},KA.jack,{r:{r:-14,f:40,e:62,t:-50},rsw:.25});KA.odin.run={l:KA.jack.run.l,r:KA.odin.r};   // 올드킹(2026-12-13 킹2): 왼팔은 잭 값, 오른팔은 지팡이를 쥐고 팔꿈치를 굽힘. rsw: 오른팔 흔들기 배율   // 요정: 목을 14도 세우고 어깨를 6도 뒤로(2026-12-12 사용자 선택 C·A, 거북목·어깨 말림 고침)
-KA.blackred=KA.jack;KA.oak=KA.jack;KA.jamie=KA.jack;KA.rachel=KA.jack;KA.kate=KA.jack;/* 케이트(2026-12-16 케이트3): 레이첼처럼 잭 값 */KA.chris=KA.jack;/* 크리스(2026-12-15 크리스1): 잭 값 *//* 레이첼(2026-12-15 캐릭터11): 잭 값(서 있는 자세 사진과 같음) *//* 제이미(2026-12-15 어려운일1): 잭 값 *//* 오크(2026-12-12): 잭 값 */KA.bess=KA.kay;   // 베스(2026-12-11 공주5) 팔 자세는 케이 값   // 블랙레드 팔 자세는 잭 값으로 시작(2026-12-10)
+KA.maypark=KA.jack;/* 메이 파커(2026-12-17 FD4): 시티 아케이드처럼 잭 값 */KA.blackred=KA.jack;KA.oak=KA.jack;KA.jamie=KA.jack;KA.rachel=KA.jack;KA.kate=KA.jack;/* 케이트(2026-12-16 케이트3): 레이첼처럼 잭 값 */KA.chris=KA.jack;/* 크리스(2026-12-15 크리스1): 잭 값 *//* 레이첼(2026-12-15 캐릭터11): 잭 값(서 있는 자세 사진과 같음) *//* 제이미(2026-12-15 어려운일1): 잭 값 *//* 오크(2026-12-12): 잭 값 */KA.bess=KA.kay;   // 베스(2026-12-11 공주5) 팔 자세는 케이 값   // 블랙레드 팔 자세는 잭 값으로 시작(2026-12-10)
 function kayDust(K,dt){const d=K.dust,P=d.geometry.attributes.position,C=d.geometry.attributes.color;K.dt=(K.dt||0)+dt;
   d.userData.s.forEach((q,i)=>{const u=(K.dt*q.sp+q.ph)%1,f=Math.sin(u*Math.PI)*q.k*(.75+.25*Math.sin(K.dt*9+i));P.setXYZ(i,q.sg*(q.x+.5*u),q.y-6.5*u*u,q.z-.8*u);C.setXYZ(i,.92*f,.97*f,f)});P.needsUpdate=C.needsUpdate=true}
 function kayWalk(K,dt,sp){const OB=K.ch?0:walker.obk||0,KC=K.ch||kayModel.ch;/* K.ch: 학생 조연(주인공 아님) — 자기 팔 값, 지팡이 없음 */if(K.dust&&K.dust.visible)kayDust(K,dt);
@@ -6835,14 +6837,17 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
       $('#chPanel').hidden=true;
       if(me&&edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 오른쪽 위 버튼: 캐릭터만 바꾸고 정보 화면은 안 감(2026-12-09 사용자 선택 4)
       if(me&&!me.char&&!edit){me.char=char;saveMe();dispatchEvent(new Event('ca-char'));sendMe();const f=after;after=null;f&&f();return}   // 예전 플레이어: 정보는 있으니 캐릭터만 받는다
-      $('#idErr').textContent='';$('#idPanel').hidden=false;setTimeout(()=>{if(!isTouch)$('#idName').focus()},50)});
+      /* 이름은 묻지 않음(2026-12-17 미고PO6 사용자 요청): 닉네임 창 없이 p+가입 년월일시분초(한국 시간, 예 p261217113501)를 이름으로. 나라는 기기 언어로 미리 고른 값, 나이는 비움 */
+      const was=!!me,kst=new Date(Date.now()+9*36e5).toISOString().replace(/\D/g,'').slice(2,14);
+      me={pid:me?me.pid:vid,name:(me&&me.name)||('p'+kst),country:(me&&me.country)||$('#idCountry').value||'',age:(me&&me.age)||'',char,sent:0};saveMe();dispatchEvent(new Event('ca-char'));sendMe();if(!was){stage='signup';visit()}
+      const f=after;after=null;f&&f()});
     loc();addEventListener('ns-lang',loc)};
   // 잭이 먼저·처음 골라진 값(2026-12-08 사용자 요청). 이미 정보를 넣은 예전 플레이어(char 없음)는 그대로 케이
   const CHARS=[{id:'jamie',name:'JAMIE',tag:'대대로 부자, 새 출발'},{id:'rachel',name:'RACHEL',tag:'비밀을 품은 햇살'},{id:'chris',name:'CHRIS',tag:'내가 Chris Hartman이야.'},{id:'kate',name:'KATE',tag:'스포트라이트를 위해 태어났다'}];/* tag는 TX 키(lang.js, 영어 원문 Old money, new start / Sunshine with a secret / I'm Chris Hartman. / Born for the spotlight) *//* 케이트(2026-12-16 케이트3): 소개 문구 사용자 확정(B), 대사·목소리는 아직 없어 케이 것을 씀 *//* 레이첼(2026-12-15 캐릭터11): 소개 문구 사용자 확정(레이첼2) *//* 제이미(2026-12-15 어려운일1, 첫 학생 인물, 도구 폴더 이름은 theo): 소개 문구는 임시 */
   /* 예전 인물은 고르기에서 뺌(2026-12-15 사용자 선택, docs/WORLD.md: 선생님·교직원으로 나올 예정). 모델·대사·목소리 코드는 그대로 둠. ?char=jack 처럼 주소로는 아직 볼 수 있음 */const CHARS_OLD=[{id:'jack',name:'JACK',tag:'Knows every shortcut'},{id:'kay',name:'KAY',tag:'Loves the open road'},{id:'blackred',name:'BLACKRAY',tag:'Never shuts up'},{id:'pixie',name:'PIXIE',tag:'Small but trouble'},{id:'navis',name:'NAVIS',tag:'Half machine'},{id:'deepdark',name:'DEEPDARK',tag:'Nyx is watching'},{id:'ember',name:'EMBER',tag:'Fire in her hands'},{id:'oak',name:'OAK',tag:'Grows on you.'},{id:'bess',name:'BESS',tag:'Royalty at the wheel'}];   // 올드킹(2026-12-13 킹2, 파일 이름 odin): 10번째, 문구 사용자 선택 A   // 오크(2026-12-12 사용자 결정: 8번째 오크, 9번째 베스. 새인물가오갤나무 세션 모델)   // 베스(2026-12-11 공주5): 소개 문구 2026-12-12 사용자 선택 1번   // 세리나(2026-12-11 세리나4, 파일 이름 ember): 대사·목소리 미정이라 케이 대사에 이름만(요정과 같은 묶음), 팔 자세는 케이 값   /* 딥다크(2026-12-11 마녀5): 사용자 지정 6번째, 대사 DLINES·목소리 sfx/deepdark/ */   // 네이비스(2026-12-11 새인물 네뷸라 세션, 대사·목소리는 미정: 케이 대사에 이름만). 순서는 docs/decisions.md '인물 순서'   // 블랙레드 소개 문구는 임시(데드풀대사1 세션)
   let char='jamie',edit=false;
   // 카드 대기 동작(2026-12-08 사용자 선택: 잭 목 풀기, 케이 허리 돌리기): 고르기 창을 처음 열 때 chars/idle.js와 두 모델을 받아 카드 사진 자리에 직접 그린다. 못 받으면 사진 그대로. 움직임 줄이기 설정이면 하지 않는다
-  let idleOn=0;const chIdle=()=>{if(idleOn||matchMedia('(prefers-reduced-motion:reduce)').matches)return;idleOn=1;const sc=document.createElement('script');sc.src='chars/idle.js?v=375';
+  let idleOn=0;const chIdle=()=>{if(idleOn||matchMedia('(prefers-reduced-motion:reduce)').matches)return;idleOn=1;const sc=document.createElement('script');sc.src='chars/idle.js?v=377';
     sc.onload=chLive;document.head.appendChild(sc)};
   /* 카드를 누르면 그 인물이 인사 한 줄(sfx/<id>/welcome_n.mp3)을 말하고 카드 속 입이 소리에 맞춰 움직인다(2026-12-12 입벌림개선1 사용자 선택). 소리를 꺼 두면 하지 않는다 */
   let chSrc=null,chN=0;const chSay=(id,box)=>{if(muted||!window.Mouth||!window.CharIdleTalk||!box)return;if(!AC)initAudio();else if(AC.state==='suspended')AC.resume();if(!AC)return;try{if(chSrc)chSrc.stop()}catch(e){}chSrc=null;const k=++chN;
@@ -6921,7 +6926,7 @@ const STATS=(()=>{const URL_=window.STATS_URL||'',PK='ca-player';
  //   // 1열 탑승권이라 고른 도시가 아래에 있으면 그 자리로   // 플레이어 정보가 없으면 먼저 받는다. 도시 고르기부터 전체 화면(2026-12-04 사용자 요청)
  $('#tapStart').addEventListener('click',open);
  $('#cpBack').addEventListener('click',()=>{$('#cityPanel').hidden=true});
- $('#cpChar').addEventListener('click',()=>{$('#cityPanel').hidden=true;STATS.change(open)});   // 캐릭터·플레이어 정보 바꾸기(2026-12-07 사용자 선택)
+ /* 캐릭터는 한 번 고르면 바꿀 수 없다(2026-12-16 FD4 사용자 결정): 바꾸기 버튼 숨김. 처음부터 다시 하려면 로그아웃 또는 ?fresh=1 */   // 캐릭터·플레이어 정보 바꾸기(2026-12-07 사용자 선택)
  $('#title').addEventListener('click',ev=>{if(ev.target.closest('button,a,#howPanel,#cityPanel,#idPanel,#chPanel,#saved'))return;open()});   // 오락실처럼 화면 아무 데나 눌러도
  $('#start').addEventListener('click',ev=>{if(sel===CITY.id)return;ev.stopImmediatePropagation();const c=L.find(x=>x.id===sel);if(c){$('#ldCity').textContent=String(c.name).toUpperCase();if(window.ldPhoto)ldPhoto(c.id);$('#ldTip').textContent='';$('#loading').hidden=false;$('#cityPanel').hidden=true;navTo(c.url+(c.url.includes('?')?'&':'?')+'go=1',c.url)}},true);   // 다른 도시면 로딩 화면을 먼저 띄우고 그 주소로
  addEventListener('pageshow',e=>{if(e.persisted&&!running){$('#loading').hidden=true}});   // 뒤로 가기로 돌아오면 로딩 화면을 걷는다   // 다른 도시면 출발 대신 그 주소로(go=1: 가서 바로 출발)
