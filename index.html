@@ -5101,7 +5101,12 @@ function stuProp(M,K,p,HP){const T=THREE,B=K.B,S=stuMeasure(M,HP),lm=(c,map,e)=>
   else if(p.k==='ball'||p.k==='phone'){   // 오른손에 쥔다(지팡이·요술봉과 같은 자리 잡기)
     const h=n=>new T.Vector3().fromArray(bone(n)),hd=h('middle_01_r').sub(h('hand_r')).normalize(),fk=K.fk.r,palm=hd.clone().applyAxisAngle(fk,-Math.PI/2),g=new T.Group();
     if(p.k==='ball'){const tx=stuTex('ba'+p.c,(x,n)=>{x.fillStyle=p.c;x.fillRect(0,0,n,n);x.strokeStyle='#1a1410';x.lineWidth=3;for(const v of[n/4,n/2,n*3/4]){x.beginPath();x.moveTo(v,0);x.lineTo(v,n);x.stroke()}x.beginPath();x.moveTo(0,n/2);x.lineTo(n,n/2);x.stroke();x.globalAlpha=.2;x.fillStyle='#000';for(let i=0;i<300;i++)x.fillRect(Math.random()*n,Math.random()*n,1.5,1.5)});
-      const b=new T.Mesh(new T.SphereGeometry(1.1,20,14),lm(0,tx));b.position.copy(palm.clone().multiplyScalar(1.15));g.add(b)}
+      const md=QS.get('ball')||STU.ball||'A',r=md==='D'?.85:1.1,   // 공 자리(2026-12-16 학생들6 사용자 "농구공이 몸을 뚫고 나옴"): 예전엔 손바닥 쪽(걸을 때 허벅지 안) → 몸 바깥쪽. 후보 ?ball=A~D
+        O={A:[1.15,-.6,0],B:[1,-.5,.8],C:[.45,-1.5,.15],D:[1,-.5,0]}[md]||[1.15,-.6,0];   // 몸 기준 [바깥, 위, 앞] (손뼈 축은 팔 벌린 처음 자세 기준이라, 그릴 때마다 실제 손 자리에서 몸 기준으로 맞춤)
+      const b=new T.Mesh(new T.SphereGeometry(r,20,14),lm(0,tx));b.position.copy(palm.clone().multiplyScalar(1.15));g.add(b);
+      b.onBeforeRender=function(){let fr=B.hand_r;   // 매 화면 손 옆 자리로(손 흔들어도 몸 바깥쪽 유지)
+        while(fr.parent&&fr.isBone)fr=fr.parent;   // fr: 뼈대를 담은 물체(뼈 단위·몸 방향)
+        const hm=fr.worldToLocal(B.hand_r.getWorldPosition(new T.Vector3())),sx=Math.sign(hm.x)||1;this.position.copy(g.worldToLocal(fr.localToWorld(hm.add(new T.Vector3(sx*O[0],O[1],O[2])))))}}
     else{const cs=new T.Mesh(new T.BoxGeometry(.68,1.4,.09),lm(p.c||0x111114)),sc=new T.Mesh(new T.PlaneGeometry(.6,1.3),new T.MeshBasicMaterial({color:0x9fc4ff}));sc.position.z=.05;cs.add(sc);cs.position.copy(palm.clone().multiplyScalar(.32).add(hd.clone().multiplyScalar(.35)));const zx=palm.clone().negate(),xx=new T.Vector3().crossVectors(hd,zx).normalize();cs.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xx,new T.Vector3().crossVectors(zx,xx),zx));g.add(cs)}
     g.children.forEach(o=>{o.frustumCulled=false});g.position.copy(h('middle_01_r').sub(h('hand_r')).multiplyScalar(.8));B.hand_r.add(g);(K.props||(K.props=[])).push(g)}}
 function stuInst(M,v){   // 변형 한 명: 재질만 바꾼 모델 보기 → kayInst → 키·몸 굵기·안경
