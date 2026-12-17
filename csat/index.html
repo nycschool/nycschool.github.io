@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>수능 영어 점수 예측 · Ellis Hartman High</title>
+<!-- 수능 영어 점수 예측 페이지(2026-12-17 사용자 요청: /leveltest/를 복제해 10문제로 수능 영어 점수 예측). 문제는 /leveltest/와 같은 모음(school/leveltest.js·leveltest/extra.js). 게임 저장 레벨은 바꾸지 않음 -->
+<style>
+:root{--bg:#0d1533;--card:#16204a;--line:rgba(255,255,255,.12);--tx:#eef1ff;--mut:#9aa6d6;--acc:#c9a64a;--ok:#34c77b;--bad:#ff6a6a;--bub:#f3f0e4;--bubtx:#1c2340;--nat:#fff6d6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,'Noto Sans KR',sans-serif}
+.wrap{max-width:480px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#stage{flex:none;position:relative;height:34vh;min-height:230px;max-height:360px;margin:0 -16px;overflow:hidden;background:linear-gradient(#e9e4d8 0 62%,#bfb6a3 62% 64%,#7a5a3c 64% 100%)}
+#kbox{position:absolute;left:0;right:0;top:-5%;height:180%}   /* 가슴까지만 보이게(2026-12-17 사용자): 머리~허벅지 틀을 크게 키워 위쪽만 보임 */
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+#stage .tag{position:absolute;left:12px;bottom:10px;z-index:2;background:rgba(13,21,51,.82);padding:5px 11px;border-radius:10px}
+#stage .tag b{font-size:15px}#stage .tag small{color:var(--mut);font-size:12px;margin-left:6px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:12px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.cnt{color:var(--mut);font-size:12px;text-align:right}
+#log{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 0;overflow-y:auto}
+.m{max-width:88%;padding:10px 13px;border-radius:16px;background:var(--bub);color:var(--bubtx);align-self:flex-start;border-top-left-radius:4px}
+.m.me{align-self:flex-end;background:#3a57c9;color:#fff;border-radius:16px;border-top-right-radius:4px}
+.m.nat{background:var(--nat);border:1px solid #f0d27a;color:#4a3a10}
+.m .ko{display:none;margin-top:4px;font-size:13px;color:#4a5270}.m.tro .ko{display:block}
+.m .tl{display:inline-block;margin-top:4px;font-size:12px;color:#5a6aa8;text-decoration:underline;cursor:pointer}
+.m .sp{border:0;background:none;font-size:15px;cursor:pointer;padding:0 0 0 4px;vertical-align:middle}
+.m.re{opacity:.92}
+#ch{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+#ch button{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:600 15.5px/1.35 inherit;text-align:left;cursor:pointer}
+#ch button:active{background:#22306a}
+#ch button.help{border-style:dashed;color:var(--mut);font-weight:500}
+#ch button.go{background:var(--acc);border-color:var(--acc);color:#1b1607;text-align:center;font-weight:800}
+#ch button.sub{background:none;text-align:center}
+#ch button.x{opacity:.45;pointer-events:none}
+.res{align-self:stretch;text-align:center;padding:18px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.shield{width:92px;height:104px;margin:4px auto 8px;clip-path:polygon(50% 0,100% 14%,100% 58%,50% 100%,0 58%,0 14%);display:flex;align-items:center;justify-content:center;font:900 26px/1 system-ui;color:#0d1533}
+.res h2{margin:0;font-size:26px;letter-spacing:.5px}.res p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.res .sc{margin-top:10px;font-size:13px;color:var(--mut)}
+.res h2 small{font-size:15px;font-weight:600;color:var(--mut);margin-right:6px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--bad)}.dots i.o{background:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="stage"><div id="kbox"><img alt=""></div><div class="tag"><b>K</b><small>Front Office · CSAT English Score</small></div></div>
+  <div class="bar"><i id="bar"></i></div><div class="cnt" id="cnt"></div>
+  <div id="log"></div>
+  <div id="ch"></div>
+</div>
+<script src="vocab/words.js?v=1"></script>
+<script src="vocab/level.js?v=6"></script>
+<script src="school/leveltest.js?v=2"></script>
+<script src="leveltest/extra.js?v=1"></script>
+<script src="lib/three.min.js"></script>
+<script src="chars/idle.js?v=377"></script>
+<script>
+(function(){
+'use strict';
+/* 수능 영어 점수 예측(2026-12-17 사용자 요청, /leveltest/ 복제, 10문제). 맞히면 어렵게·틀리면 쉽게.
+   추정 단계 e(1~28)를 14에서 시작해 맞히면 +j, 틀리면 -j(j = 8,4,2,1,1,1,1,1,1,1). 문제 수준은 그때 e에 맞춰 고름.
+   점수: 마지막 5문제 뒤 e의 평균(est)을 SC 표(단계→수능 영어 점수)에 대어 사이값으로 구함. 등급은 절대평가(90점부터 1등급, 10점마다 한 등급).
+   문제: 아이언~골드 = school/leveltest.js(KTEST 수준 1·2·4·6·8·10), 플래티넘·에메랄드·다이아몬드 = leveltest/extra.js(KTEST2) */
+const N=10,log=document.getElementById('log'),ch=document.getElementById('ch'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
+const POOL=e=>e<=3?1:e<=6?2:e<=9?4:e<=12?6:e<=14?8:e<=16?10:e<=20?'plat':e<=24?'emerald':'diamond';
+const PN={1:'IRON',2:'IRON·BRONZE',4:'BRONZE',6:'SILVER',8:'GOLD',10:'GOLD',plat:'PLATINUM',emerald:'EMERALD',diamond:'DIAMOND'};
+let qi=0,picks=[],e=14,j=8,used=new Set(),hist=[];
+const SC=[0,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,85,88,91,93,95,96,97,98,99,100,100];   // 단계 1~28 → 예상 수능 영어 점수
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function speak(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.6:.95;speechSynthesis.speak(u)}catch(e){}}
+function down(){log.scrollTop=log.scrollHeight}
+function say(en,ko,cls){const d=document.createElement('div');d.className='m'+(cls?' '+cls:'');
+  d.innerHTML=esc(en)+'<button class="sp" aria-label="Listen">🔊</button>'+(ko?'<div class="ko">'+esc(ko)+'</div><span class="tl">번역보기</span>':'');
+  d.querySelector('.sp').onclick=()=>speak(en);const tl=d.querySelector('.tl');if(tl)tl.onclick=()=>{d.classList.toggle('tro');tl.textContent=d.classList.contains('tro')?'번역 숨기기':'번역보기'};
+  log.append(d);down();return d}
+function nat(ko){const d=document.createElement('div');d.className='m nat';d.textContent='🌐 '+ko;log.append(d);down()}
+function me(t){const d=document.createElement('div');d.className='m me';d.textContent=t;log.append(d);down()}
+function buttons(list){ch.innerHTML='';for(const b of list){const x=document.createElement('button');x.textContent=b.t;if(b.c)x.className=b.c;x.onclick=b.f;ch.append(x)}down()}
+function prog(){bar.style.width=(qi/N*100)+'%';cnt.textContent=qi<N?(qi+1)+' / '+N:''}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[a[i],a[k]]=[a[k],a[i]]}return a}
+function draw1(key){const A=Object.assign({},window.KTEST||{},window.KTEST2||{})[key]||[],free=A.filter(x=>!used.has(x[0])),x=(free.length?free:A)[Math.random()*(free.length||A.length)|0];if(x)used.add(x[0]);return x}
+
+function start(){log.innerHTML='';ch.innerHTML='';qi=0;picks=[];e=14;j=8;used=new Set();hist=[];
+  bar.style.width='0';cnt.textContent='';
+  say("Hi! I'm K from the front office. Let's predict your CSAT English score. It takes about three minutes.","안녕! 난 교무실의 K야. 네 수능 영어 점수를 예측해 보자. 3분쯤 걸려.");
+  nat('질문 10개에 영어 대답을 고르세요. 맞히면 다음 질문이 어려워지고, 틀리면 쉬워져요. 처음 고른 답만 점수에 들어가요.');
+  buttons([{t:'Start',c:'go',f:ask}])}
+
+function ask(){if(qi>=N)return result();prog();
+  const key=POOL(Math.round(e)),x=draw1(key);if(!x){qi++;return ask()}let first=true;
+  say(x[0],x[1]);speak(x[0]);
+  const opts=shuffle([{t:x[2],ok:true},{t:x[3][0],re:x[3][1],ko:x[3][2]},{t:x[4][0],re:x[4][1],ko:x[4][2]}]);
+  const done=()=>{picks.push({level:key,ok:first});e=Math.max(1,Math.min(28,e+(first?j:-j)));hist.push(e);j=Math.max(1,j/2);qi++;setTimeout(ask,700)};
+  const draw=()=>{buttons(opts.map(o=>({t:o.t,c:o.used?'x':'',f:()=>{me(o.t);if(o.ok){buttons([]);done()}else{first=false;o.used=true;say(o.re,o.ko,'re');draw()}}})))};
+  draw()}
+
+function result(){prog();bar.style.width='100%';
+  const tail=hist.slice(-5),est=tail.length?Math.max(1,Math.min(28,tail.reduce((a,b)=>a+b,0)/tail.length)):14,lo=Math.floor(est),hi=Math.min(28,lo+1),
+    sc=Math.round(SC[lo]+(SC[hi]-SC[lo])*(est-lo)),gr=Math.max(1,Math.min(9,10-Math.floor(sc/10))),
+    r0=Math.max(0,sc-4),r1=Math.min(100,sc+4),i=LEVEL.info(Math.round(est)),nm=i.name+' '+i.div;
+  const line="All done! Your predicted CSAT English score is "+sc+" out of 100. That's grade "+gr+".";
+  say(line,"끝! 네 예상 수능 영어 점수는 100점 만점에 "+sc+"점이야. "+gr+"등급이야.");speak(line);
+  const d=document.createElement('div');d.className='res';
+  d.innerHTML='<div class="shield" style="background:'+i.color+'">'+gr+'등급</div><h2 style="color:'+i.color+'"><small>예상</small>'+sc+'점</h2>'+
+    '<p>수능 영어 '+gr+'등급 · 예상 범위 '+r0+'~'+r1+'점</p><div class="dots">'+picks.map(p=>'<i class="'+(p.ok?'o':'')+'" title="'+esc(PN[p.level]||'')+'"></i>').join('')+'</div>'+
+    '<div class="sc">처음에 맞힌 문제 '+picks.filter(p=>p.ok).length+' / '+picks.length+' · 게임 레벨 '+esc(nm)+'</div>';
+  log.append(d);down();
+  nat("대화 문제 10개로 어림한 점수예요. 실제 수능 영어는 듣기 17문제·독해 28문제이고, 90점부터 1등급이에요.");
+  buttons([{t:'다시 하기 (Try again)',c:'go',f:start},{t:'게임 하러 가기',c:'sub',f:()=>{location.href='./'}}])}
+
+/* 3D K(기본 의상, 숨쉬기 + 가끔 손 흔들기·목 풀기, 2026-12-17 사용자: 조금씩 움직이는 3D 케이) */
+try{CharIdle(document.getElementById('kbox'),'kay',{acts:['wave','neck']})}catch(e){}
+start();
+})();
+</script>
+</body>
+</html>

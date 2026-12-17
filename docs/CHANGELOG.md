@@ -1657,3 +1657,4 @@
 - ET4(2026-12-17): /leveltest/ 결과를 PLATINUM I(20단계)까지(사용자: 별도 테스트는 플래티넘까지). LEVEL.placeStep(res,20), 게임 교무실은 GOLD I까지 그대로. level.js v7
 - ET4(2026-12-17): /leveltest/ 6문제로 IRON IV~DIAMOND I(사용자 선택: 맞히면 어렵게·틀리면 쉽게). 추정 단계 14에서 시작 ±8·4·2·1·1·1(1~28 안), 그 단계에 맞는 문제 수준. 새 문제 플래티넘 100·에메랄드 100·다이아몬드 98(tools/leveltest/plat·emerald·diamond.json → leveltest/extra.js, 나중에 승급전에도 씀). 게임 교무실 테스트는 그대로
 - 2026-12-17 0.501 배포: 미고PO6 다른 층 미션 인물이 말 걸던 것·대화 X 뒤 방향키 안 먹던 것 고침(talk.js v25), ET4 /leveltest/ 적응형 6문제 IRON IV~DIAMOND I(leveltest/extra.js v1)(배포 세션)
+- 수능영어시험테스트(2026-12-17): 수능 영어 점수 예측 페이지 /csat/ 새로 만듦(사용자 요청: /leveltest/ 복제, 10문제). 문제 모음은 /leveltest/와 같음, 결과는 예상 점수(0~100)·등급·범위. csat/index.html
