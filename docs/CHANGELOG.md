@@ -1623,3 +1623,4 @@
 - 2026-12-17 배포 주기 다시 약 1시간에 한 번(CLAUDE.md, 사용자 요청)
 - 2026-12-17 ET3: 교무실 레벨 테스트 입문 학생 돕기(시안 A 말풍선형): 시작 안내·'질문이 이해가 안 돼요'(천천히→자국어)·3문항 연속 조기 종료·입문/초급 결과 안내(talk.js guide·fn·help·stopAfter, missions.js KRESULT), K 다시 가면 승급전(KPROMO, 시험 미확인)
 - ET4(2026-12-17): 교무실 K 승급전 시험 고침(school_office_help.js가 __miss.keep을 n.d.who로 찾던 것 → n.who). K에게 다시 가면 승급전 권유·'Yes'로 승급전 시작 화면 확인, 오류 0
+- ET4(2026-12-17): 교무실 레벨 테스트 시작 단계 표로 바꿈(사용자 선택 1): 수준 1 IRON IV·2 IRON II·4 BRONZE III·6 SILVER II·8·10 GOLD IV(예전 식 1+(수준-1)×2.8, 상한 PLATINUM IV). vocab/level.js START, ?v=5
