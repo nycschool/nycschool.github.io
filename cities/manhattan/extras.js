@@ -1136,6 +1136,14 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
   const lm=X.LANDMARKS.find(l=>l.jko&&l.b);if(!lm)return;const e={x:21.25,z:372.03,nx:0,nz:-1};WIN.sc=e;
   const NAVY=0x13306b,GOLD=0xc9a646,BLUE=0x1f5fbf,RED=0xa4161c;
   const sign=(txt,w,h,bg,fg,f2)=>new THREE.MeshBasicMaterial({map:wiTex(Math.min(1024,Math.round(128*w/h)),128,(x,W,H)=>{x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(H*(f2||.5))+'px Arial,sans-serif';x.fillText(txt,W/2,H/2+2,W-16)})});
+  /* 복도 직각 푯말(2026-12-17 FD5, 사용자 선택 시안 C 색 띠): 벽에서 복도 쪽으로 튀어나와 복도를 걸으며 앞에서 보임. 번호 있는 방은 위 색 띠에 이름·아래 흰 칸에 번호, 번호 없는 방은 판 전체가 방 종류 색. 양면 */
+  const flagS=(A,u,wz,dz,name,num,col)=>{const W=.82,H=.46,y=2.62,zc=wz+dz*(.06+W/2),T=wiTex(288,160,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';
+      if(num){x.fillStyle=col;x.fillRect(0,0,w,h*.32);x.fillStyle='#fff';x.font='800 '+Math.round(h*.2)+'px Arial,sans-serif';x.fillText(name,w/2,h*.17,w-16);x.fillStyle='#111';x.font='900 '+Math.round(h*.52)+'px Arial,sans-serif';x.fillText(num,w/2,h*.67,w-16)}
+      else{x.fillStyle=col;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='800 '+Math.round(h*.3)+'px Arial,sans-serif';x.fillText(name,w/2,h*.52,w-20)}
+      x.strokeStyle='#8a8f96';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6)}),M=new THREE.MeshBasicMaterial({map:T});
+    for(const sg of [-1,1])A.mesh(new THREE.PlaneGeometry(W,H).rotateY(sg*Math.PI/2).translate(u+sg*.018,y,zc),M);
+    A.bx(u,y,-zc,.02,H+.03,W+.03,0x9aa0a8);A.bx(u,y+H/2+.03,-(wz+dz*.5),.04,.04,1,0x6a6e74)};
+  const FC={cls:'#2f6fd6',caf:'#e07a1f',off:'#c8261e',aud:'#7b3fb0',lib:'#2a8a4a',sci:'#16927f',art:'#d0408a'};
   const lockT=wiTex(64,256,(x,W,H)=>{x.fillStyle='#1f5fbf';x.fillRect(0,0,W,H);x.fillStyle='#163f80';x.fillRect(0,0,3,H);x.fillRect(W-3,0,3,H);x.fillRect(0,H/2-2,W,4);   // 사물함 두 칸(위·아래) 문: 줄눈·환기 틈·손잡이·번호판
     for(const y0 of [10,H/2+10]){for(let k=0;k<5;k++){x.fillStyle='#123a76';x.fillRect(14,y0+k*7,W-28,3)}x.fillStyle='#c9ccd2';x.fillRect(W-16,y0+50,6,22);x.fillStyle='#e8e8e8';x.fillRect(W/2-8,y0+42,16,6)}});
   lockT.wrapS=THREE.RepeatWrapping;
@@ -1169,6 +1177,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       const lk=mkLk(A,0);
       for(const [a,b] of [[-17.9,-11.1],[-8.9,-4.3],[4.3,17.9]])lk(a,b,6.25,1);   // 앞벽 u -10은 교무실 문 자리(2026-12-15 ET2)
       for(const [a,b] of [[-17.9,-15.7],[-11.9,-1.6],[5.8,7],[9,17.9]])lk(a,b,9.75,-1);
+      for(const [u,wz,dz,n,num,c] of [[9.3,-10,1,'CLASSROOM','101',FC.cls],[-11.95,-10,1,'CAFETERIA','',FC.caf],[1.15,-10,1,'AUDITORIUM','',FC.aud],[-7.9,-6,-1,'FRONT OFFICE','',FC.off]])flagS(A,u,wz,dz,n,num,c);   // 직각 푯말(FD5 시안 C)
       for(const [u,t,w] of [[8,'101',1],[-13.8,'CAFETERIA',2.4],[3.5,'AUDITORIUM →',2.6],[-.2,'STAIRS ↑ 2F',2.2]]){const g=new THREE.PlaneGeometry(w,.36);mesh(g.translate(u,u===3.5?3.05:2.75,u===3.5?-10.02:-9.96),sign(t,w,.36,'#13306b','#fff'))}
       for(const u of [-12,-7,12])bx(u,2.95,6.3,.9,.6,.05,0x13306b),mesh(new THREE.PlaneGeometry(.84,.54).rotateY(Math.PI).translate(u,2.95,-6.33),sign(u<0?'GO HAWKS!':'SPIRIT WEEK',.84,.54,'#a4161c','#fff',.3));
       /* --- 7 교무실(2026-12-15 ET2): 방 u -16~-6, s 0~6. 문 위 간판, 카운터(s 2.6~3.3, 뒤에 직원 K), 카운터 앞 FRONT OFFICE 판, 게시판·성조기·창·시계·대기 의자 --- */
@@ -1237,6 +1246,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       for(const sg of [-1,1]){bx(sg*5.72,1.1,3,.5,2.2,4.6,0x5a3a20,0x1a1008,1);mesh(new THREE.PlaneGeometry(4.4,2).rotateY(-sg*Math.PI/2).translate(sg*5.46,1.1,-3),new THREE.MeshLambertMaterial({map:books,emissive:0x303030}))}
       for(const u of [-2.4,2.4]){bx(u,.74,3,1.4,.05,2.4,0x8a6a44,0x221608,1);bx(u,.36,3,.1,.7,.1,0x3a2a1a);for(const ds of [-.75,0,.75])for(const sg of [-1,1])bx(u+sg*1,.44,3+ds,.38,.04,.38,0x2a5a3a,0x0a1a10,1)}
       bx(-2.4,.8,2.6,.3,.06,.22,0xa4161c);bx(2.6,.8,3.3,.32,.06,.24,0x1f5fbf);winF(A,-6,6);
+      for(const [u,wz,dz,n,num,c] of [[9.15,-10,1,'SCIENCE LAB','',FC.sci],[-12.65,-10,1,'ART ROOM','',FC.art],[1.4,-6,-1,'LIBRARY','',FC.lib],[13.15,-6,-1,'CLASSROOM','201',FC.cls],[-10.85,-6,-1,'CLASSROOM','202',FC.cls]])flagS(A,u,wz,dz,n,num,c);   // 직각 푯말(FD5 시안 C)
       mesh(new THREE.PlaneGeometry(1.8,.36).rotateY(Math.PI).translate(0,2.75,-6.04),sign('LIBRARY',1.8,.36,'#13306b','#fff'));
       /* 교실 201·202 */
       for(const sg of [1,-1]){desks(A,sg,sg>0?0x2a5aa0:0xa4161c);mesh(new THREE.PlaneGeometry(4,1.2).rotateY(-sg*Math.PI/2).translate(sg*17.95,1.65,-3),new THREE.MeshLambertMaterial({emissive:0x3a3a3a,map:wiTex(400,120,(x,W,H)=>{x.fillStyle=sg>0?'#fbfbf8':'#1e3a2a';x.fillRect(0,0,W,H);x.strokeStyle='#8a6a44';x.lineWidth=8;x.strokeRect(0,0,W,H);

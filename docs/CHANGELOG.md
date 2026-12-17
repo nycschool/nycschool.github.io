@@ -1665,3 +1665,4 @@
 - 수능영어시험테스트(2026-12-17): main 합칠 때 leveltest/extra.js에서 플래티넘이 빠져, /csat/ 전용 csat/questions.js(플래티넘 100, build.js가 plat.json으로 만듦)를 읽게 함. 300개 그대로
 - 2026-12-17 0.503 배포: 수능영어시험테스트 새 페이지 /csat/(수능 영어 등급 예측 10문제)(배포 세션)
 - FD5: 일시정지 메뉴 소리 아래에 마이크 켜기·끄기(Mic: On/Off, 처음은 끔, localStorage ns-mic). 끄면 대화에서 마이크 버튼 숨기고 노란 문장 누르기로
+- FD5: 학교 복도 직각 푯말(시안 C 색 띠, 양면): 1층 101·CAFETERIA·AUDITORIUM·FRONT OFFICE, 2층 201·202·SCIENCE LAB·ART ROOM·LIBRARY (extras.js flagS)
