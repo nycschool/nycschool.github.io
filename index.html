@@ -458,6 +458,7 @@ html[lang=es] #title h1,html[lang=es] #loading .ldname{font-size:clamp(26px,7.6v
 @media (orientation:landscape) and (max-height:500px){#b-view{margin:-52px 52px 0 0}}
 /* 버드뷰(2026-12-06 사용자 선택: 게임식 비행 B, 일시정지 메뉴에서 켬, 나는 동안 게임은 계속, docs/mockups/bird_fly.png) */
 body.birdOn #hud,body.birdOn #touch{display:none!important}
+body.talkon #touch{z-index:61;pointer-events:none}body.talkon #touch #steer,#touch #steer.up{pointer-events:auto;opacity:.8;position:fixed;left:calc(var(--sl) + 12px);bottom:calc(min(470px,62vh) + 12px);width:124px;height:124px}body.talkon #touch .rpad{visibility:hidden}   /* 대화 창이 떠도 휴대폰 조이스틱은 창 위에 남겨 걸어서 빠져나갈 수 있게(2026-12-17 PL3) */
 #bird{position:fixed;inset:0;z-index:30;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 #bird .bt{position:absolute;top:calc(12px + var(--st));background:#1c1630cc;border:1px solid #ffffff33;border-radius:20px;padding:9px 14px;font:800 13px var(--f-body);color:#fff}
 #birdBack{left:12px}#birdTag{right:12px;background:#ffd23f!important;border-color:#ffd23f!important;color:#111!important;pointer-events:none}
@@ -801,7 +802,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
 <script src="tools/characters/mouth.js?v=3"></script>
 <script src="chars/face_expr.js?v=2"></script>
 <script src="lib/GLTFLoader.js"></script>
-<script src="school/talk.js?v=12"></script>
+<script src="school/talk.js?v=13"></script>
 <script src="school/missions.js?v=4"></script>
 <script src="school/level_ui.js?v=1"></script>
 <!--CITY-LOAD-->
@@ -5227,6 +5228,7 @@ function stepWalker(dt){
   const w=walker,k=keys;
   let ix=((k.KeyD||k.ArrowRight)?1:0)-((k.KeyA||k.ArrowLeft)?1:0),iy=((k.KeyW||k.ArrowUp)?1:0)-((k.KeyS||k.ArrowDown)?1:0);
   if(touchSteer!==null){ix=touchSteer;iy=-touchY}
+  if(window.TALK&&TALK.on&&!BIRD.on){TALK.esc=Math.hypot(ix,iy)>.5?(TALK.esc||0)+dt:0;if(TALK.esc>.3)TALK.close(false)}   // 대화·미션 카드가 떠도 갇히지 않게: 방향키·조이스틱을 0.3초 누르고 있으면 창을 닫고 그대로 걸어간다(2026-12-17 사용자 요청, CLAUDE.md 규칙). 걸어오다 창이 뜨면 잠깐 멈췄다 지나감
   if(BIRD.on||(window.TALK&&TALK.on))ix=iy=0;   // 버드뷰·대화 중에는 그 자리에
   let mag=Math.min(1,Math.hypot(ix,iy));if(mag<.18)mag=0;
   const run=(k.ShiftLeft||k.ShiftRight||tGas)&&mag>0;
@@ -5603,10 +5605,10 @@ function missStep(dt){if(!window.TALK||!window.SCHOOL_MISSIONS)return;const w=wa
     if(!MISS.on){if(!inAny)MISS.left=true;if(MISS.callM!==call){MISS.callM=call;call?TALK.goal(call.tag,call.call.t,call.call.ko):TALK.goal(null)}return}MISS.callM=undefined}
   const S=MISS.on.steps[MISS.step];
   for(const N of MISS.npcs){const dx=w.x-N.x,dz=w.z-N.z,d=Math.hypot(dx,dz),D=N.d;let sp=0;
-    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));if(S&&S.N===N&&d<(D.r||(D.come?9:2.6))&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
+    if(N.st==='wait'){N.h=wrapA(N.h+wrapA(Math.atan2(dx,dz)-N.h)*Math.min(1,dt*(d<12?3:.5)));const R=D.r||(D.come?9:2.6);if(N.av&&d>R+5)N.av=0;if(S&&S.N===N&&!N.av&&d<R&&!TALK.on)N.st=D.come&&d>2?'come':'talkgo'}
     if(N.st==='come'){if(d>1.9){sp=3.3;N.h=Math.atan2(dx,dz);N.x+=Math.sin(N.h)*sp*dt;N.z+=Math.cos(N.h)*sp*dt}else N.st='talkgo'}
     if(N.st==='talkgo'){N.st='talk';MISS.talkN=N;MISS.tc=0;w.h=w.camYaw=Math.atan2(-dx,-dz);
-      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';return}
+      TALK.open(Object.assign({who:D.who,sub:D.sub,face:D.face,hair:D.hair,tag:MISS.on.tag},D.talk),fin=>{MISS.talkN=null;if(!fin){N.st='wait';N.av=1;return}   // X·방향키로 닫으면 그 학생을 피한다: 멀리(말 거는 거리+5m) 갔다 와야 다시 말을 건다(2026-12-15 미션진행, 2026-12-17 PL3 다시 넣음)
         if(D.flee){N.st='flee';N.fl=mU(D.flee[0],D.flee[1])}else N.st='done';missNext()})}
     else if(N.st==='talk')N.h=Math.atan2(dx,dz);
     else if(N.st==='flee'){const fx=N.fl[0]-N.x,fz=N.fl[1]-N.z,fd=Math.hypot(fx,fz);if(fd<.5){N.st='gone';N.T.root.visible=false}else{sp=4.2;N.h=Math.atan2(fx,fz);N.x+=fx/fd*sp*dt;N.z+=fz/fd*sp*dt}}
@@ -5716,9 +5718,9 @@ hold($('#t-hand'),v=>tHand=v);
   const yoke=$('#yoke');
   const move=e=>{if(!onFoot){const r=pad.getBoundingClientRect(),v=e.clientX<r.left+r.width/2?-1:1;touchSteer=v;touchY=0;yoke.style.transform=`rotate(${v*60}deg)`;return}   // 운전: 반으로 나눠 좌·우
     const r=pad.getBoundingClientRect(),v=clamp((e.clientX-(r.left+r.width/2))/(r.width/2-20),-1,1),vy=clamp((e.clientY-(r.top+r.height/2))/(r.height/2-20),-1,1);touchSteer=v;touchY=onFoot?vy:0;knob.style.transform=`translate(${v*(r.width/2-36)}px,${touchY*(r.height/2-36)}px)`};
-  pad.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{pad.setPointerCapture(id)}catch(_){};move(e)});
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;if(document.body.classList.contains('talkon'))pad.classList.add('up');try{pad.setPointerCapture(id)}catch(_){};move(e)});
   pad.addEventListener('pointermove',e=>{if(e.pointerId===id)move(e)});
-  const end=e=>{if(e.pointerId!==id)return;id=null;touchSteer=null;touchY=0;knob.style.transform='';yoke.style.transform=''};
+  const end=e=>{if(e.pointerId!==id)return;id=null;pad.classList.remove('up');touchSteer=null;touchY=0;knob.style.transform='';yoke.style.transform=''};
   pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
 }
 $('#b-pause').addEventListener('click',togglePause);
