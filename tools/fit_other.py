@@ -1,5 +1,6 @@
 # 케이 옷(chars/kay/outfits/mh<번호>.json)을 다른 인물(베스·세리나) 게임 몸에 옮겨 입히기 (2026-12-14 댄스게임3, 사용자 "베스 세리나 착용샷도 주세요")
-# python3 tools/fit_other.py <bess|ember> 2762 3606 1239 3239   → chars/<인물>/outfits/mh<번호>.json + list.json (착용샷용, 게임 반영은 따로 결정)
+# python3 tools/fit_other.py <bess|ember> 2762 3606 1239 3239
+# 케이 옷 목록 id도 됨: CLASS=1 APPEND=1 python3 tools/fit_other.py ember tee hoodie_01 cocktail_01 (2026-12-17 선생님1)   → chars/<인물>/outfits/mh<번호>.json + list.json (착용샷용, 게임 반영은 따로 결정)
 # ① 기준 몸: Room1009 케이 맨몸(room1009/outfits/base.json, 몸 전체) → 인물 몸(인물 모델 파일 여러 개의 몸 점을 합침)으로 가는 이동량을 점마다 구함.
 #    인물 몸이 비어 있는 곳(옷 밑이라 만들지 않은 몸통)은 둘레 이동량으로 메움. 이동량은 둘레 평균으로 부드럽게
 # ② 옷·구두 점을 가까운 기준 몸 점들의 이동량만큼 옮기고, 인물 살을 뚫으면 살 바깥으로 밀어냄. 뼈 무게는 옷 것을 이름으로 옮김(세리나는 가슴 뼈 없음 → spine_03)
@@ -25,7 +26,11 @@ BM=json.load(open(D+CFG['base']));bones=[b['name'] for b in BM['bones']];bi={n:i
 body=next(m for m in BM['meshes'] if m['name']=='body');BP=np.array(body['pos']);BF=np.array(body['idx']).reshape(-1,3);BN=vnorm(BP,BF)
 BI=np.array(body['skinIndex']).reshape(-1,4);BW=np.array(body['skinWeight']).reshape(-1,4)
 # ① 이동량
-R=json.load(open('room1009/outfits/base.json'));RB=R['meshes'][0];RP=np.array(RB['pos']);RF=np.array(RB['idx']).reshape(-1,3);RN=vnorm(RP,RF)
+if os.path.exists('room1009/outfits/base.json'):R=json.load(open('room1009/outfits/base.json'));RB=R['meshes'][0]
+else:   # 이 저장소엔 Room1009가 없음(2026-12-17 선생님1): 케이 mh 옷 3벌의 살(같은 케이 맨몸 6445점, 덮인 면만 빠짐)을 합쳐 맨몸으로 씀
+  SK=[next(m for m in json.load(open(f'chars/kay/outfits/mh{n}.json'))['meshes'] if m['name']=='skin') for n in ('1239','2762','3239')]
+  fs=sorted(set(tuple(f) for k in SK for f in np.array(k['idx']).reshape(-1,3).tolist()))
+  RB=dict(SK[0]);RB['idx']=[i for f in fs for i in f];R={'bones':json.load(open('chars/kay/hero_game.json'))['bones'],'meshes':[RB]};RP=np.array(RB['pos']);RF=np.array(RB['idx']).reshape(-1,3);RN=vnorm(RP,RF)
 d,j=tt.query(RP);ok=d<.35;disp=np.zeros_like(RP);disp[ok]=TP[j[ok]]-RP[ok]
 rv=cKDTree(RP[ok]);dd,jj=rv.query(RP[~ok],k=16);w=1/(dd+.05)**2;w/=w.sum(1,keepdims=True);disp[~ok]=(disp[ok][jj]*w[...,None]).sum(1)
 rt=cKDTree(RP)
@@ -82,12 +87,22 @@ def covered(V,N,TA,TB,TC,tct,back=.02):
   return res
 KL={o['id']:o for o in json.load(open('chars/kay/outfits/list.json'))+json.load(open('chars/kay/outfits/dance_list.json'))}
 lst=[]
+KHERO=json.load(open('chars/kay/hero_game.json'))
 for n in NS:
-  O=json.load(open(f'chars/kay/outfits/mh{n}.json'));ms=[]
+  # 숫자면 mh<번호>(예전 방식), 아니면 케이 옷 목록 id(예: cocktail_01, tee). 2026-12-17 선생님1
+  oid=f'mh{n}' if n.isdigit() else n;item=dict(KL[oid]);shp=item['shape']
+  if shp=='tee':O={'meshes':[m for m in KHERO['meshes'] if m['name'] in('tee','shorts')]};shp='kaytee'   # 흰 티+분홍 반바지는 hero_game.json 안 옷
+  else:O=json.load(open(f'chars/kay/outfits/{shp}.json'))
+  ms=[];tex=item.get('tex')
+  if isinstance(tex,str):tex={m['name']:tex for m in O['meshes'] if m['name'] not in('skin','heels')}
+  tex=dict(tex or {})
+  if shp=='kaytee':tex={'tee':'tee.jpg','shorts':'shorts.jpg'}
+  if not any(m['name']=='heels' for m in O['meshes']):   # 하이힐 없는 옷은 케이 운동화(엠버 바탕 몸엔 신발이 없음)
+    O['meshes']=O['meshes']+[dict(next(m for m in KHERO['meshes'] if m['name']=='shoes'),name='shoes',tex='shoes.jpg')];tex['shoes']='kshoes.jpg'
   for m in O['meshes']:
     if m['name']=='skin':continue
     P=move(np.array(m['pos']))
-    if m['name']!='heels':   # 살을 뚫는 옷 점은 살 바깥 MIN으로
+    if m['name'] not in('heels','shoes'):   # 살을 뚫는 옷 점은 살 바깥 MIN으로
       dd,jj=st.query(P);s=SP[jj];nn=SN[jj];h=((P-s)*nn).sum(1);bad=(h<MIN)&(dd<.6);P[bad]+=(MIN-h[bad])[:,None]*nn[bad]
     m=dict(m);m['pos']=P.round(4).tolist()
     SI=np.array(m['skinIndex']).reshape(-1,4);SW=np.array(m['skinWeight']).reshape(-1,4);NI=[];NW=[]
@@ -97,7 +112,11 @@ for n in NS:
         if w>0:g=KM[i];acc[g]=acc.get(g,0)+w
       it=sorted(acc.items(),key=lambda x:-x[1])[:4]+[(0,0)]*4;NI+=[int(x) for x,_ in it[:4]];NW+=[round(float(y),4) for _,y in it[:4]]
     m['skinIndex']=NI;m['skinWeight']=NW;m.pop('n',None);m.pop('footN',None);ms.append(m)
-    if m.get('tex'):shutil.copy('chars/kay/outfits/'+m['tex'],OUT+m['tex'])
+    if m.get('tex') and os.path.exists('chars/kay/outfits/'+m['tex']):shutil.copy('chars/kay/outfits/'+m['tex'],OUT+m['tex'])
+  for mn,tf in tex.items():
+    src='chars/kay/'+('shoes.jpg' if tf=='kshoes.jpg' else tf) if shp=='kaytee' or tf=='kshoes.jpg' else 'chars/kay/outfits/'+tf
+    shutil.copy(src,OUT+tf)
+  item['tex']=tex
   # 숨김
   TA=[];TB=[];TC=[]
   for m in ms:
@@ -117,10 +136,15 @@ for n in NS:
       while t<len(hid) and hid[t]:t+=1
       H+=[int(s),int(t-s)]
     else:t+=1
-  J={'shape':f'mh{n}','meshes':ms,'hide':H,'noBase':CFG['noBase']+(['tiara'] if ch=='bess' and n=='674' else []),   # 베스 후드 카디건만 티아라 벗김(2026-12-15 사용자 요청)
+  J={'shape':shp,'meshes':ms,'hide':H,'noBase':CFG['noBase']+(['tiara'] if ch=='bess' and n=='674' else []),   # 베스 후드 카디건만 티아라 벗김(2026-12-15 사용자 요청)
        'heel':O.get('heel'),'base':CFG['base']}
-  json.dump(J,open(f'{OUT}mh{n}.json','w'),separators=(',',':'))
-  it=dict(KL[f'mh{n}']);lst.append(it)
-  for h in it.get('heels',[]):shutil.copy('chars/kay/outfits/'+h,OUT+h)
+  json.dump(J,open(f'{OUT}{shp}.json','w'),separators=(',',':'))
+  item['shape']=shp
+  if os.environ.get('CLASS'):item['classOnly']=True   # 수업 선생님 옷: 무작위로는 안 나오고 지정(fit)으로만
+  lst.append(item)
+  for h in item.get('heels',[]):shutil.copy('chars/kay/outfits/'+h,OUT+h)
   print(ch,n,'hide',int(hid.sum()),'/',len(hid),'fill tris',len(ff))
-json.dump(lst,open(OUT+os.environ.get('LIST','list.json'),'w'),ensure_ascii=False,indent=1)
+LF=OUT+os.environ.get('LIST','list.json')
+if os.environ.get('APPEND') and os.path.exists(LF):   # 있던 목록에 덧붙임(같은 id는 바꿈)
+  old=[o for o in json.load(open(LF)) if o['id'] not in {x['id'] for x in lst}];lst=old+lst
+json.dump(lst,open(LF,'w'),ensure_ascii=False,indent=1)

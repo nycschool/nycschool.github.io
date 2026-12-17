@@ -26,5 +26,122 @@
    "kal_heels_red.jpg",
    "kal_heels_nude.jpg"
   ]
+ },
+ {
+  "id": "tee",
+  "shape": "kaytee",
+  "name": "흰 티+분홍 반바지(hero_game.json 안 옷)",
+  "tex": {
+   "tee": "tee.jpg",
+   "shorts": "shorts.jpg",
+   "shoes": "kshoes.jpg"
+  },
+  "classOnly": true
+ },
+ {
+  "id": "hoodie_01",
+  "shape": "hoodie",
+  "name": "후드티(짧은 원피스)",
+  "tex": {
+   "hoodie": "hoodie_01.jpg",
+   "shoes": "kshoes.jpg"
+  },
+  "classOnly": true
+ },
+ {
+  "id": "cocktail_01",
+  "shape": "cocktail",
+  "name": "칵테일 드레스(에메랄드)",
+  "tex": {
+   "cocktail": "cocktail_01.jpg"
+  },
+  "heels": [
+   "kal_heels.jpg",
+   "kal_heels_black.jpg",
+   "kal_heels_red.jpg",
+   "kal_heels_nude.jpg"
+  ],
+  "classOnly": true
+ },
+ {
+  "id": "turtleneck_01",
+  "shape": "turtleneck",
+  "name": "목폴라 크롭 니트+스키니진(블랙+진청), 금 십자가 목걸이",
+  "tex": {
+   "turtleneck": "turtleneck_01.jpg",
+   "necklace": "turtleneck_01.jpg"
+  },
+  "heels": [
+   "kal_heels.jpg",
+   "kal_heels_black.jpg",
+   "kal_heels_red.jpg",
+   "kal_heels_nude.jpg"
+  ],
+  "classOnly": true
+ },
+ {
+  "id": "officer_01",
+  "shape": "officer",
+  "name": "장교 군복(올리브)",
+  "tex": {
+   "offjk": "officer_01.jpg",
+   "offsh": "officer_01.jpg",
+   "offpt": "officer_01.jpg"
+  },
+  "heels": [
+   "kal_heels.jpg",
+   "kal_heels_black.jpg",
+   "kal_heels_red.jpg",
+   "kal_heels_nude.jpg"
+  ],
+  "classOnly": true
+ },
+ {
+  "id": "longtee_01",
+  "shape": "longtee",
+  "name": "목폴라 반팔 롱드레스(중회색)",
+  "tex": {
+   "longtee": "longtee_01.jpg"
+  },
+  "heels": [
+   "kal_heels.jpg",
+   "kal_heels_black.jpg",
+   "kal_heels_red.jpg",
+   "kal_heels_nude.jpg"
+  ],
+  "classOnly": true
+ },
+ {
+  "id": "kal_01",
+  "shape": "kal",
+  "name": "승무원 유니폼(청자·아이보리)",
+  "tex": {
+   "jacket": "kal_01.jpg",
+   "sshirt": "kal_01.jpg",
+   "skirt": "kal_01.jpg",
+   "scarf": "kal_01.jpg",
+   "pin": "kal_01.jpg",
+   "badge": "kal_01.jpg"
+  },
+  "heels": [
+   "kal_heels.jpg"
+  ],
+  "classOnly": true
+ },
+ {
+  "id": "mh3239",
+  "shape": "mh3239",
+  "name": "F13 제복 Rei Ayanami",
+  "en": "PLUGSUIT",
+  "tex": {
+   "mh3239": "mh3239.jpg"
+  },
+  "heels": [
+   "kal_heels.jpg",
+   "kal_heels_black.jpg",
+   "kal_heels_red.jpg",
+   "kal_heels_nude.jpg"
+  ],
+  "classOnly": true
  }
 ]
