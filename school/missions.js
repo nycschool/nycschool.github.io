@@ -5,7 +5,7 @@
 /* 레벨별 대사(2026-12-15 ET2): 단계에 easy:{…}(레벨 1~3)·hard:{…}(레벨 8~10)를 붙이면 그 레벨대에서 바꿔 씀(4~7은 원래 문장). me의 ok는 원래 ok에 더해짐. school/talk.js band() */
 const CLASSCAM={p:[14.1,18.4,1.25],l:[14.1,22,1.25]};   // 수업 대화 카메라(학교 좌표 u,s,높이): 선생님 상반신은 오른쪽, 칠판 글은 그 왼쪽(2026-12-16 ET3, 시안 A)
 /* 교무실 K 레벨 테스트 결과 안내(2026-12-17 ET3 사용자 요청): 입문·초급(단어 레벨 1~3)으로 판정되면 자국어로 앞으로의 진행을 알려 줌 */
-function KRESULT(picks){const L=window.LEVEL;if(!L)return null;const lv=L.score(picks||[]);if(lv>3)return null;const i=L.info(L.startStep(lv)),tn=i?i.name+(i.div?' '+i.div:''):'',st=lv<=1?['beginner','입문']:['elementary','초급'];
+function KRESULT(picks){const L=window.LEVEL;if(!L)return null;const ps=L.placeStep(picks||[]);if(ps>4)return null;const i=L.info(ps),tn=i?i.name+(i.div?' '+i.div:''):'',st=ps<=2?['beginner','입문']:['elementary','초급'];   // 아이언(1~4단계)이면 안내: 1·2 입문, 3·4 초급(2026-12-17 ET4)
   return{npc:"Test done! You're at the "+st[0]+" stage ("+tn+"). Don't worry. From now on, people will talk to you with easy sentences and a slow voice. Tap 'Translate' under a bubble to see the meaning. If speaking is hard, you can tap the yellow sentence. When you get better, come back to K in the front office for a promotion match.",
     ko:"테스트 끝! 지금은 "+st[1]+" 단계예요("+tn+"). 걱정 마세요. 앞으로 대사는 쉬운 문장과 느린 목소리로 나와요. 말풍선 아래 '번역보기'를 누르면 뜻을 볼 수 있어요. 말하기가 어려우면 노란 문장을 눌러도 돼요. 실력이 쌓이면 교무실 K에게 다시 오세요. 승급전을 볼 수 있어요."}}
 /* K에게 다시 가면 승급전(2026-12-17 ET3 사용자 요청: 레벨 테스트 뒤 K를 찾아가면 승급 심사). 승급전 규칙은 vocab/level.js promoMatch(PD3) */
@@ -51,7 +51,7 @@ window.SCHOOL_MISSIONS=[
      {pick:{free:1,opts:[{t:"OK!",ok:true}]}},
      ...KQ(),   // 수준 1·2·4·6·8·10마다 100개 중 하나씩 랜덤(school/leveltest.js, 2026-12-17 ET4 사용자 선택)
      {res:1,nat:1,guide:1,fn:KRESULT},   // 결과 안내: 입문·초급으로 판정되면 자국어로(2026-12-17 ET3 사용자 요청). 아니면 건너뜀
-     {if:()=>!!(window.LEVEL&&LEVEL.score(TALK.picks)<=3),pick:{free:1,opts:[{t:"OK!",ok:true}]}},
+     {if:()=>!!(window.LEVEL&&LEVEL.placeStep(TALK.picks)<=4),pick:{free:1,opts:[{t:"OK!",ok:true}]}},
      {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),nat:LOWLV,npc:"You're all registered. Do you want to save your progress with your email? Then you can keep playing on any device.",ko:"등록 끝났어. 이메일로 진행을 저장할래? 그러면 어느 기기에서든 이어 할 수 있어."},   // 계정 묻기 2번째(마지막, 2026-12-17 FD4). 로그인 안 했을 때만
      {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),pick:{free:1,nat:LOWLV,opts:[
        {t:"Yes, save it.",ko:"네, 저장할래요",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.open('save',r=>go(r==='in'?'in':'no')):go('no'),

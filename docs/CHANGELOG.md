@@ -1637,3 +1637,4 @@
 - 2026-12-17 0.495 배포: ET4 레벨 테스트 처음 배치를 표로 낮춤(level.js v5), 케이트5 케이 옷 31~41번 목록에서 뺌(배포 세션)
 - ET4(2026-12-17): 교무실 '그래, 3층이야'·K 다시 인사의 자국어 말풍선을 입문·초급(IRON III 이하, 테스트 중이면 지금까지 답 수준 2 이하)만으로(missions.js LOWLV, talk.js nat 함수). talk v23·missions v17
 - ET4(2026-12-17): 교무실 레벨 테스트 질문 랜덤: 수준 1·2·4·6·8·10마다 100개(모두 600개, tools/leveltest/lv*.json → node tools/leveltest/build.js → school/leveltest.js v1), 대화를 열 때마다 하나씩 뽑음(missions.js KQ, steps getter). '질문이 이해가 안 돼요' 버튼·테스트 뒤 계정 저장 대화는 입문·초급(지금까지 답 수준 2 이하)일 때만 자국어, 그보다 높으면 영어(helpNat·nat:LOWLV). talk v24·missions v18
+- ET4(2026-12-17): 레벨 테스트 처음 배치 16단계(IRON IV~GOLD I, 사용자 선택 3): 맞힌 문제 수준 합(31점), 더 쉬운 문제를 틀렸으면 그 뒤 맞힌 것은 절반, 문턱 표로 16단계(vocab/level.js placeStep, v6). K 결과 안내는 아이언(1~4단계)일 때만
