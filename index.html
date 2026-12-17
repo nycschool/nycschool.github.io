@@ -1074,7 +1074,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const wrapA=a=>{if(!isFinite(a))return 0;if(a>Math.PI||a<-Math.PI)a-=Math.PI*2*Math.round(a/(Math.PI*2));return a};   // 값이 엉뚱해도 끝없이 돌지 않게
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 /* 도시 설정(cities/<도시>/city.js)으로 시작 화면 글자 채우기 */
-const VERSION='0.508';
+const VERSION='0.509';
 document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name;addEventListener('ns-lang',()=>{document.title=TX('갑자기 미국고등학생이 되었다')+': '+CITY.name});
 if(CITY.intro){const I=CITY.intro,b=$('#cityIntro'),e=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));   // 도시 소개 카드(city.js intro{name,line,items:[{svg,text}]})
   b.innerHTML=`<div class="ciName">${e(I.name||CITY.label)}</div><div class="ciCard">${I.line?`<p>${e(I.line)}</p>`:''}${(I.items||[]).map(it=>`<div class="ciIt">${it.svg||''}<span>${e(it.text)}</span></div>`).join('')}</div>`;b.hidden=false;$('#title').classList.add('hasIntro')}
@@ -5291,7 +5291,7 @@ function stepWalker(dt){
   {const now=performance.now();for(const q of STUB){const p=q.bp;if(!p||now-p[3]>400){if(p&&now-p[3]>3000)STUB.delete(q);continue}if(Math.abs((w.y||0)-p[2])>.6)continue;const dx=w.x-p[0],dz=w.z-p[1],d=Math.hypot(dx,dz),m=.62;   // 학생 몸에 막힘(m: 플레이어+학생 반지름)
     if(d<m){if(d>1e-4){w.x=p[0]+dx/d*m;w.z=p[1]+dz/d*m}else{w.x=w.px??w.x;w.z=w.pz??w.z}}}}
   w.x=clamp(w.x,WALK.x0,(CX.walkX1&&CX.walkX1(w.z))||WALK.x1);w.z=clamp(w.z,WALK.z0,WALK.z1);   // 도시 훅 CX.walkX1(z): 그 z에서 걸을 수 있는 동쪽 끝(맨해튼 강변 데크, 2026-12-09)
-  {let wb=WALKIN.length?wiBlock(w.x,w.z,w.y):undefined;if(wb===undefined&&CX.walkBlock)wb=CX.walkBlock(w.x,w.z,w.y);if(wb===true||(wb!==false&&inWater(w.x,w.z))){w.x=w.px??w.x;w.z=w.pz??w.z}}   // 연못에는 못 들어간다. 도시 훅 CX.walkBlock(x,z,y): true 막음, false 물 위라도 걸음(다리), undefined 기본(2026-12-05 잠실 섬 다리)
+  {const blk=(x,z)=>{let wb=WALKIN.length?wiBlock(x,z,w.y):undefined;if(wb===undefined&&CX.walkBlock)wb=CX.walkBlock(x,z,w.y);return wb===true||(wb!==false&&inWater(x,z))};if(blk(w.x,w.z)){const px=w.px??w.x,pz=w.pz??w.z;if(!blk(w.x,pz))w.z=pz;else if(!blk(px,w.z))w.x=px;else{w.x=px;w.z=pz}}}   /* 막히면 제자리로 되돌리지 않고 벽을 따라 미끄러짐: x만·z만 움직여 보고 되는 쪽으로(2026-12-17 사용자: 모서리에 걸려 못 움직임, 부드럽게 지나가게) */   // 연못에는 못 들어간다. 도시 훅 CX.walkBlock(x,z,y): true 막음, false 물 위라도 걸음(다리), undefined 기본(2026-12-05 잠실 섬 다리)
   for(const s of PARKWALL){const dx=s[2]-s[0],dz=s[3]-s[1],L2=dx*dx+dz*dz||1;let t=((w.x-s[0])*dx+(w.z-s[1])*dz)/L2;if(t<0||t>1)continue;const cx=s[0]+dx*t,cz=s[1]+dz*t,d=Math.hypot(w.x-cx,w.z-cz);
     if(d<.7){const pdx=(w.px??w.x)-cx,pdz=(w.pz??w.z)-cz,pd=Math.hypot(pdx,pdz)||1;w.x=cx+pdx/pd*.71;w.z=cz+pdz/pd*.71}}   // 돌담은 입구로만
   if(CX.solids)for(const s of CX.solids){const dx=w.x-s[0],dz=w.z-s[1],m=s[2]+R;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=Math.hypot(dx,dz);if(d<m&&d>1e-4){w.x=s[0]+dx/d*m;w.z=s[1]+dz/d*m}}   // 도시 전용 둥근 기둥(서울 나무·미디어폴) [x,z,반지름]
