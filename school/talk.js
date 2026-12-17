@@ -9,7 +9,7 @@
 (function(){
 'use strict';
 const css=`
-#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
+#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;min-height:min(300px,50vh);max-height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
 #talk.on{transform:none}
 #talk .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #dde}
 #talk .av{width:38px;height:38px;border-radius:50%;border:3px solid #3a2516;flex:none}
@@ -17,9 +17,12 @@ const css=`
 #talk .hd small{font:500 12px 'Noto Sans KR',system-ui,sans-serif;color:#889}
 #talk .tag{margin-left:auto;font:800 12px Montserrat,system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#ff3b55;border-radius:8px;padding:5px 9px}
 #talk .x{border:0;background:none;font-size:22px;color:#99a;padding:4px 6px;cursor:pointer}
+body:has(#talk.on) #toast{visibility:hidden}   /* 대화 중에는 큰 안내 글자(School hallway 등)를 숨겨 말하는 인물이 잘 보이게(2026-12-16 FD3) */
 #talk .log{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 12px;-webkit-overflow-scrolling:touch}
 #talk .m{max-width:80%;margin-top:10px;padding:10px 13px;border-radius:18px;font:600 16px/1.35 Montserrat,system-ui,sans-serif;word-break:break-word}
 #talk .l{background:#fff;color:#111;border:1px solid #e2e4ec;border-bottom-left-radius:4px}
+#talk .m.nat{background:#fff6d6;border:1px solid #f0d27a;color:#4a3a10}   /* 자국어 안내 말풍선(2026-12-17 ET3 시안 A) */
+#talk .ch.help{border-style:dashed;color:#667;font-weight:500}
 #talk .l .ko{display:none;margin-top:4px;font:500 13px/1.35 'Noto Sans KR',system-ui,sans-serif;color:#667}
 #talk .l.tro .ko{display:block}
 #talk .tr{display:block;text-align:right;margin-top:3px;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#9aa0b0;cursor:pointer;text-decoration:underline;user-select:none}
@@ -56,11 +59,12 @@ const css=`
 #tgoal{position:fixed;left:50%;top:calc(200px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;max-width:min(300px,calc(100% - 200px));padding:7px 12px;border-radius:12px;background:rgba(10,14,30,.82);color:#fff;font:700 13px/1.3 Montserrat,system-ui,sans-serif;text-align:center;pointer-events:none}
 #tgoal.hide{display:none}
 #tgoal.tro small{display:block}
-#tgoal .tr{display:block;text-align:right;margin-top:2px;font:500 10px 'Noto Sans KR',system-ui,sans-serif;color:#aab3cc;text-decoration:underline;cursor:pointer;pointer-events:auto}
+#tgoal .tr{position:static;display:block;text-align:right;margin-top:2px;font:500 10px 'Noto Sans KR',system-ui,sans-serif;color:#aab3cc;text-decoration:underline;cursor:pointer;pointer-events:auto}
 #tgoal b{display:inline-block;font:800 11px Montserrat,system-ui,sans-serif;letter-spacing:.08em;background:#ff3b55;border-radius:6px;padding:2px 6px;margin-bottom:3px}
 #tgoal small{display:none;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#c8cde0;margin-top:2px}
 /* 남색+금색 (PD3, 시안 A, 2026-12-16 사용자 선택) */
 #talk{background:linear-gradient(#17224a,#0d1533);border-top:2px solid #c9a64a;color:#f1ead6}
+@media (min-width:700px){#talk{max-width:560px;margin:0 auto 16px;border-radius:22px;border-bottom:2px solid #c9a64a;max-height:min(520px,70vh);border-left:2px solid #c9a64a;border-right:2px solid #c9a64a}}   /* PC·넓은 화면: 대화 창을 가로 전체가 아니라 가운데 적당한 폭으로(2026-12-16 미고PO5 사용자 요청) */
 #talk .hd{border-bottom:1px solid rgba(201,166,74,.35)}
 #talk .av{border-color:#c9a64a}
 #talk .hd b{color:#f1ead6}#talk .hd small{color:rgba(241,234,214,.7)}
@@ -85,6 +89,13 @@ const css=`
 `;
 const MIC='<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* 마이크 확인(2026-12-16 미고PO5 사용자 요청): 마이크가 연결돼 있고 영어 듣기가 될 때만 마이크 버튼을 보인다. 없으면 버튼을 숨기고 노란 문장을 누르면 넘어감(사용자 선택 1).
+   enumerateDevices로 audioinput이 하나라도 있으면 있음(허락 전이라 이름은 비어도 개수는 보임). 마이크를 꽂거나 빼면(devicechange) 다시 확인. 확인을 못 하는 브라우저는 있다고 봄 */
+let HASMIC=false;   // 확인이 끝나기 전에는 없다고 보고 숨김(2026-12-16 미고PO5: 버튼이 나왔다가 사라지지 않게 처음부터 안 보이게)
+const micSet=v=>{const was=HASMIC;HASMIC=v;if(was===v||!mic)return;if(cur&&cur.step&&cur.step.me)micUI(cur.step);else mic.style.display='none'};
+const micCheck=()=>{if(!SR){HASMIC=false;return}const md=navigator.mediaDevices;if(!md||!md.enumerateDevices){micSet(true);return}
+  md.enumerateDevices().then(L=>micSet(L.some(d=>d.kind==='audioinput'))).catch(()=>micSet(true))};
+micCheck();try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',micCheck)}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const words=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean);
 const SMALL=new Set(['a','an','the','i','im','you','to','is','it','its','me','my','oh','so','well','um','uh','yeah']);
@@ -97,6 +108,10 @@ function match(said,oks){const w=new Set(words(said));let best=0;
    한국어는 대사에 적힌 ko를 쓰고, 다른 언어는 브라우저 번역 기능(Translator) → 안 되면 구글 번역으로 받아 옴(대사 글만 보냄) */
 const LANG=String((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase(),LB=LANG.split('-')[0],NEED_TR=LB!=='en';
 const TRL={ko:['번역보기','번역 숨기기'],ja:['翻訳を見る','翻訳を隠す'],zh:['查看翻译','隐藏翻译'],es:['Ver traducción','Ocultar traducción'],fr:['Voir la traduction','Masquer la traduction'],de:['Übersetzung anzeigen','Übersetzung ausblenden'],pt:['Ver tradução','Ocultar tradução'],vi:['Xem bản dịch','Ẩn bản dịch'],ru:['Показать перевод','Скрыть перевод'],th:['ดูคำแปล','ซ่อนคำแปล'],id:['Lihat terjemahan','Sembunyikan terjemahan'],ar:['عرض الترجمة','إخفاء الترجمة'],it:['Mostra traduzione','Nascondi traduzione'],tr:['Çeviriyi gör','Çeviriyi gizle']}[LB]||['See translation','Hide translation'];
+/* 미션 이름표(FIRST DAY 등)는 플레이어 나라말로(2026-12-16 FD3 사용자 요청). 없는 말은 영어 그대로 */
+const TAGL={'FIRST DAY':{ko:'등교 첫날',ja:'登校初日',zh:'开学第一天',es:'PRIMER DÍA',fr:'PREMIER JOUR',de:'ERSTER TAG',pt:'PRIMEIRO DIA',vi:'NGÀY ĐẦU TIÊN',ru:'ПЕРВЫЙ ДЕНЬ',th:'วันแรก',id:'HARI PERTAMA',ar:'اليوم الأول',it:'PRIMO GIORNO',tr:'İLK GÜN'},
+ 'LOCKDOWN':{ko:'학교 봉쇄',ja:'校舎封鎖',zh:'学校封锁',es:'CIERRE TOTAL',fr:'CONFINEMENT',de:'ABRIEGELUNG',pt:'BLOQUEIO',vi:'PHONG TỎA',ru:'БЛОКИРОВКА',th:'ปิดล็อกโรงเรียน',id:'PENGUNCIAN',ar:'إغلاق المدرسة',it:'BLOCCO TOTALE',tr:'KİLİTLENME'}};
+const tagL=t=>(TAGL[t]&&TAGL[t][LB])||t;
 const trCache=new Map();let trTool=null;
 async function translate(t,ko){if(LB==='ko'&&ko)return ko;const key=LANG+'|'+t;if(trCache.has(key))return trCache.get(key);let out='';
   const lim=(pr,ms)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);   // 기기 번역 모델을 받느라 멈추면 3초 뒤 구글 번역으로
@@ -121,34 +136,52 @@ let el,log,mic,hintEl,stEl,wave,cur=null,rec=null,listening=false,tries=0;
 function build(){if(el)return;const st=document.createElement('style');st.textContent=css;document.head.append(st);
   el=document.createElement('div');el.id='talk';el.innerHTML=`<div class="hd"><div class="av"></div><div><b></b><small></small></div><span class="tag" hidden></span><button class="x" type="button" aria-label="Close">×</button></div><div class="log"></div>
 <div class="ft"><button class="mic" type="button" aria-label="Speak">${MIC}</button><div><div class="hint"></div><div class="hko"></div><div class="st"></div><div class="wave">${'<i></i>'.repeat(9)}</div></div><div class="chs"></div></div>`;
-  document.body.append(el);log=el.querySelector('.log');mic=el.querySelector('.mic');hintEl=el.querySelector('.hint');stEl=el.querySelector('.st');wave=el.querySelector('.wave');
+  document.body.append(el);log=el.querySelector('.log');mic=el.querySelector('.mic');mic.style.display='none';hintEl=el.querySelector('.hint');stEl=el.querySelector('.st');wave=el.querySelector('.wave');
   for(const e of['pointerdown','touchstart','keydown','wheel'])el.addEventListener(e,ev=>ev.stopPropagation());   // 대화 창을 누를 때 게임 조작으로 넘어가지 않게
   mic.addEventListener('click',()=>listening?stopRec():startRec());
   hintEl.addEventListener('click',()=>{if(hintEl.classList.contains('tap'))answer(cur.step.me.hint,true)});
   el.querySelector('.x').addEventListener('click',()=>close(false))}
-function speak(t){try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=[.8,.95,1.05][band()];
+let spkId=0;   // 말하는 중(TALK.speaking): 인물 입 움직임용. 음성이 시작되면 끝날 때까지, 음성이 없으면 글자 수로 어림
+function speak(t,rate){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).length*65;try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(t);let st=0;const L=String(t).length,est=()=>(st||performance.now())+300+L*65;u.onstart=()=>{if(id===spkId){st=performance.now();TALK.spkEnd=1e15}};u.onend=()=>{if(id===spkId)TALK.spkEnd=performance.now()-st<L*25?est():0};u.onerror=()=>{if(id===spkId)TALK.spkEnd=est()};   // 음성이 소리 없이 바로 끝나거나 실패하면 글자 수 어림으로 입을 움직임u.lang='en-US';u.rate=rate||[.8,.95,1.05][band()];
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d}
 function status(t){stEl.textContent=t}
-function next(){const c=cur;if(!c)return;const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
+/* 자국어 대화(2026-12-16 FD3 사용자: 픽시가 묻는 건 영어 말고 자국어로 해야 게임을 진행할 수 있다, 케이 레벨 테스트도): 대화 데이터에 native:true면 인물 말과 보기를, 단계에 nat:1이면 그 인물 말만 기기 언어로(레벨 테스트 등은 영어 그대로, 진행 안내만 자국어). 영어 기기는 영어. 한국어는 ko, 다른 말은 번역 */
+const NAT=()=>!!(cur&&cur.D.native&&NEED_TR);
+function natSet(node,en,ko){if(LB==='ko'&&ko){node.textContent=ko;return}node.textContent=en;translate(en,ko).then(t=>{if(t)node.textContent=t}).catch(()=>{})}
+function next(){const c=cur;if(!c)return;while(c.D.steps[c.i]&&c.D.steps[c.i].if&&!c.D.steps[c.i].if())c.i++;   /* {if:()=>참거짓}: 거짓이면 그 단계를 건너뜀(2026-12-16 dev1) */
+  mic.style.display='none';/* 내가 말할 차례(micUI)에만 보임. 단계마다 먼저 보였다가 인물 대사·고르기에서 숨어 깜빡이던 것 고침(2026-12-17 미고PO6) */let s=lvStep(c.D.steps[c.i++]);if(s&&s.fn){const v=s.fn(TALK.picks);if(!v){next();return}s=Object.assign({},s,v)}   /* fn(picks)→{npc,ko}: 그때 정하는 대사, null이면 건너뜀(2026-12-17 ET3) */c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
   if(s&&s.pick){pick(s.pick);return}
   if(!s){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');hintEl.classList.remove('tap');status('');setTimeout(()=>close(true),1400);return}
-  if(s.npc){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
+  if(s.npc&&(NAT()||(typeof s.nat==='function'?s.nat():s.nat)&&NEED_TR)){   /* nat이 함수면 그때 정함(입문·초급만 자국어, 2026-12-17 ET4) */mic.disabled=true;mic.style.display='none';   /* 자국어 안내 중에는 마이크 버튼도 숨김(2026-12-16 FD3) */hintEl.textContent='';status('');const d=add('m l'+(s.guide?' nat':''),(s.guide?'🌐 ':'')+'<span class="nt"></span>');natSet(d.querySelector('.nt'),s.npc,s.ko);setTimeout(next,Math.min(4200,900+(LB==='ko'&&s.ko?s.ko.length*70:s.npc.length*38)));return}
+  if(s.guide){const d=add('m l nat','🌐 <span class="nt"></span>');d.querySelector('.nt').textContent=s.npc;setTimeout(next,900);return}   // 영어 기기의 안내 말풍선
+  if(s.npc){c.lastQ=s;mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
     d.querySelector('.sp').addEventListener('click',()=>speak(s.npc));speak(s.npc);setTimeout(next,Math.min(4200,900+s.npc.length*38));return}
-  tries=0;mic.disabled=false;
-  if(band()===2&&SR){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
-  if(!SR){hintEl.classList.add('tap');status('이 브라우저는 영어 듣기가 안 돼요. 문장을 소리 내 읽고 눌러 주세요')}
+  tries=0;mic.disabled=false;micUI(s)}
+function micUI(s){const on=SR&&HASMIC;mic.style.display=on?'':'none';
+  if(band()===2&&on&&!tries){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
+  if(!on){hintEl.classList.add('tap');status('노란 문장을 소리 내 읽고 눌러 주세요')}
   else{hintEl.classList.remove('tap');status('마이크를 누르고 영어로 대답하세요')}}
 /* 대답 고르기(2026-12-15 ET2, 시안 A): {pick:{lv:레벨, opts:[{t:'맞는 대답',ok:true},{t:'틀린 대답',re:'인물 반응',ko:'반응 번역'}]}}
    틀리면 그 보기는 흐려지고 인물이 다르게 반응한 뒤 다시 고른다. 처음에 맞혔는지는 TALK.picks에 {level,ok}로 쌓인다 */
 function pick(P){const ft=el.querySelector('.ft'),box=el.querySelector('.chs');ft.classList.add('pk');status('');let first=true;
   const os=P.opts.slice();for(let i=os.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[os[i],os[j]]=[os[j],os[i]]}
-  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';b.textContent=o.t;box.append(b);
-    b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(o.t));
-      if(o.ok){if(P.lv)TALK.picks.push({level:P.lv,ok:first});gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);setTimeout(next,700);return}
+  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';const NB=NEED_TR&&(cur.D.native===true||(typeof P.nat==='function'?P.nat():P.nat));if(NB)natSet(b,o.t,o.ko);else b.textContent=o.t;box.append(b);
+    b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(NB?b.textContent:o.t));
+      if(o.ok){if(P.lv){TALK.picks.push({level:P.lv,ok:first});TALK.fails=first?0:(TALK.fails||0)+1}hb&&hb.remove();if(!P.free)gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);
+        /* 갈림길(2026-12-16 dev1): o.then:[단계…]은 이 보기를 골랐을 때만 바로 다음에 끼움. o.wait(go)는 다른 창(로그인 등)을 띄웠다가 go(키)로 돌아옴 → o[키] 단계를 끼움(없으면 o.then) */
+        const c=cur,go=k=>{if(!c||cur!==c)return;if(P.lv&&c.D.stopAfter&&TALK.fails>=c.D.stopAfter){const r=c.D.steps.findIndex((x,j)=>j>=c.i&&x&&x.res);if(r>=0){const st=c.D.steps.slice();st.splice(r,0,...(c.D.stop||[]));c.D=Object.assign({},c.D,{steps:st});c.i=r}}   /* 레벨 테스트 연달아 stopAfter문항 못 하면(틀림·이해 안 됨) res 단계로 건너뜀(2026-12-17 ET3) */
+        const br=(k&&o[k])||o.then;if(br&&br.length){const st=c.D.steps.slice();st.splice(c.i,0,...br);c.D=Object.assign({},c.D,{steps:st})}setTimeout(next,700)};
+        if(o.wait)setTimeout(()=>{try{o.wait(go)}catch(e){go()}},600);else go();return}
       first=false;b.disabled=true;b.classList.add('bad');
-      if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
+      if(o.re&&NAT()){const d=add('m l','<span class="nt"></span>');natSet(d.querySelector('.nt'),o.re,o.ko)}
+      else if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
         d.querySelector('.sp').addEventListener('click',()=>speak(o.re));speak(o.re)}})}
+  /* 질문이 이해가 안 돼요(2026-12-17 ET3 사용자 요청, 시안 A): 레벨 테스트(D.help) 보기 맨 아래 점선 버튼. 1번째 = 질문을 천천히 다시, 2번째 = 질문을 자국어로. 누르면 그 문항은 처음에 못 맞힌 것으로 셈 */
+  let hb=null;if(P.lv&&cur.D.help){let hs=0;hb=document.createElement('button');hb.type='button';hb.className='ch help';if(typeof cur.D.helpNat!=='function'||cur.D.helpNat())natSet(hb,"🤔 I don't understand the question.","🤔 질문이 이해가 안 돼요");else hb.textContent="🤔 I don't understand the question.";   /* helpNat: 입문·초급일 때만 자국어(2026-12-17 ET4) */box.append(hb);
+    hb.addEventListener('click',()=>{const q=cur&&cur.lastQ;if(!q)return;hs++;first=false;
+      if(hs===1){const d=add('m l',esc(q.npc)+' 🐢');speak(q.npc,.6)}
+      else{const d=add('m l nat','🌐 <span class="nt"></span>');natSet(d.querySelector('.nt'),q.npc,q.ko);hb.remove();hb=null}})}
   log.scrollTop=log.scrollHeight}
 function startRec(){if(!cur||!cur.step||!cur.step.me)return;if(!SR){status('문장을 소리 내 읽고 노란 글자를 눌러 주세요');return}
   try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
@@ -165,17 +198,17 @@ function answer(said,tapped,alts){const s=cur&&cur.step;if(!s||!s.me)return;
   add('m r'+(ok?'':' bad'),esc(said));
   if(ok){gain(tapped?'tap':tries?'say2':'say1');add('ok',tapped?'✓ 다음으로':'✓ 잘 들렸어요');mic.disabled=true;setTimeout(next,700)}
   else{tries++;if(tries===1&&band()===2)showHint(s);add('ok no','다시 말해 볼까요? 노란 문장처럼 말해 보세요');if(tries>=2){hintEl.classList.add('tap');status('어려우면 노란 문장을 소리 내 읽고 눌러도 돼요')}}}
-function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
+function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.fails=0;TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
   el.querySelector('.av').style.background=D.face||'#e9b994';el.querySelector('.av').style.borderColor=D.hair||'#3a2516';
-  el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=D.sub||'';
-  const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag||'';
+  el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=(window.TX?TX(D.sub||''):D.sub||'');
+  const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag?tagL(D.tag):'';
   requestAnimationFrame(()=>el.classList.add('on'));setTimeout(next,450)}
-function close(fin){if(!cur)return;stopRec();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
-  const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(c.done)c.done(!!fin)}
+function close(fin){if(!cur)return;stopRec();TALK.spkEnd=0;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(fin&&c.D.after)try{c.D.after(TALK.picks)}catch(e){console.warn(e)}if(c.done)c.done(!!fin)}   // 대화를 끝까지 마치면 after(picks)(2026-12-16 FD3: 불리지 않아 교무실 레벨·ACCOUNT.seen이 안 되던 것)
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
 let gEl=null;function goal(tag,t,ko){build();MF.build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
-  if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tag)}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
-  const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl)}
+  if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tagL(tag))}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
+  const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl);tl.click()}   // 목표는 처음부터 나라말 번역을 펼쳐 둔다(2026-12-16 FD3)
   MF.cur={tag,t,ko};gEl.classList.remove('docked');MF.btn(gEl);MF.upd()}
 /* 미션 폴더(2026-12-16 PD2, 사용자 선택 시안 C): 왼쪽 위 폴더 버튼 + 할 미션이 있으면 빨간 점. 미션 카드 오른쪽 위 작은 폴더 버튼을 누르면 카드가 작아지며 폴더로 들어가고, 폴더를 열면 목록(누르면 카드가 다시 나옴) */
 const FOLD='<svg viewBox="0 0 46 46" width="100%" height="100%"><circle cx="23" cy="23" r="21" fill="#0d1533" stroke="#c9a64a" stroke-width="2"/><path d="M12 17q0-2 2-2h6l3 3h9q2 0 2 2v12q0 2-2 2H14q-2 0-2-2z" fill="#c9a64a"/></svg>';
@@ -211,5 +244,5 @@ const MF={cur:null,f:null,pn:null,
   pn.innerHTML=h;for(const t of pn.querySelectorAll('.mft span'))t.addEventListener('click',()=>this.list(t.dataset.t));
   const n=pn.querySelector('[data-now]');if(n)n.addEventListener('click',()=>{pn.hidden=true;if(gEl){gEl.classList.remove('docked');gEl.animate([{transform:'translateX(-50%) scale(.3)',opacity:0},{transform:'translateX(-50%)',opacity:1}],{duration:300})}})}};
 setTimeout(()=>MF.build(),0);
-const TALK=window.TALK={on:false,picks:[],trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
+const TALK=window.TALK={on:false,picks:[],spkEnd:0,get speaking(){return performance.now()<this.spkEnd},trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
 })();

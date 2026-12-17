@@ -1,7 +1,7 @@
 # 케이트 (학생 4, 바탕: 블레어, 2026-12-15 시작, 게임에는 아직 넣지 않음)
 
 - 사용자 요청: "블레어 사진 가져와서 최대한 비슷하게". 참고 사진은 로튼 토마토의 배우 사진 목록(media.baselineresearch.com, 시리즈 장면 42·70·90·101번째)과 위키백과 배우 사진. 스크래치에서만 쓰고 저장소에 올리지 않음
-- 사진에서 뽑은 특징: 짙은 밤색 긴 머리 + 귀 아래부터 굵은 곱슬, 머리띠, 갈색 눈, 또렷한 아치 눈썹, 하트형 얼굴(넓은 광대·작은 턱), 작고 살짝 들린 코, 도톰한 윗입술, 하얀 피부, 작은 키(163cm)
+- 사진에서 뽑은 특징: 짙은 밤색 긴 머리 + 귀 아래부터 굵은 곱슬, 머리띠, 갈색 눈, 또렷한 아치 눈썹, 하트형 얼굴(넓은 광대·작은 턱), 작고 살짝 들린 코, 도톰한 윗입술, 하얀 피부, 작은 키(164cm, 2026-12-16 사용자 설정, 전 163)
 - 만들기: `bash make_kate.sh <재료> <출력> [몸값 json]` → 사진 `bash shoot.sh <출력> <접두어>`. 재료는 ../rachel/README.md와 같음(MPFB2 + 기본 재료 + 머리 2893 fhair01 CC0)
   - 레이첼 도구(rachel/tex_rachel.py·suitfix.py·narrow.py·hairwave.py)를 그대로 쓰고 다른 것만 따로: `tex_kate.py`(피부·갈색 눈·눈썹 eyebrow002·머리띠 그림), `hairbrown.py`(짙은 밤색), 곱슬(hairwave 0.2·1.0·9.5), `headband.py`(머리카락 겉면을 따라 귀 뒤까지 넘어가는 버건디 벨벳 머리띠, 머리 뼈. 조절 HBW·HBT·HBTILT·HBZ·HBA·HBOFF)
   - 눈썹: eyebrows-angle-down은 안쪽이 내려가 화난 얼굴이 됨 → angle-up 0.5 + trans-up 0.3
@@ -31,3 +31,83 @@
   - 2026-12-15 사용자: '광대뼈가 아니고 눈 양옆이 튀어나온 부분을 덜 튀어나오게' → cheek 0으로 되돌리고 warp `side`(눈높이 옆선: 눈꼬리 바깥~귀 앞을 안으로, 눈은 그대로) 추가. 후보 A 0.04 / B 0.07 / C 0.10 / D 0.13. 고르기 기다림
   - 2026-12-15 사용자: '광대뼈도 같이 넣어서' → side와 cheek을 같은 세기로 함께: A 0.04 / B 0.07 / C 0.10 / D 0.13(cheek은 음수). 고르기 기다림
   - **2026-12-15 사용자 확정 → `kate.json`에 반영**: 눈 65%(eye 0.754), 인중 짧게(mouth-trans-up 0.35), 입술 F(작은 하트 입술), 갸름 A, 이마 C, 눈 양옆+광대 A(side 0.04·cheek -0.04). 이제 `bash make_kate.sh <재료> <출력>`만으로 확정 얼굴이 나옴. 남은 것: 머리카락 결 줄무늬, 코 옆 그늘, 게임용 줄이기·게임 연결
+
+## 2026-12-16 머리띠 뺌·머리 다듬기 (케이트1)
+- 사용자: 머리띠 제거 → `make_kate.sh`의 머리띠 기본값을 끔(`HB=1`이면 다시 씀, headband.py는 남겨 둠)
+- 머리 결 줄무늬: `hairbrown.py`가 그림의 가는 짙은 홈을 흐린 그림 쪽으로 당김(STRIPE 0.55), 머리 광택 roughness 0.72
+- 머리 가닥 꺾임: 레이첼 브랜치의 `rachel/hairwave.py`(끝에 타우빈 다듬기 HSMOOTH 4)를 가져옴 + 정수리·옆머리도 세기 0으로 한 번 더 다듬기(TOPSMOOTH 3, TOPY 10.8)
+- 코 옆 그늘은 지금 값(face_paint shade k 0.12, cav 0.06)에서 거의 안 보여 그대로 둠
+- 남은 것: 머리 윤곽 가장자리 일부 꺾임(fhair01 조각 가장자리라 고정점), 미소 지을 때 입술 사이로 이가 흰 줄처럼 보임, 게임용 줄이기·연결
+
+## 2026-12-16 머리 모양 20가지 (케이트1 → 케이트2 인수인계)
+- 사용자: "머리모양 업데이트 받고 변경해서 20개 보여주세요". '학생들3' 세션 브랜치 claude/epic-keller-ybchx8의 makehuman 도구(rachel/·students/·theo/tex_theo.py)를 가져옴(머리를 번호로 바꿔 끼우는 방식)
+- `make_kate.sh`: `HAIR=<기본 재료 이름 | 자료실 번호>`로 머리 바꾸기. 그림은 mhmat의 diffuseTexture를 먼저 씀. 2893이 아니면 물결·볼륨(WAVE·VOL) 기본 끔
+- 20가지(이름표 A~T): A long01 긴 생머리 / B bob01 / C bob02 / D braid01 / E ponytail01 / F 2893 지금 머리 / G 1471 층진 긴 머리 / H 176 굵은 곱슬 / I 182 프렌치 단발 / J 207 가닥 올림머리 / K 1677 말린 단발 / L 1689 말린 단발+앞머리 / M 2445 짧은 웨이브 / N 2479 짧은 커트 / O 2477 올림머리+리본 / P 2808 풍성한 웨이브 / Q 2810 일자 앞머리 / R 3542 똥머리 / S 3694 / T 1466 곱슬 긴 머리. 자료실 머리는 assets.json nid로 받아 `<재료>/sys/comm/h<번호>/`에(모두 CC0, 1466만 CC-BY punkduck)
+- 만들기: 위 목록마다 `HAIR=<값> bash make_kate.sh <재료> <출력>/<값>` → `bash shoot.sh <출력>/<값> <출력>/<값>/p` → 한 장 `python3 kate/hair_sheet.py <저장.jpg>`(스크래치의 hs/ 폴더 기준 상대 경로라 cd 후 실행)
+- 1차 시안(kate_hair20_20261216_122941.jpg)에서 찾은 문제(케이트2에서 고칠 것): ① 얼굴이 확정 얼굴(어려운일2, warp·paint)과 달라 보임(넓고 어려 보임) — 로그엔 warp ok·paint 됨. 가져온 rachel/tex_rachel.py가 바뀐 것(SKINSRC·SKINTINT, 구두 그림 NaN 경고)이 원인인지 확인 ② I(182)·H(176)·K(1677) 정수리 두피가 드러남 ③ P(2808) 머리가 검게 나옴(그림 색) ④ G(1471)·J(207)·T(1466) 가닥이 삐죽 흩어짐 ⑤ 시안 이름표와 그림 순서가 맞는지 한 번 더 확인
+
+## 2026-12-16 머리 20가지 문제 고침 (케이트2, 사용자 고르기 기다림)
+- ① 얼굴이 넓고 어려 보임: 얼굴값(kate.json = 확정 paintA)은 그대로였고, `hair_sheet.py`가 사진을 가로로 33% 늘려 붙인 것이 원인 → 비율 그대로 자르게 고침
+- ② 정수리 두피(182·3542 등): 182는 원래 정수리 면이 없는 머리. 새 `hairtidy.py`가 머리카락 밑 피부 + 보통 머리선 위 피부를 머리색으로 칠함(SCALP=0이면 안 함)
+- ③ 검은 머리는 2445(이름표 M)였음: 그림이 거의 한 색이라 `hairtex_any.py`에서 0으로 나눔 → 고침. mhmat 줄 끝 `\r`도 지움
+- ④ 삐죽한 가닥: 2893 말고는 정수리 다듬기(TOPSMOOTH)를 끔(2808 얼룩의 원인). `hairtidy.py`가 이웃보다 튀어나온 가닥(귀 위)과 옆으로 뻗은 끝(눈 아래)을 당김(SPIKE 0.10). 2893이 아니면 `make_kate.sh`가 자동으로 돌림(TIDY)
+- ⑤ 이름표 순서는 맞음. 그림과 다른 이름만 고침(G 층진 긴 머리, J 가닥 올림머리, M 짧은 웨이브, N 짧은 커트)
+- 재료 받을 때 자료실이 429(요청 너무 많음)를 돌려주므로 천천히 받고 `file`로 HTML이 아닌지 확인
+- 시안: kate_hair20_20261216_124953.jpg
+
+## 2026-12-16 헤어스타일 업데이트 (케이트2)
+- 학생들3 브랜치(claude/epic-keller-ybchx8)를 합침: 사용자가 39가지에서 고른 여자 머리 26가지(docs/students.md)
+- 케이트에 26가지를 씌움: `SET=26 python3 kate/hair_sheet.py <저장.jpg>`(이름표 A~Z). 새로 받은 머리 1334·1335·1336·1337·1673·1681·1685·220·2892·936
+- 시안: kate_hair26_20261216_125557.jpg. 땋은 머리(C·H~K)는 정면에서 땋은 부분이 잘 안 보임. 사용자 고르기 기다림
+- 2026-12-16 사용자: 26가지 중 25번(Y 3694 단발 3)을 골라 여러 각도로 보기 → `kate/angles.sh <출력> <접두어>`(angle_shots.json: 얼굴 가까이 정면·비스듬히·옆·뒤 비스듬히·뒤·반대 옆·위에서 + 전신 앞·뒤). 시안 kate_hairY_angles_20261216_125812.jpg. 아직 make_kate.sh 기본 머리(2893)는 그대로
+- 2026-12-16 안어색개선(이마 잔머리, 7회): hairtidy.py 두피 칠하기를 그림 칸 단위로 바꿈 → 이마까지 번지던 갈색 얼룩 없앰, 머리선(HL 0.60)을 결 있게 칠함(반투명이면 살색이 비쳐 회색 조각이 돼서 꽉 칠하고 결은 밝기로), 머리선 아래 듬성한 가는 잔머리(WISP 0.5). 가까이 보기 `forehead_shots.json`, 각도 한 장 `angle_sheet.py`. 남은 것: 가르마 끝 좁은 곳이 빛을 받아 조금 회색으로 보임, 머리 바깥 층 가장자리 흰 반짝임
+
+## 2026-12-16 케이트2 → 케이트3 인수인계 (사용자 "5 전부 다 하기" 진행 중)
+- ① **기본 머리 = 3694 단발(Y) 확정** → `make_kate.sh`의 HAIR 기본값을 3694로 바꿈(2893이 아니면 TIDY 등 자동). 예전 머리는 `HAIR=2893`
+- ② 가르마 끝 회색·머리 가장자리 흰 줄:
+  - 칠한 두피가 피부처럼 반들거림 → `hairtidy.py`가 거칠기 그림 `skin_rough.png`(body.rough)을 만들고 `gallery/gallery.js`(roughnessMap)·`gallery/enh.js`(roughnessMap 있으면 roughness 1)가 읽음. **게임 엔진(index.html)은 아직 body.rough를 모름 → 게임용으로 옮길 때 처리 필요**
+  - 귀까지 머리색으로 칠해지던 것 → 피부 그림(UV)의 귀 자리(u 0.852, v 0.636/0.342 타원)를 빼고 칠함(모든 MakeHuman 인물 같음)
+  - 흰 줄의 정체는 머리 겹 사이 틈으로 보이는 뒤 배경 → `hairunder.py`가 머리 겹을 복사해 3.5% 안쪽에 짙은 속머리(이름 `hairin`)를 넣음(scale 전, TIDY일 때). 안쪽 틈과 가르마 끝 회색은 줄었고, **맨 바깥 테두리의 가는 줄은 조금 남음**. `hairin`도 게임 엔진이 모르는 이름이니 게임용으로 옮길 때 확인
+- ④ 셔츠 어깨 체크무늬: `suitplaid.py`(build 다음)를 만들었으나 **아직 안 지워짐**(987칸 칠했는데 사진에 그대로). 셔츠 조각 판별(그림 자리 가운데가 체크무늬 칸 밖)이 빗나가거나, 칠한 suit.jpg가 나중에 다시 덮이는지 확인할 것. 원인 그림: 어깨 조각의 그림 자리가 suit.jpg 왼쪽 아래 체크무늬 칸 모서리(x 0~0.14, y 0.53~0.56 근처)에 걸침
+- ③ 잔머리 후보 A~D(WISP 세기·HL 높이 차이, 예: A 없음 0 / B 옅게 0.3 / C 지금 0.5 / D 진하게 0.8)를 이마 가까이 사진(`forehead_shots.json`)으로 한 장에 보여 주고 고르게 하기 — 아직 안 함
+- 확인 사진: `bash kate/angles.sh <출력> <출력>/a` → `python3 kate/angle_sheet.py <출력> a <제목> <저장.jpg>`, 이마 가까이 `VW=900 VH=700 MHDIR=<출력> MODEL=kate.json python3 gallery/run.py kate/forehead_shots.json <출력>/fh`
+- 재료는 이 파일 위 '머리 모양 20가지' 줄대로 다시 받기(자료실 429 주의, 머리 3694 포함)
+
+## 2026-12-16 케이트3
+- ④ 셔츠 어깨 체크무늬 고침: `suitplaid.py`가 셔츠 조각을 '그림 자리 가운데가 체크무늬 칸 밖'으로 골라서, 가운데가 칸 안에 들어간 어깨 뒤 조각 14개가 치마로 빠졌던 것이 원인 → 몸 높이(허리 위, SPLIT 1.5)로 고르고 치마 조각이 쓰는 그림 자리는 빼고 칠함(3163칸). 뒤·옆 사진에서 사라짐, 치마 체크는 그대로
+- ③ 잔머리 후보 시안 kate_wisp_20261216_135701.jpg(A 없음 0 / B 옅게 0.3 / C 지금 0.5 / D 진하게 0.8, `WISP=<값> bash make_kate.sh`). 사용자 고르기 기다림
+- 여러 각도 시안 kate_hairY_angles_20261216_135704.jpg
+- 재료 받기 참고: 머리 3694는 assets.json nid 3694의 obj·mhmat·mhclo·diffuse(bob02_diffuse_brown.png) 네 파일만 받으면 됨. scipy는 pip로 설치
+- 2026-12-16 사용자: 잔머리 A(없음) 확정 → `hairtidy.py` WISP 기본 0. 전신 10각도(36도씩) `kate/body_shots.json` → 시안 kate_body10_*.jpg
+- 2026-12-16 사용자 '머리가 너무 작다' → face_warp.py에 머리 전체 크기 `head_s`(환경변수 HEAD_S로 시험) 추가, 후보 A 1.0 / B 1.05 / C 1.10 / D 1.15 시안 kate_headsize_20261216_142843.jpg. 고르기 기다림
+- 2026-12-16 사용자: 머리 크기 C(head_s 1.10) 확정 → kate.json warp에 반영
+- 2026-12-16 사용자 '턱 좀 짧게, 눈 좀 크게' → 후보(warp chin_h·eye) A 0.10·0.82 / B 0.14·0.88 / C 0.18·0.94 / D 0.22·1.00, 시안 kate_chin_eye_20261216_145125.jpg. C·D는 턱 밑에 접힌 선이 생김. 고르기 기다림
+- 2026-12-16 게임용 모델 `chars/kate/kate_game.json` + 그림 6장(make_kate.sh 끝에서 만듦, 레이첼과 같은 방식, 삼각형 12,183). 지금 확정 얼굴(머리 1.10, 턱·눈은 고르기 전 값)로 만듦. 속머리(hairin)·두피 거칠기 그림은 게임용에서 뺌. 게임 연결(NPC_MODEL 등)은 다른 세션 몫. 턱·눈을 고르면 다시 만들어 덮어쓸 것
+- 2026-12-16 사용자: 턱·눈은 '지금과 A 사이' → kate.json warp chin_h 0.075, eye 0.787 확정, chars/kate 다시 만듦
+- 2026-12-16 게임 연결(케이트3, 레이첼과 같은 방식): index.html `heroChar`·`kayModel` BR 목록·`KA.kate`(잭 값)·`NPC_MODEL`·`CHARS` 크리스 다음(소개 문구 'Born for the spotlight' 임시), `chars/idle.js` `WHO.kate`(레이첼 값 복사, 고유 동작도 레이첼 것 임시), `chars/face_expr.js` MAP(레이첼 값), 카드 사진 `img/chars/kate.webp`(card_photo.js). 대사·목소리는 없어서 케이 것을 씀. 로컬에서 고르기→정보(ClaudeTest)→복도 걷기 확인
+- 2026-12-16 사용자: 소개 문구 B 'Born for the spotlight' 확정(시안 kate_tag_20261216_145815.jpg)
+- 2026-12-16 사용자 '재킷 안 핑크 블라우스' → `kate/blouse.py`(재킷 V 틈 피부를 둥근 목선으로 칠함, 레이첼 3D 셔츠 조각은 케이트 몸 높이에서 계단처럼 각져서 안 씀). `BLOUSE=1 BLOUSECOL=R,G,B`로 켬(고르기 전이라 기본 끔). 후보 A 248,214,222 / B 244,194,206 / C 232,160,180 / D 226,104,150, 시안 kate_blouse_20261216_150623.jpg. rachel/shirt.py에 SHIRTCOL·SHIRTFIT·SHIRTDY 추가(기본값이면 레이첼 그대로)
+- 2026-12-16 사용자: 블라우스 D(진분홍 226,104,150) + '목부분 일자로' + '그냥 드레스셔츠로' → 기본으로 켬. `kate/blouse.py`(가슴·목 아래 칠하기, 목선 일자 NCURVE 0, NDY 0.20) + `kate/collar.py`(목 둘레에 서 있는 셔츠 깃 'shirt' 조각, 앞 V로 벌어짐, 뒤가 높고 앞이 낮음). 게임 모델 chars/kate에도 shirt 조각 들어감
+- 2026-12-16 사용자 '아랫입술 좀더 얇게' → 후보(lowerlip-volume-incr 0, warp lowlip) A 0.02 / B 0.05 / C 0.08 / D 0.11, 시안 kate_lowlip_20261216_151416.jpg. 고르기 기다림
+- 2026-12-16 사용자: 아랫입술 A(lowerlip-volume-incr 0, lowlip 0.02) 확정 → kate.json 반영, chars/kate 다시 만듦. '턱 조금 더 짧게' → 후보 chin_h A 0.09 / B 0.105 / C 0.12 / D 0.135, 시안 kate_chin2_20261216_153814.jpg. 고르기 기다림
+- 2026-12-16 사용자: 턱 A(chin_h 0.09) 확정 → kate.json 반영, chars/kate 다시 만듦
+
+## 2026-12-16 케이트3 → 케이트4 인수인계
+- 확정된 것(모두 kate.json·make_kate.sh 기본값에 들어감): 머리 3694 단발, 잔머리 없음(A), 머리 10% 크게(head_s 1.10), 턱 chin_h 0.09, 눈 eye 0.787, 아랫입술 얇게(lowerlip-volume-incr 0), 셔츠 어깨 체크무늬 지움, 재킷 안 진분홍 드레스셔츠(collar.py 깃 + blouse.py 일자 목선, 226,104,150)
+- 게임: `chars/kate/`(make_kate.sh 끝에서 `<출력>/game/`에 만들어짐 → 복사). index.html·chars/idle.js·face_expr.js·img/chars/kate.webp 연결 끝, 소개 문구 'Born for the spotlight' 확정. 대사·목소리는 케이 것, 서 있기·고유 동작은 레이첼 것(임시). claude/kate 브랜치에만 있음(main 반영은 배포 세션)
+- 남은 일(사용자가 고르기 전): 케이트 대사·목소리, 케이트 고유 서 있기 동작, 코 조금 더 길게(사용자가 중간에 멈춤), 머리 바깥 테두리 흰 줄, 입술 사이 흰 줄
+- 재료 다시 받기: 위 '재료 받기 참고' 줄(MPFB2·기본 재료 zip, assets.json nid 3694의 4파일, pip scipy). 한국어 글꼴: apt-get install fonts-wqy-zenhei(없으면)
+- 시험 사진 도구: 각도 `kate/angles.sh` + `angle_sheet.py`, 전신 10각도 `kate/body_shots.json`, 이마 가까이 `forehead_shots.json`
+- 2026-12-16 케이트4: 코 길이 C 확정(nose-scale-vert-decr 0.4→0.1). 입 크기 후보 A~D(mouth-scale-horiz-decr·vert-decr: A 0.5·0.35 / B 0.65·0.4 / C 0.8·0.45 / D 1.0·0.5) 고르기 기다림
+- 2026-12-16 케이트4: 입 크기·입꼬리 후보는 사용자가 고르지 않음(그대로). 흰 줄 다듬기 `edgefix.py`(머리·속머리 그림 투명도 넓혀 틈 메움, 이 그림 0.55배 어둡게) + 머리 광택 roughness 1.0 → make_kate.sh에 넣음. 오른쪽 옆머리 바깥 가장자리 작은 흰 점은 조금 남음(머리 조각 사이 틈). 코 C 넣은 게임 모델 chars/kate 다시 만듦. 얼굴 후보 사진은 웃지 않는 얼굴(angle_shots.json 앞 3장에서 face 뺀 것)로 찍을 것
+- 2026-12-16 케이트4: 목소리는 이미 확정(main 70989fc, 케이트 bf_lily, sfx/kate/hi_n.mp3) → 목소리 다시 만들지 않음. 게임 표정 묶음 후보 A~D(A 차갑고 도도 / B 새침한 미소 / C 셀럽 연기 / D 거의 무표정) 고르기 기다림
+- 2026-12-16 케이트4: 표정 묶음 A(차갑고 도도함) 확정 → chars/face_expr.js MAP.kate. 으쓱 웃음(B20) 케이트 전용 다듬기 후보 A~D 고르기 기다림
+- 2026-12-16 케이트4: 으쓱 웃음 C 확정 → face_expr.js에 케이트 전용 K20(눈 조금 가늘게·입 다물고 입꼬리 많이) 추가, MAP.kate 3번째(도착·성공)를 B20→K20. 케이 B20은 그대로
+- 2026-12-16 케이트4: 고유 동작 4가지 전부(셀카 찍기 kselfie·손톱 보기 knails·손키스 kkiss·흥! 고개 돌리기 khmph) → chars/idle.js, WHO.kate.sig. 시안 도구는 스크래치 kate_sig.js(__G에 후보 넣고 __idle로 멈춰 카드 찍기)
+
+## 2026-12-16 케이트4 → 케이트5 인수인계
+- 케이트4에서 끝낸 것(모두 claude/kate에 올림): 코 C(nose-scale-vert-decr 0.1), 흰 줄 다듬기(edgefix.py, 머리 roughness 1.0), 게임 모델 chars/kate 다시 만듦, 게임 표정 묶음 A(차갑고 도도함) + 케이트 전용 으쓱 웃음 K20(face_expr.js), 고유 동작 4가지(kselfie·knails·kkiss·khmph, idle.js), 대사 docs/KATE_LINES.md 187줄 + 목소리 sfx/kate(bf_lily), 제이미 대사 docs/JAMIE_LINES.md 187줄 + sfx/jamie(am_adam), 크리스 CLINES() 오류 고침(index.html heroLines, main에도 있는 고장)
+- 사용자가 고르지 않은 것(하지 않음): 입 크기 후보, 입꼬리 내림(사용자: 내릴 필요 없음)
+- 남은 것: 오른쪽 옆머리 바깥 작은 흰 점(머리 조각 사이 틈), 셀카 동작은 휴대폰 없이 손 드는 모양. 이 브랜치엔 크리스 목소리 파일이 없음(main 8f46b74). index.html heroLines·kaySay 줄은 main과 겹칠 수 있어 배포 세션이 합칠 때 손으로 맞춰야 함
+- 얼굴 후보 사진은 웃지 않는 얼굴로(사용자 지적)
+- 2026-12-16 케이트5: 오른쪽 옆머리 끝 흰 점 = 머리 끝자락 반투명 틈으로 뒤가 비친 것(투명도를 다 막으면 사라짐으로 확인) → `edgefix.py` 틈 메우기 세기 1.8→2.6, 넓이 13→17(FILLK·FILLR로 조절), chars/kate 다시 만듦. 옆머리 접힌 곳의 옅은 회색 줄은 빛 받는 면이라 그대로
