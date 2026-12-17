@@ -201,9 +201,12 @@ function render(){const P=D.players.filter(p=>p.name),S=D.sessions;
   $('#sub').textContent='구글 시트 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 새로고침'}
 
 // 학교 진행(2026-12-16 dev2, 시안 B): 서버 칸을 늘리지 않고 학교 게임에서 안 쓰는 칸을 씀. jobsRace=끝낸 미션(MS 순서 비트), jobsEscape=레벨 단계+1(1 이상이면 기록 시작 뒤 판)
+const TAGC={jamie:'제이미',chris:'크리스',rachel:'레이첼',kate:'케이트'};
 const MS=[['welcome','WELCOME'],['office','FIRST DAY'],['lockdown','LOCKDOWN'],['english','ENGLISH'],['history','WORLD HISTORY'],['korean','KOREAN']];
-const rec_=s=>+s.jobsEscape>=1;   // 기록 시작 뒤 판
-const smiss=s=>MS.filter((x,i)=>(+s.jobsRace||0)&(1<<i)).map(x=>x[0]),slv=s=>Math.max(0,(+s.jobsEscape||0)-1);
+// 2026-12-17 시트를 학교용으로 바꾼 뒤에는 서버가 missions('welcome,office')·level(단계)로 준다. 그 전 응답(jobsRace·jobsEscape)도 읽는다
+const hasL=s=>s.level!==''&&s.level!=null;
+const rec_=s=>hasL(s)||+s.jobsEscape>=1;   // 기록 시작 뒤 판
+const smiss=s=>s.missions!=null&&s.jobsRace==null?String(s.missions).split(',').filter(Boolean):MS.filter((x,i)=>(+s.jobsRace||0)&(1<<i)).map(x=>x[0]),slv=s=>hasL(s)?+s.level||0:Math.max(0,(+s.jobsEscape||0)-1);
 const lvName=st=>{st=+st||0;if(!st)return '테스트 전';if(st>=29)return 'S'+(st-28);return TN[Math.ceil(st/4)-1]};
 function byPid(S){const m={};S.filter(rec_).forEach(s=>{const o=m[s.pid]||(m[s.pid]={done:new Set(),lv:0,lt:0});
   smiss(s).forEach(x=>o.done.add(x));const t=+new Date(s.updatedAt)||0;if(slv(s)&&t>=o.lt){o.lv=slv(s);o.lt=t}});return m}
@@ -242,9 +245,9 @@ function openPlayer(pid,push){const p=D.players.find(x=>String(x.pid)===String(p
   const bars=ds.map(k=>`<i class="${per[k]?'':'z'}" style="height:${per[k]?Math.max(4,per[k]/mx*100):3}%" title="${k} ${mins(per[k]||0)}"></i>`).join('');
   const V=(D.visits||[]).filter(v=>String(v.pid)===String(pid)||String(v.vid)===String(pid)).sort((a,b)=>new Date(b.at)-new Date(a.at));
   const distT=S.reduce((a,s)=>a+(+s.distKm||0),0);
-  const vRows=V.slice(0,30).map(v=>{const c=CITIES[v.city]||[v.city,'',0];return `<div class="row"><div>${flag(c[1])} ${esc(c[0])} · ${({started:'출발함',signup:'입력만 함',title:'출발 안 함'})[v.stage]||esc(v.stage)}<small>머문 시간 ${dur(v.staySec)} · ${esc(v.browser||'')} · ${({portrait:'세로',landscape:'가로'})[v.orient]||''} · ${esc(v.version||'')}</small></div><span>${dt(v.at)}</span></div>`}).join('');
+  const vRows=V.slice(0,30).map(v=>{return `<div class="row"><div>${({started:'출발함',signup:'입력만 함',title:'출발 안 함'})[v.stage]||esc(v.stage)}<small>머문 시간 ${dur(v.staySec)} · ${esc(v.browser||'')} · ${({portrait:'세로',landscape:'가로'})[v.orient]||''} · ${esc(v.version||'')}</small></div><span>${dt(v.at)}</span></div>`}).join('');
   // 접속 기록
-  const logs=S.map(s=>{const c=CITIES[s.city]||[s.city,'',0];return `<div class="log"><div class="t">${flag(c[1])} ${esc(c[0])}<span>${dt(s.startedAt)}</span></div>
+  const logs=S.map(s=>{return `<div class="log"><div class="t">${esc(TAGC[s.char]||s.char||'판')}<span>${dt(s.startedAt)}</span></div>
     <div class="m"><span>플레이 <b>${dur(s.playSec)}</b></span>
     ${rec_(s)?`<span>레벨 <b>${esc(tier(slv(s)))}</b></span><span>끝낸 미션 <b>${esc(smiss(s).map(x=>(MS.find(m=>m[0]===x)||[x,x])[1]).join(', ')||'없음')}</b></span>`:''}<span>걸은 거리 <b>${(+s.distKm||0).toFixed(1)}km</b></span>${s.localHour!==''&&s.localHour!=null?`<span>현지 <b>${s.localHour}시</b> 시작</span>`:''}<span>화면 <b>${({portrait:'세로',landscape:'가로'})[s.orient]||'-'}</b></span>
     <span>마지막 기록 <b>${dt(s.updatedAt)}</b></span><span>버전 <b>${esc(s.version)}</b></span><span>기기 <b>${esc(dev(s.device))}</b></span>${s.browser?`<span>브라우저 <b>${esc(s.browser)}</b></span>`:''}</div></div>`}).join('');
@@ -283,7 +286,7 @@ addEventListener('popstate',()=>{const m=/#p=([^&]+)/.exec(location.hash);if(m)o
 function list(){const q=$('#q').value.trim().toLowerCase();
   const P=D.players.filter(p=>p.name).filter(p=>!q||String(p.name).toLowerCase().includes(q)||cn(p.country).toLowerCase().includes(q)||String(p.country).toLowerCase()===q)
     .sort((a,b)=>new Date(b.lastSeen)-new Date(a.lastSeen)).slice(0,300);
-  $('#plist').innerHTML=P.length?P.map(p=>`<div class="row" data-pid="${esc(p.pid)}"><div>${esc(p.name)}<small>${esc(cn(p.country))} · ${esc(AGE[p.age]||'미입력')} · ${esc(dev(p.device))}<br>${fmt(+p.sessions||0)}판 · ${mins(p.playSec)} · 최고 $${fmt(+p.bestCash||0)}</small></div><span>${ago(p.lastSeen)}</span></div>`).join(''):'<p class="empty">없음</p>'}
+  $('#plist').innerHTML=P.length?P.map(p=>`<div class="row" data-pid="${esc(p.pid)}"><div>${esc(p.name)}<small>${esc(cn(p.country))} · ${esc(AGE[p.age]||'미입력')} · ${esc(dev(p.device))}<br>${fmt(+p.sessions||0)}판 · ${mins(p.playSec)} · ${esc(tier(p.level))}</small></div><span>${ago(p.lastSeen)}</span></div>`).join(''):'<p class="empty">없음</p>'}
 
 function csv(rows,name){if(!rows.length)return;const h=Object.keys(rows[0]);
   const cell=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
