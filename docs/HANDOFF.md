@@ -2,6 +2,12 @@
 
 새 대화에서 먼저 읽는 문서입니다. 작업 규칙은 `CLAUDE.md`에 있습니다.
 
+## Apps Script 한꺼번에 바꿀 일 (2026-12-17 dev2, 사용자: "나중에 한꺼번에")
+- Apps Script 붙여 넣기·새 버전 배포는 사용자 손이 가므로 아래를 모아 한 번에 한다(CLAUDE.md '처음부터 심사숙고'). 지금 배포된 서버 = 저장소 `tools/stats/Code.gs`(버전 2)
+- ① 레벨테스트·승급전 문제별 기록: 단어마다 맞힘·틀림 횟수·정답률(문제는 vocab/words.js에서 뽑음, vocab/level.js ask·promoMatch). 시트 '문제별' 탭 + '요약'에 가장 잘 맞힌·많이 틀린 단어 10개 + 관리자 페이지
+- ② (원하면) 시트 칸 자체를 학교용으로: 커밋 13523f2의 Code.gs(한국어 탭·칸, 옛 탭 자동 옮기기·_옛날 백업)를 바탕으로. 지금은 시트 연결로 '요약'·'플레이어 보기' 탭과 칸 숨김·메모로 대신함(시트 ID 1w9ocqpa6MMah24eDc6GM83eVwaz5QJly1mcKkXY7zVY). ②를 하면 '요약'·'플레이어 보기' 수식의 칸 위치를 새 구성에 맞게 다시 쓴다
+- 주의: 이 시트에서 COUNTIFS "<>1"은 빈 칸에서 0이 됨 → SUMPRODUCT/FILTER로 셈
+
 ## dev1 → dev2 인수인계 (2026-12-16, 회원 로그인)
 - 브랜치 `claude/dreamy-franklin-i66x94`(dev2도 이 브랜치에서 이어 감, main 배포는 배포 세션). 자세한 것 `tools/account/README.md`
 - 끝낸 것: 이메일 + 메일로 받은 숫자 4개 로그인(school/account.js), 로그아웃 전까지 유지(ns-auth). 첫 접속 때 담당 선생님 픽시가 "전에 온 적 있어요?"(missions.js welcome, TOON.pixie), 테스트 전 교무실 K가 한 번 더, 레벨 정해진 뒤 저장 권유(나중에 가능, 미션 하나 끝나면 한 번 더), 첫 화면 '이미 계정이 있어요 → 로그인', 일시정지 메뉴 로그인·로그아웃. 로그인 창은 시안 B(아래 시트). 레벨은 로그인 뒤 왼쪽 위 칩에만, 기본 BRONZE I(level.js DEF, has()는 그대로 false). 대화 창 갈림길(talk.js pick 보기의 then·wait, 단계 if)
