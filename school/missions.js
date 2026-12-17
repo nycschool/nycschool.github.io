@@ -58,12 +58,19 @@ window.SCHOOL_MISSIONS=[
      {pick:{lv:10,opts:[{t:"So if I'm late, I should stop by this office first?",ok:true},{t:"So I can skip class if I'm late?",re:"Nice try. Nobody skips class here.",ko:"좋은 시도였어. 여기선 아무도 수업 안 빠져."},{t:"So the office opens late?",re:"No, the office opens early. You should come on time!",ko:"아니, 교무실은 일찍 열어. 너는 제시간에 와야지!"}]}},
      {res:1,nat:1,guide:1,fn:KRESULT},   // 결과 안내: 입문·초급으로 판정되면 자국어로(2026-12-17 ET3 사용자 요청). 아니면 건너뜀
      {if:()=>!!(window.LEVEL&&LEVEL.score(TALK.picks)<=3),pick:{free:1,opts:[{t:"OK!",ok:true}]}},
-     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),nat:1,npc:"You're all registered. Do you want to save your progress with your email? Then you can keep playing on any device.",ko:"등록 끝났어. 이메일로 진행을 저장할래? 그러면 어느 기기에서든 이어 할 수 있어."},   // 계정 묻기 2번째(마지막, 2026-12-17 FD4). 로그인 안 했을 때만
-     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state),pick:{free:1,nat:1,opts:[
-       {t:"Yes, save it.",ko:"네, 저장할래요",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.open('save',r=>go(r==='in'?'in':'no')):go('no'),
-        in:[{nat:1,npc:"Done! Your progress is saved.",ko:"됐어! 진행이 저장됐어."}],
-        no:[{nat:1,npc:"That's okay. You can save it later from the pause menu.",ko:"괜찮아. 나중에 일시정지 메뉴에서 저장할 수 있어."}]},
-       {t:"Maybe later.",ko:"나중에 할게요",ok:true,then:[{nat:1,npc:"Okay. You can save it anytime from the pause menu.",ko:"알겠어. 일시정지 메뉴에서 언제든 저장할 수 있어."}]}]}},
+     /* 계정 묻기 2번째(마지막, 2026-12-17 FD4): 이메일을 등록해야 등급 결과가 왼쪽 위에 표시된다고 안내(사용자 선택 1). 입문·초급(단어 레벨 1~3)은 자국어, 그 위는 영어. 로그인 안 했을 때만 */
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state&&window.LEVEL&&LEVEL.score(TALK.picks)<=3),nat:1,npc:"You're all registered. If you register your email, your level result will show at the top left. Your progress will be saved, too. Do you want to register?",ko:"등록 끝났어. 이메일을 등록하면 등급 결과가 왼쪽 위에 표시돼. 진행도 저장되고. 등록할래?"},
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state&&window.LEVEL&&LEVEL.score(TALK.picks)<=3),pick:{free:1,nat:1,opts:[
+       {t:"Yes, register my email.",ko:"네, 등록할래요",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.open('save',r=>go(r==='in'?'in':'no')):go('no'),
+        in:[{nat:1,npc:"Done! When we finish talking, check your level at the top left.",ko:"됐어! 대화가 끝나면 왼쪽 위에서 등급을 확인해 봐."}],
+        no:[{nat:1,npc:"That's okay. You can register anytime from the pause menu. Then your level will show at the top left.",ko:"괜찮아. 일시정지 메뉴에서 언제든 등록할 수 있어. 그러면 등급이 왼쪽 위에 표시돼."}]},
+       {t:"Maybe later.",ko:"나중에 할게요",ok:true,then:[{nat:1,npc:"Okay. You can register anytime from the pause menu. Then your level will show at the top left.",ko:"알겠어. 일시정지 메뉴에서 언제든 등록할 수 있어. 그러면 등급이 왼쪽 위에 표시돼."}]}]}},
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state&&window.LEVEL&&LEVEL.score(TALK.picks)>3),npc:"You're all registered. If you register your email, your level result will show at the top left. Your progress will be saved, too. Do you want to register?",ko:"등록 끝났어. 이메일을 등록하면 등급 결과가 왼쪽 위에 표시돼. 진행도 저장되고. 등록할래?"},
+     {if:()=>!!(window.ACCOUNT&&ACCOUNT.on&&!ACCOUNT.state&&window.LEVEL&&LEVEL.score(TALK.picks)>3),pick:{free:1,opts:[
+       {t:"Yes, register my email.",ko:"네, 등록할래요",ok:true,wait:go=>window.ACCOUNT?ACCOUNT.open('save',r=>go(r==='in'?'in':'no')):go('no'),
+        in:[{npc:"Done! When we finish talking, check your level at the top left.",ko:"됐어! 대화가 끝나면 왼쪽 위에서 등급을 확인해 봐."}],
+        no:[{npc:"That's okay. You can register anytime from the pause menu. Then your level will show at the top left.",ko:"괜찮아. 일시정지 메뉴에서 언제든 등록할 수 있어. 그러면 등급이 왼쪽 위에 표시돼."}]},
+       {t:"Maybe later.",ko:"나중에 할게요",ok:true,then:[{npc:"Okay. You can register anytime from the pause menu. Then your level will show at the top left.",ko:"알겠어. 일시정지 메뉴에서 언제든 등록할 수 있어. 그러면 등급이 왼쪽 위에 표시돼."}]}]}},
      {npc:"Perfect. Welcome to our school! Oh, and stay close to your friends today. Something feels... off.",ko:"좋아. 우리 학교에 온 걸 환영해! 아, 그리고 오늘은 친구들 곁에 있어. 뭔가… 이상해."}]}}}],
  end:{title:'Checked in',sub:'First day · 교무실 등록 끝'}},
 {id:'lockdown',tag:'LOCKDOWN',start:{u:-10,s:8,r:7},
