@@ -1469,3 +1469,4 @@
 - 2026-12-16 케이트3: 케이트 재킷 안 진분홍 드레스셔츠(깃 + 가슴 칠하기), chars/kate 다시 만듦
 - 2026-12-16 케이트·제이미 대사 각 187줄(docs/KATE_LINES.md·JAMIE_LINES.md, index.html KTLINES·JMLINES)·목소리 각 187개(Kokoro bf_lily·am_adam → sfx/kate·sfx/jamie, tools/voice/kate_lines.py·jamie_lines.py) 연결, 제이미 임시 잭 대사·목소리 끔, 크리스 heroLines의 없는 CLINES() → CLINES_D로 고침
 - 2026-12-16 케이트5: 케이트 오른쪽 옆머리 끝 흰 점 다듬기(edgefix 틈 메우기 2.6·17, chars/kate/hair.png)
+- 2026-12-17 케이트5: 케이 옷 31~41번(바니걸 화이트·승무원 3·열린 재킷+브라 3·비키니 탑·빈티지 드레스·우주선 제복·플러그수트) 목록에서 뺌(사용자 요청, chars/kay/outfits/list.json, 옷 파일은 남김)
