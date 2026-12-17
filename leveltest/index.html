@@ -50,19 +50,19 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui
 <script src="vocab/words.js?v=1"></script>
 <script src="vocab/level.js?v=6"></script>
 <script src="school/leveltest.js?v=2"></script>
-<script src="leveltest/extra.js?v=1"></script>
+<script src="leveltest/extra.js?v=2"></script>
 <script src="lib/three.min.js"></script>
 <script src="chars/idle.js?v=377"></script>
 <script>
 (function(){
 'use strict';
-/* 맞히면 어렵게·틀리면 쉽게(2026-12-17 사용자 선택 1, 6문제로 IRON IV~DIAMOND I 28단계).
-   추정 단계 e를 14(실버 I~골드 IV 사이)에서 시작해 맞히면 +j, 틀리면 -j(j = 8,4,2,1,1,1). 문제 수준은 그때 e에 맞춰 고름.
-   문제: 아이언~골드 = school/leveltest.js(KTEST 수준 1·2·4·6·8·10), 플래티넘·에메랄드·다이아몬드 = leveltest/extra.js(KTEST2) */
+/* 고등학생 수준 테스트(2026-12-17 사용자 선택: 6문제, 결과 IRON IV~GOLD I, 마지막은 수능).
+   앞 5문제: 맞히면 어렵게·틀리면 쉽게. 추정 단계 e를 8에서 시작해 맞히면 +j, 틀리면 -j(j = 4,2,1,1,1, 1~15 안), 문제 수준은 e에 맞춰 school/leveltest.js(KTEST 1·2·4·6·8·10)에서.
+   6번째: 늘 수능 대화 문제(leveltest/extra.js KTEST2.suneung, 수능 단어가 든 문장). 맞히면 +1(GOLD I은 수능을 맞혀야만), 틀리면 그대로 */
 const N=6,log=document.getElementById('log'),ch=document.getElementById('ch'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt');
-const POOL=e=>e<=3?1:e<=6?2:e<=9?4:e<=12?6:e<=14?8:e<=16?10:e<=20?'plat':e<=24?'emerald':'diamond';
-const PN={1:'IRON',2:'IRON·BRONZE',4:'BRONZE',6:'SILVER',8:'GOLD',10:'GOLD',plat:'PLATINUM',emerald:'EMERALD',diamond:'DIAMOND'};
-let qi=0,picks=[],e=14,j=8,used=new Set();
+const POOL=e=>e<=2?1:e<=4?2:e<=7?4:e<=10?6:e<=13?8:10;
+let e=8,j=4;
+let qi=0,picks=[];
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function speak(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.6:.95;speechSynthesis.speak(u)}catch(e){}}
 function down(){log.scrollTop=log.scrollHeight}
@@ -75,30 +75,30 @@ function me(t){const d=document.createElement('div');d.className='m me';d.textCo
 function buttons(list){ch.innerHTML='';for(const b of list){const x=document.createElement('button');x.textContent=b.t;if(b.c)x.className=b.c;x.onclick=b.f;ch.append(x)}down()}
 function prog(){bar.style.width=(qi/N*100)+'%';cnt.textContent=qi<N?(qi+1)+' / '+N:''}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[a[i],a[k]]=[a[k],a[i]]}return a}
-function draw1(key){const A=Object.assign({},window.KTEST||{},window.KTEST2||{})[key]||[],free=A.filter(x=>!used.has(x[0])),x=(free.length?free:A)[Math.random()*(free.length||A.length)|0];if(x)used.add(x[0]);return x}
+function draw1(key){const A=Object.assign({},window.KTEST||{},window.KTEST2||{})[key]||[];return A[Math.random()*A.length|0]}
 
-function start(){log.innerHTML='';ch.innerHTML='';qi=0;picks=[];e=14;j=8;used=new Set();
+function start(){log.innerHTML='';ch.innerHTML='';qi=0;picks=[];e=8;j=4;
   bar.style.width='0';cnt.textContent='';
   say("Hi! I'm K from the front office. Let's check your English level. It takes about two minutes.","안녕! 난 교무실의 K야. 영어 레벨을 확인해 보자. 2분쯤 걸려.");
-  nat('질문 6개에 영어 대답을 고르세요. 맞히면 다음 질문이 어려워지고, 틀리면 쉬워져요. 처음 고른 답만 점수에 들어가요.');
+  nat('질문 6개에 영어 대답을 고르세요. 맞히면 다음 질문이 어려워지고, 틀리면 쉬워져요. 마지막은 수능 수준이에요. 처음 고른 답만 점수에 들어가요.');
   buttons([{t:'Start',c:'go',f:ask}])}
 
 function ask(){if(qi>=N)return result();prog();
-  const key=POOL(Math.round(e)),x=draw1(key);if(!x){qi++;return ask()}let first=true;
+  const key=qi===N-1?'suneung':POOL(Math.round(e)),x=draw1(key);if(!x){qi++;return ask()}let first=true;
   say(x[0],x[1]);speak(x[0]);
   const opts=shuffle([{t:x[2],ok:true},{t:x[3][0],re:x[3][1],ko:x[3][2]},{t:x[4][0],re:x[4][1],ko:x[4][2]}]);
-  const done=()=>{picks.push({level:key,ok:first});e=Math.max(1,Math.min(28,e+(first?j:-j)));j=Math.max(1,j/2);qi++;setTimeout(ask,700)};
+  const done=()=>{picks.push({level:key,ok:first});if(key==='suneung'){if(first)e+=1}else{e=Math.max(1,Math.min(15,e+(first?j:-j)));j=Math.max(1,j/2)}qi++;setTimeout(ask,700)};
   const draw=()=>{buttons(opts.map(o=>({t:o.t,c:o.used?'x':'',f:()=>{me(o.t);if(o.ok){buttons([]);done()}else{first=false;o.used=true;say(o.re,o.ko,'re');draw()}}})))};
   draw()}
 
 function result(){prog();bar.style.width='100%';
-  const st=Math.max(1,Math.min(28,Math.round(e))),i=LEVEL.info(st),nm=i.name+' '+i.div,
+  const st=Math.max(1,Math.min(16,Math.round(e))),i=LEVEL.info(st),nm=i.name+' '+i.div,
     S=st<=4?['입문','beginner']:st<=8?['초급','elementary']:st<=12?['중급','intermediate']:st<=16?['중상급 (고등학생)','upper-intermediate']:st<=20?['고등학생 최상위','top high-school']:st<=24?['대학생 수준','university']:['영어 잘하는 일반인 수준','fluent'];
   const line="All done! Your English level is "+nm+". That's "+(S[1]==='university'||S[1]==='fluent'?'the '+S[1]+' level':'the '+S[1]+' stage')+".";
   say(line,"끝! 네 영어 레벨은 "+nm+"이야. "+S[0].replace(/ \(.*/,'')+(/수준$/.test(S[0])?'':' 단계')+"야.");speak(line);   // 끝나면 K가 레벨을 말해 줌(2026-12-17 사용자)
   const d=document.createElement('div');d.className='res';
   d.innerHTML='<div class="shield" style="background:'+i.color+'">'+esc(i.div)+'</div><h2 style="color:'+i.color+'">'+esc(nm)+'</h2>'+
-    '<p>'+esc(S[0])+' · 28단계 중 '+st+'단계</p><div class="dots">'+picks.map(p=>'<i class="'+(p.ok?'o':'')+'" title="'+esc(PN[p.level]||'')+'"></i>').join('')+'</div>'+
+    '<p>'+esc(S[0])+' · 28단계 중 '+st+'단계</p><div class="dots">'+picks.map(p=>'<i class="'+(p.ok?'o':'')+'" title=""></i>').join('')+'</div>'+
     '<div class="sc">처음에 맞힌 문제 '+picks.filter(p=>p.ok).length+' / '+picks.length+'</div>';
   log.append(d);down();
   if(st<=4)nat("지금은 입문 단계예요. 게임에서는 쉬운 문장과 느린 목소리로 시작하고, 실력이 쌓이면 교무실 K에게 가서 승급전을 볼 수 있어요.");
