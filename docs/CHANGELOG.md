@@ -1622,3 +1622,4 @@
 - 2026-12-17 0.491 배포: FD4 캐릭터 바꾸기 버튼 숨김·담당 선생님 메이 파커(chars/maypark, missions.js v14, idle.js v377)·계정 질문 최대 2번(account.js v8), 미고PO6 R&R에 ET 추가(배포 세션)
 - 2026-12-17 선생님1: 영어 선생님 엠버 옷을 수업마다 10벌 중 무작위로(사용자 '랜덤'). 케이 옷 8벌을 엠버 몸에 옮김(tools/fit_other.py, classOnly), school/missions.js EMBERFITS, index.html missMH(fit 목록이면 하나 고름)·emberNew
 - 2026-12-17 선생님1: 메이 파커 얼굴 밝게(body.jpg 피부만 밝힘)·살짝 미소(welcome 미션 expr, 사용자 'A B 사이')·목둘레 톱니 펴기(tools/characters/maypark/neckline.py ITER=30), missions.js v15
+- 2026-12-17 선생님1: 메이 파커 매듭·끈(knot 3조각) 지움, 미소 조금 더. 미션 인물 표정(d.expr)이 입 장치가 생기기 전에 넣어져 게임에서 안 보이고 말할 때 지워지던 것 고침(index.html missMH)

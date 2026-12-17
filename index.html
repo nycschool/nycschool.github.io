@@ -5603,7 +5603,9 @@ function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,
 /* 실제 인물 모델(d.mh:'kay' 등, 2026-12-15 ET2): chars/idle.js의 CharNpc로 받아 레고 모양과 바꿔 끼운다. 못 받으면 레고 그대로. 서서 숨쉬기만 하므로 다가오지 않는 인물(come:false)에 쓴다 */
 function missHide(N,h){if(N.T&&N.T.root)N.T.root.children.forEach(o=>{if(o.userData.mhG)return;if(h){if(o.visible){o.userData.pv=1;o.visible=false}}else if(o.userData.pv){o.visible=true;o.userData.pv=0}})}   // 블록 모양 잠깐 숨기기·되돌리기
 function missMH(N){const fit=Array.isArray(N.d.fit)?N.d.fit[Math.random()*N.d.fit.length|0]:N.d.fit;npcModel(N.d.mh,fit).then(M=>{N.pend=0;if(!N.T.root.parent||N.K)return;const I=npcInst(M);N.T.root.children.forEach(o=>o.visible=false);I.root.userData.mhG=1;N.T.root.add(I.root);N.K=I.K;N.M=M;if(N.d.expr)npcFace(N,N.d.expr);npcWalk(I.K,0,0);kayLit();
-    const go=()=>{try{const b=M.G.find(o=>o.name==='body');if(window.Mouth&&b){N.mo=Mouth.setup(M,b.g,null,{id:M.ch});N.mo.attach(I.K.B.head)}}catch(e){N.mo=null}};window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)}).catch(()=>{N.pend=0;missHide(N,0)})}
+    const go=()=>{try{const b=M.G.find(o=>o.name==='body');if(window.Mouth&&b){N.mo=Mouth.setup(M,b.g,null,{id:M.ch});N.mo.attach(I.K.B.head)}}catch(e){N.mo=null}
+      /* 표정(d.expr)은 입 장치(M.mo)가 생긴 뒤에만 들어가고, 말할 때 입 장치가 기억해 둔 얼굴로 되돌리므로 표정을 넣은 얼굴을 다시 기억시킨다(2026-12-17 선생님1: 메이 미소가 게임에서 안 보이던 것) */
+      if(N.d.expr){let n=0;const ex=()=>{if(M.mo){npcFace(N,N.d.expr);if(N.mo)N.mo.o0.set(N.mo.A.array)}else if(n++<20)setTimeout(ex,300)};ex()}};window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300)}).catch(()=>{N.pend=0;missHide(N,0)})}
 /* 미션 인물 말할 때 입(2026-12-16 ET2): 대사는 기기 음성(speechSynthesis)이라 소리 파일이 없어, 말하는 동안(TALK.speaking) 음절처럼 열고 닫는 값을 만든다. 크게 벌리지 않음(최대 .6) */
 function missMouth(N,dt){if(!N.mo)return;const on=N===MISS.talkN&&TALK.speaking,t=elapsed;let o=0,r=0;if(on){o=.16+.44*Math.max(0,Math.sin(t*13.5))*(.65+.35*Math.sin(t*3.3+1));r=.25*Math.sin(t*4.7)}
   N.mv=(N.mv||0)+(o-(N.mv||0))*Math.min(1,dt*18);N.mr=(N.mr||0)+(r-(N.mr||0))*Math.min(1,dt*10);if(!on&&N.mv<.005&&N.ms){return}N.ms=on?1:N.mv>=.005;N.mo.set(N.mv,N.mr)}
