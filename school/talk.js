@@ -9,7 +9,7 @@
 (function(){
 'use strict';
 const css=`
-#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
+#talk{position:fixed;left:0;right:0;bottom:0;z-index:60;min-height:min(300px,50vh);max-height:min(470px,62vh);display:flex;flex-direction:column;background:rgba(245,246,250,.97);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);font-family:Montserrat,system-ui,sans-serif;transform:translateY(105%);transition:transform .35s ease}
 #talk.on{transform:none}
 #talk .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #dde}
 #talk .av{width:38px;height:38px;border-radius:50%;border:3px solid #3a2516;flex:none}
@@ -17,6 +17,7 @@ const css=`
 #talk .hd small{font:500 12px 'Noto Sans KR',system-ui,sans-serif;color:#889}
 #talk .tag{margin-left:auto;font:800 12px Montserrat,system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#ff3b55;border-radius:8px;padding:5px 9px}
 #talk .x{border:0;background:none;font-size:22px;color:#99a;padding:4px 6px;cursor:pointer}
+body:has(#talk.on) #toast{visibility:hidden}   /* 대화 중에는 큰 안내 글자(School hallway 등)를 숨겨 말하는 인물이 잘 보이게(2026-12-16 FD3) */
 #talk .log{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 12px;-webkit-overflow-scrolling:touch}
 #talk .m{max-width:80%;margin-top:10px;padding:10px 13px;border-radius:18px;font:600 16px/1.35 Montserrat,system-ui,sans-serif;word-break:break-word}
 #talk .l{background:#fff;color:#111;border:1px solid #e2e4ec;border-bottom-left-radius:4px}
@@ -55,11 +56,44 @@ const css=`
 #talk .ch.bad{border-color:#e0453a;background:#fff0ef;color:#a33;opacity:.6}
 #tgoal{position:fixed;left:50%;top:calc(200px + env(safe-area-inset-top));transform:translateX(-50%);z-index:55;max-width:min(300px,calc(100% - 200px));padding:7px 12px;border-radius:12px;background:rgba(10,14,30,.82);color:#fff;font:700 13px/1.3 Montserrat,system-ui,sans-serif;text-align:center;pointer-events:none}
 #tgoal.hide{display:none}
+#tgoal.tro small{display:block}
+#tgoal .tr{position:static;display:block;text-align:right;margin-top:2px;font:500 10px 'Noto Sans KR',system-ui,sans-serif;color:#aab3cc;text-decoration:underline;cursor:pointer;pointer-events:auto}
 #tgoal b{display:inline-block;font:800 11px Montserrat,system-ui,sans-serif;letter-spacing:.08em;background:#ff3b55;border-radius:6px;padding:2px 6px;margin-bottom:3px}
-#tgoal small{display:block;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#c8cde0;margin-top:2px}
+#tgoal small{display:none;font:500 11px 'Noto Sans KR',system-ui,sans-serif;color:#c8cde0;margin-top:2px}
+/* 남색+금색 (PD3, 시안 A, 2026-12-16 사용자 선택) */
+#talk{background:linear-gradient(#17224a,#0d1533);border-top:2px solid #c9a64a;color:#f1ead6}
+@media (min-width:700px){#talk{max-width:560px;margin:0 auto 16px;border-radius:22px;border-bottom:2px solid #c9a64a;max-height:min(520px,70vh);border-left:2px solid #c9a64a;border-right:2px solid #c9a64a}}   /* PC·넓은 화면: 대화 창을 가로 전체가 아니라 가운데 적당한 폭으로(2026-12-16 미고PO5 사용자 요청) */
+#talk .hd{border-bottom:1px solid rgba(201,166,74,.35)}
+#talk .av{border-color:#c9a64a}
+#talk .hd b{color:#f1ead6}#talk .hd small{color:rgba(241,234,214,.7)}
+#talk .tag,#tgoal b{background:#c9a64a;color:#0d1533}
+#talk .x{color:rgba(241,234,214,.6)}
+#talk .l{background:#f4eedc;color:#0d1533;border:0}
+#talk .l .ko{color:#4a5270}
+#talk .r{background:#c9a64a;color:#0d1533}#talk .r.bad{background:#7d8398;color:#fff}
+#talk .tr{color:rgba(241,234,214,.65)}#talk .l .tr{color:#6a7190}
+#talk .ft{background:transparent;border-top:1px solid rgba(201,166,74,.35)}
+#talk .mic{background:#c9a64a;box-shadow:0 0 0 7px rgba(201,166,74,.22),0 5px 14px rgba(0,0,0,.35)}
+#talk .mic svg rect{fill:#0d1533}#talk .mic svg path{stroke:#0d1533}
+#talk .mic:disabled{background:#6b7088}
+@keyframes tkp{50%{box-shadow:0 0 0 14px rgba(201,166,74,.14),0 5px 14px rgba(0,0,0,.35)}}
+#talk .hint{color:#c9a64a}#talk .st{color:rgba(241,234,214,.7)}
+#talk .wave i{background:#c9a64a}
+#talk .ch{background:rgba(255,255,255,.08);border:1.5px solid rgba(201,166,74,.6);color:#f1ead6}
+#talk .ch:active{border-color:#c9a64a;background:rgba(201,166,74,.25)}
+#talk .ch.bad{background:rgba(122,31,51,.3);border-color:#7a1f33;color:#f1ead6}
+#talk .ok{color:#8fe0b0}#talk .ok.no{color:#ff8a98}
+#tgoal{background:rgba(13,21,51,.9);border:1px solid #c9a64a;color:#f1ead6}
 `;
 const MIC='<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* 마이크 확인(2026-12-16 미고PO5 사용자 요청): 마이크가 연결돼 있고 영어 듣기가 될 때만 마이크 버튼을 보인다. 없으면 버튼을 숨기고 노란 문장을 누르면 넘어감(사용자 선택 1).
+   enumerateDevices로 audioinput이 하나라도 있으면 있음(허락 전이라 이름은 비어도 개수는 보임). 마이크를 꽂거나 빼면(devicechange) 다시 확인. 확인을 못 하는 브라우저는 있다고 봄 */
+let HASMIC=false;   // 확인이 끝나기 전에는 없다고 보고 숨김(2026-12-16 미고PO5: 버튼이 나왔다가 사라지지 않게 처음부터 안 보이게)
+const micSet=v=>{const was=HASMIC;HASMIC=v;if(was===v||!mic)return;if(cur&&cur.step&&cur.step.me)micUI(cur.step);else mic.style.display=SR&&HASMIC?'':'none'};
+const micCheck=()=>{if(!SR){HASMIC=false;return}const md=navigator.mediaDevices;if(!md||!md.enumerateDevices){micSet(true);return}
+  md.enumerateDevices().then(L=>micSet(L.some(d=>d.kind==='audioinput'))).catch(()=>micSet(true))};
+micCheck();try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener&&navigator.mediaDevices.addEventListener('devicechange',micCheck)}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const words=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean);
 const SMALL=new Set(['a','an','the','i','im','you','to','is','it','its','me','my','oh','so','well','um','uh','yeah']);
@@ -72,6 +106,10 @@ function match(said,oks){const w=new Set(words(said));let best=0;
    한국어는 대사에 적힌 ko를 쓰고, 다른 언어는 브라우저 번역 기능(Translator) → 안 되면 구글 번역으로 받아 옴(대사 글만 보냄) */
 const LANG=String((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase(),LB=LANG.split('-')[0],NEED_TR=LB!=='en';
 const TRL={ko:['번역보기','번역 숨기기'],ja:['翻訳を見る','翻訳を隠す'],zh:['查看翻译','隐藏翻译'],es:['Ver traducción','Ocultar traducción'],fr:['Voir la traduction','Masquer la traduction'],de:['Übersetzung anzeigen','Übersetzung ausblenden'],pt:['Ver tradução','Ocultar tradução'],vi:['Xem bản dịch','Ẩn bản dịch'],ru:['Показать перевод','Скрыть перевод'],th:['ดูคำแปล','ซ่อนคำแปล'],id:['Lihat terjemahan','Sembunyikan terjemahan'],ar:['عرض الترجمة','إخفاء الترجمة'],it:['Mostra traduzione','Nascondi traduzione'],tr:['Çeviriyi gör','Çeviriyi gizle']}[LB]||['See translation','Hide translation'];
+/* 미션 이름표(FIRST DAY 등)는 플레이어 나라말로(2026-12-16 FD3 사용자 요청). 없는 말은 영어 그대로 */
+const TAGL={'FIRST DAY':{ko:'등교 첫날',ja:'登校初日',zh:'开学第一天',es:'PRIMER DÍA',fr:'PREMIER JOUR',de:'ERSTER TAG',pt:'PRIMEIRO DIA',vi:'NGÀY ĐẦU TIÊN',ru:'ПЕРВЫЙ ДЕНЬ',th:'วันแรก',id:'HARI PERTAMA',ar:'اليوم الأول',it:'PRIMO GIORNO',tr:'İLK GÜN'},
+ 'LOCKDOWN':{ko:'학교 봉쇄',ja:'校舎封鎖',zh:'学校封锁',es:'CIERRE TOTAL',fr:'CONFINEMENT',de:'ABRIEGELUNG',pt:'BLOQUEIO',vi:'PHONG TỎA',ru:'БЛОКИРОВКА',th:'ปิดล็อกโรงเรียน',id:'PENGUNCIAN',ar:'إغلاق المدرسة',it:'BLOCCO TOTALE',tr:'KİLİTLENME'}};
+const tagL=t=>(TAGL[t]&&TAGL[t][LB])||t;
 const trCache=new Map();let trTool=null;
 async function translate(t,ko){if(LB==='ko'&&ko)return ko;const key=LANG+'|'+t;if(trCache.has(key))return trCache.get(key);let out='';
   const lim=(pr,ms)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);   // 기기 번역 모델을 받느라 멈추면 3초 뒤 구글 번역으로
@@ -96,7 +134,7 @@ let el,log,mic,hintEl,stEl,wave,cur=null,rec=null,listening=false,tries=0;
 function build(){if(el)return;const st=document.createElement('style');st.textContent=css;document.head.append(st);
   el=document.createElement('div');el.id='talk';el.innerHTML=`<div class="hd"><div class="av"></div><div><b></b><small></small></div><span class="tag" hidden></span><button class="x" type="button" aria-label="Close">×</button></div><div class="log"></div>
 <div class="ft"><button class="mic" type="button" aria-label="Speak">${MIC}</button><div><div class="hint"></div><div class="hko"></div><div class="st"></div><div class="wave">${'<i></i>'.repeat(9)}</div></div><div class="chs"></div></div>`;
-  document.body.append(el);log=el.querySelector('.log');mic=el.querySelector('.mic');hintEl=el.querySelector('.hint');stEl=el.querySelector('.st');wave=el.querySelector('.wave');
+  document.body.append(el);log=el.querySelector('.log');mic=el.querySelector('.mic');mic.style.display=SR&&HASMIC?'':'none';hintEl=el.querySelector('.hint');stEl=el.querySelector('.st');wave=el.querySelector('.wave');
   for(const e of['pointerdown','touchstart','keydown','wheel'])el.addEventListener(e,ev=>ev.stopPropagation());   // 대화 창을 누를 때 게임 조작으로 넘어가지 않게
   mic.addEventListener('click',()=>listening?stopRec():startRec());
   hintEl.addEventListener('click',()=>{if(hintEl.classList.contains('tap'))answer(cur.step.me.hint,true)});
@@ -106,24 +144,34 @@ function speak(t){const id=++spkId;TALK.spkEnd=performance.now()+300+String(t).l
   const v=S.getVoices().find(v=>/en-US/i.test(v.lang)&&/female|samantha|jenny|aria|google us/i.test(v.name))||S.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;S.speak(u)}catch(e){}}
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;return d}
 function status(t){stEl.textContent=t}
-function next(){const c=cur;if(!c)return;const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
+/* 자국어 대화(2026-12-16 FD3 사용자: 픽시가 묻는 건 영어 말고 자국어로 해야 게임을 진행할 수 있다, 케이 레벨 테스트도): 대화 데이터에 native:true면 인물 말과 보기를, 단계에 nat:1이면 그 인물 말만 기기 언어로(레벨 테스트 등은 영어 그대로, 진행 안내만 자국어). 영어 기기는 영어. 한국어는 ko, 다른 말은 번역 */
+const NAT=()=>!!(cur&&cur.D.native&&NEED_TR);
+function natSet(node,en,ko){if(LB==='ko'&&ko){node.textContent=ko;return}node.textContent=en;translate(en,ko).then(t=>{if(t)node.textContent=t}).catch(()=>{})}
+function next(){const c=cur;if(!c)return;while(c.D.steps[c.i]&&c.D.steps[c.i].if&&!c.D.steps[c.i].if())c.i++;   /* {if:()=>참거짓}: 거짓이면 그 단계를 건너뜀(2026-12-16 dev1) */
+  mic.style.display=SR&&HASMIC?'':'none';const s=lvStep(c.D.steps[c.i++]);c.step=s;el.querySelector('.ft').classList.remove('pk');el.querySelector('.chs').innerHTML='';
   if(s&&s.pick){pick(s.pick);return}
   if(!s){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');hintEl.classList.remove('tap');status('');setTimeout(()=>close(true),1400);return}
+  if(s.npc&&(NAT()||s.nat&&NEED_TR)){mic.disabled=true;mic.style.display='none';   /* 자국어 안내 중에는 마이크 버튼도 숨김(2026-12-16 FD3) */hintEl.textContent='';status('');const d=add('m l','<span class="nt"></span>');natSet(d.querySelector('.nt'),s.npc,s.ko);setTimeout(next,Math.min(4200,900+(LB==='ko'&&s.ko?s.ko.length*70:s.npc.length*38)));return}
   if(s.npc){mic.disabled=true;hintEl.textContent='';el.querySelectorAll('.ft .tr').forEach(q=>q.remove());el.querySelector('.hko').parentNode.classList.remove('hon');status('');const d=add('m l',`${esc(s.npc)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,s.npc,s.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
     d.querySelector('.sp').addEventListener('click',()=>speak(s.npc));speak(s.npc);setTimeout(next,Math.min(4200,900+s.npc.length*38));return}
-  tries=0;mic.disabled=false;
-  if(band()===2&&SR){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
-  if(!SR){hintEl.classList.add('tap');status('이 브라우저는 영어 듣기가 안 돼요. 문장을 소리 내 읽고 눌러 주세요')}
+  tries=0;mic.disabled=false;micUI(s)}
+function micUI(s){const on=SR&&HASMIC;mic.style.display=on?'':'none';
+  if(band()===2&&on&&!tries){hintEl.textContent='Answer in English 🎤';const hk=el.querySelector('.hko');hk.textContent='';hk.parentNode.classList.remove('hon');hk.parentNode.querySelectorAll('.ft .tr').forEach(q=>q.remove())}else showHint(s);
+  if(!on){hintEl.classList.add('tap');status('노란 문장을 소리 내 읽고 눌러 주세요')}
   else{hintEl.classList.remove('tap');status('마이크를 누르고 영어로 대답하세요')}}
 /* 대답 고르기(2026-12-15 ET2, 시안 A): {pick:{lv:레벨, opts:[{t:'맞는 대답',ok:true},{t:'틀린 대답',re:'인물 반응',ko:'반응 번역'}]}}
    틀리면 그 보기는 흐려지고 인물이 다르게 반응한 뒤 다시 고른다. 처음에 맞혔는지는 TALK.picks에 {level,ok}로 쌓인다 */
 function pick(P){const ft=el.querySelector('.ft'),box=el.querySelector('.chs');ft.classList.add('pk');status('');let first=true;
   const os=P.opts.slice();for(let i=os.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[os[i],os[j]]=[os[j],os[i]]}
-  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';b.textContent=o.t;box.append(b);
-    b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(o.t));
-      if(o.ok){if(P.lv)TALK.picks.push({level:P.lv,ok:first});gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);setTimeout(next,700);return}
+  for(const o of os){const b=document.createElement('button');b.type='button';b.className='ch';const NB=NEED_TR&&(cur.D.native===true||P.nat);if(NB)natSet(b,o.t,o.ko);else b.textContent=o.t;box.append(b);
+    b.addEventListener('click',()=>{if(!cur||b.disabled)return;add('m r'+(o.ok?'':' bad'),esc(NB?b.textContent:o.t));
+      if(o.ok){if(P.lv)TALK.picks.push({level:P.lv,ok:first});if(!P.free)gain(first?'pick1':'pick2');box.querySelectorAll('.ch').forEach(q=>q.disabled=true);
+        /* 갈림길(2026-12-16 dev1): o.then:[단계…]은 이 보기를 골랐을 때만 바로 다음에 끼움. o.wait(go)는 다른 창(로그인 등)을 띄웠다가 go(키)로 돌아옴 → o[키] 단계를 끼움(없으면 o.then) */
+        const c=cur,go=k=>{if(!c||cur!==c)return;const br=(k&&o[k])||o.then;if(br&&br.length){const st=c.D.steps.slice();st.splice(c.i,0,...br);c.D=Object.assign({},c.D,{steps:st})}setTimeout(next,700)};
+        if(o.wait)setTimeout(()=>{try{o.wait(go)}catch(e){go()}},600);else go();return}
       first=false;b.disabled=true;b.classList.add('bad');
-      if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
+      if(o.re&&NAT()){const d=add('m l','<span class="nt"></span>');natSet(d.querySelector('.nt'),o.re,o.ko)}
+      else if(o.re){const d=add('m l',`${esc(o.re)}<button class="sp" type="button" aria-label="Listen">🔊</button><span class="ko"></span>`);const tl=trLink(d,o.re,o.ko,'tro');if(tl){d.append(tl);d.querySelector('.ko').addEventListener('click',()=>tl.click())}
         d.querySelector('.sp').addEventListener('click',()=>speak(o.re));speak(o.re)}})}
   log.scrollTop=log.scrollHeight}
 function startRec(){if(!cur||!cur.step||!cur.step.me)return;if(!SR){status('문장을 소리 내 읽고 노란 글자를 눌러 주세요');return}
@@ -143,13 +191,49 @@ function answer(said,tapped,alts){const s=cur&&cur.step;if(!s||!s.me)return;
   else{tries++;if(tries===1&&band()===2)showHint(s);add('ok no','다시 말해 볼까요? 노란 문장처럼 말해 보세요');if(tries>=2){hintEl.classList.add('tap');status('어려우면 노란 문장을 소리 내 읽고 눌러도 돼요')}}}
 function open(D,done){build();cur={D,i:0,done,step:null};TALK.picks=[];TALK.on=true;if(gEl)gEl.classList.add('hide');log.innerHTML='';
   el.querySelector('.av').style.background=D.face||'#e9b994';el.querySelector('.av').style.borderColor=D.hair||'#3a2516';
-  el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=D.sub||'';
-  const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag||'';
+  el.querySelector('.hd b').textContent=D.who||'';el.querySelector('.hd small').textContent=(window.TX?TX(D.sub||''):D.sub||'');
+  const tg=el.querySelector('.tag');tg.hidden=!D.tag;tg.textContent=D.tag?tagL(D.tag):'';
   requestAnimationFrame(()=>el.classList.add('on'));setTimeout(next,450)}
 function close(fin){if(!cur)return;stopRec();TALK.spkEnd=0;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
-  const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(c.done)c.done(!!fin)}
+  const c=cur;cur=null;TALK.on=false;if(gEl)gEl.classList.remove('hide');el.classList.remove('on');if(fin&&c.D.after)try{c.D.after(TALK.picks)}catch(e){console.warn(e)}if(c.done)c.done(!!fin)}   // 대화를 끝까지 마치면 after(picks)(2026-12-16 FD3: 불리지 않아 교무실 레벨·ACCOUNT.seen이 안 되던 것)
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
-let gEl=null;function goal(tag,t,ko){build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
-  if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.innerHTML=`<b>${esc(tag)}</b><br>${esc(t||'')}${ko?`<small>${esc(ko)}</small>`:''}`}
-const TALK=window.TALK={on:false,picks:[],spkEnd:0,get speaking(){return performance.now()<this.spkEnd},open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
+let gEl=null;function goal(tag,t,ko){build();MF.build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
+  if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tagL(tag))}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
+  const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl);tl.click()}   // 목표는 처음부터 나라말 번역을 펼쳐 둔다(2026-12-16 FD3)
+  MF.cur={tag,t,ko};gEl.classList.remove('docked');MF.btn(gEl);MF.upd()}
+/* 미션 폴더(2026-12-16 PD2, 사용자 선택 시안 C): 왼쪽 위 폴더 버튼 + 할 미션이 있으면 빨간 점. 미션 카드 오른쪽 위 작은 폴더 버튼을 누르면 카드가 작아지며 폴더로 들어가고, 폴더를 열면 목록(누르면 카드가 다시 나옴) */
+const FOLD='<svg viewBox="0 0 46 46" width="100%" height="100%"><circle cx="23" cy="23" r="21" fill="#0d1533" stroke="#c9a64a" stroke-width="2"/><path d="M12 17q0-2 2-2h6l3 3h9q2 0 2 2v12q0 2-2 2H14q-2 0-2-2z" fill="#c9a64a"/></svg>';
+const MF={cur:null,f:null,pn:null,
+ css(){if(document.getElementById('mfCss'))return;const st=document.createElement('style');st.id='mfCss';st.textContent=`
+#mfold{position:absolute;z-index:56;top:calc(env(safe-area-inset-top,0px) + 12px);left:calc(env(safe-area-inset-left,0px) + 12px);width:46px;height:46px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
+#mfold.bump{animation:mfBump .45s}@keyframes mfBump{30%{transform:scale(1.25) rotate(-8deg)}60%{transform:scale(.95)}}
+#mfold i{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:#ff3b30;border:2px solid #fff;display:none}#mfold.red i{display:block}
+#tgoal{border:1px solid #c9a64a;padding-right:40px;top:calc(env(safe-area-inset-top,0px) + 12px)!important}#tgoal.docked{display:none}
+#tgoal .mfb{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #c9a64a;background:rgba(201,166,74,.18);pointer-events:auto;cursor:pointer}
+#mfpn{position:fixed;z-index:57;top:calc(env(safe-area-inset-top,0px) + 66px);left:calc(env(safe-area-inset-left,0px) + 12px);width:min(300px,calc(100% - 24px));background:rgba(13,21,51,.96);border:1px solid #c9a64a;border-radius:12px;padding:10px 12px;color:#fff;font:600 13px/1.35 Montserrat,system-ui,sans-serif}
+#mfpn[hidden]{display:none}#mfpn h4{margin:0 0 6px;font:700 11px Georgia,serif;letter-spacing:.2em;color:#c9a64a}
+#mfpn button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 10px;border-radius:8px;border:1px solid rgba(201,166,74,.5);background:rgba(255,255,255,.06);color:#fff;font:inherit;cursor:pointer}
+#mfpn button.dn{opacity:.55}.mft{display:flex;gap:6px;margin-bottom:10px}.mft span{flex:1;text-align:center;padding:7px;border-radius:16px;border:1px solid rgba(201,166,74,.5);color:#c9a64a;font:700 12px Montserrat,sans-serif;cursor:pointer}.mft span.on{background:#c9a64a;color:#0d1533}.mfbar{height:6px;border-radius:3px;margin-top:6px;background:rgba(255,255,255,.18)}.mfbar i{display:block;height:100%;border-radius:3px;background:#c9a64a}#mfpn b{display:block;font:800 10px Montserrat,sans-serif;letter-spacing:.08em;color:#c9a64a}#mfpn small{display:block;color:#aab3cc;font-weight:500}`;document.head.append(st)},
+ build(){this.css();if(this.f)return;const f=this.f=document.createElement('button');f.id='mfold';f.type='button';f.setAttribute('aria-label','Mission folder');f.innerHTML=FOLD+'<i></i>';(document.getElementById('hud')||document.body).append(f);
+  const pn=this.pn=document.createElement('div');pn.id='mfpn';pn.hidden=true;document.body.append(pn);
+  f.addEventListener('click',()=>{pn.hidden=!pn.hidden;if(!pn.hidden)this.list()});setInterval(()=>this.upd(),1000)},
+ btn(g){if(g.querySelector('.mfb'))return;const b=document.createElement('button');b.type='button';b.className='mfb';b.setAttribute('aria-label','Put in mission folder');b.innerHTML='<svg viewBox="0 0 46 46" width="16" height="16"><path d="M4 12q0-4 4-4h10l4 5h16q4 0 4 4v20q0 4-4 4H8q-4 0-4-4z" fill="#c9a64a"/></svg>';
+  for(const e of['pointerdown','touchstart','mousedown'])b.addEventListener(e,ev=>ev.stopPropagation());b.addEventListener('click',ev=>{ev.stopPropagation();this.dock()});g.append(b)},
+ dock(){const g=gEl,f=this.f;if(!g||!f)return;const a=g.getBoundingClientRect(),b=f.getBoundingClientRect();
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2),k=Math.max(.08,b.width/a.width);
+  const an=g.animate([{transform:'translateX(-50%)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),${dy}px) scale(${k}) rotate(-12deg)`,opacity:.2}],{duration:500,easing:'cubic-bezier(.5,0,.8,.4)'});
+  an.onfinish=()=>{g.classList.add('docked');f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump')}},
+ pend(){const m=window.__miss&&window.__miss.M,L=window.SCHOOL_MISSIONS||[];return !!(this.cur&&gEl&&!gEl.hidden)||L.some(q=>!(m&&m.done[q.id])&&!(q.skip&&q.skip()))&&!!(m&&m.on)},
+ upd(){if(this.f)this.f.classList.toggle('red',this.pend())},
+ list(tab){const m=window.__miss&&window.__miss.M,L=window.SCHOOL_MISSIONS||[],pn=this.pn;tab=tab||this.tab||'todo';this.tab=tab;
+  const todo=L.filter(q=>!(m&&m.done[q.id])&&!(q.skip&&q.skip())),done=L.filter(q=>m&&m.done[q.id]),now=gEl&&!gEl.hidden&&this.cur;
+  let h=`<h4>MISSION FOLDER</h4><div class="mft"><span data-t="todo" class="${tab=='todo'?'on':''}">To do ${todo.length+(now&&!(m&&m.on&&todo.includes(m.on))?1:0)}</span><span data-t="done" class="${tab=='done'?'on':''}">Done ${done.length}</span></div>`;
+  if(tab=='todo'){if(now){const on=m&&m.on,tot=on&&on.steps?on.steps.length:0,st=on?Math.max(0,m.step):0;h+=`<button data-now="1"><b>${esc(this.cur.tag)}</b>${esc(this.cur.t||'')}${tot?`<small>Step ${Math.min(st+1,tot)} / ${tot}</small><div class="mfbar"><i style="width:${Math.round(100*st/tot)}%"></i></div>`:''}</button>`}
+    for(const q of todo){if(m&&m.on===q)continue;const g=q.steps&&q.steps[0]&&q.steps[0].goal;h+=`<button disabled><b>${esc(q.tag||q.id)}</b>${esc(g||'')}</button>`}
+    if(h.indexOf('<button')<0)h+='<small style="color:#aab3cc">No missions right now</small>'}
+  else{for(const q of done)h+=`<button class="dn" disabled><b>✓ ${esc(q.tag||q.id)}</b><small>Done</small></button>`;if(!done.length)h+='<small style="color:#aab3cc">Nothing finished yet</small>'}
+  pn.innerHTML=h;for(const t of pn.querySelectorAll('.mft span'))t.addEventListener('click',()=>this.list(t.dataset.t));
+  const n=pn.querySelector('[data-now]');if(n)n.addEventListener('click',()=>{pn.hidden=true;if(gEl){gEl.classList.remove('docked');gEl.animate([{transform:'translateX(-50%) scale(.3)',opacity:0},{transform:'translateX(-50%)',opacity:1}],{duration:300})}})}};
+setTimeout(()=>MF.build(),0);
+const TALK=window.TALK={on:false,picks:[],spkEnd:0,get speaking(){return performance.now()<this.spkEnd},trLink,open,close,goal,say:t=>answer(t,false),match,get state(){return cur?{i:cur.i,me:!!(cur.step&&cur.step.me)}:null}};
 })();

@@ -8,7 +8,7 @@ const BASE=(process.argv[2]||'http://127.0.0.1:8802/').replace(/\/?$/,'/');
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const open=async(path)=>{
-    const ctx=await b.newContext({viewport:{width:1000,height:580}});const p=await ctx.newPage();
+    const ctx=await b.newContext({viewport:{width:1000,height:580}});const p=await ctx.newPage();await ctx.addInitScript(()=>{try{localStorage.setItem('ns-welcomed','1');localStorage.setItem('ca-player',JSON.stringify({char:'jamie',pid:'qa0',name:'ClaudeTest',sent:1}))}catch(e){}});   // 첫 접속 픽시 인사 건너뜀, 닉네임 ClaudeTest(2026-12-16 dev1 로그인 뒤)
     const errs=[],miss=[];
     p.on('pageerror',e=>errs.push(e.message));
     p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(BASE))miss.push(r.status()+' '+r.url().slice(BASE.length))});

@@ -4,7 +4,7 @@
    - landmark(lm,b,X): 명소 건물에 붙이는 모양 (새해 공, 다코타 지붕·탑, 성당 첨탑·장미창, 메트라이프 타워, 헬름슬리 지붕, 그랜드 센트럴 정면, 월도프 쌍둥이 지붕, 세인트 바트 돔, 콜럼버스 서클 쌍둥이 유리 탑, 크라이슬러 왕관, 공공도서관 정면·사자·분수). city.js landmarks의 ball·dakota·cathedral·metlife·helmsley·gct
    - afterLandmarks(X): 명소를 다 만든 뒤 한 번 (링컨센터 광장 분수, 애플 큐브, 퓰리처 분수, 록펠러 스케이트장, 콜럼버스 서클 기념탑·지구본·메인 기념비. landmarks의 fountain·apple·pulitzer·rink·ccircle·ccGlobe·maine) */
 window.CITY_X=(()=>{
-const CX={};
+const CX={};Object.defineProperty(CX,'part',{set(f){(CX.cityParts||(CX.cityParts=[])).push(f)}});   // CX.part=f: 엔진이 첫 화면 뒤 도시 만들기 줄에서 하나씩 부르는 명소 조각(2026-12-16 FD2, 학교·실내 걷기는 afterLandmarks로 바로)
 // 다코타: 노란 벽돌에 창이 촘촘한 벽
 let _dak=null;const dakotaMat=X=>_dak||(_dak=(()=>{const m=X.windowMat('#b89a62',X.WARM,.45,31);m.color.setHex(0xe2cfa4);return m})());
 let _gct=null;const gctMat=()=>_gct||(_gct=new THREE.MeshLambertMaterial({color:0xcdb98c,emissive:0x2a2418}));   // 그랜드 센트럴 크림색 돌
@@ -177,7 +177,7 @@ CX.landmark=(lm,b,X)=>{
         add(new THREE.ConeGeometry(.7,4.5,8),jet,qx,3.2,qz)}}
 };
 // 링컨센터 광장 분수
-CX.afterLandmarks=X=>{
+CX.part=X=>{
 for(const lm of X.LANDMARKS){
     if(lm.ccircle){const cx=lm.x,cz=lm.z,stone=new THREE.MeshLambertMaterial({color:0xd9d1c0,emissive:0x2a2620}),wt=new THREE.MeshPhongMaterial({color:0x6fb8ff,emissive:0x1a4a80,specular:0xffffff,shininess:120});   // 콜럼버스 서클 한가운데: 화강암 기둥 + 하얀 조각상 + 둥근 분수 + 벤치·나무
       const ring=new THREE.Mesh(new THREE.RingGeometry(9,17,40).rotateX(-Math.PI/2),wt);ring.position.set(cx,.35,cz);X.scene.add(ring);
@@ -361,12 +361,13 @@ function drawStrip(x,W,H,d,k){const cc=d[3]?['#0a0618','#0a0618']:TSC[(k+3)%TSC.
   [...t].forEach((ch,i)=>x.fillText(ch,W/2,H*.07+s*.5+i*(H*.86/t.length)));x.shadowBlur=0}
 function drawTick(x,W,H){x.shadowBlur=0;x.fillStyle='#06070d';x.fillRect(0,0,W,H);x.textBaseline='middle';x.textAlign='left';const parts=[['▸ ',OS,'#ffd23f'],['LIVE NOW  ',OS,'#ffd23f'],['▸ ',OS,'#ff4fd8'],['Broadway tonight  ',PF,'#fff'],['▸ ',OS,'#36c8ff'],['NYC 24H  ',BB,'#36c8ff'],['▸ ',OS,'#ffd23f'],['Jazz Night  ',PC,'#ffd23f'],['▸ ',OS,'#ff6a3a'],['BREAKING NEWS  ',MS9,'#ff6a3a']];
   let px=0;while(px<W)for(const [t,f,c] of parts){x.font=fontOf(f,H*.62);x.fillStyle=c;x.fillText(t,px,H*.54);px+=x.measureText(t).width}}
-let _ads=null;const tsAds=X=>_ads||(_ads=(()=>{const all=[],mk=(w,h,fn,d,k,ar)=>{const [c,x]=X.cnv(w,h);fn(x,w,h,d,k);const t=new THREE.CanvasTexture(c);t.anisotropy=X.aniso;const m=new THREE.MeshBasicMaterial({map:t});if(ar)m.userData.ar=ar;all.push([x,w,h,fn,d,k,t]);return m};
+let _ads=null;const tsAds=X=>_ads||(_ads=(()=>{const all=[],mk=(w,h,fn,d,k,ar)=>{const [c,x]=X.cnv(w,h);x.fillStyle='#0a0618';x.fillRect(0,0,w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=X.aniso;const m=new THREE.MeshBasicMaterial({map:t});if(ar)m.userData.ar=ar;all.push([x,w,h,fn,d,k,t]);return m};
   const big=TSD.map((d,k)=>mk(512,320,drawCard,d,k,1.6)),tall=TSD.slice(0,8).map((d,k)=>mk(320,480,drawCard,TSD[(k+3)%TSD.length],k+3,320/480));
   const strip=TSS.map((d,k)=>{const m=mk(128,512,drawStrip,d,k);m.map.wrapT=THREE.RepeatWrapping;m.userData.vr=.25;return m});
   const tick=mk(2048,64,drawTick);tick.map.wrapS=THREE.RepeatWrapping;
-  try{const go=()=>Promise.all(TSF_LOAD.map(f=>document.fonts.load(f,'ABCabc').then(r=>r.length).catch(()=>0))).then(n=>{for(const [x,w,h,fn,d,k,t] of all){fn(x,w,h,d,k);t.needsUpdate=true}window.__tsqFonts=n.filter(v=>v>0).length});   // 글꼴 목록(CSS)을 받은 뒤에 글꼴을 불러야 실제로 받음
-    const l=document.createElement('link');l.rel='stylesheet';l.href=TSF_URL;l.onload=go;l.onerror=()=>{window.__tsqFonts=0};document.head.appendChild(l)}catch(e){}
+  try{const draw=n=>{let i=0;const step=()=>{const t0=performance.now();while(i<all.length&&performance.now()-t0<6){const [x,w,h,fn,d,k,t]=all[i++];fn(x,w,h,d,k);t.needsUpdate=true}if(i<all.length)setTimeout(step,16);else window.__tsqFonts=n}; step()},   // 처음엔 바탕만 칠해 두고, 글꼴이 오면(못 받으면 기본 글꼴로) 한 장면에 6ms씩 나눠 그림(2026-12-16 FD2: 예전엔 두 번 그려 0.12초+0.12초 멈칫)
+      go=()=>Promise.all(TSF_LOAD.map(f=>document.fonts.load(f,'ABCabc').then(r=>r.length).catch(()=>0))).then(n=>draw(n.filter(v=>v>0).length));   // 글꼴 목록(CSS)을 받은 뒤에 글꼴을 불러야 실제로 받음
+    const l=document.createElement('link');l.rel='stylesheet';l.href=TSF_URL;l.onload=go;l.onerror=()=>draw(0);document.head.appendChild(l)}catch(e){for(const [x,w,h,fn,d,k,t] of all){fn(x,w,h,d,k);t.needsUpdate=true}}
   return {big,tall,strip,tick,tt:tick.map}})());
 const adFor=(A,w,h)=>{const a=w/h;return a<1.05?A.tall[Math.floor(Math.random()*A.tall.length)]:A.big[Math.floor(Math.random()*A.big.length)]};   // 화면 비율에 맞는 그림
 const crop=(g,m,a)=>{const ta=m.userData.ar,uv=g.attributes.uv;if(m.userData.vr){const r=Math.max(1,Math.round(m.userData.vr/a));for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*r);return}if(!ta)return;   // 그림이 늘어나지 않게 가운데를 잘라 씀
@@ -413,7 +414,8 @@ const otsBase=X=>{const b=OTSB;if(!b)return;const [x0,z0,x1,z1]=b.bb,cx=(x0+x1)/
   window.__otsBase=[bx,bz,w,d]};
 const tsPlane=(X,col,o,add)=>{const m=new THREE.MeshBasicMaterial({map:X.texGlow,color:col,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});NIGHT.op.push([m,o]);return m};
 let _fade=null;const fadeTex=X=>_fade||(_fade=(()=>{const [c,x]=X.cnv(16,128),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,16,128);return new THREE.CanvasTexture(c)})());
-{const A1=CX.afterLandmarks;CX.afterLandmarks=X=>{A1&&A1(X);const T=X.TSQ;if(T.none)return;const pick=X.pick,rr=X.rr;
+{const A1=CX.afterCity;CX.afterCity=X=>{A1&&A1(X);const T=X.TSQ;   // afterCity: 엔진이 건물(genBld, CX.tsqFace가 TSF를 채움)을 다 만든 뒤 부름(2026-12-16 도시 만들기 미루기)
+ if(T.none)return;const pick=X.pick,rr=X.rr;
   const ground=(m,w,l,x,z,ry,y)=>{const g=new THREE.PlaneGeometry(w,l).rotateX(-Math.PI/2);tsAdd(m,g,M4(x,y||.19,z,ry))};
   // ① 밤 바닥 빛
   const pink=tsPlane(X,0xff4fb0,.55),blue=tsPlane(X,0x36c8ff,.55),white=tsPlane(X,0xfff0d8,.4),str=TSC.map(c=>{const m=new THREE.MeshBasicMaterial({map:fadeTex(X),color:new THREE.Color(c[0]),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});NIGHT.op.push([m,.16]);return m});
@@ -460,7 +462,7 @@ let _fade=null;const fadeTex=X=>_fade||(_fade=(()=>{const [c,x]=X.cnv(16,128),g=
 
 /* ---- 2026-12-09 LOVE 조각(시안 docs/mockups/ny_love.png, 사용자 선택: 3안 밤 조명 + 사진 찍는 사람, 4안 1.3배 크기) ----
    실제: 로버트 인디애나 LOVE, 6번가·55번가 남동 모퉁이(2000~2019), 3.66×3.66×0.9m, 앞면 빨강·안쪽 파랑, 검은 받침. 여기선 1.3배(4.76m). 6번가(서쪽)를 봄 */
-{const A2=CX.afterLandmarks;CX.afterLandmarks=X=>{A2&&A2(X);
+{const A2=null;CX.part=X=>{A2&&A2(X);
   let fx=134,fz=-336;const ok=(x,z)=>!X.inBuilding(x,z,3.6)&&X.roadD(x,z)<-2.9;
   if(!ok(fx,fz)){let bd=1e9;for(let a=0;a<24;a++)for(const r of [2,4,6,8,10,13,16]){const x=134+Math.cos(a/24*6.28)*r,z=-336+Math.sin(a/24*6.28)*r;if(ok(x,z)&&r<bd){bd=r;fx=x;fz=z}}}
   window.__love={x:fx,z:fz};
@@ -532,7 +534,7 @@ const UNF={flags:null};window.__unf=UNF;
   if(BPK.sk){BPK.t+=dt;for(const s of BPK.sk){const a=s.a0+BPK.t*s.v;s.o.position.set(BPK.rx+Math.cos(a)*s.r*1.6,0,BPK.rz+Math.sin(a)*s.r);s.o.rotation.y=-a+(s.v>0?Math.PI:0)}}
 }}
 const BPK={car:null,sk:null,t:0};
-{const A3=CX.afterLandmarks;CX.afterLandmarks=X=>{A3&&A3(X);
+{const A3=null;CX.part=X=>{A3&&A3(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   for(const lm of X.LANDMARKS){
   /* ① 엠파이어 스테이트 */
@@ -653,7 +655,7 @@ CX.walkX1=z=>z>RV.z0&&z<RV.z1?RV.x1-.6:null;
   if(RV.tram){RV.tramT+=dt;const P=RV.tram.path,L=RV.tram.len,per=L/7,u=(RV.tramT%(per*2+40))-20;let d=Math.max(0,Math.min(per,u<per+20?u:per*2+20-u))/per*L;   // 양 끝에서 20초 쉼
     for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);if(d<=l||i===P.length-2){const f=Math.min(1,d/l);RV.tram.car.position.set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f-4,a[2]+(b[2]-a[2])*f);break}d-=l}}
 }}
-{const A4=CX.afterLandmarks;CX.afterLandmarks=X=>{A4&&A4(X);
+{const A4=null;CX.part=X=>{A4&&A4(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   const far=(col,f,extra)=>{const m=new THREE.MeshLambertMaterial(Object.assign({color:col,fog:false},extra||{}));HAZE.push([m,new THREE.Color(col),f]);return m};
   const B=(w,h,d,x,y,z,ry)=>[new THREE.BoxGeometry(w,h,d),M4(x,y,z,ry)];
@@ -764,7 +766,7 @@ const momaPedDraw=T=>{const C=MOMA.ped;MOMA.q.forEach((q,i)=>{const w=Math.sin(T
   C.put(i,q.x,.12,q.z,q.h+w,q.sc,{nod:q.phone?.35:0,lL:.04,lR:-.04,aL:q.phone?-.55:0,zL:q.phone?.38:.06,aR:q.phone?-.55:q.hand?-.2:0,zR:q.phone?-.38:q.hand?-.12:-.06})});C.flush()};
 {const T0=CX.tick;CX.tick=(dt,T)=>{T0&&T0(dt,T);if(MOMA.q&&!MOMA.ped)momaPeds();if(MOMA.ped)momaPedDraw(MOMA.t=(MOMA.t||0)+(dt||0));if(MOMA.av)MOMA.av.material.opacity=MOMA.av.userData.on?(Math.sin(T*3)>0?.95:.15):0}}
 {const E1=CX.env;CX.env=(k,h)=>{E1&&E1(k,h);if(MOMA.av)MOMA.av.userData.on=k.win>.35}}
-{const A5=CX.afterLandmarks;CX.afterLandmarks=X=>{A5&&A5(X);
+{const A5=null;CX.part=X=>{A5&&A5(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   const L=k=>X.LANDMARKS.find(l=>l[k]&&l.b);const mo=L('moma'),gw=L('gws'),w5=L('w53');window.__moma={moma:!!mo,gws:!!gw,w53:!!w5,mtw:!!L('mtw')};
   const g=new THREE.Group(),FZ=-201.95;
@@ -803,7 +805,7 @@ const riMat=()=>RI.m||(RI.m=momaTex((x,y,W,H)=>{x.fillStyle='#a8927c';x.fillRect
   for(let r=0;r<15;r++)for(let c=0;c<8;c++){const px=c*32+10,py=r*fh+3;x.fillStyle='#4f79a8';x.fillRect(px,py,13,fh*.62);x.fillStyle='#8e4a34';x.fillRect(px,py+fh*.62,13,fh*.3);x.fillStyle='#9c7a5c';x.fillRect(px+13,py,2,fh);
     if(Math.random()<.38){y.fillStyle='#ffd890';y.fillRect(px,py,13,fh*.62)}}}));
 {const w1=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.resinn){if(lm.b)lm.b.noShop=1;return riMat()}return w1(lm,X)}}
-{const A6=CX.afterLandmarks;CX.afterLandmarks=X=>{A6&&A6(X);
+{const A6=null;CX.part=X=>{A6&&A6(X);
   const lm=X.LANDMARKS.find(l=>l.resinn&&l.b);window.__resinn=!!lm;if(!lm)return;
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   const [x0,z0,x1,z1]=lm.b.bb,h=lm.b.h,cx=(x0+x1)/2,cz=(z0+z1)/2,D=z1-z0,FX=x1,g=new THREE.Group();
@@ -841,7 +843,7 @@ const nytCorner=()=>BN.c||(BN.c=momaTex((x,y,W,H)=>{x.fillStyle='#7f95a8';x.fill
   x.strokeStyle='#5c6672';x.lineWidth=4;x.beginPath();for(let r=0;r<H;r+=64)for(let c=0;c<W;c+=48){x.moveTo(c,r);x.lineTo(c+48,r+64);x.moveTo(c+48,r);x.lineTo(c,r+64);x.moveTo(c,r);x.lineTo(c+48,r)}x.stroke();},0xffe3a8));
 const facePlane=(w,h,mat,u0)=>{const g=new THREE.PlaneGeometry(w,h),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(u0||0)+uv.getX(i)*w/32,uv.getY(i)*h/48);return new THREE.Mesh(g,mat)};
 {const w2=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.boa||lm.nyt){if(lm.b)lm.b.noShop=1;return lm.boa?boaMat():nytMat()}return w2(lm,X)}}
-{const A7=CX.afterLandmarks;CX.afterLandmarks=X=>{A7&&A7(X);
+{const A7=null;CX.part=X=>{A7&&A7(X);
   const add=(g,m,x,y,z,par)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);(par||X.scene).add(o);return o};
   // ---------- 뱅크 오브 아메리카 타워 ----------
   {const lm=X.LANDMARKS.find(l=>l.boa&&l.b);window.__boa=!!lm;if(lm){
@@ -895,7 +897,7 @@ const rockMat=()=>BN.r||(BN.r=momaTex((x,y,W,H)=>{x.fillStyle='#ddd5c4';x.fillRe
   for(let c=0;c<W;c+=13){x.fillStyle='#5c6470';x.fillRect(c+4,0,5,H);x.fillStyle='#ece6d8';x.fillRect(c+1,0,2,H);
     for(let r=0;r<H;r+=30){x.fillStyle='#cfc6b2';x.fillRect(c+4,r+22,5,8);if(Math.random()<.3){y.fillStyle='#ffe0a0';y.fillRect(c+4,r+2,5,19)}}}},0xffe0a8));
 {const w3=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.rock30){if(lm.b)lm.b.noShop=1;return rockMat()}return w3(lm,X)}}
-{const A8=CX.afterLandmarks;CX.afterLandmarks=X=>{A8&&A8(X);
+{const A8=null;CX.part=X=>{A8&&A8(X);
   const lm=X.LANDMARKS.find(l=>l.rock30&&l.b);window.__rock30=!!lm;if(!lm)return;
   const g=new THREE.Group(),P0=lm.b.h,add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
   const [bx0,bz0,bx1,bz1]=lm.b.bb,CZ=(bz0+bz1)/2,XE=bx1-5;
@@ -927,7 +929,7 @@ const rockMat=()=>BN.r||(BN.r=momaTex((x,y,W,H)=>{x.fillStyle='#ddd5c4';x.fillRe
    6번 애비뉴 서쪽 37~38번가 모퉁이(실제 버거 체인 자리, 이름은 지어냄). 지도 남쪽 끝 38번가 바로 밖 4층 건물(지도 2446번 등) 북쪽 면(38번가 쪽)과
    동쪽 면(6번 애비뉴 쪽) 1층에: 어두운 간판 띠 + 빨간 FIVE LADIES, 통유리 안 빨강·흰 체크무늬·OPEN 네온, 문 위 빨간 차양.
    밤: 간판·가게 안이 빛나고 보도에 불빛. 가게 앞 줄 선 손님 4명(MoMA 줄과 같은 사람 모양), 한 명은 체크무늬 종이봉투 */
-{const A9=CX.afterLandmarks;CX.afterLandmarks=X=>{A9&&A9(X);
+{const A9=null;CX.part=X=>{A9&&A9(X);
   const XE=103,ZN=1017,X0=85.5,g=new THREE.Group(),add=(geo,m,x,y,z,ry)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.y=ry||0;g.add(o);return o};
   if(!X.inBuilding(94,1020,.1)){window.__fl=0;return}window.__fl=1;
   // 간판
@@ -962,7 +964,7 @@ const rockMat=()=>BN.r||(BN.r=momaTex((x,y,W,H)=>{x.fillStyle='#ddd5c4';x.fillRe
 const ovMat=()=>BN.v||(BN.v=momaTex((x,y,W,H)=>{const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#7c8798');g.addColorStop(.5,'#9aa6b6');g.addColorStop(1,'#76808f');x.fillStyle=g;x.fillRect(0,0,W,H);
   for(let r=0;r<H;r+=32){x.fillStyle='#d6bfa2';x.fillRect(0,r,W,5);for(let c=0;c<W;c+=16){x.fillStyle='rgba(40,48,62,.35)';x.fillRect(c,r+5,1.5,27);if(Math.random()<.45){y.fillStyle=Math.random()<.3?'#fff2cc':'#f0c070';y.fillRect(c+2,r+7,12,22)}}}},0xffe0a8));
 {const w4=CX.lmWall;CX.lmWall=(lm,X)=>{if(lm.ov){if(lm.b)lm.b.noShop=1;return ovMat()}return w4(lm,X)}}
-{const A11=CX.afterLandmarks;CX.afterLandmarks=X=>{A11&&A11(X);
+{const A11=null;CX.part=X=>{A11&&A11(X);
   const lm=X.LANDMARKS.find(l=>l.ov&&l.b);window.__ov=!!lm;if(!lm)return;
   const [x0,z0,x1,z1]=lm.b.bb,P0=lm.b.h,cx=(x0+x1)/2,cz=(z0+z1)/2,g=new THREE.Group(),wm=ovMat(),
     add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o},roof=new THREE.MeshLambertMaterial({color:0x8a919c});
@@ -992,7 +994,7 @@ const ovMat=()=>BN.v||(BN.v=momaTex((x,y,W,H)=>{const g=x.createLinearGradient(0
 /* ---- 2026-12-10 42가–브라이언트 파크역 입구(맨해튼12, 사용자 선택 2 "실제 위치에 역 입구") ----
    실제: 6번 애비뉴·40번가 네 모퉁이 계단(북서는 건물 안이라 뺌) + 6번 애비뉴 서쪽 39~40번가 사이 엘리베이터(레지던스 인 바로 북쪽).
    모양은 엔진 지하철 입구와 같은 초록 난간·초록 둥근 등. 엘리베이터는 같은 초록 틀의 유리 상자 */
-{const A10=CX.afterLandmarks;CX.afterLandmarks=X=>{A10&&A10(X);
+{const A10=null;CX.part=X=>{A10&&A10(X);
   const g=new THREE.Group(),add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
   const sub=new THREE.MeshLambertMaterial({color:0x1f6b45,emissive:0x06180f}),globe=new THREE.MeshBasicMaterial({color:0xa8ffc0}),hole=new THREE.MeshLambertMaterial({color:0x0c0a10});
   let n=0;
@@ -1018,13 +1020,14 @@ const WIN={},wiLW=(e,u,s)=>[e.x+u*e.nz-s*e.nx,e.z-u*e.nx-s*e.nz],wiLH=(e,du,ds)=
 const wiQuads=qs=>{const p=[],n=[],a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();   // 네 점(u,y,s) 판 여러 장 → 모양 하나
   for(const q of qs){const v=q.map(t=>new THREE.Vector3(t[0],t[1],-t[2]));a.subVectors(v[1],v[0]);b.subVectors(v[2],v[0]);c.crossVectors(a,b).normalize();for(const i of [0,1,2,0,2,3]){p.push(v[i].x,v[i].y,v[i].z);n.push(c.x,c.y,c.z)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));return g};
-const wiCrowd=(X,n,seed)=>{const CR=X.pedCrowd&&X.pedCrowd(n);if(!CR)return null;let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;   // 길 행인과 같은 생김새(X.pedCrowd), 자세는 여기서 씀
-  for(let i=0;i<n;i++)CR.look(i,rnd);CR.done();const ms=CR.M;for(const k in ms)ms[k].renderOrder=-.8;   // -0.8: 벽 가림 판보다 먼저 그려야 문 밖에서 보임
+const wiCrowd=(X,n,seed,f)=>{const CR=X.pedCrowd&&X.pedCrowd(n,f?{plain:1}:{});if(!CR)return null;let sd=seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;   // 길 행인과 같은 생김새(X.pedCrowd), 자세는 여기서 씀. f(i,L,PB): 생김새 직접 정하기
+  for(let i=0;i<n;i++)CR.look(i,rnd,f&&((L,P)=>f(i,L,P)));CR.done();const ms=CR.M;for(const k in ms)ms[k].renderOrder=-.8;   // -0.8: 벽 가림 판보다 먼저 그려야 문 밖에서 보임
   const O=new THREE.Object3D(),C=new THREE.Object3D(),M=new THREE.Matrix4();
   const put=(i,x,z,h,sw,sit,y0)=>{O.position.set(x,(sit?-.39:0)+(y0||0),z);O.rotation.set(0,h,0);O.updateMatrix();const part=(m,px,py,rx)=>{C.position.set(px,py,0);C.rotation.set(rx,0,0);C.updateMatrix();M.multiplyMatrices(O.matrix,C.matrix);m.setMatrixAt(i,M)};
     part(ms.torso,0,.86,0);part(ms.head,0,1.62,0);if(sit){part(ms.legL,-.1,.86,-1.45);part(ms.legR,.1,.86,-1.45);part(ms.armL,-.29,1.44,-.45);part(ms.armR,.29,1.44,-.45)}
     else{part(ms.legL,-.1,.86,sw);part(ms.legR,.1,.86,-sw);part(ms.armL,-.29,1.44,-sw*.8);part(ms.armR,.29,1.44,sw*.8)}};
   let vis=true;return {rnd,put,show:v=>{if(v===vis)return;vis=v;for(const k in ms)ms[k].visible=v},flush:()=>{for(const k in ms)ms[k].instanceMatrix.needsUpdate=true}}};
+const wiStu=(X,n,seed)=>(X.stuCrowd&&X.stuCrowd(n,seed))||wiCrowd(X,n,seed);   // 학교 학생: 학생 조연 모델(index.html stuCrowd, 2026-12-15 학생들2). 못 쓰면(?stu=0·?kay=0) 예전 행인 모양
 const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
 {const A7=CX.afterLandmarks;CX.afterLandmarks=X=>{A7&&A7(X);if(!X.walkIn)return;WIN.X=X;
   /* ===== 레지던스 인 로비 + 조식실 ===== */
@@ -1122,6 +1125,10 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
         if(L<.3){q.p=[q.t[0],q.t[1]];const b=[q.p[0],q.p[1]];q.t=(()=>{for(let k=0;k<12;k++){const c=[-28+P.rnd()*66,16+P.rnd()*33];const dd=Math.max(0,Math.min(1,((0-b[0])*(c[0]-b[0])+(32.5-b[1])*(c[1]-b[1]))/(((c[0]-b[0])**2+(c[1]-b[1])**2)||1)));if(Math.hypot(b[0]+(c[0]-b[0])*dd,b[1]+(c[1]-b[1])*dd-32.5)>3.8)return c}return b})();if(P.rnd()<.2)q.wait=2+P.rnd()*5}
         else{const st=Math.min(L,q.sp*dt);q.p[0]+=du/L*st;q.p[1]+=ds/L*st;q.h=wiLH(e,du,ds);q.ph+=dt*q.sp*4.2;sw=Math.sin(q.ph)*.55}}
       const [x,z]=wiLW(e,q.p[0],q.p[1]);P.put(i,x,z,q.h,sw,0)});P.flush()}}}
+/* 학교 실내 재질(2026-12-15 미고4, 사용자 "복도가 왜 이리 어둡나요"): 햇빛·하늘빛은 절반만 받고(낮에 하얗게 뜨지 않게), 형광등 빛(꼭짓점 빛색 emi)은 WIN.schL배.
+   밤에는 해가 없어 벽·바닥이 꺼멓게 보였다 → 시각에 따라 schL을 낮 1.5 ~ 밤 2.1로(아래 학교 tick) */
+const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.setScalar(.5);m.onBeforeCompile=s=>{m0.onBeforeCompile(s);s.uniforms.uSchL=WIN.schL;
+  s.fragmentShader=s.fragmentShader.replace('varying vec3 vEmi;','varying vec3 vEmi;uniform float uSchL;').replace('vec3 totalEmissiveRadiance = vEmi;','vec3 totalEmissiveRadiance = vEmi*uSchL;')};m.customProgramCacheKey=()=>'school-emi';return m};
 /* ---- 2026-12-15 엘리스 하트먼 고등학교 안 걷기(시안 A, 사용자 선택). 46번가 정면 빨간 문 → 0 로비(경비 책상·트로피장·WELCOME 현판·바닥 학교 문장)
    → 1 사물함 복도(양쪽 파란 사물함) → 2 교실 101(책상 줄·화이트보드·성조기·시계·창) / 3 카페테리아(긴 탁자·급식대·자판기) / 4 옆 통로(사물함·게시판) → 5 강당(빨간 의자 휘어진 줄·무대·커튼)
    좌표: u = -(x-21.25)(서쪽 +), s = z-372.03(안쪽). 가운데 뒤 빈 마당(u -8.65~1.05, s 16.9~29.9)은 비움. 기록 docs/HANDOFF.md '학교 작업' */
@@ -1217,7 +1224,7 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       for(let r=10.6,row=0;r<17;r+=1.05,row++){const n=Math.floor(r*1.1/.58);for(let i=-n;i<=n;i++){const t=i*.58/r,u=11.5+r*Math.sin(t),s=40-r*Math.cos(t);if(u<5.4||u>18||Math.abs(u-11.5)<.7||s<22.6)continue;seat(u,s,-t)}}
     }});
   /* ---- 2층(엔진 walkIn y 4.6) + 계단. 계단 길(u -6.5~0.8, s 13.25~15.55)은 CX.groundY가 비탈 높이를 주고, 위·아래 끝에서 층(SCH.fl)을 바꾼다 ---- */
-  for(const me of SG.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi){const m=me.material.clone();m.onBeforeCompile=me.material.onBeforeCompile;m.color.setScalar(.5);me.material=m}   // 실내라 햇빛·하늘빛을 절반만(낮에 바닥·벽이 하얗게 뜨지 않게), 빛색(emi)은 그대로
+  for(const me of SG.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi)me.material=wiSchMat(me.material)   // 실내라 햇빛·하늘빛을 절반만(낮에 바닥·벽이 하얗게 뜨지 않게), 빛색(emi)은 그대로
   const HALL={wall:0xd6d0bc,wallE:0x38352c,floor:0xa49c88,floorE:0x302e26},CLS={wall:0xdcd6c2,wallE:0x3a372c,floor:0xa8875a,floorE:0x302414},LAB={wall:0xd8e0dc,wallE:0x343a38,floor:0xb8bcb8,floorE:0x303432},ART={wall:0xf0ecdc,wallE:0x3c3a32,floor:0xa49a88,floorE:0x302c26};
   const books=wiTex(256,128,(x,W,H)=>{x.fillStyle='#4a3018';x.fillRect(0,0,W,H);const C=['#a4161c','#1f5fbf','#2a7a3a','#d8a020','#5a2a7a','#e8e0d0','#222','#c05a20'];for(let r=0;r<3;r++){x.fillStyle='#2a1a0a';x.fillRect(0,r*H/3+H/3-4,W,4);for(let u=2;u<W-6;){const bw=5+((u*7+r*13)%7);x.fillStyle=C[(u+r*3)%8];x.fillRect(u,r*H/3+6+((u*3)%7),bw,H/3-12-((u*3)%7));u+=bw+1}}});
   const desks=(A,sg,cs)=>{const {bx}=A;for(const s of [1.3,2.7,4.1])for(const d of [1.6,3.2,4.8,6.4,8]){const u=sg*(6+d);bx(u,.72,s,.46,.04,.62,0xd8c49a,0x2a2214,1);bx(u,.36,s,.06,.7,.06,0x666666);bx(u-sg*.55,.43,s,.4,.04,.42,cs,0x0c1a30,1);bx(u-sg*.76,.66,s,.04,.4,.42,cs,0x0c1a30);bx(u-sg*.55,.21,s,.05,.42,.05,0x666666)}};
@@ -1255,29 +1262,31 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
       /* 계단 위(4): 비탈이 아닌 빈 곳은 막음 */
       block(-6.5,1.2,10,13.2);block(-6.5,1.2,15.6,16.6);
     }});
-  for(const me of SG2.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi){const m=me.material.clone();m.onBeforeCompile=me.material.onBeforeCompile;m.color.setScalar(.5);me.material=m}
+  for(const me of SG2.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi)me.material=wiSchMat(me.material)
   WIN.sc1=window.__wi.find(q=>q.name==='school');WIN.sc2=window.__wi.find(q=>q.name==='school2');
-  WIN.scMk=()=>{const P=wiCrowd(X,16,31);if(!P)return;WIN.scP=P;const H=(du,ds)=>wiLH(e,du,ds);
-    for(const [i,u,s,h,sit] of [[0,3.4,3.2,H(-1,0),0],[1,-8,6.95,H(0,-1),0],[2,-7.3,7.4,H(-1,0),0],[3,13,9.1,H(0,1),0],[4,-16.55,14.3,H(1,0),1],[5,-15.25,15.6,H(-1,0),1],[6,-11.05,21.2,H(-1,0),1],[7,10.4,14.35,H(0,1),1],[8,14,12.75,H(0,1),1],[9,12.2,16.0,H(0,1),1]]){const [x,z]=wiLW(e,u,s);P.put(i,x,z,h,0,sit)}P.flush();
-    WIN.scW=[];for(let i=10;i<16;i++)WIN.scW.push({i,u:-15+P.rnd()*30,s:i%2?7.95:8.5,t:-16+P.rnd()*32,sp:.9+P.rnd()*.5,ph:P.rnd()*6,wait:0,h:0});   // 복도를 걷는 학생 6
-    const P2=wiCrowd(X,5,47);if(P2){WIN.scP2=P2;for(const [i,u,s,h,sit] of [[0,-3.4,2.25,H(1,0),1],[1,1.4,3.75,H(1,0),1],[2,10.6,12.3,H(0,1),0],[3,14.2,15.5,H(0,1),0],[4,-15.3,18.0,H(0,1),0]]){const [x,z]=wiLW(e,u,s);P2.put(i,x,z,h,0,sit,4.6)}P2.flush()}};   // 2층: 도서관 2(앉음)·과학실 2·미술실 1
+  WIN.scMk=()=>{const P=wiStu(X,20,31);if(!P)return;WIN.scP=P;const H=(du,ds)=>wiLH(e,du,ds);
+    WIN.scStand=[];for(const [i,u,s,h,sit] of [[0,3.4,3.2,H(-1,0),0],[1,-8,6.95,H(0,-1),0],[2,-7.3,7.4,H(-1,0),0],[3,13,9.1,H(0,1),0],[4,-16.55,14.3,H(1,0),1],[5,-15.25,15.6,H(-1,0),1],[6,-11.05,21.2,H(-1,0),1],[7,10.4,14.35,H(0,1),1],[8,14,12.75,H(0,1),1],[9,12.2,16.0,H(0,1),1]]){const [x,z]=wiLW(e,u,s);P.put(i,x,z,h,0,sit);if(i>=1&&i<=3&&P.S)WIN.scStand.push({i,u,s,h,st:0})}P.flush();   // 복도에 서 있는 1~3번은 모델을 받으면 교실 문에서 걸어 나와 자리에 섬(아래 걷는 학생 tick)
+    WIN.scW=[];for(let i=10;i<20;i++){const ln=7.1+P.rnd()*1.9;WIN.scW.push({i,u:-15+P.rnd()*30,s:ln,ln,ls:ln,t:-16+P.rnd()*32,sp:.75+P.rnd()*.7,v:0,wait:P.rnd()*2,h:wiLH(e,P.rnd()<.5?1:-1,0),lh:null,blk:0,nx:2+P.rnd()*6})}   // 복도를 걷는 학생 최대 10(각자 속도·줄이 다름). 몇 명이 나와 있을지는 아래 WIN.scDen
+    const P2=wiStu(X,5,47);if(P2){WIN.scP2=P2;for(const [i,u,s,h,sit] of [[0,-3.4,2.25,H(1,0),1],[1,1.4,3.75,H(1,0),1],[2,10.6,12.3,H(0,1),0],[3,14.2,15.5,H(0,1),0],[4,-15.3,18.0,H(0,1),0]]){const [x,z]=wiLW(e,u,s);P2.put(i,x,z,h,0,sit,4.6)}P2.flush()}};   // 2층: 도서관 2(앉음)·과학실 2·미술실 1
 }}
 {const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!X.camera)return;if(WIN.scMk){const f=WIN.scMk;WIN.scMk=null;try{f()}catch(err){console.warn('school crowd',err)}}
-  if(WIN.scP){const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
+  if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||1)*(2.1-.6*d)}   // 밤일수록 형광등을 세게. WIN.schMul 배율(미고5: 3배로 올렸다가, 어두운 건 복도가 아니라 학생이었어서 1로 되돌림)
+  if(WIN.scP){const e=WIN.sc,cp=X.camera.position,w=window.__walker,u=e.x-w.x,ss=w.z-e.z,nr=WIN.scP.S?!!(T&&T.onFoot)&&u>-20&&u<20&&ss>-.6&&ss<37:Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
-{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
+{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get walk(){return WIN.scW},get den(){return WIN.scDen},get stand(){return WIN.scStand},set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
   {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(.8-u)/7.3));return SCH.fl===2?4.6:g}}
   /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
+  CX.cityWait=()=>{const w=window.__walker;if(!w)return false;const u=21.25-w.x,s=w.z-372.03;return u>-19&&u<19&&s>2.5&&s<36};   // 학교 안 깊숙이(정문 2.5m 안쪽)면 도시를 아직 다 안 만들어도 된다(2026-12-16)
   CX.footStart=w=>{if(!WIN.sc1)return false;w.x=21.25+10;w.z=372.03+8;w.y=0;w.h=w.camYaw=-Math.PI/2;SCH.fl=1;return true};
   CX.titleCam=(t,cam)=>{const u=-14+(1-Math.cos(t*.07))*14,x=21.25-u,z=372.03+8+Math.sin(t*.23)*.35;cam.position.set(x,1.75,z);cam.lookAt(x-10,1.5+Math.sin(t*.31)*.1,z+Math.sin(t*.17)*1.2)};
   let wasIn=false;
   const NM=[['로비','사물함 복도','교실 101','카페테리아','옆 통로','강당','계단','교무실'],['도서관','2층 복도','교실 201','교실 202','과학실','계단','미술실']];
   const ITEMS=['📕 미국 역사 교과서','📗 대수 II 문제집','📓 공책 세 권','🗓️ 시간표','🖼️ 문에 붙인 사진','👟 체육복과 운동화','🍎 사과 하나','🎧 이어폰','✏️ 필통','🔑 자물쇠 번호 쪽지','🧥 후드티','🏀 농구공'];
   let hud=null,btn=null,card=null,cur=null,lastT='';
-  const mk=()=>{if(hud)return;const css=document.createElement('style');css.textContent='#schHud{position:fixed;top:96px;left:calc(50% + 26px);transform:translateX(-50%);z-index:40;pointer-events:none;background:rgba(14,26,60,.82);color:#fff;border:1.5px solid #e8c45a;border-radius:14px;padding:5px 12px;font:600 12px/1.35 system-ui,sans-serif;text-align:center;display:none;white-space:nowrap}#schHud b{color:#e8c45a;font-size:13px}'+
+  const mk=()=>{if(hud)return;const css=document.createElement('style');css.textContent='#schHud{position:fixed;top:96px;left:50%;max-width:calc(100% - 200px);box-sizing:border-box;transform:translateX(-50%);z-index:40;pointer-events:none;background:rgba(14,26,60,.82);color:#fff;border:1.5px solid #e8c45a;border-radius:14px;padding:5px 12px;font:600 12px/1.35 system-ui,sans-serif;text-align:center;display:none;white-space:normal}#schHud b{color:#e8c45a;font-size:13px}'+
       '#schBtn{position:fixed;left:50%;bottom:210px;transform:translateX(-50%);z-index:60;display:none;background:#1f5fbf;color:#fff;border:2px solid #fff;border-radius:24px;padding:10px 20px;font:800 15px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}'+
-      '#schCard{position:fixed;left:50%;top:150px;transform:translateX(-50%);z-index:70;display:none;width:min(290px,84vw);background:#fffdf6;border-radius:18px;border:3px solid #1f5fbf;box-shadow:0 10px 30px rgba(0,0,0,.45);font:500 14px/1.5 system-ui,sans-serif;color:#222;padding:14px 16px}#schCard h3{margin:0 0 2px;font-size:17px;color:#13306b}#schCard .sub{color:#777;font-size:12px;margin-bottom:8px}#schCard li{list-style:none;padding:3px 0;border-bottom:1px dashed #ddd}#schCard ul{margin:0;padding:0}#schCard button{margin-top:10px;width:100%;padding:9px;border:0;border-radius:12px;background:#13306b;color:#fff;font:700 14px system-ui,sans-serif}';
-    document.head.appendChild(css);hud=document.createElement('div');hud.id='schHud';btn=document.createElement('button');btn.id='schBtn';btn.textContent='🔓 사물함 열기';card=document.createElement('div');card.id='schCard';document.body.append(hud,btn,card);
+      '#schCard{position:fixed;left:50%;top:242px;transform:translateX(-50%);z-index:70;display:none;width:min(290px,84vw);background:#fffdf6;border-radius:18px;border:3px solid #1f5fbf;box-shadow:0 10px 30px rgba(0,0,0,.45);font:500 14px/1.5 system-ui,sans-serif;color:#222;padding:14px 16px}#schCard h3{margin:0 0 2px;font-size:17px;color:#13306b}#schCard .sub{color:#777;font-size:12px;margin-bottom:8px}#schCard li{list-style:none;padding:3px 0;border-bottom:1px dashed #ddd}#schCard ul{margin:0;padding:0}#schCard button{margin-top:10px;width:100%;padding:9px;border:0;border-radius:12px;background:#13306b;color:#fff;font:700 14px system-ui,sans-serif}';
+    document.head.appendChild(css);hud=document.createElement('div');hud.id='schHud';btn=document.createElement('button');btn.id='schBtn';btn.textContent=TX('🔓 사물함 열기');addEventListener('ns-lang',()=>{btn.textContent=TX('🔓 사물함 열기');lastT=''});card=document.createElement('div');card.id='schCard';document.body.append(hud,btn,card);
     for(const ev of ['pointerdown','touchstart','mousedown'])for(const el of [btn,card])el.addEventListener(ev,q=>q.stopPropagation());
     btn.addEventListener('click',()=>{if(cur)openL(cur)});card.addEventListener('click',q=>{if(q.target.tagName==='BUTTON')closeL()})};
   const doorTex=n=>wiTex(64,128,(x,W,H)=>{x.fillStyle='#1f5fbf';x.fillRect(0,0,W,H);x.fillStyle='#163f80';x.fillRect(0,0,W,3);x.fillRect(0,0,3,H);x.fillRect(W-3,0,3,H);for(let k=0;k<5;k++){x.fillStyle='#123a76';x.fillRect(14,12+k*7,W-28,3)}x.fillStyle='#c9ccd2';x.fillRect(W-16,62,6,22);x.fillStyle='#e8e8e8';x.fillRect(W/2-14,50,28,10);x.fillStyle='#222';x.font='bold 9px Arial';x.textAlign='center';x.fillText(n,W/2,58)});
@@ -1287,23 +1296,71 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
     const ins=new THREE.Mesh(new THREE.PlaneGeometry(cw-.02,.88),new THREE.MeshLambertMaterial({map:inTex,emissive:0x404040,emissiveMap:inTex}));ins.position.z=.004;fr.add(ins);
     const piv=new THREE.Group();piv.position.set(-cw/2,0,.012);fr.add(piv);const dm=new THREE.MeshLambertMaterial({map:doorTex(c.no),emissive:0x5a5a5a});const dr=new THREE.Mesh(new THREE.BoxGeometry(cw-.01,.9,.02),[dm,dm,dm,dm,dm,dm]);dr.position.x=cw/2;piv.add(dr);
     SCH.door={hold,piv,a:0,to:-1.9,c};let sd=c.no;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=ITEMS.slice().sort(()=>rnd()-.5).slice(0,4);
-    card.innerHTML='<h3>🔐 사물함 #'+c.no+'</h3><div class="sub">'+c.where+'</div><ul>'+pick.map(t=>'<li>'+t+'</li>').join('')+'</ul><button>닫기</button>';card.style.display='block';btn.style.display='none';try{WIN.T&&WIN.T.sfx('pick')}catch(err){}};
+    card.innerHTML='<h3>'+TX('🔐 사물함 #{0}',c.no)+'</h3><div class="sub">'+c.where+'</div><ul>'+pick.map(t=>'<li>'+TX(t)+'</li>').join('')+'</ul><button>'+TX('닫기')+'</button>';card.style.display='block';btn.style.display='none';try{WIN.T&&WIN.T.sfx('pick')}catch(err){}};
   const closeL=()=>{card.style.display='none';if(SCH.door)SCH.door.to=0};
-  const clockTxt=()=>{let h=0,m=0,s=0;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date()),g=t=>+p.find(q=>q.type===t).value;h=g('hour')%24;m=g('minute');s=g('second')}catch(err){}
-    const t=h*3600+m*60+s,P=[];for(let k=0;k<8;k++)P.push(8*3600+k*50*60);const f=v=>{v=Math.max(0,v);const mm=Math.floor(v/60),ss=v%60;return (mm>=60?Math.floor(mm/60)+'시간 '+(mm%60)+'분':String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'))};
-    if(t<P[0])return '1교시 시작까지 '+f(P[0]-t);for(let k=0;k<8;k++){if(t<P[k]+45*60)return (k+1)+'교시 수업 중 · 끝까지 '+f(P[k]+45*60-t);if(k<7&&t<P[k+1])return (k+2)+'교시 시작까지 '+f(P[k+1]-t)}return '방과 후 · 내일 1교시는 08:00'};
+  const clockTxt=()=>{let h=0,m=0,s=0;try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts((window.GNOW?GNOW():new Date())),g=t=>+p.find(q=>q.type===t).value;h=g('hour')%24;m=g('minute');s=g('second')}catch(err){}
+    const t=h*3600+m*60+s,P=[];for(let k=0;k<8;k++)P.push(8*3600+k*50*60);const f=v=>{v=Math.max(0,v);const mm=Math.floor(v/60),ss=v%60;return (mm>=60?TX('{0}시간 {1}분',Math.floor(mm/60),mm%60):String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'))};
+    if(t<P[0])return TX('{0}교시 시작까지 {1}',1,f(P[0]-t));for(let k=0;k<8;k++){if(t<P[k]+45*60)return TX('{0}교시 수업 중 · 끝까지 {1}',k+1,f(P[k]+45*60-t));if(k<7&&t<P[k+1])return TX('{0}교시 시작까지 {1}',k+2,f(P[k+1]-t))}return TX('방과 후 · 내일 1교시는 08:00')};
   const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!WIN.sc1)return;WIN.T=T;mk();const w=window.__walker,u=21.25-w.x,s=w.z-372.03,on=T&&T.onFoot;
     if(!on||u<-20||u>20||s<-.6||s>37)SCH.fl=1;else if(lane(u,s)){if(w.y>4.3)SCH.fl=2;else if(w.y<.3)SCH.fl=1}
     const D=SCH.door;if(D){D.a+=(D.to-D.a)*Math.min(1,dt*7);D.piv.rotation.y=D.a;if(D.to===0&&Math.abs(D.a)<.02){D.hold.parent.remove(D.hold);SCH.door=null}else if(Math.hypot(w.x-D.c.x,w.z-D.c.z)>2.6&&D.to!==0)closeL()}
     // 복도를 걷는 학생(1층 6명)
-    const P=WIN.scP,e=WIN.sc;if(P&&WIN.scW){dt=Math.min(dt||.016,.1);for(const q of WIN.scW){let sw=0;if(q.wait>0)q.wait-=dt;else{const du=q.t-q.u;if(Math.abs(du)<.2){q.t=-16+P.rnd()*32;if(P.rnd()<.3)q.wait=1+P.rnd()*3}else{q.u+=Math.sign(du)*Math.min(Math.abs(du),q.sp*dt);q.h=wiLH(e,Math.sign(du),0);q.ph+=dt*q.sp*4.2;sw=Math.sin(q.ph)*.55}}
-      const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,sw,0)}P.flush()}
+    /* 복도를 걷는 학생(1층 6명). 2026-12-16 미고PO5 사용자 요청: 뚫고 지나가지 않고 피하기, 속도 각자 다르게, 가끔 멈춰 다른 곳 보기, 최대한 자연스럽게.
+       앞 1.8m 안(옆 0.65m 폭)에 사람(플레이어·다른 학생·서 있는 학생·이름 있는 학생·미션 인물)이 있으면 넓은 쪽으로 비켜 지나가고, 양쪽 다 막히면 속도를 줄여 섰다 감.
+       속도는 천천히 오르내리고, 걷다가 가끔(또는 목적지에서) 서서 사물함·지나가는 사람·반대쪽을 1.5~5초 봄 */
+    const P=WIN.scP,e=WIN.sc;if(P&&WIN.scW){dt=Math.min(dt||.016,.1);const R=P.rnd,W=WIN.scW,toU=(x,z)=>{const dx=x-e.x,dz=z-e.z;return [dx*e.nz-dz*e.nx,-dx*e.nx-dz*e.nz]};
+      const ob=[];for(const q of W)ob.push([q.u,q.s,q]);
+      for(const k of [1,2,3]){const q=P.S&&P.S[k];if(q&&q.set){const [a,c]=toU(q.x,q.z);ob.push([a,c,null])}}
+      if(WIN.scStu)for(const q of WIN.scStu)ob.push([q.u,q.s,null]);
+      if(on&&w.y<1.2)ob.push([u,s,'me']);
+      const MS=window.__miss&&window.__miss.M;if(MS)for(const N of MS.npcs.concat(MS.keep))if(N&&N.x!=null){const [a,c]=toU(N.x,N.z);ob.push([a,c,null])}
+      const wr=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a},S0=6.75,S1=9.25;
+      const dU=u0=>{let b=8;for(const d of [8,-13.8])if(Math.abs(d-u0)<Math.abs(b-u0))b=d;return b};   // 가까운 교실 문(1층 복도 북쪽)
+      /* 복도 사람 수는 그때그때 다름(2026-12-16 미고PO5 사용자 요청: 항상 많지 않고 랜덤으로 없거나 많거나). 70~160초마다 다시 정함:
+         없음 20%(걷는 0·서 있는 0) / 조금 30%(2~3·1) / 보통 30%(5~6·3) / 많음 20%(9~10·3). 줄면 교실 문으로 들어가고, 늘면 문에서 나옴 */
+      const D=WIN.scDen||(WIN.scDen={t:0,n:0,st:0});if((D.t-=dt)<=0){const r=R();D.t=70+R()*90;
+        if(r<.2){D.n=0;D.st=0}else if(r<.5){D.n=2+(R()<.5?1:0);D.st=1}else if(r<.8){D.n=5+(R()<.5?1:0);D.st=3}else{D.n=9+(R()<.5?1:0);D.st=3}}
+      const hideAt=(i,du)=>{const [x,z]=wiLW(e,du,10.5);P.put(i,x,z,wiLH(e,0,-1),0,0,-60)};
+      // 서 있는 학생 1~3: 모델 받기 전엔 문 안에 숨어 있다가, 받으면 문→복도→자리로 걸어 나옴
+      if(WIN.scStand)WIN.scStand.forEach((g,k)=>{const R=P.S[g.i];if(!R)return;g.du=g.du??dU(g.u);const want=k<D.st;   // st 0 문 안·1 나오는 중·2 자리에 섬·3 들어가는 중·4 들어감(숨김)
+        if(!R.I){const [x,z]=wiLW(e,g.du,10.5);P.put(g.i,x,z,wiLH(e,0,-1),0,0);return}
+        if(g.st===2){if(want)return;g.st=3;g.pu=g.u;g.ps=g.s;g.path=[[g.du,8.2],[g.du,10.5]]}
+        if(g.st===4||(!g.st&&!want)){g.st=4;if(want)g.st=0;else{hideAt(g.i,g.du);return}}
+        if(!g.st){g.st=1;g.pu=g.du;g.ps=10.5;g.path=[[g.du,8.2],[g.u,g.s]]}
+        const [tu,ts]=g.path[0],a=tu-g.pu,c=ts-g.ps,d=Math.hypot(a,c);if(d<.06){g.path.shift();if(!g.path.length){if(g.st===3){g.st=4;hideAt(g.i,g.du);return}g.st=2;const [x,z]=wiLW(e,g.u,g.s);P.put(g.i,x,z,g.h,0,0);return}}
+        else{const k=Math.min(1,1.05*dt/d);g.pu+=a*k;g.ps+=c*k;g.hh=wiLH(e,a,c)}const [x,z]=wiLW(e,g.pu,g.ps);P.put(g.i,x,z,g.hh??g.h,0,0)});
+      W.forEach((q,k)=>{q.on=k<D.n});
+      for(const q of W){let want=0;const du=q.t-q.u,dir=Math.sign(du)||1;
+        {const R=P.S&&P.S[q.i];if(R&&!R.I){q.u=dU(q.u);q.s=q.ls=10.5;q.v=0;q.wait=0;q.ex=1;q.h=wiLH(e,0,-1);const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,0,0);continue}   // 모델 받기 전: 문 안(안 보임)
+         if(q.hid){if(!q.on){hideAt(q.i,q.u);continue}q.hid=0;q.u=P.rnd()<.5?8:-13.8;q.s=q.ls=10.5;q.v=0;q.wait=0;q.ex=1}   // 숨어 있다가 다시 나옴
+         if(R&&R.I&&q.ex&&!q.on&&q.s>=10.4){q.hid=1;q.ex=0;hideAt(q.i,q.u);continue}   // 받았지만 지금은 나올 차례가 아님
+         if(q.lv){if(q.on&&q.s<10){q.lv=0}else if(Math.abs(q.u-q.lvU)<.3){q.s+=1.05*dt;q.h=wiLH(e,0,1);const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,0,0);if(q.s>=10.5){q.lv=0;q.hid=1;hideAt(q.i,q.u)}continue}else{q.t=q.lvU;q.wait=0;q.ln=8.7}}   // 교실로 들어가기
+         else if(!q.on&&!q.ex){q.lv=1;q.lvU=dU(q.u);q.t=q.lvU;q.wait=0}
+         if(q.ex){q.s-=1.05*dt;q.ls=q.s;q.h=wiLH(e,0,-1);if(q.s<=q.ln){q.ex=0;q.ls=q.s}const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,0,0);continue}}   // 받으면 문에서 복도로 걸어 나옴
+        if(q.wait>0){q.wait-=dt;if(q.wait<=0)q.lh=null}
+        else if(Math.abs(du)<.3&&!q.lv){q.t=-16+R()*32;if(R()<.55){q.wait=1.5+R()*3.5;q.lh=null}q.ln=7.1+R()*1.9}
+        else{want=q.sp;q.nx-=dt;if(q.nx<=0){q.nx=4+R()*8;if(R()<.35){q.wait=1.5+R()*3;q.lh=null}else q.sp=Math.max(.6,Math.min(1.55,q.sp+(R()-.5)*.3))}}
+        // 앞 살피기
+        let blkC=0,best=null;for(const [ou,os,oq] of ob){if(oq===q)continue;const fu=(ou-q.u)*dir,ds=os-q.s;if(fu<-.4||fu>1.8||Math.abs(ds)>.75)continue;if(!best||fu<best[0])best=[fu,ds,oq]}
+        let ls=q.ln;if(best&&want>0){const [fu,ds]=best,os=q.s+ds,sd=ds>0?-1:1,cand=[os+sd*.9,os-sd*.9];
+          const free=c=>c>S0&&c<S1&&!ob.some(([ou,o2,oq])=>oq!==q&&Math.abs(o2-c)<.62&&(ou-q.u)*dir>-.4&&(ou-q.u)*dir<1.8);
+          const c=cand.find(free);if(c!=null){ls=c;if(fu<.75&&Math.abs(ds)<.6)want*=fu<.45?0:.4}else{want*=fu<.9?0:.35;if(fu<.9){q.blk+=dt;if(q.blk>2.5){q.t=q.u-dir*(3+R()*6);q.blk=0}}}}else q.blk=Math.max(0,q.blk-dt);
+        q.ls+=(ls-q.ls)*Math.min(1,dt*1.6);
+        // 서로 너무 붙으면 살짝 밀어냄
+        for(const [ou,os,oq] of ob){if(oq===q)continue;const a=q.u-ou,c=q.s-os,d=Math.hypot(a,c);if(d<.62&&d>.001){const k=(.62-d)*Math.min(1,dt*6);q.u+=a/d*k*.5;q.s+=c/d*k;q.ls+=c/d*k}}
+        q.ls=Math.max(S0,Math.min(S1,q.ls));
+        q.v+=(want-q.v)*Math.min(1,dt*(want>q.v?1.8:3.2));const ou0=q.u,os0=q.s;q.u+=dir*q.v*dt;q.s+=(q.ls-q.s)*Math.min(1,dt*2.2);
+        // 몸 방향: 걸을 땐 가는 쪽(옆걸음 섞음), 서 있을 땐 둘러볼 곳
+        let th;if(q.v>.12)th=wiLH(e,q.u-ou0,(q.s-os0)*.8);
+        else{if(q.lh==null){const r=R();if(r<.4)q.lh=wiLH(e,(R()-.5)*.6,q.s>8?1:-1);else if(r<.7){let nb=null,nd=6;for(const [ou,os,oq] of ob){if(oq===q)continue;const d=Math.hypot(ou-q.u,os-q.s);if(d<nd){nd=d;nb=[ou,os]}}q.lh=nb?wiLH(e,nb[0]-q.u,nb[1]-q.s):wiLH(e,-dir,0)}else q.lh=wiLH(e,-dir,(R()-.5))}th=q.lh}
+        q.h+=wr(th-q.h)*Math.min(1,dt*(q.v>.12?5:2.2));
+        const [x,z]=wiLW(e,q.u,q.s);P.put(q.i,x,z,q.h,0,0)}P.flush()}
     const E=SCH.fl===2?WIN.sc2:WIN.sc1;let ri=-1;if(on&&E&&s>.25)ri=E.rooms.findIndex(r=>u>r.u0&&u<r.u1&&s>r.s0&&s<r.s1);
     if(ri>=0)wasIn=true;else if(wasIn&&on&&s<-.4&&Math.abs(u)<4){wasIn=false;try{T.toast('W 46th Street','You stepped out of school')}catch(err){}}else if(!on||s<-2)wasIn=false;
     if(ri<0){hud.style.display=btn.style.display='none';cur=null;return}
-    const ct=clockTxt(),txt='<b>🏫 '+SCH.fl+'층 · '+NM[SCH.fl-1][ri]+'</b><br>'+ct;if(txt!==lastT){hud.innerHTML=txt;lastT=txt}hud.style.display='block';
+    {const key=SCH.fl+'|'+ri;if(key!==lastT){lastT=key;hud.innerHTML='<b>🏫 '+TX(NM[SCH.fl-1][ri])+'</b>';hud.style.display='block';clearTimeout(hud.tm);hud.tm=setTimeout(()=>{hud.style.display='none'},1000)}}   // 새 방에 들어설 때만 방 이름을 1초 보여 줌(층은 빼고, 2초→1초 사용자 요청), 수업 남은 시간 줄은 뺌(2026-12-16 미고PO5 사용자 선택 1·'1층 빼고')
     cur=null;if(Math.abs(w.y-(SCH.fl-1)*4.6)<.3)for(let j=0;j<WIN.scLock.length;j++){const L=WIN.scLock[j];if(L.fl!==SCH.fl-1)continue;const a=L.ax==='s'?u:s,b=L.ax==='s'?s:u,dd=(b-L.at)*L.f;if(a<L.a0+.05||a>L.a1-.05||dd<0||dd>1.1)continue;
-      const i=Math.min(L.n-1,Math.floor((a-L.a0)/((L.a1-L.a0)/L.n)));cur={L,i,fl:SCH.fl-1,no:(SCH.fl*1000)+j*40+i+101,where:SCH.fl+'층 · '+NM[SCH.fl-1][ri],x:w.x,z:w.z};break}
+      const i=Math.min(L.n-1,Math.floor((a-L.a0)/((L.a1-L.a0)/L.n)));cur={L,i,fl:SCH.fl-1,no:(SCH.fl*1000)+j*40+i+101,where:TX('{0}층 · {1}',SCH.fl,NM[SCH.fl-1][ri]),x:w.x,z:w.z};break}
     btn.style.display=cur&&!SCH.door&&card.style.display!=='block'?'block':'none';
 }}
 
@@ -1332,10 +1389,81 @@ const wiTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heigh
     if(on&&lv&&w.speed>.1){for(const c of CL){if(c.fl!==fl)continue;const ds=s-c.s,du=c.u-u;if(Math.abs(ds)>1.6||Math.abs(du)>1.6||Math.abs(du)<.08)continue;const vs=Math.cos(w.h);if(vs*ds>=0||Math.abs(vs)<.3)continue;
       const nu=u+Math.sign(du)*Math.min(Math.abs(du),dt*2.4*Math.abs(vs)),nx=21.25-nu;if(window.__wiBlock&&window.__wiBlock(nx,w.z,w.y)===true)continue;w.x=nx;break}}
     // 카메라 방향
-    let tg=null;if(on&&!(window.__fpWalk&&window.__fpWalk())){if(room)tg=room.vy;else if(S.near){const c=S.near,dy=c.i>0?0:Math.PI,k=.45*Math.max(0,(3.5-nd)/3.5);tg=w.camYaw+wr(dy-w.camYaw)*k}}
+    const lk=window.__look&&performance.now()-window.__look.t<4000;   // 손가락으로 시선을 끄는 중·끈 뒤 4초는 카메라를 돌리지 않음
+    if(lk)S.cy=null;
+    let tg=null;if(on&&!lk&&!(window.__fpWalk&&window.__fpWalk())){if(room)tg=room.vy;else if(S.near){const c=S.near,dy=c.i>0?0:Math.PI,k=.45*Math.max(0,(3.5-nd)/3.5);tg=w.camYaw+wr(dy-w.camYaw)*k}}
     if(tg==null){if(S.cy!=null){S.cy+=wr(w.camYaw-S.cy)*Math.min(1,dt*3);if(Math.abs(wr(w.camYaw-S.cy))<.02)S.cy=null}}
     else{if(S.cy==null)S.cy=w.camYaw;S.cy=wr(S.cy+wr(tg-S.cy)*Math.min(1,dt*(room?2.2:3)))}
     if(S.cy!=null&&w.speed<.05&&!(window.TALK&&TALK.on))w.camYaw=S.cy;   // 손을 뗐을 때만 조작 방향이 카메라를 따라감
   };
   const Y0=CX.camYaw;CX.camYaw=w=>{const v=Y0&&Y0(w);return v!=null?v:S.cy}}
+/* ---- 학생 4명(제이미·레이첼·크리스·케이트, docs/WORLD.md) 1층 사물함 복도 정해진 자리(2026-12-15 미고4, 사용자 선택).
+   모습은 아직 보류라 행인 몸에 교복 색(네이비 블레이저·버건디 넥타이, 남 회색 바지·여 버건디 치마)과 머리색만 정하고 머리 위 이름표를 붙임. 제이미·크리스(절친)는 동쪽, 레이첼·케이트(앙숙 친구)는 로비 앞 ---- */
+{const A9=CX.afterLandmarks;CX.afterLandmarks=X=>{A9&&A9(X);const mk=WIN.scMk;if(!mk||!WIN.sc)return;WIN.scMk=()=>{mk();
+  const e=WIN.sc,NV=0x1c2a5e,BG=0x6e1a2a,WH=0xf4f2ee;
+  const ST=WIN.scStu=[   // n 이름, g 여학생, hr 머리색, sk 피부, u·s 자리, f 보는 쪽(du,ds)
+    {id:'jamie',n:'Jamie',g:0,hr:0xc8a060,sk:0xeec6a6,u:4.4,s:9.15,f:[-1,-.7]},
+    {id:'chris',n:'Chris',g:0,hr:0x2a1a10,sk:0xe6bc98,u:3.5,s:8.6,f:[1,.6]},
+    {id:'rachel',n:'Rachel',g:1,hr:0xe2c272,sk:0xf2cdb0,u:-2.5,s:6.85,f:[.5,1]},
+    {id:'kate',n:'Kate',g:1,hr:0x3a2010,sk:0xf0c8a8,u:-1.6,s:7.35,f:[-1,-.3]}];
+  const P=wiCrowd(X,4,77,(i,L,B)=>{const q=ST[i],m=L.mk;m[0]=m[1]=m[2]=0;const on=p=>{m[(p/22)|0]|=1<<(p%22)};
+    for(const k of ['HS','LSLV','TIE','COLLAR','SL','SR'])on(B[k]);if(q.g){on(B.HL);on(B.SKIRT)}else on(B.SHIRTV);
+    L.mk0=m.slice();L.cols=[q.sk,q.hr,0x2a2a2a,0];L.col2=[q.g?BG:WH,BG,0x2a1a10,0];L.top=NV;L.pants=q.g?q.sk:0x3a3e48;L.arm=0;L.lh=L.rh=0});
+  if(!P)return;WIN.scSP=P;
+  const tag=t=>{const c=document.createElement('canvas');c.width=256;c.height=80;const x=c.getContext('2d');x.fillStyle='rgba(19,48,107,.88)';x.beginPath();x.roundRect(8,10,240,60,30);x.fill();
+    x.strokeStyle='#c9a646';x.lineWidth=4;x.stroke();x.fillStyle='#fff';x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,42);
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(.75,.235,1);return s};
+  WIN.scTag=[];const me=X.hero&&X.hero();ST.forEach((q,i)=>{const [x,z]=wiLW(e,q.u,q.s);q.h0=wiLH(e,q.f[0],q.f[1]);if(q.id===me){q.me=1;P.put(i,x,z,0,0,0,-60);return}   // 플레이어가 고른 학생은 복도에 세우지 않음
+  const s=tag(q.n);s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s);if(X.npcChar){q.wait=1;s.visible=false;P.put(i,x,z,0,0,0,-60)}else P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0)});P.flush();   // 모델을 받기 전에는 블록·이름표를 숨김(2026-12-16 미고PO5)
+  // 게임 모델이 있는 학생(chars/<id>/<id>_game.json, 다른 세션에서 만든 것)은 그 모델로 바꿔 세운다. 없으면 교복 색 행인 몸 그대로
+  WIN.scNpc=[];WIN.scPend=0;if(X.npcChar)ST.forEach((q,i)=>!q.me&&++WIN.scPend&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)throw new Error('no model');return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
+    P.put(i,x,z,0,0,0,-60);P.flush();q.wait=0;q.enter=1})}).catch(err=>{q.wait=0;console.warn('student model',q.id,err)}).finally(()=>WIN.scPend--))}}}
+/* 교실 문에서 걸어 나오기(2026-12-16 미고PO5 사용자 요청: 로딩되기 전까지는 화면에 안 나타나고, 받으면 교실 안에서 걸어 나옴). 1층 복도 북쪽 문 u 8(교실 101)·-13.8·3.5(옆 통로), 문 안 s 10.5에서 나와 복도 s 8.2를 거쳐 자리로.
+   플레이어가 멀리 있어 안 보이면 그냥 자리에 선다 */
+const SC_DOOR=[8,-13.8,3.5];WIN.scEnter=(u,s,near)=>{if(!near)return null;let du=SC_DOOR[0];for(const d of SC_DOOR)if(Math.abs(d-u)<Math.abs(du-u))du=d;return [[du,10.5],[du,8.2],[u,s]]};
+/* 학생 대사(2026-12-15 미고4, 미고5 다듬음): 2.6m 안으로 다가가면 그 학생이 플레이어 쪽으로 돌아보고 화면 아래 말풍선에 한 줄(영어 + 한국어)과 목소리(sfx/<id>/hi_<번호>.mp3, 번호는 아래 줄 순서 0부터,
+   만들기 tools/voice/school_hi.py). 같은 학생은 9초 뒤에 다시. 셋째 값: 그 학생 이야기라 그 학생으로 플레이할 땐 빼는 줄. 말투: 제이미 담담·자조, 크리스 거들먹·장난, 레이첼 밝고 짧게(제이미 이름은 안 부름), 케이트 도도한 셀럽 */
+const SC_LINES={jamie:[["Hey. Bell's not for a while.","어이. 종 치려면 아직 멀었어."],["Don't tell anyone I was early.","나 일찍 온 거 아무한테도 말하지 마."],["Lunch is on you. Kidding. Mostly.","점심은 네가 사. 농담이야. 거의."],["Same blazer as last year. Still works.","작년이랑 같은 블레이저. 아직 멀쩡해."],["Chris owes me twenty bucks.","Chris가 나한테 20달러 빚졌어.",'chris'],["Is Rachel here yet? Just asking.","Rachel 왔어? 그냥 물어보는 거야.",'rachel']],
+  chris:[["Skip first period with me.","1교시 나랑 땡땡이 치자."],["Relax. My dad donates.","진정해. 우리 아빠가 기부하거든."],["Detention? Been there. Twice today.","방과 후 남기? 오늘만 벌써 두 번째야."],["Nice shoes. Mine cost more.","신발 예쁘네. 내 건 더 비싸."],["Jamie's broke again. Classic.","Jamie 또 빈털터리야. 늘 그렇지.",'jamie'],["Rachel smiled at me. Twice.","Rachel이 나 보고 웃었어. 두 번이나.",'rachel'],["Kate looks good today. Don't tell her.","Kate 오늘 예쁘네. 말하지 마.",'kate']],
+  rachel:[["Morning! You look half asleep.","좋은 아침! 반쯤 자는 얼굴이네."],["Walk me to class?","교실까지 같이 갈래?"],["Hair's fine. Mostly. Right?","머리 괜찮지? 거의. 그렇지?"],["Smile first. Panic later.","일단 웃고, 당황은 나중에."],["Kate's late again. Shocking.","Kate 또 늦는대. 놀랍지도 않다.",'kate'],["Chris keeps texting me. Ugh.","Chris가 자꾸 문자 해. 으.",'chris'],["Is he here yet? Never mind.","걔 왔어? 아냐, 됐어.",'jamie']],
+  kate:[["Don't block my light. I'm filming.","내 조명 가리지 마. 찍는 중이야."],["Shopping after school. Obviously.","방과 후엔 쇼핑. 당연하지."],["Homework? Never heard of it.","숙제? 처음 듣는데."],["Smile. You're in my story.","웃어. 너 내 스토리에 나와."],["This bag? Paris. Last week.","이 가방? 파리. 지난주."],["Rachel copied my bag. Again.","Rachel이 또 내 가방 따라 샀어.",'rachel']]};
+/* 2층으로 옮겨 가기(2026-12-15 미고5): 친구끼리 짝(제이미·크리스 → 2층 복도, 레이첼·케이트 → 도서관)으로 45~110초마다 반반 확률로 층을 바꾼다.
+   플레이어가 두 자리 어느 쪽에서든 12m 안이면 옮기지 않는다(눈앞에서 사라지지 않게). 자리: u·s·보는 쪽 */
+const SC_ALT={jamie:[9.6,8.45,[1,-.4]],chris:[10.45,7.85,[-1,.5]],rachel:[3.1,4.9,[.7,-.8]],kate:[3.9,4.3,[-1,.5]]},SC_PAIR=[['jamie','chris'],['rachel','kate']];
+/* 미고6: 셋째 자리(fl 2) — 제이미·크리스 → 과학실 앞쪽, 레이첼·케이트 → 미술실 이젤 앞. 층을 바꿀 때 지금 자리 말고 남은 두 곳 중 하나로 */
+const SC_ALT2={jamie:[11.1,11.3,[1,.25]],chris:[12.15,11.15,[-1,.3]],rachel:[-13.0,17.75,[0,1]],kate:[-11.9,17.35,[-1,.45]]};
+const scSpot=(q,fl)=>fl===2?SC_ALT2[q.id]:fl?SC_ALT[q.id]:[q.u,q.s,q.f];
+{let box=null,boxT=0,tt=0,vSrc=null,vN=0;
+  const voice=(id,n)=>{const A=WIN.T&&WIN.T.audio;if(!A)return;const {AC,master}=A;if(AC.state==='suspended')AC.resume();try{vSrc&&vSrc.stop()}catch(err){}vSrc=null;const k=++vN;
+    fetch('sfx/'+id+'/hi_'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(x=>AC.decodeAudioData(x)).then(b=>{if(k!==vN)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=.95;s.connect(g);g.connect(master);s.start();vSrc=s;WIN.X&&WIN.X.npcSay&&WIN.X.npcSay(id,b)}).catch(()=>{})};
+  const say=(q,me)=>{const all=SC_LINES[q.id],L=all.map((l,n)=>[l,n]).filter(([l])=>l[2]!==me);q.k=((q.k??Math.floor(Math.random()*L.length))+1)%L.length;const [l,n]=L[q.k];
+    if(!box){box=document.createElement('div');box.id='scSay';box.style.cssText='position:fixed;left:50%;top:242px;transform:translateX(-50%);width:min(330px,calc(100vw - 32px));background:rgba(19,48,107,.93);border:2px solid #c9a646;border-radius:14px;padding:9px 13px;color:#fff;font:15px/1.35 sans-serif;z-index:30;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.35)';document.body.appendChild(box);const st=document.createElement('style');st.textContent='#scSay .ko{display:none;margin-top:4px;opacity:.85;font-size:13px}#scSay.tro .ko{display:block}#scSay .tr{display:block;margin-top:5px;text-align:right;font-size:12px;color:#e8c96a;text-decoration:underline;cursor:pointer}';document.head.appendChild(st)}
+    box.classList.remove('tro');box.innerHTML='<b style="color:#e8c96a">'+TX(q.n)+'</b><br>'+l[0]+'<span class="ko"></span>';box.style.display='block';boxT=3.8;voice(q.id,n);
+    const tl=window.TALK&&TALK.trLink&&TALK.trLink(box,l[0],l[1],'tro');   // 영어만 보이고, 기기 언어가 영어가 아니면 '번역보기'를 눌러야 번역(2026-12-15 사용자 요청)
+    if(tl){tl.addEventListener('click',()=>{boxT=Math.max(boxT,9)});box.append(tl)}};
+  const spot=q=>scSpot(q,q.fl);
+  const place=q=>{const e=WIN.sc,X=WIN.X,[u,s0,f]=spot(q),[x,z]=wiLW(e,u,s0),y=q.fl?4.6:0;q.x=x;q.z=z;q.y=y;q.h0=q.hh=wiLH(e,f[0],f[1]);
+    if(q.root){q.root.position.set(x,y,z);q.root.rotation.y=q.h0;WIN.scSP.put(q.i,x,z,0,0,0,-60)}else WIN.scSP.put(q.i,x,z,q.h0,0,0,y);WIN.scSP.flush();if(q.tag)q.tag.position.set(x,y+2.05+(q.i%2)*.27,z)};
+  const move=(pr,fl)=>{for(const id of pr){const q=WIN.scStu.find(o=>o.id===id);if(q&&!q.me){q.fl=fl;place(q)}}};
+  window.__school&&(window.__school.stuMove=(a,fl)=>move(SC_PAIR[a],fl));
+  const pt=SC_PAIR.map(()=>45+Math.random()*65);
+  const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;dt=Math.min(dt||.016,.1);tt+=dt;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr;for(const r of WIN.scNpc)r.visible=nr;
+    {const cu=21.25-cp.x,cs=cp.z-372.03;X.litIn&&X.litIn(cu>-20&&cu<20&&cs>-.4&&cs<37&&cp.y<9.5?1:0)}   // 카메라가 학교 안이면 사람도 실내 불빛만큼 밝게
+    if(boxT>0&&(boxT-=dt)<=0&&box)box.style.display='none';if(!nr)return;
+    const w=window.__walker,me=X.hero&&X.hero();let near=null,nd=2.6;
+    if(!WIN.scStu[0].tag){WIN.scStu.forEach((q,i)=>{q.i=i;q.fl=0});let k=0;WIN.scStu.forEach(q=>{if(!q.me)q.tag=WIN.scTag[k++]})}
+    SC_PAIR.forEach((pr,a)=>{if((pt[a]-=dt)>0)return;pt[a]=45+Math.random()*65;if(Math.random()<.5)return;const Q=pr.map(id=>WIN.scStu.find(o=>o.id===id));
+      const far=Q.every(q=>[0,1,2].every(f=>{const p=scSpot(q,f),[x0,z0]=wiLW(e,p[0],p[1]);return Math.hypot(w.x-x0,w.z-z0)>12}));if(far)move(pr,((Q.find(q=>!q.me)||Q[0]).fl+1+(Math.random()<.5?1:0))%3)});
+    WIN.scStu.forEach((q,i)=>{if(q.me)return;if(q.wait){if(q.tag)q.tag.visible=false;return}if(q.x===undefined||(q.root&&!q.rp&&(q.rp=1)))place(q);   // 모델이 늦게 도착하면 지금 층 자리로 다시
+      if(q.enter===1){q.enter=0;const cu=21.25-cp.x,cs=cp.z-372.03,[u0,s0]=scSpot(q,q.fl);q.path=!q.fl&&Math.abs(w.y||0)<1&&cu>-20&&cu<20&&cs>-.6&&cs<37&&Math.hypot(cu-u0,cs-s0)<24?WIN.scEnter(u0,s0,1):null;if(q.path){const [a,b]=q.path[0];q.pu=a;q.ps=b}}
+      if(q.path&&q.root){const [tu,ts]=q.path[0],du=tu-q.pu,ds=ts-q.ps,d=Math.hypot(du,ds),sp=1.15;if(d<.06){q.path.shift();if(!q.path.length){q.path=null;place(q)}}
+        if(q.path){const k=Math.min(1,sp*dt/Math.max(d,.001));q.pu+=du*k;q.ps+=ds*k;const [x2,z2]=wiLW(e,q.pu,q.ps);q.root.position.set(x2,0,z2);let dh=wiLH(e,du,ds)-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*6);
+          if(q.tag)q.tag.position.set(x2,2.05+(q.i%2)*.27,z2);X.npcPose(q.id,q.K,dt,sp);return}}
+      const x=q.x,z=q.z;q.cd=Math.max(0,(q.cd||0)-dt);const d=w&&Math.abs((w.y||0)-q.y)<.5?Math.hypot(w.x-x,w.z-z):99;if(d<nd){nd=d;near=q}
+      const look=d<3.5?Math.atan2(w.x-x,w.z-z):q.h0;   // 가까이 오면 몸을 플레이어 쪽으로
+      if(q.root){const yd=X.stuYield&&X.stuYield(q,x,z,q.y,dt),yw=q.yv>.3;if(yd||q.ox){q.root.position.set(x+q.ox,q.y,z+q.oz);if(q.tag)q.tag.position.set(x+q.ox,q.y+2.05+(q.i%2)*.27,z+q.oz)}   /* 학생들5: 플레이어 앞길이면 옆으로 비킴(index.html stuYield) */
+        let dh=(yw?q.yh:look)-q.root.rotation.y;dh=Math.atan2(Math.sin(dh),Math.cos(dh));q.root.rotation.y+=dh*Math.min(1,dt*(yw?8:3));X.npcPose(q.id,q.K,dt,yw?Math.min(2,q.yv*1.4):0)}
+      else{const h0=q.hh??q.h0;q.hh=h0+Math.atan2(Math.sin(look-h0),Math.cos(look-h0))*Math.min(1,dt*3);P.put(i,x,z,q.hh,Math.sin(tt*1.3+i)*.035,0,q.y)}});   // 모델 없는 학생: 팔 살짝 흔들며 숨쉬기
+    P.flush();if(near&&!near.cd&&boxT<=0){say(near,me);near.cd=9}}}
+
 return CX})();
