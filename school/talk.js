@@ -208,7 +208,7 @@ function close(fin){if(!cur)return;stopRec();TALK.spkEnd=0;try{window.speechSynt
 /* 미션 목표 알림(화면 위 가운데). goal(null)이면 숨김 */
 let gEl=null;function goal(tag,t,ko){build();MF.build();if(!gEl){gEl=document.createElement('div');gEl.id='tgoal';document.body.append(gEl)}
   if(!tag){gEl.hidden=true;return}gEl.hidden=false;gEl.classList.remove('tro');gEl.innerHTML=`<b>${esc(tagL(tag))}</b><br>${esc(t||'')}<small class="ko"></small>`;   // 목표 글도 영어만, 번역보기를 누를 때만 번역(2026-12-15 학교PO4)
-  const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl);tl.click()}   // 목표는 처음부터 나라말 번역을 펼쳐 둔다(2026-12-16 FD3)
+  const tl=t&&trLink(gEl,t,ko,'tro');if(tl){for(const e of['pointerdown','touchstart','mousedown'])tl.addEventListener(e,ev=>ev.stopPropagation());gEl.append(tl)}   // 목표 번역은 처음엔 접어 두고 '번역보기'를 누르면 펼침(2026-12-17 미고PO6 사용자 요청, 예전 FD3는 처음부터 펼침)
   MF.cur={tag,t,ko};gEl.classList.remove('docked');MF.btn(gEl);MF.upd()}
 /* 미션 폴더(2026-12-16 PD2, 사용자 선택 시안 C): 왼쪽 위 폴더 버튼 + 할 미션이 있으면 빨간 점. 미션 카드 오른쪽 위 작은 폴더 버튼을 누르면 카드가 작아지며 폴더로 들어가고, 폴더를 열면 목록(누르면 카드가 다시 나옴) */
 const FOLD='<svg viewBox="0 0 46 46" width="100%" height="100%"><circle cx="23" cy="23" r="21" fill="#0d1533" stroke="#c9a64a" stroke-width="2"/><path d="M12 17q0-2 2-2h6l3 3h9q2 0 2 2v12q0 2-2 2H14q-2 0-2-2z" fill="#c9a64a"/></svg>';
