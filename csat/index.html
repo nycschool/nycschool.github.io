@@ -34,7 +34,6 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui
 #ch button.sub{background:none;text-align:center}
 #ch button.x{opacity:.45;pointer-events:none}
 .res{align-self:stretch;text-align:center;padding:18px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.shield{width:92px;height:104px;margin:4px auto 8px;clip-path:polygon(50% 0,100% 14%,100% 58%,50% 100%,0 58%,0 14%);display:flex;align-items:center;justify-content:center;font:900 26px/1 system-ui;color:#0d1533}
 .res h2{margin:0;font-size:26px;letter-spacing:.5px}.res p{margin:8px 0 0;color:var(--mut);font-size:14px}
 .res .sc{margin-top:10px;font-size:13px;color:var(--mut)}
 .res h2 small{font-size:15px;font-weight:600;color:var(--mut);margin-right:6px}
@@ -109,15 +108,15 @@ function result(){prog();bar.style.width='100%';
   const line="All done! Your predicted CSAT English grade is "+(low?g1+" or below":g1===g2?g1:g1+" to "+g2)+".";
   say(line,"끝! 네 예상 수능 영어 등급은 "+txt+(low?"야.":"이야."));speak(line);
   const d=document.createElement('div');d.className='res';
-  d.innerHTML='<div class="shield" style="background:'+col+'">'+rg+'</div><h2 style="color:'+col+'"><small>예상</small>'+txt+'</h2>'+
+  d.innerHTML='<h2 style="color:'+col+'"><small>예상</small>'+txt+'</h2>'+
     '<p>수능 영어 예상 등급</p><div class="dots">'+picks.map(p=>'<i class="'+(p.ok?'o':'')+'"></i>').join('')+'</div>'+
     '<div class="sc">처음에 맞힌 문제 '+picks.filter(p=>p.ok).length+' / '+picks.length+'</div>';
   log.append(d);down();
   nat("대화 문제 10개로 어림한 등급이에요. 실제 수능 영어는 듣기 17문제·독해 28문제이고, 90점부터 1등급이에요.");
   buttons([{t:'다시 하기 (Try again)',c:'go',f:start},{t:'게임 하러 가기',c:'sub',f:()=>{location.href='./'}}])}
 
-/* 3D K(기본 의상, 숨쉬기 + 가끔 손 흔들기·목 풀기, 2026-12-17 사용자: 조금씩 움직이는 3D 케이) */
-try{CharIdle(document.getElementById('kbox'),'kay',{acts:['wave','neck']})}catch(e){}
+/* 3D K(기본 의상, 숨쉬기 + 가끔 목 풀기, 2026-12-17 사용자: 조금씩 움직이는 3D 케이, 손 흔들기는 뺌) */
+try{CharIdle(document.getElementById('kbox'),'kay',{acts:['neck']})}catch(e){}
 start();
 })();
 </script>
