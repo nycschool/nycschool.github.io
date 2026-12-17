@@ -1208,7 +1208,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       for(const [s0,s1] of [[11,15.5],[16.5,21.2]]){const L=s1-s0,c=(s0+s1)/2;bx(5.27,.98,c,.45,1.95,L,0x1a4f9f,0x0c2550,1);mesh(new THREE.PlaneGeometry(L,1.9).rotateY(-Math.PI/2).translate(5.04,1,-c),lockM(Math.round(L/.4)));LOCK.push({fl:0,ax:'u',a0:s0,a1:s1,at:5.04,f:-1,n:Math.round(L/.4)})}
       mesh(new THREE.PlaneGeometry(3,1.2).rotateY(Math.PI/2).translate(1.53,1.6,-15),new THREE.MeshLambertMaterial({emissive:0x383838,map:wiTex(300,120,(x,W,H)=>{x.fillStyle='#b07a44';x.fillRect(0,0,W,H);const C=['#fff7a8','#ffd0e0','#cfe8ff','#fff','#d8ffd0'];for(let k=0;k<9;k++){x.fillStyle=C[k%5];x.fillRect(10+(k%5)*58,10+Math.floor(k/5)*56+(k%2)*6,44,42)}x.fillStyle='#c0282e';x.font='bold 13px Arial';x.fillText('PROM',22,40);x.fillText('CLUBS',140,98)})}));
       /* --- 6 계단(1층 → 2층 4.6m) + 위 층계참·난간 --- */
-      {const N=16,U0=.8,U1=-6.5,FH=4.6;for(let k=0;k<N;k++){const ua=U0+(U1-U0)*k/N,ub=U0+(U1-U0)*(k+1)/N,y=FH*(k+1)/N;bx((ua+ub)/2,y/2,14.4,Math.abs(ub-ua),y,2.4,0x9a948a,0x2a2826);bx((ua+ub)/2,y-.02,14.4,Math.abs(ub-ua)+.02,.04,2.42,0x5a5650)}
+      {const N=16,U0=-.4,U1=-6.5,FH=4.6;   /* 아래 끝을 0.8→-0.4로: 문으로 들어와 디딜 자리(1.4m)를 둠(2026-12-17 미고PO6, 계단 못 올라가던 것) */for(let k=0;k<N;k++){const ua=U0+(U1-U0)*k/N,ub=U0+(U1-U0)*(k+1)/N,y=FH*(k+1)/N;bx((ua+ub)/2,y/2,14.4,Math.abs(ub-ua),y,2.4,0x9a948a,0x2a2826);bx((ua+ub)/2,y-.02,14.4,Math.abs(ub-ua)+.02,.04,2.42,0x5a5650)}
         bx(-7.75,FH-.1,13.3,2.5,.2,6.6,0x9a948a,0x2a2826);const ang=Math.atan2(FH,U0-U1),RL=Math.hypot(FH,U0-U1);
         for(const s of [13.2,15.6]){pl(new THREE.BoxGeometry(RL,.06,.06).rotateZ(-ang).translate((U0+U1)/2,FH/2+.95,-s),0x3a3a3a);for(let k=0;k<=6;k++)bx(U0+(U1-U0)*k/6,FH*k/6+.48,s,.05,.95,.05,0x3a3a3a)}
         for(const [s0,s1] of [[10,13.2],[15.6,16.6]])bx(-6.5,FH+.5,(s0+s1)/2,.05,1,s1-s0,0x3a3a3a);
@@ -1223,7 +1223,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
       const sc=new THREE.Color(),seat=(u,s,a)=>{pl(rot(new THREE.BoxGeometry(.48,.08,.44),a,u,.45,s),RED,0x2a0606);pl(rot(new THREE.BoxGeometry(.48,.6,.06).translate(0,.3,.22),a,u,.45,s),RED,0x2a0606);pl(rot(new THREE.BoxGeometry(.04,.45,.04),a,u,.22,s),0x222222);block(u-.25,u+.25,s-.25,s+.25)};
       for(let r=10.6,row=0;r<17;r+=1.05,row++){const n=Math.floor(r*1.1/.58);for(let i=-n;i<=n;i++){const t=i*.58/r,u=11.5+r*Math.sin(t),s=40-r*Math.cos(t);if(u<5.4||u>18||Math.abs(u-11.5)<.7||s<22.6)continue;seat(u,s,-t)}}
     }});
-  /* ---- 2층(엔진 walkIn y 4.6) + 계단. 계단 길(u -6.5~0.8, s 13.25~15.55)은 CX.groundY가 비탈 높이를 주고, 위·아래 끝에서 층(SCH.fl)을 바꾼다 ---- */
+  /* ---- 2층(엔진 walkIn y 4.6) + 계단. 계단 길(u -6.5~-0.4, s 13.25~15.55)은 CX.groundY가 비탈 높이를 주고, 위·아래 끝에서 층(SCH.fl)을 바꾼다 ---- */
   for(const me of SG.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi)me.material=wiSchMat(me.material)   // 실내라 햇빛·하늘빛을 절반만(낮에 바닥·벽이 하얗게 뜨지 않게), 빛색(emi)은 그대로
   const HALL={wall:0xd6d0bc,wallE:0x38352c,floor:0xa49c88,floorE:0x302e26},CLS={wall:0xdcd6c2,wallE:0x3a372c,floor:0xa8875a,floorE:0x302414},LAB={wall:0xd8e0dc,wallE:0x343a38,floor:0xb8bcb8,floorE:0x303432},ART={wall:0xf0ecdc,wallE:0x3c3a32,floor:0xa49a88,floorE:0x302c26};
   const books=wiTex(256,128,(x,W,H)=>{x.fillStyle='#4a3018';x.fillRect(0,0,W,H);const C=['#a4161c','#1f5fbf','#2a7a3a','#d8a020','#5a2a7a','#e8e0d0','#222','#c05a20'];for(let r=0;r<3;r++){x.fillStyle='#2a1a0a';x.fillRect(0,r*H/3+H/3-4,W,4);for(let u=2;u<W-6;){const bw=5+((u*7+r*13)%7);x.fillStyle=C[(u+r*3)%8];x.fillRect(u,r*H/3+6+((u*3)%7),bw,H/3-12-((u*3)%7));u+=bw+1}}});
@@ -1260,7 +1260,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
         mesh(new THREE.PlaneGeometry(.8,.65).translate(u,1.7,-(s-.14)),new THREE.MeshLambertMaterial({emissive:0x404040,map:wiTex(80,64,(x,W,H)=>{x.fillStyle='#fffdf4';x.fillRect(0,0,W,H);x.fillStyle=c;x.beginPath();x.arc(30+d*5,30,16+d*2,0,7);x.fill();x.fillStyle='#222';x.fillRect(10,48,60,4)})}))}
       for(const [s,c] of [[12,'#e04a6a'],[15,'#4ab0e0'],[18,'#f0b030']])mesh(new THREE.PlaneGeometry(1.6,1.1).rotateY(Math.PI/2).translate(-18.35,1.9,-s),new THREE.MeshLambertMaterial({emissive:0x404040,map:wiTex(128,88,(x,W,H)=>{x.fillStyle='#fff8e8';x.fillRect(0,0,W,H);for(let k=0;k<6;k++){x.fillStyle=['#e04a6a','#4ab0e0','#f0b030','#5ab05a','#8a4ae0','#222'][(k+s)%6];x.fillRect(8+k*18,10+(k*17)%50,20+k*3,26)}x.strokeStyle=c;x.lineWidth=6;x.strokeRect(0,0,W,H)})}));
       /* 계단 위(4): 비탈이 아닌 빈 곳은 막음 */
-      block(-6.5,1.2,10,13.2);block(-6.5,1.2,15.6,16.6);
+      block(-6.5,1.2,10,13.2);block(-6.5,1.2,15.6,16.6);block(-.4,1.2,13.2,15.6);   // 2층에서 1층 계단 아래 디딤 자리 위 허공도 막음
     }});
   for(const me of SG2.children)if(me.material&&me.material.vertexColors&&me.geometry.attributes.emi)me.material=wiSchMat(me.material)
   WIN.sc1=window.__wi.find(q=>q.name==='school');WIN.sc2=window.__wi.find(q=>q.name==='school2');
@@ -1273,8 +1273,8 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
   if(WIN.schL&&X.localHour){const h=X.localHour(),d=Math.min(1,Math.max(0,Math.min(h-5.5,19.5-h)/1.5));WIN.schL.value=(WIN.schMul||1)*(2.1-.6*d)}   // 밤일수록 형광등을 세게. WIN.schMul 배율(미고5: 3배로 올렸다가, 어두운 건 복도가 아니라 학생이었어서 1로 되돌림)
   if(WIN.scP){const e=WIN.sc,cp=X.camera.position,w=window.__walker,u=e.x-w.x,ss=w.z-e.z,nr=WIN.scP.S?!!(T&&T.onFoot)&&u>-20&&u<20&&ss>-.6&&ss<37:Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;WIN.scP.show(nr);WIN.scP2&&WIN.scP2.show(nr)}}}
 /* ---- 학교 안 표시창(층·방 이름 + 수업 남은 시간)·사물함 열기·복도를 걷는 학생 (2026-12-15, 시안 A) ---- */
-{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get walk(){return WIN.scW},get den(){return WIN.scDen},get stand(){return WIN.scStand},set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>s>13.25&&s<15.55&&u<.8&&u>-6.5;
-  {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(.8-u)/7.3));return SCH.fl===2?4.6:g}}
+{const SCH=WIN.sch={fl:1,door:null};window.__school={SCH,get walk(){return WIN.scW},get den(){return WIN.scDen},get stand(){return WIN.scStand},set mul(v){WIN.schMul=v},get cam(){return WIN.X&&WIN.X.camera.position},get T(){return WIN.T},get stu(){return WIN.scStu},get e(){return WIN.sc}};const lane=(u,s)=>s>13.25&&s<15.55&&u<-.4&&u>-6.5;
+  {const G0=CX.groundY;CX.groundY=(x,z)=>{const g=G0?G0(x,z):0,u=21.25-x,s=z-372.03;if(u<-20||u>20||s<-.6||s>37)return g;if(lane(u,s))return 4.6*Math.min(1,Math.max(0,(-.4-u)/6.1));return SCH.fl===2?4.6:g}}
   /* 게임 시작·첫 화면을 3D 학교 1층 사물함 복도에서(2026-12-15 사용자 선택: HALL 별도 복도 대신) */
   CX.cityWait=()=>{const w=window.__walker;if(!w)return false;const u=21.25-w.x,s=w.z-372.03;return u>-19&&u<19&&s>2.5&&s<36};   // 학교 안 깊숙이(정문 2.5m 안쪽)면 도시를 아직 다 안 만들어도 된다(2026-12-16)
   CX.footStart=w=>{if(!WIN.sc1)return false;w.x=21.25+10;w.z=372.03+8;w.y=0;w.h=w.camYaw=-Math.PI/2;SCH.fl=1;return true};
@@ -1302,7 +1302,7 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     const t=h*3600+m*60+s,P=[];for(let k=0;k<8;k++)P.push(8*3600+k*50*60);const f=v=>{v=Math.max(0,v);const mm=Math.floor(v/60),ss=v%60;return (mm>=60?TX('{0}시간 {1}분',Math.floor(mm/60),mm%60):String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'))};
     if(t<P[0])return TX('{0}교시 시작까지 {1}',1,f(P[0]-t));for(let k=0;k<8;k++){if(t<P[k]+45*60)return TX('{0}교시 수업 중 · 끝까지 {1}',k+1,f(P[k]+45*60-t));if(k<7&&t<P[k+1])return TX('{0}교시 시작까지 {1}',k+2,f(P[k+1]-t))}return TX('방과 후 · 내일 1교시는 08:00')};
   const T1=CX.tick;CX.tick=(dt,T)=>{T1&&T1(dt,T);const X=WIN.X;if(!X||!WIN.sc1)return;WIN.T=T;mk();const w=window.__walker,u=21.25-w.x,s=w.z-372.03,on=T&&T.onFoot;
-    if(!on||u<-20||u>20||s<-.6||s>37)SCH.fl=1;else if(lane(u,s)){if(w.y>4.3)SCH.fl=2;else if(w.y<.3)SCH.fl=1}
+    if(!on||u<-20||u>20||s<-.6||s>37)SCH.fl=1;else if(lane(u,s))SCH.fl=u<-3.45?2:1;   // 층은 계단 위치로(위 절반 2층). 높이(w.y)로 정하면 발이 늦게 따라와 끝에서 층이 안 바뀌어 막혔음
     const D=SCH.door;if(D){D.a+=(D.to-D.a)*Math.min(1,dt*7);D.piv.rotation.y=D.a;if(D.to===0&&Math.abs(D.a)<.02){D.hold.parent.remove(D.hold);SCH.door=null}else if(Math.hypot(w.x-D.c.x,w.z-D.c.z)>2.6&&D.to!==0)closeL()}
     // 복도를 걷는 학생(1층 6명)
     /* 복도를 걷는 학생(1층 6명). 2026-12-16 미고PO5 사용자 요청: 뚫고 지나가지 않고 피하기, 속도 각자 다르게, 가끔 멈춰 다른 곳 보기, 최대한 자연스럽게.
