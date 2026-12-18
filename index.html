@@ -830,7 +830,7 @@ if(window.EMBED){try{parent.__shell.ready()}catch(e){}}</script>
     else if(f&&!f.soon)C=f;
     else if(f)window.CITY_NOTE=f.name+' is coming soon. Opening Manhattan for now.'}catch(e){}
   const id=C.id;window.CITY_ID=id;window.CITY_DIR='cities/'+id+'/';
-  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=118"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
+  document.write('<script src="cities/'+id+'/city.js?v=84"><\/script><script src="cities/'+id+'/map.js?v=50"><\/script>'+(C.terrain?'<script src="cities/'+id+'/terrain.js?v=2"><\/script>':'')+(C.extras?'<script src="cities/'+id+'/extras.js?v=119"><\/script>':''));   // extras.js: 도시 전용 모양·소품(ENGINE_PLAN 6단계)
 })();
 </script>
 <!--/CITY-LOAD-->
@@ -4932,7 +4932,7 @@ function kayModel(){   // 모델·그림은 한 번만 받아 걷는 케이와 �
         if(m.col)mat.vertexColors=true;if(m.mph)mat.morphTargets=true;
         if(po){mat.polygonOffset=true;mat.polygonOffsetFactor=-4;mat.polygonOffsetUnits=-40}}   // 비치는 옷(망사 스타킹)은 살 바로 위에 붙어 있어, 굽힌 곳에서 살이 뚫고 나오지 않게 깊이를 조금 앞으로 당겨 그린다
       if(m.col){const c=[];for(const v of m.col)c.push(v,v,v);g.setAttribute('color',new T.Float32BufferAttribute(c,3))}
-      M.G.push({g,mat,order:m.order||0,name:m.name,mo:m.morph})}
+      g.name=m.name;M.G.push({g,mat,order:m.order||0,name:m.name,mo:m.morph})}
     kayLit.M=(kayLit.M||[]).concat(Object.values(MC));kayLit();kayMouth.prep(M,J?'jack':BR?ch:'kay');   /* concat: 학교 학생(npcChar) 모델을 받아도 주인공 재질이 밤 밝히기에서 빠지지 않게(미고5) */done()})))}
 const KSC=.11;   // 케이 크기(모델 단위→m). 2026-12-06 사용자 승인: 행인보다 작아 보여 1.1배(.1 → .11), 걷는 케이·운전석 케이 모두
 const KSC_CH={pixie:.10};   // 인물별 크기: 요정은 1.1배를 빼고 원래 크기(154cm, 2026-12-12 픽시17 사용자 선택 "전체반영")
@@ -5601,10 +5601,17 @@ const mU=(u,s)=>[21.25-u,372.03+s];
 function missProp(){const g=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0}),b=(w,h,dd,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);g.add(o)};   // 음향 콘솔: 받침 + 판 + 초록 화면 + 버튼
   b(1.4,.9,.7,0,.45,0,M(0x2a2a30));b(1.4,.08,.8,0,.95,.05,M(0x3a3a44));b(.6,.32,.04,0,1.18,-.25,M(0x0a2a1a,0x1aa860));for(let i=0;i<8;i++)b(.05,.04,.22,-.5+i*.14,1.01,.12,M(i%3?0x8a8a90:0xff4d6a,i%3?0:0x601020));return {root:g,prop:true}}
 /* 명찰(2026-12-16 미션진행): 이름을 머리 위에 띄우지 않고 가슴(몸 왼쪽 앞)에 작은 흰 명찰로 붙인다. 학생 root의 앞(+z)을 향한다 */
-function nameBadge(name){const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');x.fillStyle='#f4f1e8';x.fillRect(0,0,256,96);x.fillStyle='#1C2A5E';x.fillRect(0,0,256,22);
+function nameBadge(name,root,K){const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');x.fillStyle='#f4f1e8';x.fillRect(0,0,256,96);x.fillStyle='#1C2A5E';x.fillRect(0,0,256,22);
   x.fillStyle='#fff';x.font='bold 15px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('HELLO MY NAME IS',128,11);x.fillStyle='#111';let f=46;x.font='bold '+f+'px Arial,sans-serif';while(x.measureText(name).width>228&&f>16){f-=2;x.font='bold '+f+'px Arial,sans-serif'}x.fillText(name,128,60);
-  const t=new THREE.CanvasTexture(c);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.064),new THREE.MeshBasicMaterial({map:t}));m.position.set(.1,1.12,.17);return m}
-function missBadge(N){if(N.d.prop||!N.d.who)return;if(N.bd&&N.bd.parent)N.bd.parent.remove(N.bd);N.bd=nameBadge(N.d.who);N.T.root.add(N.bd)}
+  const t=new THREE.CanvasTexture(c);t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.064),new THREE.MeshBasicMaterial({map:t}));const P=badgeSpot(root,K);m.position.set(P[0],P[1],P[2]);return m}
+/* 명찰 자리(2026-12-18 사용자: 레이첼·케이트는 치마 위에 붙어 안 보임): 인물마다 뼈대로 가슴 높이(spine_03과 쇄골 사이)를 찾고, 그 높이 옷·몸 앞면(머리카락·눈 제외)에 붙인다. 뼈대가 없는 블록 모형은 예전 자리 */
+const BADGE_SKIP=/^(hair|eyes|brows|lashes)$/;
+function badgeSpot(root,K){const B=K&&K.B;if(!root||!B||!B.spine_03||!B.clavicle_l)return [.1,1.12,.17];root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),v=new THREE.Vector3(),
+  ys=B.spine_03.getWorldPosition(v).applyMatrix4(inv).y,yc=B.clavicle_l.getWorldPosition(v).applyMatrix4(inv).y,y=ys+(yc-ys)*.5,x=.085;let z=-1;
+  root.traverse(o=>{if(!o.isMesh||BADGE_SKIP.test(o.geometry.name||''))return;const pa=o.geometry.attributes.position;for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i);if(o.isSkinnedMesh)(o.applyBoneTransform||o.boneTransform).call(o,i,v);v.applyMatrix4(o.matrixWorld).applyMatrix4(inv);if(Math.abs(v.x-x)<.05&&Math.abs(v.y-y)<.04&&v.z>z)z=v.z}});
+  return [x,y,z>0?z+.012:.17]}
+function missBadge(N){if(N.d.prop||!N.d.who)return;if(N.bd&&N.bd.parent)N.bd.parent.remove(N.bd);N.bd=nameBadge(N.d.who,N.T.root,N.T.K);N.T.root.add(N.bd)}
+window.nameBadge=nameBadge;   // 복도 학생(cities/manhattan/extras.js)도 같은 명찰
 function missNpc(d,list){const T=d.prop?missProp():makeToon(d.kind||'chris'),[x,z]=mU(d.u,d.s),N={d,T,x,z,h:d.h??0,st:'wait'};T.root.position.set(x,0,z);scene.add(T.root);if(d.stay)MISS.keep=MISS.keep.filter(K=>K.d.who!==d.who||(K.T.root.parent&&K.T.root.parent.remove(K.T.root),0));(list?MISS.keep:MISS.npcs).push(N);missBadge(N);
   const real=!d.prop&&(d.mh||d.stu||NPC_MODEL.has(d.kind));if(real){N.pend=1;missHide(N,1)}   // 실제 모델을 받는 동안 블록 모양은 숨김(2026-12-16 미고PO5 사용자 요청: 블록으로 나왔다 바뀌지 않게, 로딩되기 전엔 화면에 안 나타남). 모델을 못 받을 때만 블록이 보임
   if(d.mh)missMH(N);

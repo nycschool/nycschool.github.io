@@ -1426,9 +1426,9 @@ const wiSchMat=m0=>{WIN.schL=WIN.schL||{value:1.5};const m=m0.clone();m.color.se
     x.strokeStyle='#c9a646';x.lineWidth=4;x.stroke();x.fillStyle='#fff';x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,42);
     const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(.75,.235,1);return s};
   WIN.scTag=[];const me=X.hero&&X.hero();ST.forEach((q,i)=>{const [x,z]=wiLW(e,q.u,q.s);q.h0=wiLH(e,q.f[0],q.f[1]);if(q.id===me){q.me=1;P.put(i,x,z,0,0,0,-60);return}   // 플레이어가 고른 학생은 복도에 세우지 않음
-  const s=tag(q.n);s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s);if(X.npcChar){q.wait=1;s.visible=false;P.put(i,x,z,0,0,0,-60)}else P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0)});P.flush();   // 모델을 받기 전에는 블록·이름표를 숨김(2026-12-16 미고PO5)
+  const s=tag(q.n);q.tg=s;s.position.set(x,2.05+(i%2)*.27,z);X.scene.add(s);WIN.scTag.push(s);if(X.npcChar){q.wait=1;s.visible=false;P.put(i,x,z,0,0,0,-60)}else P.put(i,x,z,wiLH(e,q.f[0],q.f[1]),0,0)});P.flush();   // 모델을 받기 전에는 블록·이름표를 숨김(2026-12-16 미고PO5)
   // 게임 모델이 있는 학생(chars/<id>/<id>_game.json, 다른 세션에서 만든 것)은 그 모델로 바꿔 세운다. 없으면 교복 색 행인 몸 그대로
-  WIN.scNpc=[];WIN.scPend=0;if(X.npcChar)ST.forEach((q,i)=>!q.me&&++WIN.scPend&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)throw new Error('no model');return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);
+  WIN.scNpc=[];WIN.scPend=0;if(X.npcChar)ST.forEach((q,i)=>!q.me&&++WIN.scPend&&fetch('chars/'+q.id+'/'+q.id+'_game.json',{method:'HEAD'}).then(r=>{if(!r.ok)throw new Error('no model');return X.npcChar(q.id).then(({root,K})=>{q.root=root;q.K=K;const [x,z]=wiLW(e,q.u,q.s);root.position.set(x,0,z);root.rotation.y=wiLH(e,q.f[0],q.f[1]);X.scene.add(root);WIN.scNpc.push(root);if(window.nameBadge){root.add(nameBadge(q.n,root,K));q.tg.userData.off=1;q.tg.visible=false}   /* 모델로 서면 머리 위 이름표 대신 가슴 명찰(2026-12-18 사용자, 미션 인물과 같게) */
     P.put(i,x,z,0,0,0,-60);P.flush();q.wait=0;q.enter=1})}).catch(err=>{q.wait=0;console.warn('student model',q.id,err)}).finally(()=>WIN.scPend--))}}}
 /* 교실 문에서 걸어 나오기(2026-12-16 미고PO5 사용자 요청: 로딩되기 전까지는 화면에 안 나타나고, 받으면 교실 안에서 걸어 나옴). 1층 복도 북쪽 문 u 8(교실 101)·-13.8·3.5(옆 통로), 문 안 s 10.5에서 나와 복도 s 8.2를 거쳐 자리로.
    플레이어가 멀리 있어 안 보이면 그냥 자리에 선다 */
@@ -1459,7 +1459,7 @@ const scSpot=(q,fl)=>fl===2?SC_ALT2[q.id]:fl?SC_ALT[q.id]:[q.u,q.s,q.f];
   const move=(pr,fl)=>{for(const id of pr){const q=WIN.scStu.find(o=>o.id===id);if(q&&!q.me){q.fl=fl;place(q)}}};
   window.__school&&(window.__school.stuMove=(a,fl)=>move(SC_PAIR[a],fl));
   const pt=SC_PAIR.map(()=>45+Math.random()*65);
-  const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;dt=Math.min(dt||.016,.1);tt+=dt;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr;for(const r of WIN.scNpc)r.visible=nr;
+  const T2=CX.tick;CX.tick=(dt,T)=>{T2&&T2(dt,T);const X=WIN.X,P=WIN.scSP;if(!P||!X.camera)return;dt=Math.min(dt||.016,.1);tt+=dt;const e=WIN.sc,cp=X.camera.position,nr=Math.hypot(cp.x-e.x,cp.z-e.z-18)<140;P.show(nr);for(const s of WIN.scTag)s.visible=nr&&!s.userData.off;for(const r of WIN.scNpc)r.visible=nr;
     {const cu=21.25-cp.x,cs=cp.z-372.03;X.litIn&&X.litIn(cu>-20&&cu<20&&cs>-.4&&cs<37&&cp.y<9.5?1:0)}   // 카메라가 학교 안이면 사람도 실내 불빛만큼 밝게
     if(boxT>0&&(boxT-=dt)<=0&&box)box.style.display='none';if(!nr)return;
     const w=window.__walker,me=X.hero&&X.hero();let near=null,nd=2.6;
