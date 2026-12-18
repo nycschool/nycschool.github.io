@@ -4502,7 +4502,8 @@ function updatePeds(dt){
       if(ad<2.2&&ad>1e-3){const dd=q.state==='walk'?(q.dir||1):1,fx=p.dx*dd,fz=p.dz*dd,ah=(ax*fx+az*fz)/ad,lt=Math.abs(ax*-fz+az*fx);if(ah>.3&&lt<.75){yk=ad<.9?.15:.55;const s0=(ax*-fz+az*fx)>0?1:-1,st=dt*1.6*(1-ad/2.6);for(const sd of [s0,-s0]){const nx=q.x+fz*sd*st*4,nz=q.z-fx*sd*st*4;if(!inBuilding(nx,nz,.3)){q.yo=Math.max(-2.2,Math.min(2.2,(q.yo||0)-dd*sd*st));q.ya=1;break}}}}}   // 내가 앞에 있으면 느려지며 반대쪽 옆으로 비킴
     if(!q.ya&&q.yo)q.yo*=Math.exp(-dt*.5);   // 지나간 뒤 원래 줄로 천천히
     if(!wait){const m2=mv*yk;if(gl>m2){q.x+=gx/gl*m2;q.z+=gz/gl*m2;q.transit=gl>1}else{q.x=tx;q.z=tz;q.transit=false}}
-    if(onFoot&&Math.abs(walker.y||0)<1){const ax=q.x-walker.x,az=q.z-walker.z,ad=Math.hypot(ax,az);if(ad<.62&&ad>1e-3){q.x=walker.x+ax/ad*.62;q.z=walker.z+az/ad*.62}}   // 몸이 겹치지 않게const mx=q.x-ox,mz=q.z-oz;if(mx*mx+mz*mz>1e-6)q.h=wrapA(q.h+wrapA(Math.atan2(mx,mz)-q.h)*Math.min(1,dt*8));
+    if(onFoot&&Math.abs(walker.y||0)<1){const ax=q.x-walker.x,az=q.z-walker.z,ad=Math.hypot(ax,az);if(ad<.62&&ad>1e-3){q.x=walker.x+ax/ad*.62;q.z=walker.z+az/ad*.62}}   // 몸이 겹치지 않게
+    const mx=q.x-ox,mz=q.z-oz;if(mx*mx+mz*mz>1e-6)q.h=wrapA(q.h+wrapA(Math.atan2(mx,mz)-q.h)*Math.min(1,dt*8));
     q.ph+=dt*(q.state==='cross'?q.csp:q.sp)*4.2;
     if(Math.hypot(q.x-act.x,q.z-act.z)>125){placePed(q,false);continue}
     hitCheck(q,cars);
